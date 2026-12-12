@@ -1,7 +1,7 @@
 # 我花了四个月，想证明 AI 写代码该换一种方式——结果大多是否定的
 
 > ALVA 研究复盘。2026 年 8 月 5 日至 12 月 2 日。
-> 全部实验数据与原始报告：[research-archive](../README.md)（章节与数据对照见 [INDEX.md](../INDEX.md)） · 讨论区：〔链接待补〕
+> 全部实验数据与原始报告：[research-archive](../README.md)（章节与数据对照见 [INDEX.md](../INDEX.md)） · 讨论区：[GitHub Discussions #50](https://github.com/zkidp/alva-core/discussions/50)
 
 ## 0. 开头
 
@@ -994,7 +994,7 @@ SCALE-01 也指向同一个方向：语法统一之后，文本编辑加符号�
 6. **token 降 28% 而正确率不变，在实际工程中算不算值得的改进？**考虑到其中大部分是缓存 token。
 7. **用 AI 代理做研究，怎样获得真正的独立性？**
 
-欢迎在讨论区〔链接待补〕留下你的看法，或者直接用数据仓库里的原始数据验证、反驳我的结论。
+欢迎在[讨论区](https://github.com/zkidp/alva-core/discussions/50)留下你的看法，或者直接用数据仓库里的原始数据验证、反驳我的结论。
 
 ## 致谢与声明
 
