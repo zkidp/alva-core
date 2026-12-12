@@ -1,0 +1,45 @@
+(module
+  (name "demo")
+  (version "0.1.0")
+  (export make_meta size_of bump_size)
+  (type Meta (record
+    (field key (prim string))
+    (field size (prim i64))
+    (field etag (prim string))  ))
+
+  (fn make_meta
+    (params
+      (param key (prim string))
+      (param size (prim i64))
+    )
+    (returns Meta)
+    (pure)
+    (body (record Meta (key (ref key)) (size (ref size)) (etag (string ""))))
+  )
+
+  (fn bump_size
+    (params
+      (param m Meta)
+      (param n (prim i64))
+    )
+    (returns Meta)
+    (pure)
+    (body (record Meta (key (field (ref m) "key")) (size (+ (field (ref m) "size") (ref n))) (etag (string ""))))
+  )
+
+  (fn size_of
+    (params
+      (param m Meta)
+    )
+    (returns (prim i64))
+    (pure)
+    (body (field (ref m) "size"))
+  )
+
+  (test size_roundtrip
+    (body (== (call size_of (call make_meta (string "a") (int 7))) (int 7))))
+
+  (test bump_increments
+    (body (== (call size_of (call bump_size (call make_meta (string "a") (int 7)) (int 3))) (int 10))))
+
+)

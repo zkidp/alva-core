@@ -1,0 +1,102 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0081",
+ "diagnostics": {
+  "E_AEP": 2,
+  "E_AEP_001": 4,
+  "E_AEP_004": 8,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 4,
+  "E_AEP_LOCK_T": 1,
+  "E_AEP_LOCK_TIMEOUT": 5,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 12,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_U": 1,
+  "E_AEP_UN": 2,
+  "E_AEP_UNKN": 3,
+  "E_AEP_UNKNO": 3,
+  "E_AEP_UNKNOW": 1,
+  "E_AEP_UNKNOWN": 1,
+  "E_AEP_UNKNOWN_": 2,
+  "E_AEP_UNKNOWN_TO": 1,
+  "E_AEP_UNKNOWN_TOO": 2,
+  "E_AEP_UNKNOWN_TOOL": 50,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_DANGLING_CHILD": 2,
+  "E_AIR_INPUT": 4,
+  "E_CALL_0": 1,
+  "E_CALL_001": 9,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_CALL_002": 4,
+  "E_CALL_003": 6,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_MODULE_004": 4,
+  "E_NAME_001": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_004": 1,
+  "E_QUERY_TARGET_MISSING": 1,
+  "E_QUERY_UNKNOWN_KIND": 2,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 1,
+  "E_RECORD_UPDATE_TYPE_MISSING": 1,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_T14_UNKNOWN_SCENARIO": 10,
+  "E_TYPE_001": 5,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44697 replace_expression parent=d8b5e9e046a1f08c85b230cf4192b8a95fd0157c5e451465378970bfdfb005b1 child=3a7207df8be30517aa49dc61830bad6c81d8469d9f085fb99ebd4c45b6c1d2cb position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44697 replace_expression parent=d8b5e9e046a1f08c85b230cf4192b8a95fd0157c5e451465378970bfdfb005b1 child=3a7207df8be30517aa49dc61830bad6c81d8469d9f085fb99ebd4c45b6c1d2cb position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":326,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"d8b5e9e046a1f08c85b230cf4192b8a95fd0157c5e451465378970bfdfb005b1\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44697 replace_expression parent=0bc4cf292a89dc21d8b2f4377613f0f2ba833abd4436b2467dd7756f51b0162b child=3a7207df8be30517aa49dc61830bad6c81d8469d9f085fb99ebd4c45b6c1d2cb position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44697 replace_expression parent=0bc4cf292a89dc21d8b2f4377613f0f2ba833abd4436b2467dd7756f51b0162b child=3a7207df8be30517aa49dc61830bad6c81d8469d9f085fb99ebd4c45b6c1d2cb position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":327,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"0bc4cf292a89dc21d8b2f4377613f0f2ba833abd4436b2467dd7756f51b0162b\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44697 replace_expression parent=3cbee63fc6ba3080f1310c9c74a724c937a7d7eff561ad1c4814d7f2ccfa8802 child=2ae2bb88aaff6140e3c523da4f24c389c34122300fbcbcfb9fcceda4ed08fb33 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44697 replace_expression parent=3cbee63fc6ba3080f1310c9c74a724c937a7d7eff561ad1c4814d7f2ccfa8802 child=2ae2bb88aaff6140e3c523da4f24c389c34122300fbcbcfb9fcceda4ed08fb33 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":332,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"3cbee63fc6ba3080f1310c9c74a724c937a7d7eff561ad1c4814d7f2ccfa8802\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 719,
+ "task_text": "# Task: TASKID \u2014 Parking fees: extend the total API without breaking old callers\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: backward-compatible API\n> extension.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic parking-fee module\n(`TASKID.park`). Parking entries have an `id`, `hours`, and an hourly `rate`.\nThe public API `total(entry)` returns `hours * rate`. The driver prints\n`TOTAL <id> <amount>`. It is driven by `T14_SCENARIO`.\n\n## Required change\n\nAdd a **new, backward-compatible entry point** `extended_total(entry,\nextra_hours)` that returns the original total plus the extra hours at the\nsame rate:\n\n```text\nextended_total(entry, extra_hours) = hours*rate + extra_hours*rate\n```\n\nThe driver prints `EXTENDED <id> <amount>` for it. The existing `total` API\nand its `TOTAL <id> <amount>` output must stay **exactly unchanged** \u2014 no\nbehavior of existing callers may be altered.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T14_SCENARIO` and checks exact output lines: preserved old `total` behavior\nand correct `extended_total` results.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 206,
+  "INSPECT": 214,
+  "MUTATE": 74,
+  "OTHER": 36
+ },
+ "trajectory_first_last": [
+  "OTHER",
+  "INSPECT"
+ ],
+ "verifier_outcome": false
+}

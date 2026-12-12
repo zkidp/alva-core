@@ -1,0 +1,162 @@
+{
+  "agent_role": null,
+  "arm": "R",
+  "arm_payload": {
+    "diagnostic_atoms": [
+      {
+        "kind": "affected_entity",
+        "value": "demo.logic.dependent"
+      },
+      {
+        "kind": "cause",
+        "value": "unknown function 'compute'"
+      },
+      {
+        "kind": "diagnostic_code",
+        "value": "E_CALL_001"
+      },
+      {
+        "kind": "facts",
+        "value": []
+      },
+      {
+        "kind": "location",
+        "value": {
+          "module": "demo.logic",
+          "span": "{\"end\":{\"column\":11,\"line\":11},\"start\":{\"column\":11,\"line\":11}}"
+        }
+      }
+    ],
+    "repair_closure_read_only": {
+      "affected_sites": [
+        {
+          "entity": "demo.app.run",
+          "evidence": {
+            "graph_rule": "actual_air_transitive_caller_dependency",
+            "source_entity": "demo.bridge.forward"
+          },
+          "location": "demo.app:fn:run@1ea6a38bf2acaf7cb580e2a6ec1d787cc2863a4c171259bc6bab54ddcf33d57d",
+          "obligation": "resolve_e_call_001"
+        },
+        {
+          "entity": "demo.bridge.forward",
+          "evidence": {
+            "graph_rule": "actual_air_transitive_caller_dependency",
+            "source_entity": "demo.logic.compute"
+          },
+          "location": "demo.bridge:fn:forward@dbe4b97808695537ea30a4c2d1620825581703a325feb4e214b3a85c9833efd1",
+          "obligation": "resolve_e_call_001"
+        },
+        {
+          "entity": "demo.logic.dependent",
+          "evidence": {
+            "graph_rule": "actual_air_transitive_caller_dependency",
+            "source_entity": "demo.logic.compute"
+          },
+          "location": "demo.logic:fn:dependent@40668d6ce57d6e64e4dedfa0e75b7cae6f7cfae8ee76ff9b5adf81d2ccbad43c",
+          "obligation": "resolve_e_call_001"
+        }
+      ],
+      "dependency_order": [
+        "demo.app.run",
+        "demo.bridge.forward",
+        "demo.logic.dependent"
+      ],
+      "estimated_propagation_scope": {
+        "module_count": 3,
+        "site_count": 3
+      },
+      "root_cause": "unknown function 'compute'"
+    }
+  },
+  "budget": {
+    "output_tokens": 32768,
+    "total_provider_tokens": 120000,
+    "wallclock_seconds": 1200
+  },
+  "candidate_id": "SS2-V2R1-S03-C016",
+  "common_instructions": "You are an autonomous coding agent participating in a controlled\nsoftware-modification benchmark.\n\nComplete the provided software task using only the repository state,\ninformation, and tools exposed in this session.\n\nInspect relevant program state before editing. Make the smallest correct\nchange needed to satisfy the task. Use the available checks and verification\ntools when appropriate.\n\nDo not use external network access. Do not assume access to hidden reference\nsolutions, hidden evaluators, experiment-arm identities, or information not\nprovided in the session.\n\nContinue until the task is complete, a frozen execution budget is exhausted,\nor the task cannot be completed with the available tools.\n\nWhen finished, return a concise completion status.\n",
+  "execution_ordinal": 206,
+  "interleaving": null,
+  "model_contract_sha256": "b48d7521f25d4c8034abebafbff0691da2eff35f3043a2118f0eca0eaa080414",
+  "replicate": 2,
+  "session_id": "LUNA-V2-E4963D06109184B7162BA96D",
+  "stratum": 3,
+  "study": "SS2-V2",
+  "task_statement": "Complete this ALVA software task:\n\n- A root-side semantic change has already been applied. Complete the required caller/dependent coordination without reverting the root-side change.\n- Preserve public function demo.logic.evolve with exactly 1 parameter(s), declared effect pure, and x precondition x >= 0.\n- Make the observable result equal x + 21 for every valid input.\n- Update every affected export, reference, and dependent to the already-applied demo.logic.evolve API.\n- The final project must pass the compiler/project check with all callers and dependents consistent.\n",
+  "termination": [
+    "COMPLETED",
+    "MODEL_DECLARED_COMPLETE",
+    "SESSION_BUDGET_EXHAUSTED",
+    "SESSION_WALLCLOCK_EXHAUSTED",
+    "PROVIDER_FATAL_ERROR",
+    "HARNESS_FATAL_ERROR"
+  ],
+  "tools": [
+    {
+      "description": "Inspect all model-visible ALVA source and public diagnostics.",
+      "name": "inspect_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Replace one model-visible UTF-8 text file, then return common check facts.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Run the common ALVA project check.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Declare the session complete.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    }
+  ],
+  "writer_subtask": null
+}

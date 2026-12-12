@@ -1,0 +1,135 @@
+[
+  {
+    "id": "P01",
+    "description": "single deny",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "amount", "op": "gt", "value": 1000 }, "then": "deny" } ],
+      "subject": { "amount": 5000 },
+      "default": "allow"
+    },
+    "expected": { "decision": "deny", "matched": ["r1"], "flags": [], "default_applied": false }
+  },
+  {
+    "id": "P02",
+    "description": "single allow",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "status", "op": "eq", "value": "vip" }, "then": "allow" } ],
+      "subject": { "status": "vip" },
+      "default": "deny"
+    },
+    "expected": { "decision": "allow", "matched": ["r1"], "flags": [], "default_applied": false }
+  },
+  {
+    "id": "P03",
+    "description": "deny overrides allow regardless of priority",
+    "input": {
+      "rules": [
+        { "id": "allow_lo", "priority": 5, "if": { "field": "status", "op": "eq", "value": "vip" }, "then": "allow" },
+        { "id": "deny_hi", "priority": 100, "if": { "field": "region", "op": "eq", "value": "cn" }, "then": "deny" }
+      ],
+      "subject": { "status": "vip", "region": "cn" },
+      "default": "allow"
+    },
+    "expected": { "decision": "deny", "matched": ["deny_hi", "allow_lo"], "flags": [], "default_applied": false }
+  },
+  {
+    "id": "P04",
+    "description": "deny overrides allow also when allow has higher priority",
+    "input": {
+      "rules": [
+        { "id": "allow_hi", "priority": 100, "if": { "field": "status", "op": "eq", "value": "vip" }, "then": "allow" },
+        { "id": "deny_lo", "priority": 5, "if": { "field": "region", "op": "eq", "value": "cn" }, "then": "deny" }
+      ],
+      "subject": { "status": "vip", "region": "cn" },
+      "default": "allow"
+    },
+    "expected": { "decision": "deny", "matched": ["allow_hi", "deny_lo"], "flags": [], "default_applied": false }
+  },
+  {
+    "id": "P05",
+    "description": "flag accumulation with allow; order by priority then id",
+    "input": {
+      "rules": [
+        { "id": "za", "priority": 50, "if": { "field": "region", "op": "eq", "value": "cn" }, "then": "flag:cn" },
+        { "id": "ab", "priority": 50, "if": { "field": "amount", "op": "gt", "value": 0 }, "then": "flag:large" },
+        { "id": "ok", "priority": 10, "if": { "field": "status", "op": "eq", "value": "vip" }, "then": "allow" }
+      ],
+      "subject": { "region": "cn", "amount": 10, "status": "vip" },
+      "default": "deny"
+    },
+    "expected": { "decision": "allow", "matched": ["ab", "za", "ok"], "flags": ["large", "cn"], "default_applied": false }
+  },
+  {
+    "id": "P06",
+    "description": "no matched rules -> default allow",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "amount", "op": "gt", "value": 1000 }, "then": "deny" } ],
+      "subject": { "amount": 100 },
+      "default": "allow"
+    },
+    "expected": { "decision": "allow", "matched": [], "flags": [], "default_applied": true }
+  },
+  {
+    "id": "P07",
+    "description": "gt boundary: equal value does not match",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "amount", "op": "gt", "value": 1000 }, "then": "deny" } ],
+      "subject": { "amount": 1000 },
+      "default": "allow"
+    },
+    "expected": { "decision": "allow", "matched": [], "flags": [], "default_applied": true }
+  },
+  {
+    "id": "P08",
+    "description": "in list",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "region", "op": "in", "value": ["cn", "us"] }, "then": "deny" } ],
+      "subject": { "region": "us" },
+      "default": "allow"
+    },
+    "expected": { "decision": "deny", "matched": ["r1"], "flags": [], "default_applied": false }
+  },
+  {
+    "id": "P09",
+    "description": "missing field -> condition false",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "amount", "op": "gt", "value": 0 }, "then": "deny" } ],
+      "subject": { "region": "cn" },
+      "default": "allow"
+    },
+    "expected": { "decision": "allow", "matched": [], "flags": [], "default_applied": true }
+  },
+  {
+    "id": "P10",
+    "description": "non-numeric subject value under gt -> false",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "amount", "op": "gt", "value": 0 }, "then": "deny" } ],
+      "subject": { "amount": "high" },
+      "default": "allow"
+    },
+    "expected": { "decision": "allow", "matched": [], "flags": [], "default_applied": true }
+  },
+  {
+    "id": "P11",
+    "description": "ne and not_in",
+    "input": {
+      "rules": [
+        { "id": "a", "priority": 10, "if": { "field": "region", "op": "ne", "value": "cn" }, "then": "allow" },
+        { "id": "b", "priority": 20, "if": { "field": "status", "op": "not_in", "value": ["banned", "pending"] }, "then": "flag:ok" }
+      ],
+      "subject": { "region": "us", "status": "active" },
+      "default": "deny"
+    },
+    "expected": { "decision": "allow", "matched": ["b", "a"], "flags": ["ok"], "default_applied": false }
+  },
+  {
+    "id": "P12",
+    "description": "all effects flag only -> default applies",
+    "input": {
+      "rules": [ { "id": "r1", "priority": 10, "if": { "field": "region", "op": "eq", "value": "cn" }, "then": "flag:cn" } ],
+      "subject": { "region": "cn" },
+      "default": "deny"
+    },
+    "expected": { "decision": "deny", "matched": ["r1"], "flags": ["cn"], "default_applied": true }
+  }
+]

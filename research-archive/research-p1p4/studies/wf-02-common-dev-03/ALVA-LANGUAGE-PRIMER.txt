@@ -1,0 +1,30 @@
+ALVA source is a parenthesized, expression-oriented language. A file contains one `(module ...)` form. `(name "demo.math")` identifies the module, `(version "0.1.0")` gives its version, `(dep "demo.base" "0.1.0")` declares another module, and `(export add)` makes a declared name public.
+
+A function has explicit parameters, return type, purity/effects, and body:
+
+    (fn add
+      (params (param a (prim i64)) (param b (prim i64)))
+      (returns (prim i64))
+      (pure)
+      (body (+ (ref a) (ref b))))
+
+`(ref x)` reads a bound value. `(call f arg...)` calls a local function or builtin; a qualified call such as `(call demo.base.value)` names another module. `(let x expr body)` binds `x` in `body`. `(if condition then-expr else-expr)` is an expression. A typed match names the matched type, then the value and cases, for example `(match Choice (ref c) (case left (int 1)) (case right (int 2)))`.
+
+Records are declared as types and constructed/accessed explicitly:
+
+    (type Pair
+      (record
+        (field left (prim i64))
+        (field right (prim i64))))
+
+Record construction uses `(new Pair (left expr) (right expr))`; field access uses `(get-field (ref p) left)`.
+
+`(result T E)` is a success/error type. `(ok expr)` and `(err expr)` construct its alternatives. A function may propagate a fallible call with `(try (call parse (ref text)) (catch e (raise (ref e))))`. When branching on an enum or other variant, use `match` and its declared case names rather than assuming host-language syntax.
+
+`fold` carries an explicitly typed accumulator across a range or collection:
+
+    (fold i (range (int 0) (call len (ref xs)))
+      (acc total (prim i64) (int 0))
+      (+ (ref total) (call get (ref xs) (ref i))))
+
+Parentheses determine structure, and every branch must have a compatible type. Read `check --json` diagnostics from the first concrete source location: common categories include malformed forms, unknown names, arity/type mismatch, invalid field or case names, and undeclared effects/capabilities. After a source change, use the returned revision, run `check`, then use `build` or `test` as appropriate. A host tool envelope can be successful even when its nested compiler command has a nonzero `returncode`; inspect nested status, stdout, and stderr.

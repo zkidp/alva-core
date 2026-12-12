@@ -1,0 +1,28 @@
+# P10 — Major Risks and Stress-Test Summary
+
+**Record:** `E5_P10_MAJOR_RISKS_01`.
+
+**Source.** Synthesis of P10-REVIEW-A/B/C against `PAPER1-DRAFT-V0.md`. Each risk lists the challenged claim, the strongest alternative explanation, whether current evidence resolves it, the required wording downgrade, and whether a new experiment is necessary.
+
+| Risk | Severity | Source | Challenged claim | Strongest alternative explanation | Resolved by current evidence? | Required downgrade / mitigation | New experiment necessary? |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 Contribution reads as renamed clinical fidelity | HIGH | A1 | "Tool exposure is not treatment" as contribution | Concept is prior art (Borrelli; Gresham) | Partially (operationalization is new; concept is not) | P8 fallback spine: "operationalize + demonstrate"; remove any invention-of-concept phrasing; contributions list explicit | No |
+| R2 Migrate failure seen as one broken harness tool, not a scientific result | HIGH | A4, B1 | Framework generality | A bug in one executor in one harness | Partially (three-state demonstration within ALVA; no portability evidence) | Label §7 "METHODOLOGICAL SYNTHESIS demonstrated on one program"; explicit non-generality; keep migrate as within-harness cautionary case | No (with downgrade); second-program application is follow-up |
+| R3 Null presented as positive evidence for the framework | MEDIUM | B2 | Any reading that H1 FAIL validates fidelity story | Null consistent with power/difficulty | Yes if never used as framework evidence | Add sentence: null is not evidence for the framework; audit's discriminative behavior is | No |
+| R4 Adoption→success association treated as causal | MEDIUM | B3 | Realized treatment supports set_effect efficacy | Adoption proxies model competence | Yes if census-only wording | Adoption is census/descriptive only; add footnote "realized treatment is a precondition, not an effect estimate" | No |
+| R5 migrate delta explanation leaves open prompt/context alternatives | HIGH | B4 | "Cannot be attributed to affordance" | Tool-surface context or rejection feedback caused delta | Yes for the negative claim; causal question untestable in E5 | Keep negative attribution; state alternatives are unseparable; no positive migrate claim | Only a repaired-migrate study (P7: underpowered/expensive; NOT AUTHORIZED) — not required for Paper 1 |
+| R6 Obligation-level nulls worded as equivalence proof | MEDIUM | B5 | "Obligation deltas exactly zero" | Small n / coarse scoring insensitive | Partially | Report as observed statistics under frozen procedure; "no evidence binary scoring masked an arm difference" | No |
+| R7 Treatment-state classification is outcome-informed post hoc | MEDIUM-HIGH | B6 | Matrix is objective decomposition | Framework built to explain observed pattern | Partially (mechanical probes outcome-independent) | Label classification post-confirmatory; prospective application untested | No; prospective preregistration is future work |
+| R8 Rename efficiency lives at correctness ceiling | MEDIUM | C1 | Efficiency result as meaningful secondary | Ceiling tasks are easy; savings may not generalize | Yes for ceiling-bounded claim | Keep ceiling boundary; efficiency not headline; no non-ceiling claim | Only if repositioned as general efficiency paper |
+| R9 "Efficiency/cost" over-claimed without latency | MEDIUM | C2 | Interaction-burden reductions | Tokens weak proxy; latency absent | Partially | Define "interaction burden" = recorded metrics; no wall-clock/latency claims; say latency not recorded | No |
+| R10 Generality over-claimed (one model, one domain) | MEDIUM | C3 | Empirical or protocol generality | ALVA-specific effects; harnesses may differ | Not for generality (not claimed) | Explicit non-generality sentence in abstract/intro; single model stated in abstract | No for bounded claims |
+| R11 Exploratory analyses appear undisclosed or cherry-picked | MEDIUM | C4 | Status labels make post-hoc analyses confirmatory | Selection of analyses outcome-informed | Partially (frozen P2/P0/feature freeze; nulls reported) | Consolidate all exploratory analyses under one labeled section; state what was frozen pre-computation | No |
+| R12 Positioning: null + secondary metric lacks empirical punch | HIGH | C5 | Publishability | Venue prefers effect discovery | Yes for methodological framing | Abstract/conclusion lead with framework + three-state demonstration; rename stays secondary | No for methodological framing; different paper if repositioned |
+
+**Top-three actions regardless of reviewer vote:**
+
+1. R1/R2/R10 — apply the "operationalization + demonstration, ALVA-scoped" framing across abstract, §1.3, and §7; delete any residual invention-of-concept or generality phrasing.
+2. R4/R5 — keep every migrate and adoption sentence in the exact negative/census form already specified by P5/D0 wording rules; add the unseparable-alternatives sentence in §6.3 and the adoption footnote in §6.2.
+3. R6/R9/R11 — standardize obligation-delta wording as observed statistics; define interaction burden as recorded metrics (latency unavailable); restructure non-confirmatory analyses under one labeled section.
+
+**Experiment-necessity conclusion across all risks:** no risk requires a new experiment to support the paper's bounded claims. R5's underlying causal question would require the repaired-migrate study, which P7 determined is currently underpowered/too expensive and which remains NOT AUTHORIZED; R8/R10 would require new experiments only if the paper were repositioned with more general claims, which this wave does not do.

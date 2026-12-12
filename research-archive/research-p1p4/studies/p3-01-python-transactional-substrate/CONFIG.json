@@ -1,0 +1,30 @@
+{
+  "schema": "alva.p3-01.execution-config.v1",
+  "status": "G1_PREPARATION_NOT_YET_FROZEN",
+  "classification": "P3_01_TRANSACTIONAL_SUBSTRATE_DEVELOPMENTAL_PILOT",
+  "research_start": "e297002a3cd603b908c8a5c39d569235c60a5ce1",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "core_modified": false,
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "responses_endpoint": "https://api.openai.com/v1/responses",
+  "input_token_counter": {"endpoint": "https://api.openai.com/v1/responses/input_tokens", "timeout_seconds": 30, "estimate_bytes_per_token": 1},
+  "limits": {"max_generation_requests": 24, "max_tool_calls": 80, "total_token_budget": 240000, "max_output_tokens": 8192, "max_request_bytes": 131072, "wall_seconds": 1800, "request_timeout_seconds": 180, "concurrency": 1, "max_diff_utf8_bytes": 8192},
+  "execution_order": [
+    {"ordinal": 1, "id": "P3-API-01-S0", "task": "P3-API-01", "arm": "S0"},
+    {"ordinal": 2, "id": "P3-API-01-S1", "task": "P3-API-01", "arm": "S1"},
+    {"ordinal": 3, "id": "P3-API-02-S1", "task": "P3-API-02", "arm": "S1"},
+    {"ordinal": 4, "id": "P3-API-02-S0", "task": "P3-API-02", "arm": "S0"},
+    {"ordinal": 5, "id": "P3-STATE-01-S0", "task": "P3-STATE-01", "arm": "S0"},
+    {"ordinal": 6, "id": "P3-STATE-01-S1", "task": "P3-STATE-01", "arm": "S1"},
+    {"ordinal": 7, "id": "P3-STATE-02-S1", "task": "P3-STATE-02", "arm": "S1"},
+    {"ordinal": 8, "id": "P3-STATE-02-S0", "task": "P3-STATE-02", "arm": "S0"},
+    {"ordinal": 9, "id": "P3-CONFIG-01-S0", "task": "P3-CONFIG-01", "arm": "S0"},
+    {"ordinal": 10, "id": "P3-CONFIG-01-S1", "task": "P3-CONFIG-01", "arm": "S1"},
+    {"ordinal": 11, "id": "P3-CONFIG-02-S1", "task": "P3-CONFIG-02", "arm": "S1"},
+    {"ordinal": 12, "id": "P3-CONFIG-02-S0", "task": "P3-CONFIG-02", "arm": "S0"}
+  ],
+  "automatic_retry": false,
+  "replacement_run": false,
+  "extra_run": false
+}

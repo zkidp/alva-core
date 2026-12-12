@@ -1,0 +1,91 @@
+{
+  "adjudication_note": "Canonical resolution: logcli should support a label_values command that returns the label values for a label in the results of a query.; class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "362a852fc0d7705f1dfad0c32ad1377b7b7a06f0e1c91f331d4ff0a5c0f07c36",
+  "authoritative_title_sha256": "d4b94842805aa713170b558c2c02285b0de5075ceda5f4212b26c4c3a9f18880",
+  "bundle_manifest_sha256": "68797d4e3086e0eb1e2ce6660cace478f537c30dfe5bda6eb513f8ca70f22f9a",
+  "candidate_id": "B128",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "In order to build an interactive cli user experience that suggests existing label values, I need logcli to support listing label values similar to the grafana client side `label_values` function",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "The user needs logcli to support listing label values for interactive CLI experiences.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of a need does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "add label_values to logcli",
+          "source": "title"
+        },
+        {
+          "exact_text": "`logcli label_values '<query>' '<label>'` would return the label values for `<label>` in the results from `<query>`",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "logcli should support a label_values command that returns the label values for a label in the results of a query.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: proposal modality preserved",
+        "rule6: proposed target-state proposition asserted with a command sketch"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "other",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The command's output contract (format, values source, semantics) is not fully specified beyond the invocation sketch.",
+        "MISSING_DOMAIN_BOUNDARY": "The result semantics are not bounded: deduplication, ordering, limits, and error behavior for label values are unspecified.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: invoking logcli label_values with a query and label."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 16375,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "grafana/loki",
+  "repository_id": 129717717,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B108"
+}

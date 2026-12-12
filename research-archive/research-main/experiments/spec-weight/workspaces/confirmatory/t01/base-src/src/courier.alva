@@ -1,0 +1,201 @@
+(module
+  (name "t01.courier")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Parcel Quote quote standard_manifest express_manifest overnight_total main)
+
+  ;; T01 base v1: courier quoting with zone-only fees.
+  ;; Public API `quote(parcel)` returns a zone-based fee quote.
+  ;; The task evolves this API: `quote` gains a required speed parameter,
+  ;; and every consumer passes the speed matching its service.
+
+  (type Parcel
+    (record
+      (field id (prim string))
+      (field zone (prim string))))
+
+  (type Quote
+    (record
+      (field id (prim string))
+      (field zone (prim string))
+      (field fee (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn zone_fee
+    (params (param zone (prim string)))
+    (returns (result (prim i64) (prim string)))
+    (pure)
+    (body
+      (if (== (ref zone) (string "local"))
+        (ok (int 5))
+        (if (== (ref zone) (string "regional"))
+          (ok (int 9))
+          (if (== (ref zone) (string "remote"))
+            (ok (int 14))
+            (err (string "E_T01_UNKNOWN_ZONE")))))))
+
+  ;; v1: single-argument public API; zone fee only.
+  (fn quote
+    (params (param p Parcel))
+    (returns (result Quote (prim string)))
+    (pure)
+    (body
+      (let zf (call zone_fee (field (ref p) "zone"))
+        (if (call is-ok (ref zf))
+          (ok (record Quote
+                (id (field (ref p) "id"))
+                (zone (field (ref p) "zone"))
+                (fee (call unwrap (ref zf)))))
+          (err (err-value (ref zf)))))))
+
+  (fn standard_manifest
+    (params (param parcels (vec Parcel)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref parcels)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let p (call get (ref parcels) (ref i))
+          (let r (call quote (ref p))
+            (call append (ref out)
+              (if (call is-ok (ref r))
+                (let q (call unwrap (ref r))
+                  (call concat (string "PARCEL ")
+                    (call concat (field (ref q) "id")
+                      (call concat (string " ")
+                        (call concat (field (ref q) "zone")
+                          (call concat (string " FEE ")
+                            (call to-string (field (ref q) "fee"))))))))
+                (call concat (string "PARCEL ")
+                  (call concat (field (ref p) "id") (string " UNKNOWN"))))))))))
+
+  (fn express_manifest
+    (params (param parcels (vec Parcel)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref parcels)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let p (call get (ref parcels) (ref i))
+          (let r (call quote (ref p))
+            (call append (ref out)
+              (if (call is-ok (ref r))
+                (let q (call unwrap (ref r))
+                  (call concat (string "EXPRESS ")
+                    (call concat (field (ref q) "id")
+                      (call concat (string " FEE ")
+                        (call to-string (field (ref q) "fee"))))))
+                (call concat (string "EXPRESS ")
+                  (call concat (field (ref p) "id") (string " UNKNOWN"))))))))))
+
+  (fn overnight_total
+    (params (param parcels (vec Parcel)))
+    (returns (result (prim i64) (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref parcels)))
+        (acc total (result (prim i64) (prim string)) (ok (int 0)))
+        (if (call is-ok (ref total))
+          (let p (call get (ref parcels) (ref i))
+            (let r (call quote (ref p))
+              (if (call is-ok (ref r))
+                (ok (+ (call unwrap (ref total)) (field (call unwrap (ref r)) "fee")))
+                (err (err-value (ref r))))))
+          (ref total)))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_parcel
+    (params (param id (prim string)) (param zone (prim string)))
+    (returns Parcel)
+    (pure)
+    (body
+      (record Parcel
+        (id (ref id))
+        (zone (ref zone)))))
+
+  (fn scenario_parcels
+    (params)
+    (returns (vec Parcel))
+    (pure)
+    (body
+      (vec Parcel
+        (call mk_parcel (string "p1") (string "local"))
+        (call mk_parcel (string "p2") (string "regional"))
+        (call mk_parcel (string "p3") (string "remote")))))
+
+  (fn print_lines
+    (params (param lines (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref lines)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call get (ref lines) (ref i)))
+          (ref out)))))
+
+  (fn sc_standard
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_lines (call standard_manifest (call scenario_parcels)))))
+
+  (fn sc_express
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_lines (call express_manifest (call scenario_parcels)))))
+
+  (fn sc_overnight
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let t (call overnight_total (call scenario_parcels))
+        (if (call is-ok (ref t))
+          (block
+            (call io.print
+              (call concat (string "OVERNIGHT_TOTAL ")
+                (call to-string (call unwrap (ref t)))))
+            (ok (nil)))
+          (block
+            (call io.print (string "OVERNIGHT_TOTAL ERROR"))
+            (ok (nil)))))))
+
+  (fn sc_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call io.print (string "EMPTY"))
+        (ok (nil)))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T01_SCENARIO") (string "standard"))
+        (if (== (ref scenario) (string "standard"))
+          (call sc_standard)
+          (if (== (ref scenario) (string "express"))
+            (call sc_express)
+            (if (== (ref scenario) (string "overnight"))
+              (call sc_overnight)
+              (if (== (ref scenario) (string "empty"))
+                (call sc_empty)
+                (err (call concat (string "E_T01_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

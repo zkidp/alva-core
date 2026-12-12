@@ -1,0 +1,351 @@
+{
+  "B176": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B176-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Our project depends on gopkg.in/validator.v2:v2.0.1, which includes a transitive dependency on github.com/kr/pretty:v0.3.1. The child component may not be the latest maintained version."
+          }
+        ],
+        "proposition": "The library has a transitive dependency on github.com/kr/pretty v0.3.1.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive dependency statement does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B176-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "We request the maintainers to review and update github.com/kr/pretty to the latest stable release to ensure continued stability, compatibility, and security compliance."
+          }
+        ],
+        "proposition": "The github.com/kr/pretty dependency should be reviewed and updated to the latest stable release.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: request preserved as a proposal",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B176-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B176-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: dependency maintenance of kr/pretty."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: a single transitive dependency update."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable action is stated: update to the latest stable release (with compatibility checks)."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Dependency-update request with a clear target."
+  },
+  "B177": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B177-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Expr currently does not have a builtin for merging maps."
+          }
+        ],
+        "proposition": "Expr currently lacks a builtin for merging maps.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B177-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Add new builtin for merging maps"
+          },
+          {
+            "source": "body",
+            "exact_text": "Adding a new builtin would be useful to merge maps but also to modify nested fields."
+          },
+          {
+            "source": "body",
+            "exact_text": "As for the name, \"merge\" seems natural but I would also consider using \"copy\" (as used in Go's [maps](https://pkg.go.dev/maps#Copy) package). Other possibility is to modify \"concat\" to support both arrays and maps."
+          }
+        ],
+        "proposition": "A builtin for merging maps (and modifying nested fields) should be added to Expr.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "Name alternatives (merge/copy/concat extension) are options within the proposal."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B177-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B177-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: map merging in Expr expressions."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "Merge semantics (shallow/deep, nested-field modification) are not specified."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The builtin's name, signature, and semantics are not settled (three alternatives offered)."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Builtin proposal with unspecified semantics and naming."
+  },
+  "B178": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B178-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "**Output**\r\n\r\n```javascript\r\n// ...\r\nconst formats0 = require(`ajv-formats/dist/formats`).fullFormats.int32"
+          }
+        ],
+        "proposition": "Standalone code generation currently emits a require() for ajv-formats even when the esm option is enabled.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B178-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "**What results did you expect?**\r\n\r\n```javascript\r\n// this is kinda awkward, but that's the only way to make it work as of now in pure ESM w/o post-processing\r\nimport { fullFormats } from \"ajv-formats/dist/formats\"\r\nconst { int32 } = fullFormats"
+          }
+        ],
+        "proposition": "Standalone code generation should use an import statement instead of require when ajv's code.esm option is enabled.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the explicitly expected output asserts a required target-state proposition"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B178-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I believe the resolution should be done in multiple steps:\r\n1. the `import` should be used instead of `require` (this issue)\r\n2. `ajv-formats` should export every function separately, not scoped within `fullFormats`, `fastFormats`, etc."
+          }
+        ],
+        "proposition": "ajv-formats should export every function separately rather than scoped within fullFormats/fastFormats.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: multi-step resolution proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "Step 2 is tracked separately in issue #65."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B178-O2",
+      "B178-O3"
+    ],
+    "valid_obligation_count": 2,
+    "gate_traces": [
+      {
+        "obligation_id": "B178-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: standalone code generation with ajv code.esm enabled."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: generated standalone code referencing ajv-formats."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The expected output is specified: an import statement instead of require."
+        }
+      },
+      {
+        "obligation_id": "B178-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: ajv-formats package exports."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of functions to export separately and the export shape are not specified in this issue."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The separate-export interface is not specified (deferred to #65)."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "ESM output issue with a determinate import fix and a separate under-specified export-structure proposal."
+  },
+  "B179": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B179-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "axe-core has no awareness of this select-specific inert rule. `lib/commons/dom/is-inert.js` only accounts for the `inert` attribute and elements outside an open modal `<dialog>`."
+          }
+        ],
+        "proposition": "axe-core currently reports a button-name violation for the internal button of a customizable select.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B179-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`axe.run()` should not report a `button-name` violation for the internal `<button>` used by a customizable `<select>` (`<select><button>…</button><option>…</option></select>`). Per the HTML spec, that `<button>` and its `<selectedcontent>` child are inert — excluded from the accessibility tree and not focusable — so `button-name` (and any other rule relying on accessibility-tree visibility or focusability) should treat them as inapplicable, not as a naming violation."
+          }
+        ],
+        "proposition": "Select-internal buttons and selectedcontent should be treated as inert, so button-name and related rules treat them as inapplicable.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the stated expectation asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": "The suggested isInert/isFocusable changes are remedies."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B179-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B179-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: scanning customizable select elements with internal button/selectedcontent."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: select-internal button and selectedcontent per the HTML spec."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: no button-name violation for the spec-inert select button; rules treat the subtree as inert."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Accessibility bug report with explicit expectation and spec basis."
+  },
+  "B180": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B180-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Is there any recommendations how to change `in: \"body\"` to something that user can control?"
+          }
+        ],
+        "proposition": "The 'in: body' error field should be user-controllable.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Question seeking recommendations; no obligation asserted."
+  }
+}

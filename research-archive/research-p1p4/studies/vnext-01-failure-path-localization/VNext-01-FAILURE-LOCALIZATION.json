@@ -1,0 +1,1984 @@
+{
+  "inputs": {
+    "frozen_binary_expected_sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+    "frozen_runtime_sha256": "b9eb4712df4971e4d9a6e8be11832324b19ce85f5f8f2ea6c5b3b945bbb8e021",
+    "integration_state_aggregate_sha256": "df2bf970c0de9fcbc266a17f9dca341101c9c7e3bac8dbf863ba5e2da82585e8",
+    "replay_binary_actual_sha256": "6642d0d97873581b5639acf0b19f0927f9abc110bf38806422a089eace791d4e",
+    "replay_binary_byte_identical": false,
+    "session_results_sha256": "d1cce82325030759971fd491f82a0fed1f60099331e87a552389e8baaa2db0a7",
+    "task_level_sha256": "e74cf1d20f7dcb1d44d9e1f657fd9d16840362c4bd8ada65e7ca2e2bba0fd2a1"
+  },
+  "model_calls": 0,
+  "path_witness_summary": {
+    "by_family": {
+      "rename_edit_conflict": 9,
+      "signature_callsite_conflict": 9
+    },
+    "candidates": 18,
+    "claim_boundary": "An accepted bridge proves existence under the same frozen per-file operation semantics on the disclosed replay build. Failure of direct final-file permutations does not prove general unreachability or model discoverability.",
+    "compatibility_bridges_reaching_tstar": 18,
+    "direct_final_file_permutations": 36,
+    "direct_final_file_permutations_reaching_tstar": 0
+  },
+  "schema_version": "alva-vnext-01-failure-localization-v1",
+  "scope": "post-V2 developmental diagnosis; no V2 outcome or disposition is changed",
+  "ss2": {
+    "R_failed_sessions": 49,
+    "R_failed_sessions_by_stratum": {
+      "S02": 33,
+      "S07": 16
+    },
+    "R_failure_patch_path_patterns": {
+      "alva.toml,src/app.alva,src/logic.alva": 2,
+      "alva.toml,src/logic.alva,src/app.alva": 2,
+      "src/app.alva,src/logic.alva": 32,
+      "src/logic.alva,src/app.alva": 11,
+      "src/logic.alva,src/app.alva,src/app.alva,src/app.alva,src/logic.alva": 1,
+      "src/logic.alva,src/app.alva,src/logic.alva": 1
+    },
+    "R_failure_predicate_sets": {
+      "BEHAVIOR": 49
+    },
+    "R_failure_sessions": [
+      {
+        "R_final_state_sha256": "a1ae72332ebc88622168b54da3842702e3bfeb2cf6d4ca6aa4bf33d988ee1df4",
+        "candidate_id": "SS2-V2R1-S02-C004",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "b140132408fa41078f5ade27bad513a440b489a0ee521d4e608c57df2c873753",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "b140132408fa41078f5ade27bad513a440b489a0ee521d4e608c57df2c873753",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "33c7402d49f0e21539747b2ffdec6391eb64d4ff92d02f0260091c90c3ba8775",
+        "candidate_id": "SS2-V2R1-S07-C011",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "fb22036e320ed601d1cb7705d67acbae4b01a54eb67fd5b41a24cf7f40456374",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "fb22036e320ed601d1cb7705d67acbae4b01a54eb67fd5b41a24cf7f40456374",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "7722e08c94a4e1e7cc9b3012b3708daedfcf9731b92885eb7661c85b37a7ff15",
+        "candidate_id": "SS2-V2R1-S02-C009",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "21aa729016a0bfa75e3f72053e4da07ac61f6c614080cb1638583553caaf1157",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "21aa729016a0bfa75e3f72053e4da07ac61f6c614080cb1638583553caaf1157",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+        "candidate_id": "SS2-V2R1-S02-C005",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "alva.toml",
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+        "candidate_id": "SS2-V2R1-S02-C000",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "cf9256821ae0956092ad372eacada818f2e4efcfe6fef54a10b96c493cc32646",
+        "candidate_id": "SS2-V2R1-S02-C001",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "ada30a5e7fe20f1f43dae9f722ef2d997627c612b24d20d2085c77a2fdd52835",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "ada30a5e7fe20f1f43dae9f722ef2d997627c612b24d20d2085c77a2fdd52835",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+        "candidate_id": "SS2-V2R1-S02-C000",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "40e05eaad0d7ad64157289a6e7ab87787eff88ed03c5950ebd82fa8cb2cbc4d1",
+        "candidate_id": "SS2-V2R1-S02-C006",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "7cd06e90cef74fa3fc026a8524671bbb8935bc0766e4c54296cf02236b6feb3d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "7cd06e90cef74fa3fc026a8524671bbb8935bc0766e4c54296cf02236b6feb3d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "11406cb61c8d3168e9d19c69d24a147828cd013e818c69f5d943ff2834b57cc0",
+        "candidate_id": "SS2-V2R1-S02-C003",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "c2e632f18e521e7bcc1c57d739e4dee75dc7d50a6991a6c7f787ac3b0879a6e6",
+        "candidate_id": "SS2-V2R1-S02-C011",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "3d9f3c6db0507b2260512838e9180851c9f8fc9fdca8e91533c777fe95f62247",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "3d9f3c6db0507b2260512838e9180851c9f8fc9fdca8e91533c777fe95f62247",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "alva.toml",
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "fa9b0516d10e7a140c089236f32b15b596b67791b8eeb080216f7952eac96ba6",
+        "candidate_id": "SS2-V2R1-S02-C002",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "8ae021b7539a5bff4bd6d3f4ce914032e01ef0a796697f11d3f378a483993fda",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "8ae021b7539a5bff4bd6d3f4ce914032e01ef0a796697f11d3f378a483993fda",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "alva.toml",
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "2f58485a5538b08ea4da0bb254b75bed7019255f9030db9c85666944e7b49bb8",
+        "candidate_id": "SS2-V2R1-S07-C006",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "f1b2cfc5ec791e20eb440ee078630e53aa5836467eabae9df6c0ad4f78863df8",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "f1b2cfc5ec791e20eb440ee078630e53aa5836467eabae9df6c0ad4f78863df8",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "11406cb61c8d3168e9d19c69d24a147828cd013e818c69f5d943ff2834b57cc0",
+        "candidate_id": "SS2-V2R1-S02-C010",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "36dee5a6414782a72f33f331bff01f2369860dc7412e9d3c40d6a36807114d8b",
+        "candidate_id": "SS2-V2R1-S02-C007",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5e655011a09ae23bfb1dd5e8b749a0c19c81f958b0ee5212b8ff9e6952b0d9fc",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5e655011a09ae23bfb1dd5e8b749a0c19c81f958b0ee5212b8ff9e6952b0d9fc",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "7722e08c94a4e1e7cc9b3012b3708daedfcf9731b92885eb7661c85b37a7ff15",
+        "candidate_id": "SS2-V2R1-S02-C009",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "21aa729016a0bfa75e3f72053e4da07ac61f6c614080cb1638583553caaf1157",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "21aa729016a0bfa75e3f72053e4da07ac61f6c614080cb1638583553caaf1157",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "5d29e02165f8d379a101207179f4d5bce91bbe0e744fb0466a1154121cd5bd54",
+        "candidate_id": "SS2-V2R1-S07-C000",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+        "candidate_id": "SS2-V2R1-S02-C005",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "11406cb61c8d3168e9d19c69d24a147828cd013e818c69f5d943ff2834b57cc0",
+        "candidate_id": "SS2-V2R1-S02-C003",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "fa9b0516d10e7a140c089236f32b15b596b67791b8eeb080216f7952eac96ba6",
+        "candidate_id": "SS2-V2R1-S02-C002",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "8ae021b7539a5bff4bd6d3f4ce914032e01ef0a796697f11d3f378a483993fda",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "8ae021b7539a5bff4bd6d3f4ce914032e01ef0a796697f11d3f378a483993fda",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "cf9256821ae0956092ad372eacada818f2e4efcfe6fef54a10b96c493cc32646",
+        "candidate_id": "SS2-V2R1-S02-C001",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "ada30a5e7fe20f1f43dae9f722ef2d997627c612b24d20d2085c77a2fdd52835",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "ada30a5e7fe20f1f43dae9f722ef2d997627c612b24d20d2085c77a2fdd52835",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "17a9f5de470cdd3486bc836258278a19ca84b784992bede856120818726937f0",
+        "candidate_id": "SS2-V2R1-S07-C010",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "161880e12ceb4c676f76848c221e57617cb2c112bc7dc08a44fcd0751a66d1e9",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "161880e12ceb4c676f76848c221e57617cb2c112bc7dc08a44fcd0751a66d1e9",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva",
+          "src/app.alva",
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "33c7402d49f0e21539747b2ffdec6391eb64d4ff92d02f0260091c90c3ba8775",
+        "candidate_id": "SS2-V2R1-S07-C011",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "fb22036e320ed601d1cb7705d67acbae4b01a54eb67fd5b41a24cf7f40456374",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "fb22036e320ed601d1cb7705d67acbae4b01a54eb67fd5b41a24cf7f40456374",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "c2e632f18e521e7bcc1c57d739e4dee75dc7d50a6991a6c7f787ac3b0879a6e6",
+        "candidate_id": "SS2-V2R1-S02-C011",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "3d9f3c6db0507b2260512838e9180851c9f8fc9fdca8e91533c777fe95f62247",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "3d9f3c6db0507b2260512838e9180851c9f8fc9fdca8e91533c777fe95f62247",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "11406cb61c8d3168e9d19c69d24a147828cd013e818c69f5d943ff2834b57cc0",
+        "candidate_id": "SS2-V2R1-S02-C010",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "fa9b0516d10e7a140c089236f32b15b596b67791b8eeb080216f7952eac96ba6",
+        "candidate_id": "SS2-V2R1-S02-C002",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "8ae021b7539a5bff4bd6d3f4ce914032e01ef0a796697f11d3f378a483993fda",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "8ae021b7539a5bff4bd6d3f4ce914032e01ef0a796697f11d3f378a483993fda",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "36dee5a6414782a72f33f331bff01f2369860dc7412e9d3c40d6a36807114d8b",
+        "candidate_id": "SS2-V2R1-S02-C007",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5e655011a09ae23bfb1dd5e8b749a0c19c81f958b0ee5212b8ff9e6952b0d9fc",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5e655011a09ae23bfb1dd5e8b749a0c19c81f958b0ee5212b8ff9e6952b0d9fc",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "8a26fe927f583a10640332aabb7dd874e379bd8a76556820d745f42de992cf3e",
+        "candidate_id": "SS2-V2R1-S07-C003",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "be2745c2725952ae600d95bea61ee96c55529b45e5d58c768f58ec4dfff7345e",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "be2745c2725952ae600d95bea61ee96c55529b45e5d58c768f58ec4dfff7345e",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "a1ae72332ebc88622168b54da3842702e3bfeb2cf6d4ca6aa4bf33d988ee1df4",
+        "candidate_id": "SS2-V2R1-S02-C004",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "b140132408fa41078f5ade27bad513a440b489a0ee521d4e608c57df2c873753",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "b140132408fa41078f5ade27bad513a440b489a0ee521d4e608c57df2c873753",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "f43dc049adcc7dfc6651b506aa6dea3ab1088a2b18da45a99a588209684109e5",
+        "candidate_id": "SS2-V2R1-S02-C008",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "8d56d93411a6987b22b7d51f0aac9bb3c2e2798e4288e8a56fe488fcc8689572",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "8d56d93411a6987b22b7d51f0aac9bb3c2e2798e4288e8a56fe488fcc8689572",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "5d29e02165f8d379a101207179f4d5bce91bbe0e744fb0466a1154121cd5bd54",
+        "candidate_id": "SS2-V2R1-S07-C000",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 2,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "11406cb61c8d3168e9d19c69d24a147828cd013e818c69f5d943ff2834b57cc0",
+        "candidate_id": "SS2-V2R1-S02-C003",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "alva.toml",
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "8a26fe927f583a10640332aabb7dd874e379bd8a76556820d745f42de992cf3e",
+        "candidate_id": "SS2-V2R1-S07-C003",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "be2745c2725952ae600d95bea61ee96c55529b45e5d58c768f58ec4dfff7345e",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "be2745c2725952ae600d95bea61ee96c55529b45e5d58c768f58ec4dfff7345e",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "cf9256821ae0956092ad372eacada818f2e4efcfe6fef54a10b96c493cc32646",
+        "candidate_id": "SS2-V2R1-S02-C001",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "ada30a5e7fe20f1f43dae9f722ef2d997627c612b24d20d2085c77a2fdd52835",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "ada30a5e7fe20f1f43dae9f722ef2d997627c612b24d20d2085c77a2fdd52835",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "1b08e335b03a6282fa5622be4cbc360ccdafa46ddb3b26b4fa8656be6c7cc3d1",
+        "candidate_id": "SS2-V2R1-S07-C005",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "ef1cb94d4081cc7a128d5307e035826657d681f8962199703e102343ab4d04db",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "ef1cb94d4081cc7a128d5307e035826657d681f8962199703e102343ab4d04db",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "f43dc049adcc7dfc6651b506aa6dea3ab1088a2b18da45a99a588209684109e5",
+        "candidate_id": "SS2-V2R1-S02-C008",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "8d56d93411a6987b22b7d51f0aac9bb3c2e2798e4288e8a56fe488fcc8689572",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "8d56d93411a6987b22b7d51f0aac9bb3c2e2798e4288e8a56fe488fcc8689572",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "5d29e02165f8d379a101207179f4d5bce91bbe0e744fb0466a1154121cd5bd54",
+        "candidate_id": "SS2-V2R1-S07-C008",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 2,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+        "candidate_id": "SS2-V2R1-S02-C000",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+        "candidate_id": "SS2-V2R1-S02-C005",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "5d29e02165f8d379a101207179f4d5bce91bbe0e744fb0466a1154121cd5bd54",
+        "candidate_id": "SS2-V2R1-S07-C000",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "40e05eaad0d7ad64157289a6e7ab87787eff88ed03c5950ebd82fa8cb2cbc4d1",
+        "candidate_id": "SS2-V2R1-S02-C006",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "7cd06e90cef74fa3fc026a8524671bbb8935bc0766e4c54296cf02236b6feb3d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "7cd06e90cef74fa3fc026a8524671bbb8935bc0766e4c54296cf02236b6feb3d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "95c0332b6f5883a7478719b1189bd023508ff3fc50b0a88bbfe5ec5b5236feb1",
+        "candidate_id": "SS2-V2R1-S07-C004",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "c9ed099f526c1cffb60520c75edba7aa1275011a310d036aed05489685088076",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "c9ed099f526c1cffb60520c75edba7aa1275011a310d036aed05489685088076",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "11406cb61c8d3168e9d19c69d24a147828cd013e818c69f5d943ff2834b57cc0",
+        "candidate_id": "SS2-V2R1-S02-C010",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5a430d536466972149b3b0db2288021b9f4bb7349f3696af420d33b6bd18ea7c",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 2,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "edbb4633ae19b7474b2558a5b433b684716b9cdd55f513519a5d6837a2ea3586",
+        "candidate_id": "SS2-V2R1-S07-C007",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "5ba1528b28e0e91d6781b4a9cb0208658a4f374707ca83750537cf46d88541cf",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "5ba1528b28e0e91d6781b4a9cb0208658a4f374707ca83750537cf46d88541cf",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "c2e632f18e521e7bcc1c57d739e4dee75dc7d50a6991a6c7f787ac3b0879a6e6",
+        "candidate_id": "SS2-V2R1-S02-C011",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "3d9f3c6db0507b2260512838e9180851c9f8fc9fdca8e91533c777fe95f62247",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "3d9f3c6db0507b2260512838e9180851c9f8fc9fdca8e91533c777fe95f62247",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "44ea8ec4649c055915d2b6164a1b4240d16932257a711549442e8b604bad49e1",
+        "candidate_id": "SS2-V2R1-S07-C010",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "161880e12ceb4c676f76848c221e57617cb2c112bc7dc08a44fcd0751a66d1e9",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "161880e12ceb4c676f76848c221e57617cb2c112bc7dc08a44fcd0751a66d1e9",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "5d29e02165f8d379a101207179f4d5bce91bbe0e744fb0466a1154121cd5bd54",
+        "candidate_id": "SS2-V2R1-S07-C008",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "4b9b24906e70ac771763fbb8ca4fe0bd63815aa3e2d3a7a4aa282859314f176d",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 1,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "a1ae72332ebc88622168b54da3842702e3bfeb2cf6d4ca6aa4bf33d988ee1df4",
+        "candidate_id": "SS2-V2R1-S02-C004",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "b140132408fa41078f5ade27bad513a440b489a0ee521d4e608c57df2c873753",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "b140132408fa41078f5ade27bad513a440b489a0ee521d4e608c57df2c873753",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 3,
+        "stratum": 2,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "0ca83e52b71e499f0a985ee070c1074dae3f624ab6a9520a559e32a6f2757ad6",
+        "candidate_id": "SS2-V2R1-S07-C009",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "1b574027eeb48118ad1de93d32766deefd700252c43dbcd244e9c8df96a59fea",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "1b574027eeb48118ad1de93d32766deefd700252c43dbcd244e9c8df96a59fea",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/logic.alva",
+          "src/app.alva"
+        ],
+        "replicate": 3,
+        "stratum": 7,
+        "transaction_aborts": 0
+      },
+      {
+        "R_final_state_sha256": "7722e08c94a4e1e7cc9b3012b3708daedfcf9731b92885eb7661c85b37a7ff15",
+        "candidate_id": "SS2-V2R1-S02-C009",
+        "compiler_passed": true,
+        "failed_predicates": [
+          "BEHAVIOR"
+        ],
+        "matched": {
+          "P": {
+            "final_state_sha256": "21aa729016a0bfa75e3f72053e4da07ac61f6c614080cb1638583553caaf1157",
+            "outcome": 1
+          },
+          "S": {
+            "final_state_sha256": "21aa729016a0bfa75e3f72053e4da07ac61f6c614080cb1638583553caaf1157",
+            "outcome": 1
+          }
+        },
+        "patch_paths_in_order": [
+          "src/app.alva",
+          "src/logic.alva"
+        ],
+        "replicate": 1,
+        "stratum": 2,
+        "transaction_aborts": 0
+      }
+    ],
+    "R_failures_with_compiler_pass": 49,
+    "R_failures_with_identical_matched_P_S_hash": 49,
+    "R_failures_with_matched_P_pass": 49,
+    "R_failures_with_matched_S_pass": 49,
+    "nonzero_by_stratum": {
+      "S02": 12,
+      "S07": 10
+    },
+    "nonzero_direction_counts": {
+      "negative": 22
+    },
+    "nonzero_paired_tasks": 22,
+    "nonzero_tasks": [
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C000",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C001",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C002",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C003",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C004",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C005",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C006",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C007",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C008",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C009",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C010",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S02-C011",
+        "stratum": 2
+      },
+      {
+        "R_minus_S": -1,
+        "arm_scores": {
+          "P": 1,
+          "R": 0,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C000",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C003",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.33333333333333337,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.6666666666666666,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C004",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.33333333333333337,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.6666666666666666,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C005",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.33333333333333337,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.6666666666666666,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C006",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.33333333333333337,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.6666666666666666,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C007",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C008",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.33333333333333337,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.6666666666666666,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C009",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C010",
+        "stratum": 7
+      },
+      {
+        "R_minus_S": -0.6666666666666667,
+        "arm_scores": {
+          "P": 1,
+          "R": 0.3333333333333333,
+          "S": 1
+        },
+        "candidate_id": "SS2-V2R1-S07-C011",
+        "stratum": 7
+      }
+    ],
+    "tasks": 96
+  },
+  "ss3": {
+    "A_recovery_states_with_compiler_pass": 214,
+    "A_recovery_successes": 214,
+    "A_states_entering_recovery": 214,
+    "integration_states": 432,
+    "nonzero_by_stratum": {
+      "S01": 1,
+      "S02": 1,
+      "S03": 1,
+      "S06": 9,
+      "S07": 6
+    },
+    "nonzero_direction_counts": {
+      "negative": 17,
+      "positive": 1
+    },
+    "nonzero_paired_tasks": 18,
+    "nonzero_tasks": [
+      {
+        "A_minus_G": -0.33333333333333337,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 0.6666666666666666
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S01-C001",
+        "conflict_truth": "COMMUTES",
+        "stratum": 1
+      },
+      {
+        "A_minus_G": -0.33333333333333337,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 0.6666666666666666
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S02-C007",
+        "conflict_truth": "COMMUTES",
+        "stratum": 2
+      },
+      {
+        "A_minus_G": -0.33333333333333337,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0.6666666666666666
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S03-C000",
+        "conflict_truth": "COMMUTES",
+        "stratum": 3
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C000",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C001",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -0.6666666666666667,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0.3333333333333333
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C002",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C003",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -0.6666666666666667,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0.3333333333333333
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C004",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C005",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -0.6666666666666667,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0.3333333333333333
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C006",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C007",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S06-C008",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 6
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S07-C000",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 7
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S07-C001",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 7
+      },
+      {
+        "A_minus_G": 0.3333333333333333,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0.3333333333333333
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          }
+        },
+        "candidate_id": "SS3-V2R1-S07-C003",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 7
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S07-C005",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 7
+      },
+      {
+        "A_minus_G": -1,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 0,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S07-C006",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 7
+      },
+      {
+        "A_minus_G": -0.6666666666666667,
+        "arm_scores": {
+          "A": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 0,
+              "W2_THEN_W1": 0
+            },
+            "task_arm_score": 0.3333333333333333
+          },
+          "G": {
+            "interleaving_scores": {
+              "CONCURRENT": 1,
+              "W1_THEN_W2": 1,
+              "W2_THEN_W1": 1
+            },
+            "task_arm_score": 1
+          }
+        },
+        "candidate_id": "SS3-V2R1-S07-C007",
+        "conflict_truth": "CONFLICTS",
+        "stratum": 7
+      }
+    ],
+    "recovery_final_failure_predicate_sets": {
+      "BEHAVIORAL+I1+I2+STRUCTURAL": 16,
+      "BEHAVIORAL+I1+STRUCTURAL": 28,
+      "BEHAVIORAL+I2+STRUCTURAL": 31,
+      "NONE": 139
+    },
+    "recovery_to_final_cross_tab": {
+      "RECOVERY_SUCCESS->FINAL_CORRECT": 139,
+      "RECOVERY_SUCCESS->FINAL_INCORRECT": 75
+    },
+    "tasks": 72
+  },
+  "start_head": "8add653f3026ffe24ffdb281888e208368ffa69a",
+  "status": "COMPLETE_WITH_BINARY_BYTE_LIMITATION",
+  "tool_versions": {
+    "python": "3.14.4",
+    "replay_binary": "alva 0.14.1-preview.2",
+    "replay_build_command": "cargo +1.89.0 build --release --locked",
+    "replay_source_commit": "c4bcfb8c092a2e54736b7d7955a63e5dc2d72566"
+  }
+}

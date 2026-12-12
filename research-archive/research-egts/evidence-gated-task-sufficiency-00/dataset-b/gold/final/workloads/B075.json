@@ -1,0 +1,248 @@
+{
+  "adjudication_note": "Canonical resolution: All API names should be modified to conform to JavaScript naming conventions. (+5 more); class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "a36b4aba76b4406e60ea37a6e0e63824d2710c7f06ffac4753194e4a48675b7f",
+  "authoritative_title_sha256": "2ebbde09f8883ac7af9f9882f7bcaff5c405391b46b6904c3edb025044f8b131",
+  "bundle_manifest_sha256": "5cb539cc61de3ce4229101abdd51cca6b4591ab719ca375c1eb3cbbe2ff42037",
+  "candidate_id": "B087",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "In previous versions, I relied too much on C++ STL.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Previous versions relied heavily on C++ STL design conventions.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive context does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Modify the names of all apis to conform to the specification in javascript.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "All API names should be modified to conform to JavaScript naming conventions.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: RFC proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "Organize the code of the red-black tree or perform simple refactoring to make its code structure clearer.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O3",
+      "proposition": "The red-black tree code should be organized/refactored for clearer structure.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: RFC proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 4,
+      "evidence_spans": [
+        {
+          "exact_text": "If possible further optimize hash table performance, at least as a good polyfill.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O4",
+      "proposition": "Hash table performance should be further optimized, at least as a good polyfill.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: 'If possible' conditional proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 5,
+      "evidence_spans": [
+        {
+          "exact_text": "Improve performance of iterators for sequential containers, especially `Deque`.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O5",
+      "proposition": "Iterator performance for sequential containers, especially Deque, should be improved.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: RFC proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 6,
+      "evidence_spans": [
+        {
+          "exact_text": "Add `algorithm` and `awesome` module.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O6",
+      "proposition": "An algorithm module and an awesome module should be added.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: RFC proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 7,
+      "evidence_spans": [
+        {
+          "exact_text": "Change ESM building target to ES6.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O7",
+      "proposition": "The ESM build target should be changed to ES6.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: RFC proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "data-structure/algorithm",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The target naming specification and migration/back-compat contract are not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The complete set of API names to rename is not enumerated.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: the 5.x API surface."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "NOT_APPLICABLE",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "Internal refactoring with no externally observable API change is proposed.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the red-black tree code.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: the red-black tree module code."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_YES",
+      "obligation_id": "O4",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The performance target or contract for the optimization is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the hash table implementation.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition under which the optimization must apply is not determined ('If possible' leaves the trigger open)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O5",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The performance target/contract for iterators is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The set of sequential containers covered is not enumerated ('especially Deque' implies more).",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: iteration over sequential containers."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O6",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The contents and API of the algorithm and awesome modules are not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the two named modules (algorithm, awesome).",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: the 5.x module set."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O7",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The target is specified: ES6.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the ESM build target.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: the ESM build of the package."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 150,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "js-sdsl/js-sdsl",
+  "repository_id": 439427889,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 6,
+  "valid_obligation_ids": [
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7"
+  ],
+  "workload_id": "B075"
+}

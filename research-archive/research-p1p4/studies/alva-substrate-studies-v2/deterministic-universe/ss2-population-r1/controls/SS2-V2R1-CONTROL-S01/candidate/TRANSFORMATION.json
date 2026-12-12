@@ -1,0 +1,70 @@
+{
+  "behavior_source": "demo.logic.compute",
+  "behavior_sources": [
+    "demo.logic.compute"
+  ],
+  "candidate_id": "SS2-V2R1-S01-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "9626c20e96954a5636d273f1e8b2b6cf5d96b5e9f2c07b68e0ba91da23d1abb5",
+  "dependent_entities": [
+    "demo.app.run"
+  ],
+  "entry_function": "demo.logic.compute",
+  "expected_increment": 27,
+  "family": "effect_propagation",
+  "family_contract": {
+    "cross_module": false,
+    "definition": "demo.logic.compute",
+    "effect": "io",
+    "implemented_operations": [
+      "change_effect",
+      "update_callers"
+    ],
+    "module_count": 2,
+    "operation_family": "literal_change",
+    "signature_arity": 1
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.compute",
+    "edges": [
+      [
+        "demo.app.run",
+        "demo.logic.dependent"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.logic.compute",
+      "demo.app.run"
+    ],
+    "nodes": [
+      "demo.logic.compute",
+      "demo.app.run"
+    ]
+  },
+  "index": 0,
+  "motif": "effect declaration propagated to callers",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "change_effect",
+    "post_entity": "demo.logic.compute",
+    "pre_entity": "demo.logic.compute"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 1,
+  "structural_required": {
+    "arity": 1,
+    "effect": "io",
+    "function": "demo.logic.compute",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 27,
+  "toy_permanently_excluded": true
+}

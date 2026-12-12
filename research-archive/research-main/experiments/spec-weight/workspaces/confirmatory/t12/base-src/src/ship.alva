@@ -1,0 +1,169 @@
+(module
+  (name "t12.ship")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Package discount quote label grand run_pkgs main)
+
+  ;; T12 base v1: shared derived `discount` by zone only.
+  ;;   quote = 5 + weight*2 - discount; label/GRAND use the same value.
+  ;; The task changes the derivation: heavy packages (weight>=10) get +2.
+
+  (type Package
+    (record
+      (field id (prim string))
+      (field zone (prim string))
+      (field weight (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn zone_discount
+    (params (param zone (prim string)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (if (== (ref zone) (string "metro"))
+        (int 3)
+        (if (== (ref zone) (string "regional"))
+          (int 1)
+          (if (== (ref zone) (string "remote"))
+            (int 0)
+            (int 0))))))
+
+  ;; v1: discount = zone only
+  (fn discount
+    (params (param p Package))
+    (returns (prim i64))
+    (pure)
+    (body
+      (call zone_discount (field (ref p) "zone"))))
+
+  (fn quote
+    (params (param p Package))
+    (returns (prim i64))
+    (pure)
+    (body
+      (- (+ (int 5) (* (field (ref p) "weight") (int 2)))
+        (call discount (ref p)))))
+
+  (fn label
+    (params (param p Package))
+    (returns (prim string))
+    (pure)
+    (body
+      (call concat (field (ref p) "id")
+        (call concat (string " ")
+          (call concat (field (ref p) "zone")
+            (call concat (string " ")
+              (call concat (call to-string (call discount (ref p)))
+                (call concat (string " ") (call to-string (call quote (ref p)))))))))))
+
+  (fn grand
+    (params (param pkgs (vec Package)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref pkgs)))
+        (acc out (prim i64) (int 0))
+        (+ (ref out) (call quote (call get (ref pkgs) (ref i)))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_pkg
+    (params (param id (prim string)) (param zone (prim string))
+            (param weight (prim i64)))
+    (returns Package)
+    (pure)
+    (body
+      (record Package
+        (id (ref id))
+        (zone (ref zone))
+        (weight (ref weight)))))
+
+  (fn scenario_light
+    (params)
+    (returns (vec Package))
+    (pure)
+    (body
+      (vec Package
+        (call mk_pkg (string "p1") (string "metro") (int 5))
+        (call mk_pkg (string "p2") (string "regional") (int 8))
+        (call mk_pkg (string "p3") (string "remote") (int 3)))))
+
+  (fn scenario_heavy
+    (params)
+    (returns (vec Package))
+    (pure)
+    (body
+      (vec Package
+        (call mk_pkg (string "p4") (string "metro") (int 10))
+        (call mk_pkg (string "p5") (string "regional") (int 12))
+        (call mk_pkg (string "p6") (string "remote") (int 10))
+        (call mk_pkg (string "p7") (string "metro") (int 5)))))
+
+  (fn scenario_mix
+    (params)
+    (returns (vec Package))
+    (pure)
+    (body
+      (vec Package
+        (call mk_pkg (string "p7") (string "metro") (int 5))
+        (call mk_pkg (string "p4") (string "metro") (int 10)))))
+
+  (fn scenario_empty
+    (params)
+    (returns (vec Package))
+    (pure)
+    (body
+      (vec Package)))
+
+  (fn run_pkgs
+    (params (param pkgs (vec Package)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (== (call len (ref pkgs)) (int 0))
+        (block
+          (call io.print (string "EMPTY"))
+          (ok (nil)))
+        (block
+          (fold i (range (int 0) (call len (ref pkgs)))
+            (acc out (result (prim nil) (prim string)) (ok (nil)))
+            (let p (call get (ref pkgs) (ref i))
+              (block
+                (call io.print
+                  (call concat (string "QUOTE ")
+                    (call concat (field (ref p) "id")
+                      (call concat (string " ")
+                        (call to-string (call quote (ref p)))))))
+                (call io.print
+                  (call concat (string "LABEL ") (call label (ref p))))
+                (ref out))))
+          (call io.print
+            (call concat (string "GRAND ")
+              (call to-string (call grand (ref pkgs)))))
+          (ok (nil))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T12_SCENARIO") (string "light"))
+        (if (== (ref scenario) (string "light"))
+          (call run_pkgs (call scenario_light))
+          (if (== (ref scenario) (string "heavy"))
+            (call run_pkgs (call scenario_heavy))
+            (if (== (ref scenario) (string "mix"))
+              (call run_pkgs (call scenario_mix))
+              (if (== (ref scenario) (string "empty"))
+                (call run_pkgs (call scenario_empty))
+                (err (call concat (string "E_T12_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

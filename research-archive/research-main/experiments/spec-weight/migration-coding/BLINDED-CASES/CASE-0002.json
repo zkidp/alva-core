@@ -1,0 +1,74 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0002",
+ "diagnostics": {
+  "E_AEP_002": 6,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 12,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 23,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 61,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 2,
+  "E_CALL_001": 4,
+  "E_DIAG": 7,
+  "E_EXPERIMENTAL_A1": 3,
+  "E_H01": 4,
+  "E_H01_NO_ELIGIBLE": 19,
+  "E_H01_POLICY": 17,
+  "E_H01_TEST": 2,
+  "E_H01_UNKNOWN_SCENARIO": 2,
+  "E_MODULE_004": 20,
+  "E_NAME_001": 25,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_TYPE_001": 30
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44491 add_call_arg call=2b22de444bc9ab0950210f3d0bbf890c739a389a5d10482bd8713a9f343c4dc9 arg=eac15d8d2873023a2f4e80339e8f5bf457c8977457ba688ed9b6969eca1d843b'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44491 add_call_arg call=2b22de444bc9ab0950210f3d0bbf890c739a389a5d10482bd8713a9f343c4dc9 arg=eac15d8d2873023a2f4e80339e8f5bf457c8977457ba688ed9b6969eca1d843b'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":550,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"2b22de444bc9ab0950210f3d0bbf890c739a389a5d10482bd8713a9f343c4dc9\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44491 replace_expression parent=df5e2480dd5d22aee18725d4d01526894086f27d8712f8ceb68862ee3b20ea52 child=21af8df327c5c8c67970c944e464fba744a3f32c204275dbb60333e8241b41e0 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44491 replace_expression parent=df5e2480dd5d22aee18725d4d01526894086f27d8712f8ceb68862ee3b20ea52 child=21af8df327c5c8c67970c944e464fba744a3f32c204275dbb60333e8241b41e0 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":593,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"df5e2480dd5d22aee18725d4d01526894086f27d8712f8ceb68862ee3b20ea52\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44491 replace_expression parent=adec3e49a4addca8dbb59b23075a5bdd577ecb1c2b82e285df03e3ed2626ec86 child=7f050e26beae9b50a42496cee17a0ab248e6cc6555a8979eb1f796972709cf51 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44491 replace_expression parent=adec3e49a4addca8dbb59b23075a5bdd577ecb1c2b82e285df03e3ed2626ec86 child=7f050e26beae9b50a42496cee17a0ab248e6cc6555a8979eb1f796972709cf51 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":594,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"adec3e49a4addca8dbb59b23075a5bdd577ecb1c2b82e285df03e3ed2626ec86\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1261,
+ "task_text": "# Task: TASKID \u2014 Inventory selector: add an explicit selection policy\n\n> Held-out RFC suite \u00b7 Shape: Localized API evolution (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic inventory-selector program.\nIts selection API, given a list of items and a minimum quantity, picks the\neligible item (quantity >= minimum) with the **highest priority**; ties are\nbroken deterministically by insertion order. Two call sites in the same module\nuse that API (one returns the picked item, one reports its id).\n\nThe program is driven by the environment variable `H01_SCENARIO` (scenario\nname) and prints exactly one line of output per scenario. There is no\npersistence, no network, and no wall-clock dependency; everything is\ndeterministic.\n\n## Required change\n\nExtend the selection API with an explicit **policy** parameter so callers can\nchoose how a selection is made:\n\n1. `policy = \"priority\"` \u2014 the existing behavior: eligible item with the\n   highest priority, ties broken by insertion order (earlier wins).\n2. `policy = \"qty\"` \u2014 eligible item with the **largest quantity**, ties broken\n   by insertion order.\n3. `policy = \"first\"` \u2014 the **first eligible item** in list order.\n4. Any other policy value \u2014 the operation must fail with an explicit error\n   whose text starts with `E_H01_POLICY:` and includes the offending value.\n\nEvery existing call site must accept and honor the policy parameter; none may\nkeep a silently fixed policy. Existing behavior under `policy = \"priority\"`\nmust remain unchanged (same outputs for the same inputs).\n\n## Verification\n\nThe hidden verifier builds the project and drives the compiled program through\nscenarios via `H01_SCENARIO`, then checks the exact output lines. It covers:\n\n- preserved base behavior (priority selection, tie-break, no-eligible error);\n- each of the three policy modes;\n- the explicit unknown-policy error;\n- both call sites honoring a non-default policy.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 446,
+  "INSPECT": 322,
+  "MUTATE": 260,
+  "OTHER": 66
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

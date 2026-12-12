@@ -1,0 +1,104 @@
+{
+  "adjudication_note": "Canonical resolution: Building FROM a base image with layers but no history must have consistent, documented, structurally correct behavior: either synthesize blank placeholder histo; class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "d5da86f6fd2490021390c521d18f111ab21f26f66e25a56b8f7a8ff17cdc07ce",
+  "authoritative_title_sha256": "1cfd3125fcaf260e04b4887237d2deddcb40b751aac698f5d8cb98c7e38f9836",
+  "bundle_manifest_sha256": "cc1ec6d398f435a7cba0ca000a7a4eb60b0a7bae2e93afea2aa79231a867c9dd",
+  "candidate_id": "B029",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Building an image `FROM` a base image that has layers but an empty/absent `history` (e.g. produced with `buildah build --omit-history` or `buildah commit --squash --omit-history`) currently produces inconsistent and always suboptimal results, depending on the tool and version",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Building FROM a base image with layers but no history currently produces inconsistent results across buildah, podman, and docker.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "The four ranked possible solutions are alternative remedies; the negative constraints (no silent history loss, no internal error, no misaligned history) are part of the required outcome.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "A consistent, documented, and structurally correct behavior, ideally:\n\n- The build succeeds and synthesizes blank placeholder history entries for the base image's filesystem layers, so the child's history stays consistent and effectively \"starts with its own layers\" (preferred), or failing that,\n- A clear, actionable error at the `FROM` step stating that the base image has layers but no history, so the user explicitly needs to add `--omit-history`.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Building FROM a base image with layers but no history must have consistent, documented, structurally correct behavior: either synthesize blank placeholder history entries for the base layers, or fail with a clear actionable error at the FROM step.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the two preferred behaviors form a single disjunctive obligation",
+        "rule6: expected behavior asserts a required target-state proposition"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "Possible solutions\n\nRanked:\n\n1. **Synthesize blank placeholder history entries for the base image's filesystem layers** (`empty_layer` absent/false, blank fields), so the child's history stays consistent and consumers can append correctly. Buildah already appends structured entries via `preEmptyLayers`/`postEmptyLayers`. This avoids both the Docker problem (misaligned history) and the Buildah problem (dropped history).\n2. **Fail fast at `FROM`** with a clear, actionable error, so the user explicitly needs to add `--omit-history`, if Buildah deliberately refuses to repair third-party images.\n3. **Force-omit history** (current Buildah behavior): last resort, ideally explicit/opt-in, since it silently discards history for all descendants.\n4. **Append without padding** (Docker's behavior): avoids the failed build but demonstrably misleads layer-aware tools; avoid.",
+          "source": "body"
+        }
+      ],
+      "modality": "ALTERNATIVE",
+      "obligation_id": "O3",
+      "proposition": "The ranked remediation options (synthesize placeholders, fail fast, force-omit, append without padding) should be evaluated as possible solutions.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule3: ranked alternative remedies are not independent obligations unless separately required"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The required observable contract is underdetermined: two distinct outcomes (synthesize placeholder history vs fail-fast error) are both preferred with no basis to choose, and 'consistent, documented' is not a concrete contract.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: base images with layers and no history (including --omit-history or --squash --omit-history provenance).",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: when building FROM a base image that has filesystem layers but an empty/absent history."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 7037,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "podman-container-tools/buildah",
+  "repository_id": 80134675,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B026"
+}

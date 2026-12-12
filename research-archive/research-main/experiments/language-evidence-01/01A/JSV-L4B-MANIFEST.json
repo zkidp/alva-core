@@ -1,0 +1,506 @@
+{
+ "suite_commit": "6648e8194c69697b2e1a15fe76a06a480b183a51",
+ "draft": "draft2020-12",
+ "level": "JSV-L4b",
+ "inclusion_rule": "root + transitively reachable referenced resources (incl. $dynamicRef targets) subset of L1..L4a U {$dynamicRef,$dynamicAnchor} U {$schema} U annotations; semantic-dependency rule: custom $schema (metaschema-driven keyword activation) excluded; core file only (optional/dynamicRef = secondary stress)",
+ "l4b_keywords": [
+  "$dynamicAnchor",
+  "$dynamicRef"
+ ],
+ "files": [
+  {
+   "file": "dynamicRef.json",
+   "groups": [
+    {
+     "description": "A $dynamicRef to a $dynamicAnchor in the same schema resource behaves like a normal $ref to an $anchor",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "An array of strings is valid",
+       "valid": true
+      },
+      {
+       "description": "An array containing non-strings is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef to an $anchor in the same schema resource behaves like a normal $ref to an $anchor",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "An array of strings is valid",
+       "valid": true
+      },
+      {
+       "description": "An array containing non-strings is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "A $ref to a $dynamicAnchor in the same schema resource behaves like a normal $ref to an $anchor",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "An array of strings is valid",
+       "valid": true
+      },
+      {
+       "description": "An array containing non-strings is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef resolves to the first $dynamicAnchor still in scope that is encountered when the schema is evaluated",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "An array of strings is valid",
+       "valid": true
+      },
+      {
+       "description": "An array containing non-strings is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef without anchor in fragment behaves identical to $ref",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "An array of strings is invalid",
+       "valid": false
+      },
+      {
+       "description": "An array of numbers is valid",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef with intermediate scopes that don't include a matching $dynamicAnchor does not affect dynamic scope resolution",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "An array of strings is valid",
+       "valid": true
+      },
+      {
+       "description": "An array containing non-strings is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "An $anchor with the same name as a $dynamicAnchor is not used for dynamic scope resolution",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "Any array is valid",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef without a matching $dynamicAnchor in the same schema resource behaves like a normal $ref to $anchor",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "Any array is valid",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef with a non-matching $dynamicAnchor in the same schema resource behaves like a normal $ref to $anchor",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "Any array is valid",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef that initially resolves to a schema with a matching $dynamicAnchor resolves to the first $dynamicAnchor in the dynamic scope",
+     "family": [
+      "dynamic-refs",
+      "enum/const",
+      "objects",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "The recursive part is valid against the root",
+       "valid": true
+      },
+      {
+       "description": "The recursive part is not valid against the root",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "A $dynamicRef that initially resolves to a schema without a matching $dynamicAnchor behaves like a normal $ref to $anchor",
+     "family": [
+      "dynamic-refs",
+      "enum/const",
+      "objects",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "The recursive part doesn't need to validate against the root",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "multiple dynamic paths to the $dynamicRef keyword",
+     "family": [
+      "arrays",
+      "composition",
+      "dynamic-refs",
+      "enum/const",
+      "objects",
+      "refs",
+      "required",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "number list with number values",
+       "valid": true
+      },
+      {
+       "description": "number list with string values",
+       "valid": false
+      },
+      {
+       "description": "string list with number values",
+       "valid": false
+      },
+      {
+       "description": "string list with string values",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "after leaving a dynamic scope, it is not used by a $dynamicRef",
+     "family": [
+      "composition",
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "string matches /$defs/thingy, but the $dynamicRef does not stop here",
+       "valid": false
+      },
+      {
+       "description": "first_scope is not in dynamic scope for the $dynamicRef",
+       "valid": false
+      },
+      {
+       "description": "/then/$defs/thingy is the final stop for the $dynamicRef",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "strict-tree schema, guards against misspelled properties",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "objects",
+      "refs",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L4b: unevaluatedProperties",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "instance with misspelled field",
+       "valid": false
+      },
+      {
+       "description": "instance with correct field",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "tests for implementation dynamic anchor and reference link",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "objects",
+      "refs",
+      "required",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "incorrect parent schema",
+       "valid": false
+      },
+      {
+       "description": "incorrect extended schema",
+       "valid": false
+      },
+      {
+       "description": "correct extended schema",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "$ref and $dynamicAnchor are independent of order - $defs first",
+     "family": [
+      "arrays",
+      "composition",
+      "dynamic-refs",
+      "objects",
+      "refs",
+      "required",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "incorrect parent schema",
+       "valid": false
+      },
+      {
+       "description": "incorrect extended schema",
+       "valid": false
+      },
+      {
+       "description": "correct extended schema",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "$ref and $dynamicAnchor are independent of order - $ref first",
+     "family": [
+      "arrays",
+      "composition",
+      "dynamic-refs",
+      "objects",
+      "refs",
+      "required",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "incorrect parent schema",
+       "valid": false
+      },
+      {
+       "description": "incorrect extended schema",
+       "valid": false
+      },
+      {
+       "description": "correct extended schema",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "$ref to $dynamicRef finds detached $dynamicAnchor",
+     "family": [
+      "dynamic-refs",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "number is valid",
+       "valid": true
+      },
+      {
+       "description": "non-number is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "$dynamicRef points to a boolean schema",
+     "family": [
+      "dynamic-refs",
+      "objects",
+      "refs"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "follow $dynamicRef to a true schema",
+       "valid": true
+      },
+      {
+       "description": "follow $dynamicRef to a false schema",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "$dynamicRef skips over intermediate resources - direct reference",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "objects",
+      "refs",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "integer property passes",
+       "valid": true
+      },
+      {
+       "description": "string property fails",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "$dynamicRef avoids the root of each schema, but scopes are still registered",
+     "family": [
+      "dynamic-refs",
+      "refs",
+      "string-length"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "data is sufficient for schema at second#/$defs/length",
+       "valid": true
+      },
+      {
+       "description": "data is not sufficient for schema at second#/$defs/length",
+       "valid": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "included_tests": 42,
+  "excluded_tests": 2,
+  "included_groups": 20,
+  "excluded_groups": 1
+ }
+}

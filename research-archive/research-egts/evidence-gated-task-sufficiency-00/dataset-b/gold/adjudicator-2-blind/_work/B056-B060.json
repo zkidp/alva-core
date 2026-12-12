@@ -1,0 +1,279 @@
+{
+  "B056": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B056-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`$HOME` is non-standard on Windows, and likely references `$USERPROFILE`.  `$USERPROFILE` is *not* meant to be a location that applications store files other than via a save dialog box or similar situation where the user is *explicitly* putting files there."
+          }
+        ],
+        "proposition": "The library currently resolves the Windows home directory via $HOME/$USERPROFILE, which is not the proper location for application data.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B056-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Respect Windows directory locations."
+          },
+          {
+            "source": "body",
+            "exact_text": "TL;DR, change code to\r\n```go\r\nfunc dirWindows() (string, error) {\r\n\thome := os.Getenv(\"LOCALAPPDATA\")\r\n \tif home == \"\" {\r\n\t\treturn \"\", errors.New(\"LOCALAPPDATA environment variable is missing or empty\")\r\n\t}\r\n\treturn home, nil"
+          }
+        ],
+        "proposition": "dirWindows should return the LOCALAPPDATA directory as the Windows home location, erroring when LOCALAPPDATA is missing or empty.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'change code to' asserts a required target-state semantic proposition with a concrete behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B056-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B056-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: on Windows, when the library resolves the home directory."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: Windows directory resolution in dirWindows."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is fully specified: return LOCALAPPDATA or an explicit error when it is missing/empty."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Concrete requested change with fully specified Windows directory behavior."
+  },
+  "B057": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B057-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Question: ff/v4 cli generator"
+          },
+          {
+            "source": "body",
+            "exact_text": "This is more of a community add-on question rather than a direct issue"
+          },
+          {
+            "source": "body",
+            "exact_text": "I made a quick and dirty ff/v4 CLI generator that had the same functionality:\n\n[github.com/StevenACoffman/climax](https://github.com/StevenACoffman/climax)"
+          }
+        ],
+        "proposition": "A community ff/v4 CLI generator add-on exists; the issue is a question about it.",
+        "modality": "INFORMATIONAL",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question/community add-on inquiry does not create a correctness-relevant semantic obligation",
+          "rule6: no required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Community add-on question with no obligation asserted."
+  },
+  "B058": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B058-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "No output that meets expectations."
+          },
+          {
+            "source": "body",
+            "exact_text": "➜ envsubst --version\nenvsubst (GNU gettext-runtime) 0.25"
+          }
+        ],
+        "proposition": "A command involving envsubst produced output that does not meet the user's expectations.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: a terminal transcript describing observed output does not create a required obligation",
+          "rule6: no target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Issue contains only an observed terminal session (against GNU gettext envsubst) with no asserted expectation or obligation."
+  },
+  "B059": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B059-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The underlying reason is that machines represent floats in base 2, and the other output formats are base 10 which is a significant issue where you need to calculate with huge integer numbers to guarantee correct results."
+          }
+        ],
+        "proposition": "Hexadecimal floating point representation avoids base-10 conversion issues in machines that represent floats in base 2.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive rationale does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B059-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Add syntax for hexadecimal floating point values"
+          },
+          {
+            "source": "body",
+            "exact_text": "So please add them, I believe the addition to be conflict-free to existing TOML files"
+          },
+          {
+            "source": "body",
+            "exact_text": "4) Hexadecimal digit-sequence representing a whole number without a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x1ffp10, 0X0p-1\r\n5) Hexadecimal digit-sequence representing a whole number with a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x1.p0, 0xf.p-1\r\n6) Hexadecimal digit-sequence representing a fractional number with a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x0.123p-1, 0xa.bp10"
+          }
+        ],
+        "proposition": "TOML should add hexadecimal floating-point literal syntax (0x...p...) as described by the C/C++ floating_literal forms.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'please add them' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with concrete syntax forms"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B059-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B059-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing TOML float values that use hexadecimal notation."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: hexadecimal floating-point literals per the enumerated C/C++ forms with non-optional exponents."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The syntax forms and examples (0x1ffp10, 0x1.p0, 0x0.123p-1, etc.) determine the grammar addition; integration details are implementation-level."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Concrete syntax proposal for hexadecimal float literals; the format is specified by enumerated examples."
+  },
+  "B060": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B060-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "json5"
+          },
+          {
+            "source": "body",
+            "exact_text": "Can we please get JSON5 support, so that we benefit from modern comment toggling?"
+          }
+        ],
+        "proposition": "JSON5 support should be added so that modern comment toggling works.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: polite request preserved as a proposal",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B060-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B060-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The condition/input under which JSON5 support must apply is not determined: which tool, surface, or file flow is affected is unspecified."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The scope of JSON5 support (parser, editor integration, comment toggling) is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The required interface/behavior for JSON5 support is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Minimal feature request with unspecified scope and interface."
+  }
+}

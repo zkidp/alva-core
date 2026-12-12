@@ -1,0 +1,118 @@
+module identity.audit version "1";
+dep identity.access "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Event, Log, Filter, Page, append_event, verify, query, redact, summarize, smoke;
+type Event = record { sequence: i64, at: i64, actor: string, tenant: string, action: string, resource: string, outcome: string, detail: string, previous: string, fingerprint: string };
+type Log = record { events: vec<Event>, next_sequence: i64, last_at: i64, head: string };
+type Filter = record { tenant: string, actor: string, action: string, outcome: string, start: i64, end: i64 };
+type Page = record { events: vec<Event>, next_sequence: i64, complete: bool };
+type Summary = record { count: i64, allowed: i64, denied: i64, errors: i64, actors: vec<string>, resources: vec<string> };
+fn frame(value: string) -> string pure { concat(to_string(len(value)), concat(":", value)) }
+fn canonical(event: Event) -> string pure {
+  concat(frame(to_string(event.sequence)), concat(frame(to_string(event.at)), concat(frame(event.actor), concat(frame(event.tenant), concat(frame(event.action), concat(frame(event.resource), concat(frame(event.outcome), concat(frame(event.detail), frame(event.previous)))))))))
+}
+fn fingerprint(event: Event) -> string pure { to_hex(to_bytes(canonical(event))) }
+fn valid_outcome(outcome: string) -> bool pure { outcome == "allowed" || outcome == "denied" || outcome == "error" }
+fn validate_event(event: Event) -> result<nil, string> pure {
+  if event.sequence < 0 || event.at < 0 || event.actor == "" || event.tenant == "" || event.action == "" || event.resource == "" || !valid_outcome(event.outcome) { err("invalid audit event") } else {
+    if len(event.detail) > 4096 { err("audit detail limit") } else { ok(nil) }
+  }
+}
+fn append_event(log: Log, at: i64, actor: string, tenant: string, action: string, resource: string, outcome: string, detail: string) -> result<Log, string> pure {
+  if at < log.last_at { err("audit time moved backwards") } else {
+    let event = Event { sequence: log.next_sequence, at: at, actor: actor, tenant: tenant, action: action, resource: resource, outcome: outcome, detail: detail, previous: log.head, fingerprint: "" };
+    validate_event(event)?;
+    let signed = Event { ..event, fingerprint: fingerprint(event) };
+    ok(Log { events: append(log.events, signed), next_sequence: log.next_sequence + 1, last_at: at, head: signed.fingerprint })
+  }
+}
+fn verify(log: Log) -> result<nil, string> pure {
+  let checked = for i in range(0, len(log.events)) with previous: result<string, string> = ok("") {
+    let prior = previous?;
+    let event = get(log.events, i);
+    validate_event(event)?;
+    if event.sequence != i || event.previous != prior || event.fingerprint != fingerprint(Event { ..event, fingerprint: "" }) { err("audit chain mismatch") } else {
+      if i > 0 && event.at < get(log.events, i - 1).at { err("audit chronology mismatch") } else { ok(event.fingerprint) }
+    }
+  };
+  if checked? != log.head || log.next_sequence != len(log.events) { err("audit head mismatch") } else {
+    if len(log.events) > 0 && log.last_at != get(log.events, len(log.events) - 1).at { err("audit timestamp mismatch") } else { ok(nil) }
+  }
+}
+fn matches(event: Event, filter: Filter) -> bool pure {
+  event.tenant == filter.tenant && (filter.actor == "*" || event.actor == filter.actor) &&
+  (filter.action == "*" || event.action == filter.action) && (filter.outcome == "*" || event.outcome == filter.outcome) &&
+  event.at >= filter.start && (filter.end == 0 || event.at < filter.end)
+}
+fn query(log: Log, filter: Filter, offset: i64, limit: i64) -> result<Page, string> pure {
+  if filter.tenant == "" || offset < 0 || limit <= 0 || limit > 1000 || filter.start < 0 || (filter.end != 0 && filter.end <= filter.start) { err("invalid audit query") } else {
+    let candidates = for i in range(0, len(log.events)) with events: vec<Event> = vec<Event>[] {
+      let event = get(log.events, i);
+      if event.sequence >= offset && matches(event, filter) { append(events, event) } else { events }
+    };
+    let selected = for i in range(0, len(candidates)) with events: vec<Event> = vec<Event>[] {
+      if len(events) < limit { append(events, get(candidates, i)) } else { events }
+    };
+    let complete = len(candidates) <= limit;
+    let next = if complete { log.next_sequence } else { get(selected, len(selected) - 1).sequence + 1 };
+    ok(Page { events: selected, next_sequence: next, complete: complete })
+  }
+}
+fn unique_add(values: vec<string>, value: string) -> vec<string> pure {
+  if any previous in values { previous == value } { values } else { append(values, value) }
+}
+fn summarize(events: vec<Event>) -> Summary pure {
+  let allowed = for i in range(0, len(events)) with count: i64 = 0 { count + if get(events, i).outcome == "allowed" { 1 } else { 0 } };
+  let denied = for i in range(0, len(events)) with count: i64 = 0 { count + if get(events, i).outcome == "denied" { 1 } else { 0 } };
+  let errors = for i in range(0, len(events)) with count: i64 = 0 { count + if get(events, i).outcome == "error" { 1 } else { 0 } };
+  let actors = for i in range(0, len(events)) with values: vec<string> = vec<string>[] { unique_add(values, get(events, i).actor) };
+  let resources = for i in range(0, len(events)) with values: vec<string> = vec<string>[] { unique_add(values, get(events, i).resource) };
+  Summary { count: len(events), allowed: allowed, denied: denied, errors: errors, actors: actors, resources: resources }
+}
+fn redact(event: Event, visible_actor: bool, visible_detail: bool) -> Event pure {
+  Event { ..event, actor: if visible_actor { event.actor } else { "[redacted]" }, detail: if visible_detail { event.detail } else { "[redacted]" }, fingerprint: "", previous: "" }
+}
+fn export_page(page: Page, visible_actor: bool, visible_detail: bool) -> Page pure {
+  let events = for i in range(0, len(page.events)) with rows: vec<Event> = vec<Event>[] { append(rows, redact(get(page.events, i), visible_actor, visible_detail)) };
+  Page { ..page, events: events }
+}
+fn record_decision(log: Log, principal: identity.access.Principal, request: identity.access.Request, decision: identity.access.Decision) -> result<Log, string> pure {
+  append_event(log, request.now, principal.id, principal.tenant, request.action, request.resource, if decision.allowed { "allowed" } else { "denied" }, decision.reason)
+}
+fn merge_logs(left: Log, right: Log) -> result<Log, string> pure {
+  verify(left)?;
+  verify(right)?;
+  for i in range(0, len(right.events)) with current: result<Log, string> = ok(left) {
+    let previous = current?;
+    let event = get(right.events, i);
+    append_event(previous, event.at, event.actor, event.tenant, event.action, event.resource, event.outcome, event.detail)
+  }
+}
+fn count_by_actor(events: vec<Event>, actor: string) -> i64 pure {
+  for i in range(0, len(events)) with count: i64 = 0 { count + if get(events, i).actor == actor { 1 } else { 0 } }
+}
+fn denied_resources(events: vec<Event>) -> vec<string> pure {
+  for i in range(0, len(events)) with values: vec<string> = vec<string>[] {
+    let event = get(events, i);
+    if event.outcome == "denied" { unique_add(values, event.resource) } else { values }
+  }
+}
+fn package_event(log: Log, package: build.model.Package, now: i64) -> result<Log, string> pure {
+  append_event(log, now, "builder", "system", "build", package.name, match build.model.BuildState package.state { pending => "allowed", built => "allowed", cached => "allowed", failed => "error" }, package.source_hash)
+}
+fn response(page: Page) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(concat(to_string(len(page.events)), concat(":", to_string(page.next_sequence))))) }
+fn empty() -> Log pure { Log { events: vec<Event>[], next_sequence: 0, last_at: 0, head: "" } }
+fn fixture() -> Log pure { unwrap(append_event(unwrap(append_event(empty(), 1, "alice", "T", "read", "object/a", "allowed", "")), 2, "bob", "T", "write", "object/b", "denied", "missing grant")) }
+fn filter() -> Filter pure { Filter { tenant: "T", actor: "*", action: "*", outcome: "*", start: 0, end: 0 } }
+fn smoke() -> bool pure { is_ok(verify(fixture())) && summarize(fixture().events).denied == 1 }
+test chain_integrity { smoke() }
+test page_continuation { let first = unwrap(query(fixture(), filter(), 0, 1)); let second = unwrap(query(fixture(), filter(), first.next_sequence, 1)); get(second.events, 0).actor == "bob" && second.complete }
+test tenant_isolation { len(unwrap(query(fixture(), Filter { ..filter(), tenant: "other" }, 0, 10)).events) == 0 }
+test actor_filter { len(unwrap(query(fixture(), Filter { ..filter(), actor: "alice" }, 0, 10)).events) == 1 }
+test outcome_filter { get(unwrap(query(fixture(), Filter { ..filter(), outcome: "denied" }, 0, 10)).events, 0).actor == "bob" }
+test exclusive_end { len(unwrap(query(fixture(), Filter { ..filter(), end: 2 }, 0, 10)).events) == 1 }
+test redacted_copy { let original = get(fixture().events, 0); redact(original, false, false).actor == "[redacted]" && original.actor == "alice" }
+test damaged_head { !is_ok(verify(Log { ..fixture(), head: "tampered" })) }
+test sequence_check { !is_ok(verify(Log { ..fixture(), next_sequence: 9 })) }
+test chronological_append { !is_ok(append_event(fixture(), 1, "actor", "T", "read", "object", "allowed", "")) }

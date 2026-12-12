@@ -1,0 +1,323 @@
+{
+  "B161": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B161-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out."
+          }
+        ],
+        "proposition": "NewVersion currently accepts 0.0.0-01 despite the numeric identifier having a leading zero.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B161-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out."
+          }
+        ],
+        "proposition": "NewVersion should error on versions whose prerelease numeric identifiers have leading zeros (per SemVer 2.0).",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'should instead error out' asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B161-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B161-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing a version whose prerelease contains a numeric identifier with leading zeros."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: SemVer prerelease numeric-identifier rules."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: NewVersion returns an error for 0.0.0-01."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit error-on-parse expectation."
+  },
+  "B162": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B162-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I noticed that this range will expand to `<1.1.0 and >=1.2.0` ,and it should link with `OR` but not `AND` ."
+          }
+        ],
+        "proposition": "The !=1.0.x range currently expands with AND semantics, failing all versions.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B162-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "i want to exclude all the versions in `1.1.x`  and set a  range like this `\"!=1.1.x\"`,but all the versions are checked failure."
+          },
+          {
+            "source": "body",
+            "exact_text": "if !expectedRange(v) { // expectedRange(v) == false,want true but got false"
+          }
+        ],
+        "proposition": "The !=1.0.x wildcard range should be evaluated with OR semantics so versions outside the excluded range (e.g., 1.1.1) are accepted.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the report asserts the required range-evaluation semantics with a failing test"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B162-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B162-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: evaluating a wildcard not-equal range such as !=1.0.x."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the !=<wildcard> range form."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: 1.1.1 must satisfy !=1.0.x (OR semantics)."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with a concrete failing test defining expected range semantics."
+  },
+  "B163": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B163-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "This function is converting any numeric value  with more than 5 decimals into scientific notation"
+          },
+          {
+            "source": "body",
+            "exact_text": "Ex : 0.000001 is converted to 1E-6"
+          }
+        ],
+        "proposition": "The function currently converts values like 0.000001 into scientific notation.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B163-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The fix will be instead of using \"d.String()\", it should be d.Text('f')"
+          }
+        ],
+        "proposition": "The conversion should use plain (non-scientific) notation for values with many decimals, such as 0.000001.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the report asserts the required output behavior with a specified fix"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B163-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B163-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: converting decimal values with more than five decimal places."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: decimal-to-string conversion for small-magnitude values."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: 0.000001 formats in plain notation rather than 1E-6."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected formatting behavior."
+  },
+  "B164": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B164-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "NewFromFloat loses precision on integers"
+          },
+          {
+            "source": "body",
+            "exact_text": "The original number is 5202671607238904832, but the NewFromFloat-created Decimal is 5202671607238905000."
+          }
+        ],
+        "proposition": "NewFromFloat currently produces a Decimal that differs from the exact integer value for representable float64 integers.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B164-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "fromInt.Cmp(fromFloat) != 0"
+          },
+          {
+            "source": "body",
+            "exact_text": "from-float (%v) != from-int (%v)"
+          }
+        ],
+        "proposition": "NewFromFloat must not lose precision for integer-valued float64 inputs (the result must equal NewFromInt(int64(f64)) for exactly representable values).",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the failing test asserts the required precision-preserving behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B164-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B164-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: calling NewFromFloat with an integer-valued float64."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: float64 values that are exactly representable integers."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: NewFromFloat(f64) equals NewFromInt(int64(f64)) for exactly representable integers."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with a failing test defining exact precision expectations."
+  },
+  "B165": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B165-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Unreasonably long sanitization"
+          },
+          {
+            "source": "body",
+            "exact_text": "It takes 2-3 seconds to sanitize for me, and adding one more space before `16px` doubles it. Would run forever on larger files."
+          }
+        ],
+        "proposition": "Sanitizing certain style inputs currently takes seconds and scales superlinearly with whitespace.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Performance bug report without an explicit expected-behavior statement or asserted obligation."
+  }
+}

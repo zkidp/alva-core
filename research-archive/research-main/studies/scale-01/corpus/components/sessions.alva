@@ -1,0 +1,126 @@
+module identity.sessions version "1";
+dep identity.access "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Session, SessionStore, Challenge, issue, validate, refresh, revoke, revoke_all, authenticate, smoke;
+type Session = record { id: string, principal: identity.access.Principal, issued: i64, expires: i64, idle_until: i64, generation: i64, revoked: bool, scopes: vec<string> };
+type SessionStore = record { sessions: vec<Session>, revision: i64, maximum_per_user: i64 };
+type Challenge = record { id: string, principal: string, issued: i64, expires: i64, failures: i64, maximum_failures: i64, consumed: bool };
+type Token = record { session: string, generation: i64 };
+fn session_index(store: SessionStore, id: string) -> i64 pure {
+  for i in range(0, len(store.sessions)) with found: i64 = 0 - 1 { if get(store.sessions, i).id == id { i } else { found } }
+}
+fn live(session: Session, now: i64) -> bool pure {
+  !session.revoked && session.principal.enabled && session.issued <= now && session.expires > now && session.idle_until > now
+}
+fn active_count(store: SessionStore, principal: string, now: i64) -> i64 pure {
+  for i in range(0, len(store.sessions)) with total: i64 = 0 {
+    let session = get(store.sessions, i);
+    total + if session.principal.id == principal && live(session, now) { 1 } else { 0 }
+  }
+}
+fn replace(store: SessionStore, index: i64, session: Session) -> SessionStore pure {
+  let sessions = for i in range(0, len(store.sessions)) with values: vec<Session> = vec<Session>[] {
+    append(values, if i == index { session } else { get(store.sessions, i) })
+  };
+  SessionStore { ..store, sessions: sessions, revision: store.revision + 1 }
+}
+fn issue(store: SessionStore, id: string, principal: identity.access.Principal, scopes: vec<string>, now: i64, lifetime: i64, idle: i64) -> result<SessionStore, string> pure {
+  if id == "" || principal.id == "" || !principal.enabled || principal.tenant == "" || lifetime <= 0 || idle <= 0 || now < 0 { err("invalid session") } else {
+    if session_index(store, id) >= 0 { err("duplicate session") } else {
+      if active_count(store, principal.id, now) >= store.maximum_per_user { err("session limit") } else {
+        if any scope in scopes { scope == "" } { err("empty scope") } else {
+          let idle_until = now + if idle > lifetime { lifetime } else { idle };
+          let session = Session { id: id, principal: principal, issued: now, expires: now + lifetime, idle_until: idle_until, generation: 1, revoked: false, scopes: scopes };
+          ok(SessionStore { ..store, sessions: append(store.sessions, session), revision: store.revision + 1 })
+        }
+      }
+    }
+  }
+}
+fn validate(store: SessionStore, token: Token, tenant: string, now: i64) -> result<Session, string> pure {
+  let index = session_index(store, token.session);
+  if index < 0 { err("session missing") } else {
+    let session = get(store.sessions, index);
+    if !live(session, now) { err("session expired or revoked") } else {
+      if session.generation != token.generation { err("token superseded") } else {
+        if session.principal.tenant != tenant { err("tenant mismatch") } else { ok(session) }
+      }
+    }
+  }
+}
+fn refresh(store: SessionStore, token: Token, tenant: string, now: i64, idle: i64) -> result<SessionStore, string> pure {
+  let session = validate(store, token, tenant, now)?;
+  if idle <= 0 { err("invalid idle interval") } else {
+    let deadline = if now + idle > session.expires { session.expires } else { now + idle };
+    ok(replace(store, session_index(store, session.id), Session { ..session, idle_until: deadline, generation: session.generation + 1 }))
+  }
+}
+fn revoke(store: SessionStore, id: string, principal: string) -> result<SessionStore, string> pure {
+  let index = session_index(store, id);
+  if index < 0 { err("session missing") } else {
+    let session = get(store.sessions, index);
+    if session.principal.id != principal { err("owner mismatch") } else {
+      if session.revoked { ok(store) } else { ok(replace(store, index, Session { ..session, revoked: true })) }
+    }
+  }
+}
+fn revoke_all(store: SessionStore, principal: string) -> SessionStore pure {
+  for i in range(0, len(store.sessions)) with current: SessionStore = store {
+    let session = get(current.sessions, i);
+    if session.principal.id == principal && !session.revoked { replace(current, i, Session { ..session, revoked: true }) } else { current }
+  }
+}
+fn prune(store: SessionStore, now: i64) -> SessionStore pure {
+  let sessions = for i in range(0, len(store.sessions)) with values: vec<Session> = vec<Session>[] {
+    let session = get(store.sessions, i);
+    if live(session, now) { append(values, session) } else { values }
+  };
+  if len(sessions) == len(store.sessions) { store } else { SessionStore { ..store, sessions: sessions, revision: store.revision + 1 } }
+}
+fn narrow_scopes(store: SessionStore, token: Token, tenant: string, scopes: vec<string>, now: i64) -> result<SessionStore, string> pure {
+  let session = validate(store, token, tenant, now)?;
+  if all scope in scopes { any allowed in session.scopes { allowed == scope } } {
+    ok(replace(store, session_index(store, session.id), Session { ..session, scopes: scopes, generation: session.generation + 1 }))
+  } else { err("scope escalation") }
+}
+fn authenticate(store: SessionStore, token: Token, policy: identity.access.Policy, request: identity.access.Request) -> store.model.RouteResult pure {
+  let session = validate(store, token, request.tenant, request.now);
+  if !is_ok(session) { store.model.text_response(401, to_bytes("authentication required")) } else {
+    let current = unwrap(session);
+    if !(any scope in current.scopes { scope == request.action || scope == "*" }) {
+      store.model.text_response(403, to_bytes("scope missing"))
+    } else { identity.access.authorize(policy, current.principal, request) }
+  }
+}
+fn challenge(id: string, principal: string, now: i64, ttl: i64, attempts: i64) -> result<Challenge, string> pure {
+  if id == "" || principal == "" || now < 0 || ttl <= 0 || attempts <= 0 { err("invalid challenge") } else {
+    ok(Challenge { id: id, principal: principal, issued: now, expires: now + ttl, failures: 0, maximum_failures: attempts, consumed: false })
+  }
+}
+fn challenge_ready(challenge: Challenge, now: i64) -> bool pure {
+  !challenge.consumed && challenge.issued <= now && challenge.expires > now && challenge.failures < challenge.maximum_failures
+}
+fn fail_challenge(challenge: Challenge, now: i64) -> result<Challenge, string> pure {
+  if !challenge_ready(challenge, now) { err("challenge unavailable") } else { ok(Challenge { ..challenge, failures: challenge.failures + 1 }) }
+}
+fn consume_challenge(challenge: Challenge, principal: string, now: i64) -> result<Challenge, string> pure {
+  if !challenge_ready(challenge, now) || principal != challenge.principal { err("challenge unavailable") } else { ok(Challenge { ..challenge, consumed: true }) }
+}
+fn package_scope(package: build.model.Package) -> string pure { concat("package:", package.name) }
+fn principal() -> identity.access.Principal pure { identity.access.Principal { id: "alice", groups: vec<string>[], enabled: true, tenant: "T" } }
+fn fixture() -> SessionStore pure { SessionStore { sessions: vec<Session>[], revision: 0, maximum_per_user: 2 } }
+fn issued() -> SessionStore pure { unwrap(issue(fixture(), "S", principal(), vec<string>["read"], 0, 100, 10)) }
+fn token() -> Token pure { Token { session: "S", generation: 1 } }
+fn smoke() -> bool pure { is_ok(validate(issued(), token(), "T", 1)) }
+test valid { smoke() }
+test idle_boundary { !is_ok(validate(issued(), token(), "T", 10)) }
+test future_session { !is_ok(validate(unwrap(issue(fixture(), "S", principal(), vec<string>[], 10, 100, 20)), token(), "T", 9)) }
+test refresh_rotates { !is_ok(validate(unwrap(refresh(issued(), token(), "T", 5, 20)), token(), "T", 6)) }
+test refresh_new_token { is_ok(validate(unwrap(refresh(issued(), token(), "T", 5, 20)), Token { session: "S", generation: 2 }, "T", 6)) }
+test revoke { !is_ok(validate(unwrap(revoke(issued(), "S", "alice")), token(), "T", 1)) }
+test no_escalation { !is_ok(narrow_scopes(issued(), token(), "T", vec<string>["write"], 1)) }
+test tenant { !is_ok(validate(issued(), token(), "other", 1)) }
+test challenge_limit { !challenge_ready(unwrap(fail_challenge(unwrap(challenge("C", "alice", 0, 10, 1)), 1)), 2) }
+test challenge_once { !is_ok(consume_challenge(unwrap(consume_challenge(unwrap(challenge("C", "alice", 0, 10, 1)), "alice", 1)), "alice", 2)) }
+test pruning { len(prune(issued(), 10).sessions) == 0 }

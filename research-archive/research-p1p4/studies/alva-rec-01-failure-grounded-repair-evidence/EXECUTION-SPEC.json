@@ -1,0 +1,35 @@
+{
+  "classification": "DEVELOPMENTAL_FAILURE_GROUNDED_REPAIR_EVIDENCE_PILOT",
+  "extra_run": false,
+  "input_token_counter": {
+    "endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "estimate_bytes_per_token": 1,
+    "timeout_seconds": 30
+  },
+  "limits": {
+    "concurrency": 1,
+    "max_generation_requests": 20,
+    "max_model_tool_calls": 80,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "request_timeout_seconds": 180,
+    "total_provider_tokens": 180000,
+    "wall_seconds": 1800
+  },
+  "model": "gpt-5.6-luna",
+  "provider_policy_rejection": "CANDIDATE_LOCAL_PROVIDER_PROMPT_REJECTED",
+  "reasoning": "high",
+  "replacement": false,
+  "responses_endpoint": "https://api.openai.com/v1/responses",
+  "retry": false,
+  "schema": "alva.rec-01.execution-spec.v1",
+  "stage1": {
+    "continuation": "MECHANICAL_EXECUTION_VALIDITY_ONLY_NO_CORRECTNESS_INSPECTION",
+    "runs": 12,
+    "snapshots": 4
+  },
+  "stage2": {
+    "runs": 60,
+    "snapshots": 20
+  }
+}

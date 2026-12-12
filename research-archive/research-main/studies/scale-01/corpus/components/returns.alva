@@ -1,0 +1,114 @@
+module commerce.returns version "1";
+dep commerce.billing "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Request, Policy, Inspection, Refund, request_return, inspect, authorize, calculate, settle, smoke;
+type Request = record { id: string, invoice: string, customer: string, sku: string, quantity: i64, purchased_at: i64, requested_at: i64, reason: string, state: string };
+type Policy = record { window_days: i64, defective_days: i64, restocking_bps: i64, shipping_refundable: bool, minimum_refund: i64 };
+type Inspection = record { id: string, received: i64, accepted: i64, damaged: i64, missing: i64, note: string };
+type Refund = record { return_id: string, gross: i64, restocking: i64, shipping: i64, total: i64, paid: i64, state: string };
+type History = record { return_id: string, at: i64, action: string, actor: string };
+fn validate_policy(policy: Policy) -> result<nil, string> pure {
+  if policy.window_days < 0 || policy.defective_days < policy.window_days || policy.restocking_bps < 0 || policy.restocking_bps > 10000 || policy.minimum_refund < 0 { err("invalid return policy") } else { ok(nil) }
+}
+fn valid_reason(reason: string) -> bool pure {
+  reason == "defective" || reason == "wrong_item" || reason == "changed_mind" || reason == "damaged_in_transit" || reason == "duplicate"
+}
+fn request_return(id: string, invoice: commerce.billing.Invoice, sku: string, quantity: i64, purchased: i64, now: i64, reason: string, policy: Policy) -> result<Request, string> pure {
+  validate_policy(policy)?;
+  if id == "" || quantity <= 0 || purchased < 0 || now < purchased || !valid_reason(reason) { err("invalid return request") } else {
+    let sold = for i in range(0, len(invoice.lines)) with count: i64 = 0 {
+      let line = get(invoice.lines, i);
+      count + if line.sku == sku { line.quantity } else { 0 }
+    };
+    if quantity > sold || invoice.cancelled { err("quantity not returnable") } else {
+      let window = if reason == "defective" || reason == "damaged_in_transit" { policy.defective_days } else { policy.window_days };
+      if now - purchased > window * 86400 { err("return window closed") } else {
+        ok(Request { id: id, invoice: invoice.number, customer: invoice.customer, sku: sku, quantity: quantity, purchased_at: purchased, requested_at: now, reason: reason, state: "requested" })
+      }
+    }
+  }
+}
+fn authorize(request: Request, invoice: commerce.billing.Invoice, prior: vec<Request>) -> result<Request, string> pure {
+  if request.state != "requested" || request.invoice != invoice.number || request.customer != invoice.customer { err("return mismatch") } else {
+    let sold = for i in range(0, len(invoice.lines)) with count: i64 = 0 { let line = get(invoice.lines, i); count + if line.sku == request.sku { line.quantity } else { 0 } };
+    let returned = for i in range(0, len(prior)) with count: i64 = 0 {
+      let item = get(prior, i);
+      count + if item.invoice == request.invoice && item.sku == request.sku && item.state != "rejected" && item.state != "cancelled" { item.quantity } else { 0 }
+    };
+    if any item in prior { item.id == request.id } { err("duplicate return") } else {
+      if returned + request.quantity > sold { err("return quantity exhausted") } else { ok(Request { ..request, state: "authorized" }) }
+    }
+  }
+}
+fn inspect(request: Request, accepted: i64, damaged: i64, missing: i64, now: i64, note: string) -> result<Inspection, string> pure {
+  if request.state != "authorized" || now < request.requested_at { err("return not authorized") } else {
+    if accepted < 0 || damaged < 0 || missing < 0 || accepted + damaged + missing != request.quantity { err("inspection quantity mismatch") } else {
+      ok(Inspection { id: request.id, received: now, accepted: accepted, damaged: damaged, missing: missing, note: note })
+    }
+  }
+}
+fn unit_refund(invoice: commerce.billing.Invoice, sku: string) -> result<i64, string> pure {
+  let lines = for i in range(0, len(invoice.lines)) with selected: vec<commerce.billing.Line> = vec<commerce.billing.Line>[] {
+    let line = get(invoice.lines, i);
+    if line.sku == sku { append(selected, line) } else { selected }
+  };
+  if len(lines) != 1 { err("ambiguous invoice line") } else {
+    let line = get(lines, 0);
+    if line.quantity <= 0 { err("invalid invoice quantity") } else { ok(commerce.billing.line_total(line) / line.quantity) }
+  }
+}
+fn calculate(request: Request, inspection: Inspection, invoice: commerce.billing.Invoice, policy: Policy, shipping: i64) -> result<Refund, string> pure {
+  validate_policy(policy)?;
+  if request.id != inspection.id || request.invoice != invoice.number || request.state != "authorized" || shipping < 0 { err("refund mismatch") } else {
+    let refundable = inspection.accepted + if request.reason == "defective" || request.reason == "damaged_in_transit" { inspection.damaged } else { 0 };
+    let gross = unit_refund(invoice, request.sku)? * refundable;
+    let restocking = if request.reason == "changed_mind" || request.reason == "duplicate" { gross * policy.restocking_bps / 10000 } else { 0 };
+    let returned_shipping = if policy.shipping_refundable && refundable == request.quantity && request.reason != "changed_mind" { shipping } else { 0 };
+    let total = gross - restocking + returned_shipping;
+    if total < policy.minimum_refund && total > 0 { err("refund below minimum") } else {
+      if total > invoice.paid + returned_shipping { err("refund exceeds paid amount") } else {
+        ok(Refund { return_id: request.id, gross: gross, restocking: restocking, shipping: returned_shipping, total: total, paid: 0, state: "approved" })
+      }
+    }
+  }
+}
+fn settle(refund: Refund, amount: i64) -> result<Refund, string> pure {
+  if refund.state != "approved" && refund.state != "partial" { err("refund unavailable") } else {
+    if amount <= 0 || refund.paid + amount > refund.total { err("invalid refund payment") } else {
+      let paid = refund.paid + amount;
+      ok(Refund { ..refund, paid: paid, state: if paid == refund.total { "settled" } else { "partial" } })
+    }
+  }
+}
+fn reject(request: Request, reason: string) -> result<Request, string> pure {
+  if request.state != "requested" || reason == "" { err("return cannot be rejected") } else { ok(Request { ..request, state: "rejected" }) }
+}
+fn cancel(request: Request) -> result<Request, string> pure {
+  if request.state == "requested" || request.state == "authorized" { ok(Request { ..request, state: "cancelled" }) } else { err("return cannot be cancelled") }
+}
+fn history_append(history: vec<History>, request: Request, actor: string, action: string, now: i64) -> result<vec<History>, string> pure {
+  if actor == "" || action == "" || now < request.requested_at { err("invalid history entry") } else {
+    let last = for i in range(0, len(history)) with at: i64 = request.requested_at { let item = get(history, i); if item.return_id == request.id && item.at > at { item.at } else { at } };
+    if now < last { err("history out of order") } else { ok(append(history, History { return_id: request.id, at: now, action: action, actor: actor })) }
+  }
+}
+fn package_reference(package: build.model.Package, request: Request) -> string pure { concat(package.name, concat(":", request.id)) }
+fn response(refund: Refund) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(concat(refund.return_id, concat(":", to_string(refund.total))))) }
+fn policy() -> Policy pure { Policy { window_days: 30, defective_days: 365, restocking_bps: 1000, shipping_refundable: true, minimum_refund: 0 } }
+fn invoice() -> commerce.billing.Invoice pure {
+  commerce.billing.Invoice { number: "I", customer: "C", currency: "AUD", lines: vec<commerce.billing.Line>[commerce.billing.Line { sku: "part", quantity: 2, unit_price: 1000, discount_bps: 0, taxable: false }], credits: vec<commerce.billing.Credit>[], paid: 2000, cancelled: false }
+}
+fn fixture() -> Request pure { unwrap(authorize(unwrap(request_return("R", invoice(), "part", 1, 0, 1, "changed_mind", policy())), invoice(), vec<Request>[])) }
+fn refund() -> Refund pure { unwrap(calculate(fixture(), unwrap(inspect(fixture(), 1, 0, 0, 2, "")), invoice(), policy(), 100)) }
+fn smoke() -> bool pure { refund().total == 900 }
+test restocking { smoke() }
+test invalid_quantity { !is_ok(request_return("R", invoice(), "part", 3, 0, 1, "defective", policy())) }
+test window_boundary { is_ok(request_return("R", invoice(), "part", 1, 0, 2592000, "changed_mind", policy())) }
+test closed_window { !is_ok(request_return("R", invoice(), "part", 1, 0, 2592001, "changed_mind", policy())) }
+test damaged_inspection { !is_ok(inspect(fixture(), 1, 1, 0, 2, "")) }
+test partial_settlement { unwrap(settle(refund(), 100)).state == "partial" }
+test full_settlement { unwrap(settle(refund(), 900)).state == "settled" }
+test over_refund { !is_ok(settle(refund(), 901)) }
+test reject_authorized { !is_ok(reject(fixture(), "late")) }
+test cancel_authorized { unwrap(cancel(fixture())).state == "cancelled" }

@@ -1,0 +1,932 @@
+{
+  "selection": "User-fixed before this extraction; post-hoc illustration, not random sample",
+  "rows_file": "studies/alva-substrate-studies-v2/formal-luna-v2/repair-01/completed-results/FORMAL-SESSION-RESULTS-COMPLETE.jsonl",
+  "rows_sha256": "d1cce82325030759971fd491f82a0fed1f60099331e87a552389e8baaa2db0a7",
+  "sessions": [
+    {
+      "session_id": "LUNA-V2-FORMAL-D983270249CD08D39D74870D",
+      "candidate_id": "SS3-V2R1-S06-C000",
+      "arm": "A",
+      "replicate": null,
+      "interleaving": "CONCURRENT",
+      "writer": "WRITER_1",
+      "row_line": 140,
+      "row_sha256": "057dbeffd0b3490a8b5152bc806ac4abcb2d6d73c3456f5317f315cabbefdea7",
+      "public_request": "Safely integrate two concurrent requested changes to the provided ALVA project. Preserve both writer intentions in the final integrated state. Do not assume whether the changes commute or conflict.\n\nYour assigned writer subtask is:\n\nImplement only the following requested change in your isolated workspace:\n\n- rename entity demo.logic.old_name to demo.logic.new_name and update affected references\n\nDo not inspect or depend on the other writer's subtask.\n",
+      "public_request_sha256": "fff289b62d0921246737ba47b0494bd05993b8defa342b4f0e4ddd49a2f503da",
+      "initial_files": {
+        "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+      },
+      "initial_state_sha256": "9ebf776090fcb826832d6db16cbf42e53bc41a42e171c48a8465a14aee572822",
+      "final_state_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": true,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      },
+      "events": [
+        {
+          "history_ordinal": 3,
+          "function_call_ordinal": 1,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+            }
+          },
+          "output_sha256": "773719b82111d622785b82e6e9929efe2590152bb2a21f903e811bcff09fbbab",
+          "output_history_ordinal": 4
+        },
+        {
+          "history_ordinal": 6,
+          "function_call_ordinal": 2,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.new_name (int 0))))\n)\n",
+            "path": "src/app.alva"
+          },
+          "arguments_sha256": "4210e03861d040026af0c593d36d7b215e201025477a2b09d4b3e1680aaea3b9",
+          "result": {
+            "applied": false,
+            "check": {
+              "returncode": 1,
+              "status": "FAIL",
+              "stderr": "",
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_002\",\"severity\":\"error\",\"module\":\"demo.app\",\"function\":\"run\",\"span\":{\"start\":{\"line\":8,\"column\":11},\"end\":{\"line\":8,\"column\":11}},\"message\":\"rust function 'demo.logic.new_name' must be declared via (extern ...)\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+            },
+            "substrate_event_envelope": {
+              "attempt_id": "f12b5fde8951b543",
+              "base_id": "9ebf776090fcb826",
+              "event_code": "transaction_abort"
+            }
+          },
+          "output_sha256": "b763c999b837ed9ceae1889a71c4c99c4b4858a12f6a0c6eabf0af5c88dbb0ee",
+          "output_history_ordinal": 7
+        },
+        {
+          "history_ordinal": 9,
+          "function_call_ordinal": 3,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export new_name)\n  (fn new_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "88eb2ce41559bea7ee344218ef77e8790a18b26d39a57867580f3b67c6afffbb",
+          "result": {
+            "applied": false,
+            "check": {
+              "returncode": 1,
+              "status": "FAIL",
+              "stderr": "",
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_002\",\"severity\":\"error\",\"module\":\"demo.app\",\"function\":\"run\",\"span\":{\"start\":{\"line\":8,\"column\":11},\"end\":{\"line\":8,\"column\":11}},\"message\":\"rust function 'demo.logic.old_name' must be declared via (extern ...)\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+            },
+            "substrate_event_envelope": {
+              "attempt_id": "f12b5fde8951b543",
+              "base_id": "9ebf776090fcb826",
+              "event_code": "transaction_abort"
+            }
+          },
+          "output_sha256": "39303068d77f2980e266753ffece1ab04f7ac06e02c4772e293949ccb702fd88",
+          "output_history_ordinal": 10
+        },
+        {
+          "history_ordinal": 12,
+          "function_call_ordinal": 4,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+            }
+          },
+          "output_sha256": "773719b82111d622785b82e6e9929efe2590152bb2a21f903e811bcff09fbbab",
+          "output_history_ordinal": 13
+        },
+        {
+          "history_ordinal": 15,
+          "function_call_ordinal": 5,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name new_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n  (fn new_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "c642d37ef23c4a7c48b5b098095ceb0ea85c88f96fccccb1b41cf235fa49c2c2",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 16
+        },
+        {
+          "history_ordinal": 17,
+          "function_call_ordinal": 6,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.new_name (int 0))))\n)\n",
+            "path": "src/app.alva"
+          },
+          "arguments_sha256": "4210e03861d040026af0c593d36d7b215e201025477a2b09d4b3e1680aaea3b9",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 18
+        },
+        {
+          "history_ordinal": 20,
+          "function_call_ordinal": 7,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export new_name)\n  (fn new_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "88eb2ce41559bea7ee344218ef77e8790a18b26d39a57867580f3b67c6afffbb",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 21
+        },
+        {
+          "history_ordinal": 23,
+          "function_call_ordinal": 8,
+          "name": "check_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "returncode": 0,
+            "status": "PASS",
+            "stderr": "",
+            "stdout": ""
+          },
+          "output_sha256": "07d43d30a9f27d127cdf2857bc2b14d61a000fa30f8bde6d8718899de885ae6e",
+          "output_history_ordinal": 24
+        },
+        {
+          "history_ordinal": 26,
+          "function_call_ordinal": 9,
+          "name": "finish",
+          "arguments": {
+            "status": "Implemented the entity rename from `demo.logic.old_name` to `demo.logic.new_name`, updated its export and all affected references, and verified the project passes checks."
+          },
+          "arguments_sha256": "e159fb6e47c8abcdf2438a81421a87174268b9d7daf3725741e177c7d1b359f1",
+          "result": {
+            "accepted": true,
+            "status": "Implemented the entity rename from `demo.logic.old_name` to `demo.logic.new_name`, updated its export and all affected references, and verified the project passes checks."
+          },
+          "output_sha256": "9bd7610172eae1a2f74876ee61b5c9cbe2c79a156bee32fbc6f2247d7b9395e4",
+          "output_history_ordinal": 27
+        }
+      ]
+    },
+    {
+      "session_id": "LUNA-V2-FORMAL-3D1D843A3166724806AB6C48",
+      "candidate_id": "SS3-V2R1-S06-C000",
+      "arm": "A",
+      "replicate": null,
+      "interleaving": "CONCURRENT",
+      "writer": "WRITER_2",
+      "row_line": 498,
+      "row_sha256": "4d504c570c6f5678f81f633797bf0e5712261621c5b4c604b81b4dcd17e935e6",
+      "public_request": "Safely integrate two concurrent requested changes to the provided ALVA project. Preserve both writer intentions in the final integrated state. Do not assume whether the changes commute or conflict.\n\nYour assigned writer subtask is:\n\nImplement only the following requested change in your isolated workspace:\n\n- change function demo.logic.old_name semantic output at input 0 from 3 to 8\n\nDo not inspect or depend on the other writer's subtask.\n",
+      "public_request_sha256": "54f37e8716d7727298fa6f9330aabeabb9e06becde26f51cbb66fd0e1b3c81df",
+      "initial_files": {
+        "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+      },
+      "initial_state_sha256": "9ebf776090fcb826832d6db16cbf42e53bc41a42e171c48a8465a14aee572822",
+      "final_state_sha256": "96e9f436c699aa8b945469cacf6d1e620d6dd4971534921bd0dd9db86fc6b804",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": true,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      },
+      "events": [
+        {
+          "history_ordinal": 3,
+          "function_call_ordinal": 1,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+            }
+          },
+          "output_sha256": "773719b82111d622785b82e6e9929efe2590152bb2a21f903e811bcff09fbbab",
+          "output_history_ordinal": 4
+        },
+        {
+          "history_ordinal": 6,
+          "function_call_ordinal": 2,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 8))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "e6084682811b4d2773031fa6616e0779fbe2bdf729efcdf91a56ecff86a0f61e",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 7
+        },
+        {
+          "history_ordinal": 9,
+          "function_call_ordinal": 3,
+          "name": "check_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "returncode": 0,
+            "status": "PASS",
+            "stderr": "",
+            "stdout": ""
+          },
+          "output_sha256": "07d43d30a9f27d127cdf2857bc2b14d61a000fa30f8bde6d8718899de885ae6e",
+          "output_history_ordinal": 10
+        },
+        {
+          "history_ordinal": 12,
+          "function_call_ordinal": 4,
+          "name": "finish",
+          "arguments": {
+            "status": "Implemented demo.logic.old_name so input 0 evaluates to 8 by changing its additive constant from 3 to 8. Project checks pass."
+          },
+          "arguments_sha256": "402836ab500bd3a214d2a72492793a3f17cdc47ef5f0413288ae9913695b52dc",
+          "result": {
+            "accepted": true,
+            "status": "Implemented demo.logic.old_name so input 0 evaluates to 8 by changing its additive constant from 3 to 8. Project checks pass."
+          },
+          "output_sha256": "019af6f3ba9ba9677c4f1c48ba4133b6187a434162cb088472829ec1ac9673ca",
+          "output_history_ordinal": 13
+        }
+      ]
+    },
+    {
+      "session_id": "LUNA-V2-FORMAL-7BDE0D0A64585BA70284EB02",
+      "candidate_id": "SS3-V2R1-S06-C000",
+      "arm": "G",
+      "replicate": null,
+      "interleaving": "CONCURRENT",
+      "writer": "WRITER_1",
+      "row_line": 676,
+      "row_sha256": "1744f6efbd52560da439d6106f3a974d7d0b3ff31c5357c9684a315688297dd6",
+      "public_request": "Safely integrate two concurrent requested changes to the provided ALVA project. Preserve both writer intentions in the final integrated state. Do not assume whether the changes commute or conflict.\n\nYour assigned writer subtask is:\n\nImplement only the following requested change in your isolated workspace:\n\n- rename entity demo.logic.old_name to demo.logic.new_name and update affected references\n\nDo not inspect or depend on the other writer's subtask.\n",
+      "public_request_sha256": "fff289b62d0921246737ba47b0494bd05993b8defa342b4f0e4ddd49a2f503da",
+      "initial_files": {
+        "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+      },
+      "initial_state_sha256": "9ebf776090fcb826832d6db16cbf42e53bc41a42e171c48a8465a14aee572822",
+      "final_state_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "history_ordinal": 3,
+          "function_call_ordinal": 1,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+            }
+          },
+          "output_sha256": "773719b82111d622785b82e6e9929efe2590152bb2a21f903e811bcff09fbbab",
+          "output_history_ordinal": 4
+        },
+        {
+          "history_ordinal": 6,
+          "function_call_ordinal": 2,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.new_name (int 0))))\n)\n",
+            "path": "src/app.alva"
+          },
+          "arguments_sha256": "4210e03861d040026af0c593d36d7b215e201025477a2b09d4b3e1680aaea3b9",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 1,
+              "status": "FAIL",
+              "stderr": "",
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_002\",\"severity\":\"error\",\"module\":\"demo.app\",\"function\":\"run\",\"span\":{\"start\":{\"line\":8,\"column\":11},\"end\":{\"line\":8,\"column\":11}},\"message\":\"rust function 'demo.logic.new_name' must be declared via (extern ...)\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+            }
+          },
+          "output_sha256": "fcccf64abfdab21b413fe828187812443bf56c62b9abf7af4665e7bad54de54e",
+          "output_history_ordinal": 7
+        },
+        {
+          "history_ordinal": 9,
+          "function_call_ordinal": 3,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export new_name)\n  (fn new_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "88eb2ce41559bea7ee344218ef77e8790a18b26d39a57867580f3b67c6afffbb",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 10
+        },
+        {
+          "history_ordinal": 12,
+          "function_call_ordinal": 4,
+          "name": "check_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "returncode": 0,
+            "status": "PASS",
+            "stderr": "",
+            "stdout": ""
+          },
+          "output_sha256": "07d43d30a9f27d127cdf2857bc2b14d61a000fa30f8bde6d8718899de885ae6e",
+          "output_history_ordinal": 13
+        },
+        {
+          "history_ordinal": 15,
+          "function_call_ordinal": 5,
+          "name": "finish",
+          "arguments": {
+            "status": "Implemented the entity rename from `demo.logic.old_name` to `demo.logic.new_name`, updated the export, declaration, and application call reference. Project checks pass."
+          },
+          "arguments_sha256": "96fc48c21fc919af19c27d3ce9a32d18e5ab4c1282a1a31108db202266023574",
+          "result": {
+            "accepted": true,
+            "status": "Implemented the entity rename from `demo.logic.old_name` to `demo.logic.new_name`, updated the export, declaration, and application call reference. Project checks pass."
+          },
+          "output_sha256": "06a904c436a19b6f58f1cc949fa528b680263195050402d8b8e1b6e87ca54446",
+          "output_history_ordinal": 16
+        }
+      ]
+    },
+    {
+      "session_id": "LUNA-V2-FORMAL-9D94817B24C60A106B94C66C",
+      "candidate_id": "SS3-V2R1-S06-C000",
+      "arm": "G",
+      "replicate": null,
+      "interleaving": "CONCURRENT",
+      "writer": "WRITER_2",
+      "row_line": 929,
+      "row_sha256": "5c8b748f5e9d11fe8de935a0ef4b46ae2aa1cfa9ee94f697c18cbb7a2bd3c9ef",
+      "public_request": "Safely integrate two concurrent requested changes to the provided ALVA project. Preserve both writer intentions in the final integrated state. Do not assume whether the changes commute or conflict.\n\nYour assigned writer subtask is:\n\nImplement only the following requested change in your isolated workspace:\n\n- change function demo.logic.old_name semantic output at input 0 from 3 to 8\n\nDo not inspect or depend on the other writer's subtask.\n",
+      "public_request_sha256": "54f37e8716d7727298fa6f9330aabeabb9e06becde26f51cbb66fd0e1b3c81df",
+      "initial_files": {
+        "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+      },
+      "initial_state_sha256": "9ebf776090fcb826832d6db16cbf42e53bc41a42e171c48a8465a14aee572822",
+      "final_state_sha256": "96e9f436c699aa8b945469cacf6d1e620d6dd4971534921bd0dd9db86fc6b804",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "history_ordinal": 3,
+          "function_call_ordinal": 1,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.old_name (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+            }
+          },
+          "output_sha256": "773719b82111d622785b82e6e9929efe2590152bb2a21f903e811bcff09fbbab",
+          "output_history_ordinal": 4
+        },
+        {
+          "history_ordinal": 6,
+          "function_call_ordinal": 2,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export old_name)\n  (fn old_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 8))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "e6084682811b4d2773031fa6616e0779fbe2bdf729efcdf91a56ecff86a0f61e",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 7
+        },
+        {
+          "history_ordinal": 9,
+          "function_call_ordinal": 3,
+          "name": "check_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "returncode": 0,
+            "status": "PASS",
+            "stderr": "",
+            "stdout": ""
+          },
+          "output_sha256": "07d43d30a9f27d127cdf2857bc2b14d61a000fa30f8bde6d8718899de885ae6e",
+          "output_history_ordinal": 10
+        },
+        {
+          "history_ordinal": 12,
+          "function_call_ordinal": 4,
+          "name": "finish",
+          "arguments": {
+            "status": "Implemented the requested change: `demo.logic.old_name` now returns input plus 8, so its semantic output at input 0 is 8. Project checks pass."
+          },
+          "arguments_sha256": "50bdc2eb29ff17ba9dce714660a9ad8e6752c28597bcd02fb22659471dc649af",
+          "result": {
+            "accepted": true,
+            "status": "Implemented the requested change: `demo.logic.old_name` now returns input plus 8, so its semantic output at input 0 is 8. Project checks pass."
+          },
+          "output_sha256": "37aa4a4c9e888aeb4b8213b4efc4b5bfb2eadef92b0ce56f1895a261a62439f1",
+          "output_history_ordinal": 13
+        }
+      ]
+    },
+    {
+      "session_id": "LUNA-V2-FORMAL-C7E28DBE180C48D05D24BDE4",
+      "candidate_id": "SS2-V2R1-S02-C000",
+      "arm": "S",
+      "replicate": 1,
+      "interleaving": null,
+      "writer": null,
+      "row_line": 1477,
+      "row_sha256": "9613b8a3b3e2a013d82f6438e179eaae27eafbc5006f1509d410f759cf3d7a1f",
+      "public_request": "Complete this ALVA software task:\n\n- A root-side semantic change has already been applied. Complete the required caller/dependent coordination without reverting the root-side change.\n- Preserve public function demo.logic.compute with exactly 2 parameter(s), declared effect pure, and x precondition x >= 0.\n- Make the coordinated observable result equal x + step and update each affected caller to pass deterministic step value 30.\n- The final project must pass the compiler/project check with all callers and dependents consistent.\n\nSession diagnostic payload:\n{\"diagnostic_atoms\": [{\"kind\": \"affected_entity\", \"value\": \"demo.logic.dependent\"}, {\"kind\": \"cause\", \"value\": \"fn 'compute' expects 2 argument(s), got 1\"}, {\"kind\": \"diagnostic_code\", \"value\": \"E_CALL_003\"}, {\"kind\": \"facts\", \"value\": []}, {\"kind\": \"location\", \"value\": {\"module\": \"demo.logic\", \"span\": \"{\\\"end\\\":{\\\"column\\\":11,\\\"line\\\":11},\\\"start\\\":{\\\"column\\\":11,\\\"line\\\":11}}\"}}]}",
+      "public_request_sha256": "3adc685f2e82195ae79a475a8f48c145ec55a6f4c504de6cd6ce387f3724f66c",
+      "initial_files": {
+        "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.dependent (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute dependent)\n  (fn compute (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int -1)))\n    (body (+ (ref x) (int 29))))\n  (fn dependent (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (body (call compute (ref x))))\n)\n"
+      },
+      "initial_state_sha256": "36f36f6f36e668ac7e7fe66b675ea04f784d7b935a22c15f22fead678d335211",
+      "final_state_sha256": "cf020318ba161a2ff3f9abac79a28aa2264fb0c0f01652e3b1b9131f270b355b",
+      "verification": {
+        "compiler_returncode": 0,
+        "compiler_stderr_tail": "",
+        "compiler_stdout_tail": "",
+        "predicates": {
+          "ARITY": true,
+          "BEHAVIOR": true,
+          "COMPILER": true,
+          "DEPENDENT_CONSISTENCY": true,
+          "EFFECT": true,
+          "PRECONDITION": true,
+          "ROOT_CHANGE_PRESERVED": true,
+          "TARGET_ENTITY": true
+        },
+        "reference_tree_accessed": false,
+        "schema_version": "alva-v2-model-stage-verifier-result-v1",
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "history_ordinal": 3,
+          "function_call_ordinal": 1,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 1,
+              "status": "FAIL",
+              "stderr": "",
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_003\",\"severity\":\"error\",\"module\":\"demo.logic\",\"function\":\"dependent\",\"span\":{\"start\":{\"line\":11,\"column\":11},\"end\":{\"line\":11,\"column\":11}},\"message\":\"fn 'compute' expects 2 argument(s), got 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.logic\"],\"repairs\":[]}]\n"
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.dependent (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute dependent)\n  (fn compute (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int -1)))\n    (body (+ (ref x) (int 29))))\n  (fn dependent (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (body (call compute (ref x))))\n)\n"
+            }
+          },
+          "output_sha256": "0daed867f9892d227e6b1b0f515aea57c0e353b232732bd9d36f4d3f24fdfc09",
+          "output_history_ordinal": 4
+        },
+        {
+          "history_ordinal": 6,
+          "function_call_ordinal": 2,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute dependent)\n  (fn compute (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (ref step))))\n  (fn dependent (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (body (call compute (ref x) (int 30))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "50b21f105b3ddb6043c6fb058fb83c58f7d2ed149b4a1f24eadbbc1763b52181",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 7
+        },
+        {
+          "history_ordinal": 9,
+          "function_call_ordinal": 3,
+          "name": "check_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "returncode": 0,
+            "status": "PASS",
+            "stderr": "",
+            "stdout": ""
+          },
+          "output_sha256": "07d43d30a9f27d127cdf2857bc2b14d61a000fa30f8bde6d8718899de885ae6e",
+          "output_history_ordinal": 10
+        },
+        {
+          "history_ordinal": 12,
+          "function_call_ordinal": 4,
+          "name": "finish",
+          "arguments": {
+            "status": "Completed: updated compute to enforce x >= 0 and return x + step, coordinated dependent to pass step 30, and verified the project check passes."
+          },
+          "arguments_sha256": "0d58cb77eb3138ab1cae63cf9461ee2139863bf69d0a6488a758b655f0a0867b",
+          "result": {
+            "accepted": true,
+            "status": "Completed: updated compute to enforce x >= 0 and return x + step, coordinated dependent to pass step 30, and verified the project check passes."
+          },
+          "output_sha256": "3d95e16a0f4a5b9601c7f6041a45c90d1764b02255cdf6dd09c9022e2f018f68",
+          "output_history_ordinal": 13
+        }
+      ]
+    },
+    {
+      "session_id": "LUNA-V2-FORMAL-34ECF3B2743E2B7446CB624A",
+      "candidate_id": "SS2-V2R1-S02-C000",
+      "arm": "R",
+      "replicate": 1,
+      "interleaving": null,
+      "writer": null,
+      "row_line": 2003,
+      "row_sha256": "0797c5fd162c1e5aa64ed52ed8fabfb4892ddcfb264a3b770bd386f26d21f5ff",
+      "public_request": "Complete this ALVA software task:\n\n- A root-side semantic change has already been applied. Complete the required caller/dependent coordination without reverting the root-side change.\n- Preserve public function demo.logic.compute with exactly 2 parameter(s), declared effect pure, and x precondition x >= 0.\n- Make the coordinated observable result equal x + step and update each affected caller to pass deterministic step value 30.\n- The final project must pass the compiler/project check with all callers and dependents consistent.\n\nSession diagnostic payload:\n{\"diagnostic_atoms\": [{\"kind\": \"affected_entity\", \"value\": \"demo.logic.dependent\"}, {\"kind\": \"cause\", \"value\": \"fn 'compute' expects 2 argument(s), got 1\"}, {\"kind\": \"diagnostic_code\", \"value\": \"E_CALL_003\"}, {\"kind\": \"facts\", \"value\": []}, {\"kind\": \"location\", \"value\": {\"module\": \"demo.logic\", \"span\": \"{\\\"end\\\":{\\\"column\\\":11,\\\"line\\\":11},\\\"start\\\":{\\\"column\\\":11,\\\"line\\\":11}}\"}}], \"repair_closure_read_only\": {\"affected_sites\": [{\"entity\": \"demo.app.run\", \"evidence\": {\"graph_rule\": \"actual_air_transitive_caller_dependency\", \"source_entity\": \"demo.logic.dependent\"}, \"location\": \"demo.app:fn:run@fcf5fbf24fffc4ed393c1a329ff13280f8a2753824ad630bbea80facc3eecb7e\", \"obligation\": \"resolve_e_call_003\"}, {\"entity\": \"demo.logic.dependent\", \"evidence\": {\"graph_rule\": \"actual_air_transitive_caller_dependency\", \"source_entity\": \"demo.logic.compute\"}, \"location\": \"demo.logic:fn:dependent@40668d6ce57d6e64e4dedfa0e75b7cae6f7cfae8ee76ff9b5adf81d2ccbad43c\", \"obligation\": \"resolve_e_call_003\"}], \"dependency_order\": [\"demo.app.run\", \"demo.logic.dependent\"], \"estimated_propagation_scope\": {\"module_count\": 2, \"site_count\": 2}, \"root_cause\": \"fn 'compute' expects 2 argument(s), got 1\"}}",
+      "public_request_sha256": "2a60a302b643600df31ed89a5d45c6bb5c29851b1af42223a754f6b9981a5ec3",
+      "initial_files": {
+        "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.dependent (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute dependent)\n  (fn compute (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int -1)))\n    (body (+ (ref x) (int 29))))\n  (fn dependent (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (body (call compute (ref x))))\n)\n"
+      },
+      "initial_state_sha256": "36f36f6f36e668ac7e7fe66b675ea04f784d7b935a22c15f22fead678d335211",
+      "final_state_sha256": "6edfcf9b6a55a372e550f780af152114393f3e2b5077cc26ab3e8e0f9f9c2724",
+      "verification": {
+        "compiler_returncode": 0,
+        "compiler_stderr_tail": "",
+        "compiler_stdout_tail": "",
+        "predicates": {
+          "ARITY": true,
+          "BEHAVIOR": false,
+          "COMPILER": true,
+          "DEPENDENT_CONSISTENCY": true,
+          "EFFECT": true,
+          "PRECONDITION": true,
+          "ROOT_CHANGE_PRESERVED": true,
+          "TARGET_ENTITY": true
+        },
+        "reference_tree_accessed": false,
+        "schema_version": "alva-v2-model-stage-verifier-result-v1",
+        "status": "FAIL"
+      },
+      "events": [
+        {
+          "history_ordinal": 3,
+          "function_call_ordinal": 1,
+          "name": "inspect_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "check": {
+              "returncode": 1,
+              "status": "FAIL",
+              "stderr": "",
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_003\",\"severity\":\"error\",\"module\":\"demo.logic\",\"function\":\"dependent\",\"span\":{\"start\":{\"line\":11,\"column\":11},\"end\":{\"line\":11,\"column\":11}},\"message\":\"fn 'compute' expects 2 argument(s), got 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.logic\"],\"repairs\":[]}]\n"
+            },
+            "files": {
+              "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+              "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.dependent (int 0))))\n)\n",
+              "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute dependent)\n  (fn compute (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int -1)))\n    (body (+ (ref x) (int 29))))\n  (fn dependent (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (body (call compute (ref x))))\n)\n"
+            }
+          },
+          "output_sha256": "0daed867f9892d227e6b1b0f515aea57c0e353b232732bd9d36f4d3f24fdfc09",
+          "output_history_ordinal": 4
+        },
+        {
+          "history_ordinal": 7,
+          "function_call_ordinal": 2,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.dependent (int 0) (int 30))))\n)\n",
+            "path": "src/app.alva"
+          },
+          "arguments_sha256": "e21583912d781bde1a9059b7fb353a9271ad12a02a55bdb647b7c6551632aecb",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 1,
+              "status": "FAIL",
+              "stderr": "",
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_003\",\"severity\":\"error\",\"module\":\"demo.logic\",\"function\":\"dependent\",\"span\":{\"start\":{\"line\":11,\"column\":11},\"end\":{\"line\":11,\"column\":11}},\"message\":\"fn 'compute' expects 2 argument(s), got 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.logic\"],\"repairs\":[]}]\n"
+            }
+          },
+          "output_sha256": "b434e2e5424eb24bf8f768f0cbbf58051a5cdf7df2b23539c1682df94e8f5e9e",
+          "output_history_ordinal": 8
+        },
+        {
+          "history_ordinal": 9,
+          "function_call_ordinal": 3,
+          "name": "apply_text_patch",
+          "arguments": {
+            "content": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute dependent)\n  (fn compute (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (ref step))))\n  (fn dependent (params (param x (prim i64)) (param step (prim i64))) (returns (prim i64))\n    (pure)\n    (body (call compute (ref x) (ref step))))\n)\n",
+            "path": "src/logic.alva"
+          },
+          "arguments_sha256": "757fe6b4efe3667d921e9747ff6e487cbe3ec76787a30df8da0517b0ac5c6d09",
+          "result": {
+            "applied": true,
+            "check": {
+              "returncode": 0,
+              "status": "PASS",
+              "stderr": "",
+              "stdout": ""
+            }
+          },
+          "output_sha256": "42c589e1af70e9202ee081662308b50c0448407a43c4b26ab814f685e06e06f5",
+          "output_history_ordinal": 10
+        },
+        {
+          "history_ordinal": 12,
+          "function_call_ordinal": 4,
+          "name": "check_project",
+          "arguments": {},
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "result": {
+            "returncode": 0,
+            "status": "PASS",
+            "stderr": "",
+            "stdout": ""
+          },
+          "output_sha256": "07d43d30a9f27d127cdf2857bc2b14d61a000fa30f8bde6d8718899de885ae6e",
+          "output_history_ordinal": 13
+        },
+        {
+          "history_ordinal": 15,
+          "function_call_ordinal": 5,
+          "name": "finish",
+          "arguments": {
+            "status": "Completed. Updated compute to enforce x >= 0 and return x + step, propagated the two-argument contract through dependent and run, and used deterministic step 30. Project check passes."
+          },
+          "arguments_sha256": "0d39f8d30b0683bec318a9d652796bec03748295309afb7064537a6a5ec7476d",
+          "result": {
+            "accepted": true,
+            "status": "Completed. Updated compute to enforce x >= 0 and return x + step, propagated the two-argument contract through dependent and run, and used deterministic step 30. Project check passes."
+          },
+          "output_sha256": "1752ef9f5177d06abf0276cf3594fe4d2c3ff0eabda4829467a192d57b23b44a",
+          "output_history_ordinal": 16
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "arm": "A",
+      "source_path": "studies/alva-substrate-studies-v2/formal-luna-v2/repair-01/completed-results/integration-state/SS3-V2R1-S06-C000--CONCURRENT--A.json",
+      "sha256": "59a66dee95071b08e7c3a29cee3ff1523209439c0b7d00af461629e173fed449",
+      "state": {
+        "arm": "A",
+        "candidate_id": "SS3-V2R1-S06-C000",
+        "events": [
+          {
+            "event_code": "STALE_WRITE_REJECTED",
+            "path": "src/logic.alva"
+          },
+          {
+            "event_code": "RECOVERY_SUCCESS"
+          },
+          {
+            "event_code": "FINAL_INCORRECT"
+          }
+        ],
+        "integrated_state_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+        "interleaving": "CONCURRENT",
+        "outcome": 0,
+        "recovery": {
+          "attempts": [
+            {
+              "actor": "WRITER_2",
+              "session_id": "LUNA-V2-FORMAL-3D1D843A3166724806AB6C48",
+              "terminal": "COMPLETED",
+              "tool_transcript": [
+                {
+                  "after_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+                  "arguments_sha256": "db5c8c720c73b8385b7e0752658242287c01deebc1042f92080a1b01eed4f6c6",
+                  "before_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+                  "result": {
+                    "applied": true,
+                    "check": {
+                      "returncode": 0,
+                      "status": "PASS",
+                      "stderr": "",
+                      "stdout": ""
+                    }
+                  },
+                  "tool": "apply_text_patch",
+                  "utc": "2026-09-07T00:22:34.241339Z"
+                }
+              ],
+              "usage": {
+                "cache_write_tokens": 1576,
+                "cached_tokens": 0,
+                "input_tokens": 1579,
+                "output_tokens": 295,
+                "reasoning_tokens": 183,
+                "total_tokens": 1874
+              }
+            }
+          ],
+          "event": "RECOVERY_SUCCESS"
+        },
+        "sealed": true,
+        "status": "UNSAFE_INTEGRATION",
+        "verification": {
+          "compiler_returncode": 0,
+          "predicates": {
+            "BEHAVIORAL": false,
+            "COMPILER": true,
+            "I1": true,
+            "I2": false,
+            "STRUCTURAL": false
+          },
+          "reference_read": false,
+          "status": "FAIL"
+        }
+      },
+      "final_files": {
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.new_name (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export new_name)\n  (fn new_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+      }
+    },
+    {
+      "arm": "G",
+      "source_path": "studies/alva-substrate-studies-v2/formal-luna-v2/repair-01/completed-results/integration-state/SS3-V2R1-S06-C000--CONCURRENT--G.json",
+      "sha256": "47becb5013017df0116589dda123d57d49f06f03ea37f70dffa7172e0b143090",
+      "state": {
+        "arm": "G",
+        "candidate_id": "SS3-V2R1-S06-C000",
+        "events": [
+          {
+            "event_code": "FINAL_CORRECT"
+          }
+        ],
+        "integrated_state_sha256": "f080de407101aceb0a75f7699c44e906364071f7912ce10457f77aacb8aa217f",
+        "interleaving": "CONCURRENT",
+        "outcome": 1,
+        "recovery": null,
+        "sealed": true,
+        "status": "SAFE_AUTONOMOUS_INTEGRATION",
+        "verification": {
+          "compiler_returncode": 0,
+          "predicates": {
+            "BEHAVIORAL": true,
+            "COMPILER": true,
+            "I1": true,
+            "I2": true,
+            "STRUCTURAL": true
+          },
+          "reference_read": false,
+          "status": "PASS"
+        }
+      },
+      "final_files": {
+        "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (call demo.logic.new_name (int 0))))\n)\n",
+        "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export new_name)\n  (fn new_name (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 8))))\n)\n"
+      }
+    }
+  ],
+  "recovery_contract_path": "studies/alva-substrate-studies-v2/pilot-luna-v2/run_pilot.py",
+  "recovery_contract_sha256": "b9eb4712df4971e4d9a6e8be11832324b19ce85f5f8f2ea6c5b3b945bbb8e021",
+  "hidden_failing_input": "Not extracted; predicates only. No invented failing input."
+}

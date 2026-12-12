@@ -1,0 +1,100 @@
+module identity.access version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Principal, Grant, Request, Decision, Policy, evaluate, authorize, explain, smoke;
+type Principal = record { id: string, groups: vec<string>, enabled: bool, tenant: string };
+type Grant = record { subject: string, action: string, prefix: string, tenant: string, deny: bool, expires: i64 };
+type Request = record { action: string, resource: string, tenant: string, now: i64 };
+type Decision = record { allowed: bool, reason: string, matched: vec<i64> };
+type Policy = record { grants: vec<Grant>, revision: i64, default_allow: bool };
+fn starts_with(value: string, prefix: string) -> bool pure { prefix == "" || strip_prefix(value, prefix) != value }
+fn action_matches(pattern: string, action: string) -> bool pure { pattern == "*" || pattern == action }
+fn subject_matches(grant: Grant, principal: Principal) -> bool pure {
+  grant.subject == "*" || grant.subject == principal.id || any group in principal.groups { grant.subject == concat("group:", group) }
+}
+fn resource_matches(prefix: string, resource: string) -> bool pure {
+  if prefix == "*" { true } else {
+    prefix == resource || starts_with(resource, concat(prefix, "/"))
+  }
+}
+fn active(grant: Grant, now: i64) -> bool pure { grant.expires == 0 || grant.expires > now }
+fn matches(grant: Grant, principal: Principal, request: Request) -> bool pure {
+  subject_matches(grant, principal) && action_matches(grant.action, request.action) &&
+  resource_matches(grant.prefix, request.resource) && (grant.tenant == "*" || grant.tenant == request.tenant) && active(grant, request.now)
+}
+fn validate_request(request: Request) -> result<nil, string> pure {
+  if request.action == "" || request.resource == "" || request.tenant == "" { err("incomplete request") } else {
+    if request.action == "*" || request.tenant == "*" { err("wildcard request") } else {
+      if any part in split(request.resource, "/") { part == ".." || part == "." } { err("noncanonical resource") } else { ok(nil) }
+    }
+  }
+}
+fn validate_grant(grant: Grant) -> result<nil, string> pure {
+  if grant.subject == "" || grant.action == "" || grant.prefix == "" || grant.tenant == "" || grant.expires < 0 { err("invalid grant") } else {
+    if grant.prefix != "*" && any part in split(grant.prefix, "/") { part == ".." || part == "." } { err("noncanonical prefix") } else { ok(nil) }
+  }
+}
+fn evaluate(policy: Policy, principal: Principal, request: Request) -> Decision pure {
+  let valid = validate_request(request);
+  if !is_ok(valid) { Decision { allowed: false, reason: @err_value(valid), matched: vec<i64>[] } } else {
+    if !principal.enabled || principal.id == "" { Decision { allowed: false, reason: "principal disabled", matched: vec<i64>[] } } else {
+      if principal.tenant != request.tenant { Decision { allowed: false, reason: "tenant mismatch", matched: vec<i64>[] } } else {
+        let matched = for i in range(0, len(policy.grants)) with indices: vec<i64> = vec<i64>[] {
+          if matches(get(policy.grants, i), principal, request) { append(indices, i) } else { indices }
+        };
+        let denied = any index in matched { get(policy.grants, index).deny };
+        let allowed = !denied && (len(matched) > 0 || policy.default_allow);
+        Decision { allowed: allowed, reason: if denied { "explicit deny" } else { if allowed { "allowed" } else { "no grant" } }, matched: matched }
+      }
+    }
+  }
+}
+fn add_grant(policy: Policy, grant: Grant, expected: i64) -> result<Policy, string> pure {
+  validate_grant(grant)?;
+  if expected != policy.revision { err("stale policy") } else {
+    ok(Policy { ..policy, grants: append(policy.grants, grant), revision: policy.revision + 1 })
+  }
+}
+fn remove_grant(policy: Policy, index: i64, expected: i64) -> result<Policy, string> pure {
+  if expected != policy.revision { err("stale policy") } else {
+    if index < 0 || index >= len(policy.grants) { err("grant index") } else {
+      let grants = for i in range(0, len(policy.grants)) with items: vec<Grant> = vec<Grant>[] {
+        if i == index { items } else { append(items, get(policy.grants, i)) }
+      };
+      ok(Policy { ..policy, grants: grants, revision: policy.revision + 1 })
+    }
+  }
+}
+fn expire(policy: Policy, now: i64) -> Policy pure {
+  let grants = for i in range(0, len(policy.grants)) with items: vec<Grant> = vec<Grant>[] {
+    let grant = get(policy.grants, i);
+    if active(grant, now) { append(items, grant) } else { items }
+  };
+  if len(grants) == len(policy.grants) { policy } else { Policy { ..policy, grants: grants, revision: policy.revision + 1 } }
+}
+fn explain(decision: Decision) -> string pure {
+  concat(decision.reason, concat(":", to_string(len(decision.matched))))
+}
+fn authorize(policy: Policy, principal: Principal, request: Request) -> store.model.RouteResult pure {
+  let decision = evaluate(policy, principal, request);
+  store.model.text_response(if decision.allowed { 200 } else { 403 }, to_bytes(explain(decision)))
+}
+fn build_grant(package: build.model.Package, principal: string) -> Grant pure {
+  Grant { subject: principal, action: "read", prefix: concat("packages/", package.name), tenant: "*", deny: false, expires: 0 }
+}
+fn principal() -> Principal pure { Principal { id: "alice", groups: vec<string>["ops"], enabled: true, tenant: "T1" } }
+fn request() -> Request pure { Request { action: "read", resource: "objects/report", tenant: "T1", now: 10 } }
+fn policy() -> Policy pure {
+  Policy { grants: vec<Grant>[Grant { subject: "group:ops", action: "read", prefix: "objects", tenant: "T1", deny: false, expires: 0 }], revision: 1, default_allow: false }
+}
+fn smoke() -> bool pure { evaluate(policy(), principal(), request()).allowed }
+test group_grant { smoke() }
+test deny_precedence { !evaluate(unwrap(add_grant(policy(), Grant { subject: "*", action: "*", prefix: "*", tenant: "*", deny: true, expires: 0 }, 1)), principal(), request()).allowed }
+test prefix_boundary { !resource_matches("objects", "objectstore") }
+test expiry_boundary { !active(Grant { subject: "*", action: "*", prefix: "*", tenant: "*", deny: false, expires: 10 }, 10) }
+test disabled { !evaluate(policy(), Principal { ..principal(), enabled: false }, request()).allowed }
+test tenant_isolation { !evaluate(policy(), principal(), Request { ..request(), tenant: "T2" }).allowed }
+test path_traversal { !is_ok(validate_request(Request { ..request(), resource: "objects/../secret" })) }
+test stale_write { !is_ok(remove_grant(policy(), 0, 0)) }
+test remove { !evaluate(unwrap(remove_grant(policy(), 0, 1)), principal(), request()).allowed }
+test http_denial { authorize(policy(), principal(), Request { ..request(), action: "write" }).status == 403 }

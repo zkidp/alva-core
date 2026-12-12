@@ -24,6 +24,14 @@ configuration.
 Public examples and tests must be reproducible from files contained in this
 repository.
 
+Exception: `research-archive/` is the frozen evidence archive of the closed
+ALVA research line (see `research-archive/README.md`). It intentionally holds
+experiment artifacts and derived results, already reviewed and redacted for
+publication. Treat it as read-only: do not edit, regenerate or extend it,
+except to fix a privacy problem, and record any such fix in
+`research-archive/REDACTIONS.md`. Raw transcripts belong in the Zenodo record,
+not in Git.
+
 ## Before committing
 
 Run the checks relevant to the change. The public CI baseline is:

@@ -1,0 +1,101 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0009",
+ "diagnostics": {
+  "E_AEP": 4,
+  "E_AEP_": 2,
+  "E_AEP_001": 17,
+  "E_AEP_002": 4,
+  "E_AEP_003": 1,
+  "E_AEP_004": 1,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 8,
+  "E_AEP_CONFLICT": 2,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 34,
+  "E_AEP_LOCK_TIMEOUT": 9,
+  "E_AEP_NO_TRANSACTION": 79,
+  "E_AEP_OP": 47,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 103,
+  "E_AIR_CYCLE": 5,
+  "E_AIR_DANGLING_CHILD": 20,
+  "E_AIR_INPUT": 10,
+  "E_CALL_": 2,
+  "E_CALL_001": 32,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_EXPERIMENTAL_A1": 6,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 2,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H09_FAILED": 94,
+  "E_H09_NOT_FOUND": 7,
+  "E_H09_PARSE": 29,
+  "E_H09_QUOTE": 7,
+  "E_H09_UNKNOWN_SCENARIO": 2,
+  "E_MODULE_004": 10,
+  "E_NAME_001": 6,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_ONLY": 5,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 2,
+  "E_PARSE_004": 3,
+  "E_QUERY_TARGET_MISSING": 2,
+  "E_RECORD_SCHEMA_INCOMPLETE": 2,
+  "E_RECORD_UPDATE_DUPLICATE_FIELD": 1,
+  "E_RECORD_UPDATE_EMPTY": 3,
+  "E_RECORD_UPDATE_TYPE_MISSING": 2,
+  "E_STORAGE_002": 16,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TEST": 13,
+  "E_TYPE_001": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44451 replace_expression parent=add346369477db04b5ed4c327c43f8aa66a693dfd6b6e975af6747d187089ffc child=5ad42c9379ade8909d22b1e24d416a870d7c25a2456dcdef89c6e7474e6de068 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44451 replace_expression parent=add346369477db04b5ed4c327c43f8aa66a693dfd6b6e975af6747d187089ffc child=5ad42c9379ade8909d22b1e24d416a870d7c25a2456dcdef89c6e7474e6de068 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":925,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"add346369477db04b5ed4c327c43f8aa66a693dfd6b6e975af6747d187089ffc\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44451 replace_expression parent=aaaeab68af06174901493030b42cb3733208a6f0718bcaa28f21bc0e8c587ec6 child=95e854571646d1c58f4c33d749399a979b6910ab8a3c44697fbe751d63b4a374 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44451 replace_expression parent=aaaeab68af06174901493030b42cb3733208a6f0718bcaa28f21bc0e8c587ec6 child=95e854571646d1c58f4c33d749399a979b6910ab8a3c44697fbe751d63b4a374 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":931,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"aaaeab68af06174901493030b42cb3733208a6f0718bcaa28f21bc0e8c587ec6\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44451 replace_expression parent=120f0584fd1ee2cef1096c8b7672ca5c96b33564f91ac1caa987c4c590882e68 child=5da7b7a6b6e5e311931fe1adc7b9cb96e0434167b74be43fa9956d8aa66a4c96 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44451 replace_expression parent=120f0584fd1ee2cef1096c8b7672ca5c96b33564f91ac1caa987c4c590882e68 child=5da7b7a6b6e5e311931fe1adc7b9cb96e0434167b74be43fa9956d8aa66a4c96 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":939,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"120f0584fd1ee2cef1096c8b7672ca5c96b33564f91ac1caa987c4c590882e68\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1608,
+ "task_text": "# Task: TASKID \u2014 Request processor: preserve error provenance across the call chain\n\n> Held-out RFC suite \u00b7 Shape: Error-handling evolution (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic request processor (single\nmodule `TASKID.importer`) with a three-stage pipeline:\n\n```text\nparse_request -> lookup_item -> calculate_quote\n```\n\nexposed through a public `process_request`. The result type is already\n`result Quote string`; **do not change any return type**. The current error\nsemantics are coarse: every failure collapses to a generic `E_H09_FAILED` at\nthe public boundary, losing which stage failed and why.\n\nThe program is driven by the environment variable `H09_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nGive failures **stage-specific identity** and preserve it through the chain:\n\n```text\nparse_request failure  -> error text starts with E_H09_PARSE:\nlookup_item failure    -> error text starts with E_H09_NOT_FOUND:\ncalculate_quote failure -> error text starts with E_H09_QUOTE:\n```\n\nRequirements:\n\n- each failure keeps a meaningful diagnostic payload after the prefix (the\n  offending request / item id / condition);\n- the public boundary must **propagate the exact stage error** \u2014 no\n  swallowing, no reclassification to a generic code;\n- no generic `E_H09_FAILED` remains on any of those failure paths;\n- success behavior is exactly unchanged (`QUOTE=<total>` for the same input).\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: parse/not-found/quote error identity, payload\npreservation, absence of the generic code, and unchanged success.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "CHECK": 2,
+  "CONSTRUCT": 310,
+  "INSPECT": 436,
+  "MUTATE": 178,
+  "OTHER": 164
+ },
+ "trajectory_first_last": [
+  "INSPECT",
+  "CONSTRUCT"
+ ],
+ "verifier_outcome": false
+}

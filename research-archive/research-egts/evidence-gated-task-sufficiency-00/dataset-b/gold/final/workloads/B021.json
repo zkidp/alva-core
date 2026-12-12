@@ -1,0 +1,93 @@
+{
+  "adjudication_note": "Canonical resolution: The tools jarmode extract command should complete on executable WARs, laying out archive contents and handling WEB-INF/lib-provided entries instead of asserting; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "2c35ed37d13a689b6e16c1e45539c5f39370d722099320eee705f5be15b95313",
+  "authoritative_title_sha256": "f201bf8f1d87c6555b2255d1103de77615de7e0ab199db16a06e3714bd572511",
+  "bundle_manifest_sha256": "f9e4f7f8f955085184dd076886c5e192b2ab1d5e329951e4821380d5008d26e4",
+  "candidate_id": "B024",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Running the `tools` jarmode `extract` command against an executable Spring Boot WAR fails with `IllegalStateException: Invalid library location WEB-INF/lib-provided/...`.",
+          "source": "body"
+        },
+        {
+          "exact_text": "The extractor assumes every entry listed in `WEB-INF/classpath.idx` lives under the single `Spring-Boot-Lib` directory (`WEB-INF/lib/`), but an executable WAR legitimately also places the provided / embedded-container dependencies under `WEB-INF/lib-provided/` and records them in the classpath index.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "The tools jarmode extract command currently fails on executable WARs because lib-provided entries are not under the Spring-Boot-Lib directory.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "The exact handling of lib-provided entries (as libraries vs otherwise) is left flexible; the required outcome is that extract completes.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "`extract` completes and lays out the archive contents, treating `WEB-INF/lib-provided/` entries as libraries (or otherwise handling them) instead of asserting on the `Spring-Boot-Lib` prefix.",
+          "source": "body"
+        },
+        {
+          "exact_text": "we would welcome a fix that allows `tools extract` to work with executable WARs as well.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The tools jarmode extract command should complete on executable WARs, laying out archive contents and handling WEB-INF/lib-provided entries instead of asserting on the Spring-Boot-Lib prefix.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: '(or otherwise handling them)' preserves the provisional handling modality",
+        "rule6: expected behavior asserts a required target-state proposition"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "API/error semantics",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: extract must complete and lay out the archive contents without asserting on the Spring-Boot-Lib prefix; the specific layout treatment is implementation detail.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: executable WARs whose classpath index includes entries under WEB-INF/lib-provided.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: running the tools jarmode extract command against an executable WAR with WEB-INF/lib-provided entries."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 51367,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "spring-projects/spring-boot",
+  "repository_id": 6296790,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B021"
+}

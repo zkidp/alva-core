@@ -1,0 +1,30 @@
+{
+  "fixture_count": 20,
+  "fixture_families": [
+    "A_APPLIED",
+    "B_ALREADY_SATISFIED",
+    "C_UNRESOLVED",
+    "D_PARTIAL_WHERE_SUPPORTED",
+    "E_STALE",
+    "F_CONFLICT",
+    "G_TASK_OPEN"
+  ],
+  "frameworks_executed_in_portable_a_g_harness": 3,
+  "notes": [
+    "Cline invokes actual editor/apply-patch executors; exposed success follows the audited wrapper's return/throw mapping.",
+    "The generic-shell cases establish only L1 execution semantics.",
+    "Temporary paths are normalized to <TMP>; reruns produced byte-identical raw evidence."
+  ],
+  "provider_model_calls": 0,
+  "raw_evidence": "EXECUTABLE-FIXTURES-RAW.json",
+  "raw_sha256": "ddc2202725d5951386d61cce53eb327302cd993d3ec3a0e0696e6fb11d3b5fe8",
+  "result": "PASS",
+  "schema": "alva.tos00.executable-fixtures.v1",
+  "supplemental_native_test": {
+    "command": "cargo test -p goose --lib agents::platform_extensions::developer::edit::tests",
+    "failed": 0,
+    "framework": "Goose",
+    "passed": 16,
+    "status": "PASS"
+  }
+}

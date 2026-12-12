@@ -1,0 +1,32 @@
+{
+  "access_log_required": true,
+  "allowed_inputs": [
+    "compiler_graphs",
+    "diagnostic",
+    "program_state",
+    "public_config"
+  ],
+  "api_policy": "ONLY_EXPLICITLY_BOUND_READ_ONLY_COMPILER_INTERFACES",
+  "candidate_content_count": 0,
+  "default": "DENY",
+  "filesystem_policy": "ONLY_EXPLICITLY_BOUND_COMPILER_STATE_ARTIFACTS",
+  "forbidden_inputs": [
+    "arm_label",
+    "formal_outcomes",
+    "gold",
+    "mechanical_impact_oracle",
+    "model_transcript",
+    "pilot_outcomes",
+    "reference",
+    "schedule_seed",
+    "task_correctness_oracle",
+    "task_hidden_structure",
+    "verifier",
+    "wrong_variants"
+  ],
+  "model_calls": 0,
+  "mutation": "DENY",
+  "network": "DENY",
+  "schema_version": "ss2-repair-closure-allowed-input-v1",
+  "status": "FROZEN_DENY_BY_DEFAULT"
+}

@@ -1,0 +1,15 @@
+\section{Motivation and Research Questions}
+An agent can reach a correct program through many action sequences. Tool design changes those sequences even when the final task and verifier are unchanged. We call the resulting division of labor \emph{work allocation}: the boundary between decisions performed by the model and deterministic maintenance performed by the host or program substrate.
+
+Figure~\ref{fig:mechanism} illustrates the hypothesis. In the source-only path, an agent separately edits a declaration and callers, checking and repairing intermediate states. In the offload path, one authorized request delegates the mechanically determined propagation, while the agent still supplies the new parameter's meaning. The operator does not solve the whole task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/figure1-mechanism.pdf}
+\caption{Schematic treatment flow. The operator propagates signature and call-argument structure; behavior remains model work. The separate reduced code example below is illustrative and not a hidden answer.}
+\label{fig:mechanism}
+\end{figure}
+
+This distinction motivates three evaluation dimensions. First, \emph{mechanical compression}: fewer model requests contain required signature/call maintenance. Second, \emph{closure timing}: the program reaches a mechanically correct stable suffix earlier. Third, \emph{task utility}: the resulting interaction is converted into behaviorally correct programs. The first two measure process close to the treatment; neither entails the third.
+
+RQ1 measures the first two levels. RQ2 asks what happens after closure and to total consumption. RQ3 enforces the semantic boundary: compilation, successful publication, or a successful operator invocation cannot substitute for final public, hidden, and regression acceptance.

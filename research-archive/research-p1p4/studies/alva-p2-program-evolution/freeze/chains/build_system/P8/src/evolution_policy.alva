@@ -1,0 +1,23 @@
+(module
+  (name "build.evolution_policy")
+  (version "0.1.0")
+
+  (export stage_core render_stage cache_marker)
+  (fn stage_core
+    (params (param name (prim string)) (param state (prim string))) (returns (prim string)) (pure)
+    (body (if (== (ref state) (string "FAILED")) (call concat (ref name) (string ":error")) (call concat (ref name) (call concat (string ":") (ref state))))))
+
+  (fn render_stage
+    (params (param name (prim string)) (param state (prim string)) (param verbose (prim bool))) (returns (prim string)) (pure)
+    (body (if (ref verbose) (call concat (string "[build] ") (call stage_core (ref name) (ref state))) (call stage_core (ref name) (ref state)))))
+
+  (fn cache_marker
+    (params (param state (prim string))) (returns (prim string)) (pure)
+    (body (if (== (ref state) (string "CACHED")) (string "reuse") (string "run"))))
+
+  (test built_example (body (== (call render_stage (string "api") (string "BUILT") (bool false)) (string "api:BUILT"))))
+
+  (test failed_example (body (== (call render_stage (string "api") (string "FAILED") (bool false)) (string "api:error"))))
+
+  (test cache_example (body (== (call cache_marker (string "CACHED")) (string "reuse"))))
+)

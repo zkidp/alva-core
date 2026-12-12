@@ -1,0 +1,47 @@
+{
+  "allowed_fields": [
+    "status",
+    "passed_count",
+    "total_count",
+    "failed_probe_ids",
+    "public_failure_codes",
+    "facts"
+  ],
+  "example_compact_sha256": "cc4bb117dc112c78a5253cf20cc81aaf5fe9db4fcb9b944710c657b68180d4cd",
+  "example_compact_utf8_bytes": 222,
+  "example_raw_sha256": "bafd9900ca190b68661c589f6797888f8762fe649ad9ea6e226d197a9ce54368",
+  "mapping": [
+    {
+      "compact_field": "status",
+      "public_evidence": "$.status"
+    },
+    {
+      "compact_field": "passed_count",
+      "public_evidence": "count($.events[?status=PASS])"
+    },
+    {
+      "compact_field": "total_count",
+      "public_evidence": "count($.events)"
+    },
+    {
+      "compact_field": "failed_probe_ids[PUB-API-01]",
+      "public_evidence": "$.events[PUB-API-01].status=FAIL"
+    },
+    {
+      "compact_field": "public_failure_codes[PUB-API-01]",
+      "public_evidence": "$.events[PUB-API-01].failure_code=PUBLIC_EXPECTATION_MISMATCH"
+    },
+    {
+      "compact_field": "facts[PUB-API-01]",
+      "public_evidence": "$.events[PUB-API-01].expected+actual"
+    }
+  ],
+  "provider_token_bound": {
+    "limit": 600,
+    "method": "conservative_one_utf8_byte_per_token_upper_bound_without_counter_call",
+    "upper_bound": 222
+  },
+  "schema": "alva.p3-05.compact-provenance.v1",
+  "status": "PASS",
+  "validator_disposition": "NO_ADDITIONAL_TASK_FACTS_BEYOND_PUBLIC_VERIFIER"
+}

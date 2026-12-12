@@ -1,0 +1,10 @@
+(module
+  (name "demo.bridge")
+  (version "0.1.0")
+  (dep "demo.logic" "0.1.0")
+  (export forward)
+  (fn forward (params (param x (prim i64))) (returns (prim i64))
+    (pure)
+    (pre (call demo.logic.contract_guard_v1 (ref x)))
+    (body (call demo.logic.compute (ref x))))
+)

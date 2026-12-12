@@ -1,0 +1,88 @@
+{
+  "adjudication_note": "Canonical resolution: The conversion should use plain (non-scientific) notation for values with many decimals, such as 0.000001.; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "ef2e43b819463ab34aedd71796f0f6bd7b685a7d55e13e4972f8fe2dcadaa352",
+  "authoritative_title_sha256": "24f649179a166176e5ff3ce8532d3895ff283d938423b5bc946d598cb49b6a32",
+  "bundle_manifest_sha256": "088852c72fd68af54bd5d1fd14189fd1b1205e8f38464e7ff82ee8aa0f8ec652",
+  "candidate_id": "B190",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "This function is converting any numeric value  with more than 5 decimals into scientific notation",
+          "source": "title"
+        },
+        {
+          "exact_text": "Ex : 0.000001 is converted to 1E-6",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "The function currently converts values like 0.000001 into scientific notation.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "The fix will be instead of using \"d.String()\", it should be d.Text('f')",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The conversion should use plain (non-scientific) notation for values with many decimals, such as 0.000001.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: the report asserts the required output behavior with a specified fix"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "serialization/parsing",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: 0.000001 formats in plain notation rather than 1E-6.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: decimal-to-string conversion for small-magnitude values.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: converting decimal values with more than five decimal places."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 151,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "cockroachdb/apd",
+  "repository_id": 75918965,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B163"
+}

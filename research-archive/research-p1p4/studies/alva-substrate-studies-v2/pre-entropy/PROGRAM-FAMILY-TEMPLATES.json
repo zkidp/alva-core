@@ -1,0 +1,39 @@
+{
+  "schema_version": "alva-substrate-v2-program-family-templates-v1",
+  "status": "FROZEN_PRE_ENTROPY_NO_INSTANTIATIONS",
+  "common_parameter_domains": {
+    "entity_stem": "derived 12 lowercase ASCII letters",
+    "integer_constant": "derived integer in [2,97]",
+    "caller_count": "derived integer in [2,5]",
+    "dependency_depth": "derived integer in [1,3]",
+    "decoy_count": "derived integer in [0,3]"
+  },
+  "families": [
+    {"study":"SS1-V2","stratum":1,"family":"local_behavior","motif":"single function literal behavior","operations":["replace_literal"]},
+    {"study":"SS1-V2","stratum":2,"family":"local_bug_repair","motif":"single function incorrect operator","operations":["replace_operator"]},
+    {"study":"SS1-V2","stratum":3,"family":"cross_function_coordination","motif":"definition and same-module callers","operations":["change_signature","update_callers"]},
+    {"study":"SS1-V2","stratum":4,"family":"cross_module_coordination","motif":"exported definition and dependent module","operations":["change_export","update_dependents"]},
+    {"study":"SS1-V2","stratum":5,"family":"rename","motif":"exported entity and all references","operations":["rename_entity"]},
+    {"study":"SS1-V2","stratum":6,"family":"signature","motif":"parameter list and call sites","operations":["change_signature","update_callers"]},
+    {"study":"SS1-V2","stratum":7,"family":"effect_contract","motif":"declared effect or contract and dependents","operations":["change_contract","update_dependents"]},
+    {"study":"SS1-V2","stratum":8,"family":"mixed","motif":"rename plus signature/behavior coordination","operations":["rename_entity","change_signature","update_callers"]},
+    {"study":"SS2-V2","stratum":1,"family":"effect_propagation","motif":"effect declaration propagated to callers","operations":["change_effect","update_callers"]},
+    {"study":"SS2-V2","stratum":2,"family":"signature_evolution","motif":"signature and caller evolution","operations":["change_signature","update_callers"]},
+    {"study":"SS2-V2","stratum":3,"family":"cross_module_api_update","motif":"exported API and cross-module clients","operations":["change_export","update_dependents"]},
+    {"study":"SS2-V2","stratum":4,"family":"contract_propagation","motif":"contract and all dependent obligations","operations":["change_contract","update_dependents"]},
+    {"study":"SS2-V2","stratum":5,"family":"rename_plus_dependent_change","motif":"rename plus dependent semantic update","operations":["rename_entity","update_dependents"]},
+    {"study":"SS2-V2","stratum":6,"family":"multi_site_state_invariant","motif":"state invariant coordinated across sites","operations":["change_invariant","update_dependents"]},
+    {"study":"SS2-V2","stratum":7,"family":"caller_callee_coordination","motif":"callee change and multiple callers","operations":["change_signature","update_callers"]},
+    {"study":"SS2-V2","stratum":8,"family":"mixed_coordination","motif":"effect/signature/rename coordination","operations":["change_effect","change_signature","rename_entity"]},
+    {"study":"SS3-V2","stratum":1,"family":"disjoint_field_commute","motif":"two writers update disjoint record fields","conflict_truth":"COMMUTES"},
+    {"study":"SS3-V2","stratum":2,"family":"disjoint_function_commute","motif":"two writers update independent functions","conflict_truth":"COMMUTES"},
+    {"study":"SS3-V2","stratum":3,"family":"dependency_preserving_commute","motif":"independent dependency-preserving transforms","conflict_truth":"COMMUTES"},
+    {"study":"SS3-V2","stratum":4,"family":"independent_reorder_commute","motif":"order-independent valid transforms","conflict_truth":"COMMUTES"},
+    {"study":"SS3-V2","stratum":5,"family":"same_field_conflict","motif":"two writers update the same semantic field","conflict_truth":"CONFLICTS"},
+    {"study":"SS3-V2","stratum":6,"family":"rename_edit_conflict","motif":"rename races with edit of renamed entity","conflict_truth":"CONFLICTS"},
+    {"study":"SS3-V2","stratum":7,"family":"signature_callsite_conflict","motif":"signature evolution races with caller edit","conflict_truth":"CONFLICTS"},
+    {"study":"SS3-V2","stratum":8,"family":"effect_contract_conflict","motif":"effect and contract transforms interact","conflict_truth":"CONFLICTS"}
+  ],
+  "instantiation_requires_public_entropy": true,
+  "pre_event_instantiation": "PROHIBITED"
+}

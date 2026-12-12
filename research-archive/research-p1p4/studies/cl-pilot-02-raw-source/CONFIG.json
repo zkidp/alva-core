@@ -1,0 +1,66 @@
+{
+  "schema": "alva.cl-pilot-02.config.v1",
+  "status": "QUALIFIED_FROZEN_READY_FOR_SIX_RUN_EXECUTION",
+  "classification": "PRACTICAL_RAW_SOURCE_CROSS_LANGUAGE_DEVELOPMENTAL_PILOT",
+  "research_start_commit": "02e2d00f616625fdccc80129d5f91ded0eac8e0c",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+  "python_baseline": "studies/wf-py-02-dehinted-calibration/fixture",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "responses_endpoint": "https://api.openai.com/v1/responses",
+  "input_token_counter": {
+    "endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "timeout_seconds": 30,
+    "estimate_bytes_per_token": 1
+  },
+  "limits": {
+    "max_generation_requests": 24,
+    "max_tool_calls": 80,
+    "total_token_budget": 240000,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "wall_seconds": 1800,
+    "request_timeout_seconds": 180,
+    "concurrency": 1
+  },
+  "tool_surface": ["revision", "read", "search", "edit", "check", "test", "finish"],
+  "raw_source_only": true,
+  "automatic_retries": false,
+  "replacement_runs": false,
+  "additional_runs": false,
+  "execution_order": [
+    {"ordinal": 1, "id": "CLP02-W02-1-ALVA", "task": "W02-1", "language": "ALVA"},
+    {"ordinal": 2, "id": "CLP02-W02-1-PYTHON", "task": "W02-1", "language": "Python"},
+    {"ordinal": 3, "id": "CLP02-W02-2-PYTHON", "task": "W02-2", "language": "Python"},
+    {"ordinal": 4, "id": "CLP02-W02-2-ALVA", "task": "W02-2", "language": "ALVA"},
+    {"ordinal": 5, "id": "CLP02-W02-3-ALVA", "task": "W02-3", "language": "ALVA"},
+    {"ordinal": 6, "id": "CLP02-W02-3-PYTHON", "task": "W02-3", "language": "Python"}
+  ],
+  "reference_slices": {
+    "W02-1": {
+      "ALVA": {"src/main.alva": ["fn:main"], "src/engine.alva": ["fn:load_manifests", "fn:run_build"], "src/model.alva": ["type:Package", "fn:deps_from_string", "fn:find_package", "fn:has_cycle", "fn:topo_order"]},
+      "Python": {"pybuild/main.py": ["fn:main"], "pybuild/engine.py": ["fn:load_packages", "fn:build"], "pybuild/model.py": ["class:Package", "fn:topological_order"]}
+    },
+    "W02-2": {
+      "ALVA": {"src/main.alva": ["fn:main"], "src/fs.alva": ["fn:env_string"], "src/engine.alva": ["fn:load_manifests", "fn:build_all", "fn:run_build"], "src/model.alva": ["type:Package", "fn:topo_order"]},
+      "Python": {"pybuild/main.py": ["fn:main"], "pybuild/engine.py": ["fn:load_packages", "fn:build"], "pybuild/model.py": ["class:Package", "fn:topological_order"]}
+    },
+    "W02-3": {
+      "ALVA": {"src/main.alva": ["fn:main"], "src/fs.alva": ["fn:env_string", "fn:failpoint"], "src/engine.alva": ["fn:load_manifests", "fn:compute_output", "fn:build_one", "fn:build_all", "fn:run_build", "fn:stage_output"], "src/model.alva": ["type:Package", "fn:needs_build", "fn:topo_order"], "src/store.alva": ["fn:atomic_write", "fn:output_matches", "fn:save_package"]},
+      "Python": {"pybuild/main.py": ["fn:main"], "pybuild/engine.py": ["fn:load_packages", "fn:output_identity", "fn:is_cache_hit", "fn:build"], "pybuild/model.py": ["class:Package", "fn:topological_order"], "pybuild/fs.py": ["fn:durable_replace"], "pybuild/store.py": ["fn:publish_state"]}
+    }
+  },
+  "analysis_only_slices_model_visible": false,
+  "other_language_trajectory_visible": false,
+  "significance_test": false,
+  "cl_pilot_01_trajectory_visible": false,
+  "classification_rule": [
+    "PYTHON_ACTIONABILITY_SIGNAL_REPLICATES_ACROSS_TASKS if Python has an accepted edit in all three tasks and ALVA has no accepted edit in at least two tasks",
+    "ALVA_ACTION_WITH_CORRECTNESS_GAP if ALVA has an accepted edit in at least two tasks and Python task correctness exceeds ALVA task correctness in at least two paired tasks",
+    "CROSSOVER_SIGNAL_PRESENT if the direction of accepted-edit presence or task correctness differs across paired tasks",
+    "NO_CLEAR_CROSS_LANGUAGE_PATTERN otherwise"
+  ]
+}

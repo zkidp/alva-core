@@ -1,0 +1,41 @@
+{
+  "freeze_id": "language-evidence-01c-cross-language-baseline",
+  "status": "FROZEN",
+  "frozen_at": "2026-08-20",
+  "inputs": {
+    "resolver_cases_sha": "8CDCE9C9D31CF32B189A2C01C3A2A0F86AD347BAD88BB3EA91272408E750C4FE",
+    "policy_cases_sha": "B3AEA94030BD9181197573AC12B4095B38EF166963193CF1E947DE3EFB5640E3",
+    "event_cases_sha": "C5922FE19FDB1A3BD9366400E936BC7A89A2774D8B39C9ABEB845B16FF4ECDF9"
+  },
+  "results": "01C-RESULTS.json",
+  "metrics": "01C-METRICS.json",
+  "report": "LANGUAGE-EVIDENCE-01C-REPORT.md",
+  "artifact_sha256": {
+    "01C-RESULTS.json": "64E60C13EFA0C3A3418CAA851B2B196A8663388504DB7DAD1F45204A473EEB69",
+    "01C-METRICS.json": "BB2B3CD0FCFB16D69927098AE4BB4245EE6B9A7C5C7378B538A6F563F7BA8A45",
+    "LANGUAGE-EVIDENCE-01C-REPORT.md": "715849606DB2F0DC27B871062E1CDEBFA8123B9958647D6B8140D6D4B0BD3019",
+    "01C-PROTOCOL.md": "59E87372F66632216E4526D2C6B7BAA61AA9A44867167D12FD91F870C104DA79",
+    "REPRESENTATION-DECISIONS.md": "07F7FE0018E2FF95657369357D64E6D232890ECBBB6425C105123F838D49AFE0"
+  },
+  "summary": {
+    "rust": "34/34 PASS, deterministic x3",
+    "go": "34/34 PASS, deterministic x3",
+    "typescript": "34/34 PASS, deterministic x3",
+    "python": "34/34 PASS, deterministic x3",
+    "alva_compiler": "unchanged alva-v0.14.1-rfc0008 (f54155f)",
+    "external_dependencies": {
+      "rust": ["serde", "serde_json"],
+      "go": [],
+      "typescript": ["typescript (dev)", "@types/node (dev)"],
+      "python": []
+    }
+  },
+  "key_findings": [
+    "all languages pass the frozen 34-case set with byte-identical determinism",
+    "variant representation: Rust/TS cleaner than Alva; Go identical shape to Alva (tag + parallel fields)",
+    "state change: Alva is the only implementation with zero mutation (explicit immutable record-update)",
+    "generics: 0 generic abstractions written in any reference language -> externally supports 01B generics NO-GO",
+    "library: comparator sort + string ordering are stdlib in all references, hand-built in Alva -> externally confirms 01A LIBRARY_GAP watch",
+    "payload enum NO-GO externally consistent; record-update GO externally consistent"
+  ]
+}

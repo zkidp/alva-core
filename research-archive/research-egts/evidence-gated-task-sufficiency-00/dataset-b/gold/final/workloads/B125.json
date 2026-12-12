@@ -1,0 +1,87 @@
+{
+  "adjudication_note": "Canonical resolution: Nested signature support should be added so messages with nested signatures decrypt.; class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "90dbe684456468d3a0cb054f79bc7d8f6bdce6667a8065823875956f0a7e0a96",
+  "authoritative_title_sha256": "8a23b1fb4300b8bf54eaddafb1f355bb84f0206714469cff9d1334a0302acc39",
+  "bundle_manifest_sha256": "7a18e712ee63dff8230b0566eb13d5305c5939d4aca4d404621aa4caa27c9520",
+  "candidate_id": "B147",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Some messages fail to decrypt because of nested signatures, that are not implemented.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Messages with nested signatures currently fail to decrypt.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Add nested signature compatibility",
+          "source": "title"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "Nested signature support should be added so messages with nested signatures decrypt.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "security/privacy",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The compatibility semantics and behavior for nested signatures are not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The set of nested-signature forms to support is not enumerated.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: decrypting messages that contain nested signatures."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 45,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "ProtonMail/go-crypto",
+  "repository_id": 65798922,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B125"
+}

@@ -1,0 +1,1631 @@
+{
+  "state": "COMPLETED",
+  "planned": 72,
+  "requests": 629,
+  "arms": {
+    "sexpr": {
+      "completed": 24,
+      "started": 24,
+      "first_parse_check_pass": 8,
+      "published": 20,
+      "total_tokens": 664016,
+      "median_tokens_per_slot": 10781.5,
+      "tokens_per_publication_including_failures": 33200.8,
+      "first_prepare_status": {
+        "REJECTED": 16,
+        "PREPARED": 7,
+        "VALIDATION_FAILED": 1
+      },
+      "first_diagnostic": {
+        "sexpr_parse": 15
+      },
+      "inputTokens": 609115,
+      "cachedInputTokens": 557568,
+      "outputTokens": 54901,
+      "reasoningOutputTokens": 33910
+    },
+    "old": {
+      "completed": 24,
+      "started": 24,
+      "first_parse_check_pass": 1,
+      "published": 13,
+      "total_tokens": 1598357,
+      "median_tokens_per_slot": 55591.5,
+      "tokens_per_publication_including_failures": 122950.53846153847,
+      "first_prepare_status": {
+        "REJECTED": 23,
+        "VALIDATION_FAILED": 1
+      },
+      "first_diagnostic": {
+        "sexpr_parse": 21,
+        "semantic_check": 2
+      },
+      "inputTokens": 1450829,
+      "cachedInputTokens": 1373440,
+      "outputTokens": 147528,
+      "reasoningOutputTokens": 114380
+    },
+    "new": {
+      "completed": 24,
+      "started": 24,
+      "first_parse_check_pass": 19,
+      "published": 24,
+      "total_tokens": 144103,
+      "median_tokens_per_slot": 3010.5,
+      "tokens_per_publication_including_failures": 6004.291666666667,
+      "first_prepare_status": {
+        "REJECTED": 5,
+        "PREPARED": 19
+      },
+      "first_diagnostic": {
+        "compact_parse": 4,
+        "sexpr_parse": 1
+      },
+      "inputTokens": 129065,
+      "cachedInputTokens": 104832,
+      "outputTokens": 15038,
+      "reasoningOutputTokens": 8781
+    }
+  },
+  "paired": {
+    "sexpr": {
+      "pairs": 24,
+      "new_first_pass_wins": 13,
+      "control_first_pass_wins": 2,
+      "both_published": 20,
+      "new_over_control_median_tokens": 0.3675034821972548
+    },
+    "old": {
+      "pairs": 24,
+      "new_first_pass_wins": 19,
+      "control_first_pass_wins": 1,
+      "both_published": 13,
+      "new_over_control_median_tokens": 0.1040653293094266
+    }
+  },
+  "holds": [],
+  "rows": [
+    {
+      "task": 4,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "label",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 8,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 14874,
+        "inputTokens": 13331,
+        "cachedInputTokens": 11264,
+        "outputTokens": 1543,
+        "reasoningOutputTokens": 839
+      },
+      "seconds": 17.935
+    },
+    {
+      "task": 4,
+      "replicate": 1,
+      "arm": "old",
+      "name": "label",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 123259,
+        "inputTokens": 113651,
+        "cachedInputTokens": 109056,
+        "outputTokens": 9608,
+        "reasoningOutputTokens": 7785
+      },
+      "seconds": 72.843
+    },
+    {
+      "task": 4,
+      "replicate": 1,
+      "arm": "new",
+      "name": "label",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 5,
+      "first_diagnostic": "compact_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 7949,
+        "inputTokens": 6688,
+        "cachedInputTokens": 5504,
+        "outputTokens": 1261,
+        "reasoningOutputTokens": 890
+      },
+      "seconds": 13.227
+    },
+    {
+      "task": 2,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "parity",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 97938,
+        "inputTokens": 92948,
+        "cachedInputTokens": 88064,
+        "outputTokens": 4990,
+        "reasoningOutputTokens": 3033
+      },
+      "seconds": 46.281
+    },
+    {
+      "task": 2,
+      "replicate": 2,
+      "arm": "new",
+      "name": "parity",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3001,
+        "inputTokens": 2635,
+        "cachedInputTokens": 1792,
+        "outputTokens": 366,
+        "reasoningOutputTokens": 185
+      },
+      "seconds": 5.509
+    },
+    {
+      "task": 2,
+      "replicate": 2,
+      "arm": "old",
+      "name": "parity",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 123018,
+        "inputTokens": 115072,
+        "cachedInputTokens": 110080,
+        "outputTokens": 7946,
+        "reasoningOutputTokens": 6024
+      },
+      "seconds": 60.64
+    },
+    {
+      "task": 7,
+      "replicate": 1,
+      "arm": "old",
+      "name": "usable",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 11,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 28165,
+        "inputTokens": 25330,
+        "cachedInputTokens": 22912,
+        "outputTokens": 2835,
+        "reasoningOutputTokens": 1960
+      },
+      "seconds": 24.601
+    },
+    {
+      "task": 7,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "usable",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 6,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 8307,
+        "inputTokens": 7605,
+        "cachedInputTokens": 6016,
+        "outputTokens": 702,
+        "reasoningOutputTokens": 236
+      },
+      "seconds": 9.14
+    },
+    {
+      "task": 7,
+      "replicate": 1,
+      "arm": "new",
+      "name": "usable",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2931,
+        "inputTokens": 2654,
+        "cachedInputTokens": 1792,
+        "outputTokens": 277,
+        "reasoningOutputTokens": 90
+      },
+      "seconds": 5.654
+    },
+    {
+      "task": 1,
+      "replicate": 2,
+      "arm": "old",
+      "name": "outside",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 20,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 42868,
+        "inputTokens": 37426,
+        "cachedInputTokens": 34688,
+        "outputTokens": 5442,
+        "reasoningOutputTokens": 4126
+      },
+      "seconds": 36.854
+    },
+    {
+      "task": 1,
+      "replicate": 2,
+      "arm": "new",
+      "name": "outside",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3277,
+        "inputTokens": 2810,
+        "cachedInputTokens": 1920,
+        "outputTokens": 467,
+        "reasoningOutputTokens": 282
+      },
+      "seconds": 5.904
+    },
+    {
+      "task": 1,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "outside",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 22,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 31055,
+        "inputTokens": 28147,
+        "cachedInputTokens": 25216,
+        "outputTokens": 2908,
+        "reasoningOutputTokens": 1179
+      },
+      "seconds": 23.369
+    },
+    {
+      "task": 0,
+      "replicate": 1,
+      "arm": "new",
+      "name": "lower_bound",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2932,
+        "inputTokens": 2645,
+        "cachedInputTokens": 1792,
+        "outputTokens": 287,
+        "reasoningOutputTokens": 99
+      },
+      "seconds": 5.514
+    },
+    {
+      "task": 0,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "lower_bound",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3090,
+        "inputTokens": 2761,
+        "cachedInputTokens": 1920,
+        "outputTokens": 329,
+        "reasoningOutputTokens": 128
+      },
+      "seconds": 5.046
+    },
+    {
+      "task": 0,
+      "replicate": 1,
+      "arm": "old",
+      "name": "lower_bound",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 14,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 53886,
+        "inputTokens": 49777,
+        "cachedInputTokens": 46720,
+        "outputTokens": 4109,
+        "reasoningOutputTokens": 3074
+      },
+      "seconds": 35.679
+    },
+    {
+      "task": 5,
+      "replicate": 1,
+      "arm": "new",
+      "name": "bucket",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3019,
+        "inputTokens": 2685,
+        "cachedInputTokens": 1792,
+        "outputTokens": 334,
+        "reasoningOutputTokens": 121
+      },
+      "seconds": 5.379
+    },
+    {
+      "task": 5,
+      "replicate": 1,
+      "arm": "old",
+      "name": "bucket",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 16,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 60049,
+        "inputTokens": 54850,
+        "cachedInputTokens": 51328,
+        "outputTokens": 5199,
+        "reasoningOutputTokens": 3793
+      },
+      "seconds": 42.557
+    },
+    {
+      "task": 5,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "bucket",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 15,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 30604,
+        "inputTokens": 28209,
+        "cachedInputTokens": 25088,
+        "outputTokens": 2395,
+        "reasoningOutputTokens": 965
+      },
+      "seconds": 22.967
+    },
+    {
+      "task": 9,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "bounded",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 33250,
+        "inputTokens": 28547,
+        "cachedInputTokens": 25728,
+        "outputTokens": 4703,
+        "reasoningOutputTokens": 2825
+      },
+      "seconds": 30.005
+    },
+    {
+      "task": 9,
+      "replicate": 1,
+      "arm": "old",
+      "name": "bounded",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 133592,
+        "inputTokens": 121989,
+        "cachedInputTokens": 117376,
+        "outputTokens": 11603,
+        "reasoningOutputTokens": 9619
+      },
+      "seconds": 77.838
+    },
+    {
+      "task": 9,
+      "replicate": 1,
+      "arm": "new",
+      "name": "bounded",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3002,
+        "inputTokens": 2673,
+        "cachedInputTokens": 1792,
+        "outputTokens": 329,
+        "reasoningOutputTokens": 136
+      },
+      "seconds": 5.768
+    },
+    {
+      "task": 8,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "pick",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2998,
+        "inputTokens": 2718,
+        "cachedInputTokens": 1792,
+        "outputTokens": 280,
+        "reasoningOutputTokens": 75
+      },
+      "seconds": 4.803
+    },
+    {
+      "task": 8,
+      "replicate": 1,
+      "arm": "new",
+      "name": "pick",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 16,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 61613,
+        "inputTokens": 56386,
+        "cachedInputTokens": 53120,
+        "outputTokens": 5227,
+        "reasoningOutputTokens": 4049
+      },
+      "seconds": 42.019
+    },
+    {
+      "task": 8,
+      "replicate": 1,
+      "arm": "old",
+      "name": "pick",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 7,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 12084,
+        "inputTokens": 10908,
+        "cachedInputTokens": 9344,
+        "outputTokens": 1176,
+        "reasoningOutputTokens": 654
+      },
+      "seconds": 12.313
+    },
+    {
+      "task": 0,
+      "replicate": 2,
+      "arm": "old",
+      "name": "lower_bound",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 66301,
+        "inputTokens": 60743,
+        "cachedInputTokens": 56832,
+        "outputTokens": 5558,
+        "reasoningOutputTokens": 3749
+      },
+      "seconds": 42.608
+    },
+    {
+      "task": 0,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "lower_bound",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 5,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 7529,
+        "inputTokens": 6613,
+        "cachedInputTokens": 5248,
+        "outputTokens": 916,
+        "reasoningOutputTokens": 488
+      },
+      "seconds": 9.84
+    },
+    {
+      "task": 0,
+      "replicate": 2,
+      "arm": "new",
+      "name": "lower_bound",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2826,
+        "inputTokens": 2591,
+        "cachedInputTokens": 1792,
+        "outputTokens": 235,
+        "reasoningOutputTokens": 51
+      },
+      "seconds": 5.228
+    },
+    {
+      "task": 10,
+      "replicate": 2,
+      "arm": "old",
+      "name": "adjacent",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 4,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 5188,
+        "inputTokens": 4454,
+        "cachedInputTokens": 3328,
+        "outputTokens": 734,
+        "reasoningOutputTokens": 443
+      },
+      "seconds": 8.451
+    },
+    {
+      "task": 10,
+      "replicate": 2,
+      "arm": "new",
+      "name": "adjacent",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2965,
+        "inputTokens": 2672,
+        "cachedInputTokens": 1792,
+        "outputTokens": 293,
+        "reasoningOutputTokens": 115
+      },
+      "seconds": 5.877
+    },
+    {
+      "task": 10,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "adjacent",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 11,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 36841,
+        "inputTokens": 32677,
+        "cachedInputTokens": 30080,
+        "outputTokens": 4164,
+        "reasoningOutputTokens": 2980
+      },
+      "seconds": 30.949
+    },
+    {
+      "task": 6,
+      "replicate": 1,
+      "arm": "new",
+      "name": "net_due",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 4,
+      "first_diagnostic": "compact_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 4463,
+        "inputTokens": 4061,
+        "cachedInputTokens": 3072,
+        "outputTokens": 402,
+        "reasoningOutputTokens": 128
+      },
+      "seconds": 6.131
+    },
+    {
+      "task": 6,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "net_due",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 7,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 12409,
+        "inputTokens": 10998,
+        "cachedInputTokens": 9216,
+        "outputTokens": 1411,
+        "reasoningOutputTokens": 694
+      },
+      "seconds": 13.384
+    },
+    {
+      "task": 6,
+      "replicate": 1,
+      "arm": "old",
+      "name": "net_due",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 18,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 43546,
+        "inputTokens": 39125,
+        "cachedInputTokens": 36224,
+        "outputTokens": 4421,
+        "reasoningOutputTokens": 3039
+      },
+      "seconds": 36.158
+    },
+    {
+      "task": 9,
+      "replicate": 2,
+      "arm": "new",
+      "name": "bounded",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3126,
+        "inputTokens": 2739,
+        "cachedInputTokens": 1920,
+        "outputTokens": 387,
+        "reasoningOutputTokens": 176
+      },
+      "seconds": 6.189
+    },
+    {
+      "task": 9,
+      "replicate": 2,
+      "arm": "old",
+      "name": "bounded",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 20,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 110186,
+        "inputTokens": 102639,
+        "cachedInputTokens": 98176,
+        "outputTokens": 7547,
+        "reasoningOutputTokens": 5979
+      },
+      "seconds": 60.671
+    },
+    {
+      "task": 9,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "bounded",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 5,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 7213,
+        "inputTokens": 6263,
+        "cachedInputTokens": 4992,
+        "outputTokens": 950,
+        "reasoningOutputTokens": 485
+      },
+      "seconds": 10.223
+    },
+    {
+      "task": 8,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "pick",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2950,
+        "inputTokens": 2695,
+        "cachedInputTokens": 1792,
+        "outputTokens": 255,
+        "reasoningOutputTokens": 40
+      },
+      "seconds": 5.324
+    },
+    {
+      "task": 8,
+      "replicate": 2,
+      "arm": "old",
+      "name": "pick",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 60268,
+        "inputTokens": 51185,
+        "cachedInputTokens": 48384,
+        "outputTokens": 9083,
+        "reasoningOutputTokens": 7216
+      },
+      "seconds": 52.869
+    },
+    {
+      "task": 8,
+      "replicate": 2,
+      "arm": "new",
+      "name": "pick",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2825,
+        "inputTokens": 2592,
+        "cachedInputTokens": 1792,
+        "outputTokens": 233,
+        "reasoningOutputTokens": 36
+      },
+      "seconds": 5.576
+    },
+    {
+      "task": 3,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "distance",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3048,
+        "inputTokens": 2753,
+        "cachedInputTokens": 1792,
+        "outputTokens": 295,
+        "reasoningOutputTokens": 91
+      },
+      "seconds": 5.255
+    },
+    {
+      "task": 3,
+      "replicate": 1,
+      "arm": "new",
+      "name": "distance",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3220,
+        "inputTokens": 2800,
+        "cachedInputTokens": 1920,
+        "outputTokens": 420,
+        "reasoningOutputTokens": 199
+      },
+      "seconds": 6.808
+    },
+    {
+      "task": 3,
+      "replicate": 1,
+      "arm": "old",
+      "name": "distance",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 73483,
+        "inputTokens": 65452,
+        "cachedInputTokens": 61696,
+        "outputTokens": 8031,
+        "reasoningOutputTokens": 5979
+      },
+      "seconds": 50.111
+    },
+    {
+      "task": 1,
+      "replicate": 1,
+      "arm": "old",
+      "name": "outside",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 57297,
+        "inputTokens": 50154,
+        "cachedInputTokens": 46336,
+        "outputTokens": 7143,
+        "reasoningOutputTokens": 5254
+      },
+      "seconds": 51.64
+    },
+    {
+      "task": 1,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "outside",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 10,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 28174,
+        "inputTokens": 25501,
+        "cachedInputTokens": 23424,
+        "outputTokens": 2673,
+        "reasoningOutputTokens": 1930
+      },
+      "seconds": 22.424
+    },
+    {
+      "task": 1,
+      "replicate": 1,
+      "arm": "new",
+      "name": "outside",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2784,
+        "inputTokens": 2573,
+        "cachedInputTokens": 1664,
+        "outputTokens": 211,
+        "reasoningOutputTokens": 34
+      },
+      "seconds": 4.964
+    },
+    {
+      "task": 5,
+      "replicate": 2,
+      "arm": "old",
+      "name": "bucket",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 155198,
+        "inputTokens": 143411,
+        "cachedInputTokens": 138752,
+        "outputTokens": 11787,
+        "reasoningOutputTokens": 10065
+      },
+      "seconds": 82.218
+    },
+    {
+      "task": 5,
+      "replicate": 2,
+      "arm": "new",
+      "name": "bucket",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2983,
+        "inputTokens": 2673,
+        "cachedInputTokens": 1792,
+        "outputTokens": 310,
+        "reasoningOutputTokens": 110
+      },
+      "seconds": 5.759
+    },
+    {
+      "task": 5,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "bucket",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 140509,
+        "inputTokens": 129855,
+        "cachedInputTokens": 124672,
+        "outputTokens": 10654,
+        "reasoningOutputTokens": 8257
+      },
+      "seconds": 78.922
+    },
+    {
+      "task": 7,
+      "replicate": 2,
+      "arm": "new",
+      "name": "usable",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2959,
+        "inputTokens": 2665,
+        "cachedInputTokens": 1792,
+        "outputTokens": 294,
+        "reasoningOutputTokens": 89
+      },
+      "seconds": 5.284
+    },
+    {
+      "task": 7,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "usable",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 6,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 8406,
+        "inputTokens": 7760,
+        "cachedInputTokens": 6144,
+        "outputTokens": 646,
+        "reasoningOutputTokens": 161
+      },
+      "seconds": 8.321
+    },
+    {
+      "task": 7,
+      "replicate": 2,
+      "arm": "old",
+      "name": "usable",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "semantic_check",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 176533,
+        "inputTokens": 158089,
+        "cachedInputTokens": 153728,
+        "outputTokens": 18444,
+        "reasoningOutputTokens": 16549
+      },
+      "seconds": 119.531
+    },
+    {
+      "task": 11,
+      "replicate": 1,
+      "arm": "new",
+      "name": "exhausted",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3031,
+        "inputTokens": 2711,
+        "cachedInputTokens": 1792,
+        "outputTokens": 320,
+        "reasoningOutputTokens": 137
+      },
+      "seconds": 5.211
+    },
+    {
+      "task": 11,
+      "replicate": 1,
+      "arm": "old",
+      "name": "exhausted",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 8,
+      "first_diagnostic": "semantic_check",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 15007,
+        "inputTokens": 13655,
+        "cachedInputTokens": 11648,
+        "outputTokens": 1352,
+        "reasoningOutputTokens": 687
+      },
+      "seconds": 16.27
+    },
+    {
+      "task": 11,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "exhausted",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3743,
+        "inputTokens": 3111,
+        "cachedInputTokens": 2176,
+        "outputTokens": 632,
+        "reasoningOutputTokens": 396
+      },
+      "seconds": 6.976
+    },
+    {
+      "task": 11,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "exhausted",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3314,
+        "inputTokens": 2895,
+        "cachedInputTokens": 1920,
+        "outputTokens": 419,
+        "reasoningOutputTokens": 168
+      },
+      "seconds": 6.2
+    },
+    {
+      "task": 11,
+      "replicate": 2,
+      "arm": "old",
+      "name": "exhausted",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 16,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 30583,
+        "inputTokens": 27562,
+        "cachedInputTokens": 24704,
+        "outputTokens": 3021,
+        "reasoningOutputTokens": 1858
+      },
+      "seconds": 29.817
+    },
+    {
+      "task": 11,
+      "replicate": 2,
+      "arm": "new",
+      "name": "exhausted",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2967,
+        "inputTokens": 2681,
+        "cachedInputTokens": 1792,
+        "outputTokens": 286,
+        "reasoningOutputTokens": 103
+      },
+      "seconds": 5.71
+    },
+    {
+      "task": 2,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "parity",
+      "first_prepare": "VALIDATION_FAILED",
+      "first_parse_check_pass": true,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": null,
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 103715,
+        "inputTokens": 97523,
+        "cachedInputTokens": 92544,
+        "outputTokens": 6192,
+        "reasoningOutputTokens": 4204
+      },
+      "seconds": 52.494
+    },
+    {
+      "task": 2,
+      "replicate": 1,
+      "arm": "new",
+      "name": "parity",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 2960,
+        "inputTokens": 2644,
+        "cachedInputTokens": 1792,
+        "outputTokens": 316,
+        "reasoningOutputTokens": 86
+      },
+      "seconds": 5.548
+    },
+    {
+      "task": 2,
+      "replicate": 1,
+      "arm": "old",
+      "name": "parity",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 18,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 27985,
+        "inputTokens": 25651,
+        "cachedInputTokens": 22912,
+        "outputTokens": 2334,
+        "reasoningOutputTokens": 981
+      },
+      "seconds": 18.43
+    },
+    {
+      "task": 10,
+      "replicate": 1,
+      "arm": "old",
+      "name": "adjacent",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 6,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 8714,
+        "inputTokens": 7464,
+        "cachedInputTokens": 6016,
+        "outputTokens": 1250,
+        "reasoningOutputTokens": 803
+      },
+      "seconds": 15.71
+    },
+    {
+      "task": 10,
+      "replicate": 1,
+      "arm": "sexpr",
+      "name": "adjacent",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 10,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 14167,
+        "inputTokens": 12135,
+        "cachedInputTokens": 10368,
+        "outputTokens": 2032,
+        "reasoningOutputTokens": 1235
+      },
+      "seconds": 16.56
+    },
+    {
+      "task": 10,
+      "replicate": 1,
+      "arm": "new",
+      "name": "adjacent",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3514,
+        "inputTokens": 2908,
+        "cachedInputTokens": 2048,
+        "outputTokens": 606,
+        "reasoningOutputTokens": 348
+      },
+      "seconds": 6.39
+    },
+    {
+      "task": 4,
+      "replicate": 2,
+      "arm": "old",
+      "name": "label",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 51660,
+        "inputTokens": 43781,
+        "cachedInputTokens": 40832,
+        "outputTokens": 7879,
+        "reasoningOutputTokens": 5782
+      },
+      "seconds": 51.287
+    },
+    {
+      "task": 4,
+      "replicate": 2,
+      "arm": "new",
+      "name": "label",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 5,
+      "first_diagnostic": "compact_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 7816,
+        "inputTokens": 6598,
+        "cachedInputTokens": 5376,
+        "outputTokens": 1218,
+        "reasoningOutputTokens": 833
+      },
+      "seconds": 13.354
+    },
+    {
+      "task": 4,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "label",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 16,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 57193,
+        "inputTokens": 52752,
+        "cachedInputTokens": 49152,
+        "outputTokens": 4441,
+        "reasoningOutputTokens": 2868
+      },
+      "seconds": 44.009
+    },
+    {
+      "task": 3,
+      "replicate": 2,
+      "arm": "new",
+      "name": "distance",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 4,
+      "first_diagnostic": "compact_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 4893,
+        "inputTokens": 4284,
+        "cachedInputTokens": 3200,
+        "outputTokens": 609,
+        "reasoningOutputTokens": 330
+      },
+      "seconds": 7.361
+    },
+    {
+      "task": 3,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "distance",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3535,
+        "inputTokens": 2986,
+        "cachedInputTokens": 2048,
+        "outputTokens": 549,
+        "reasoningOutputTokens": 305
+      },
+      "seconds": 7.129
+    },
+    {
+      "task": 3,
+      "replicate": 2,
+      "arm": "old",
+      "name": "distance",
+      "first_prepare": "VALIDATION_FAILED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 4,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 5867,
+        "inputTokens": 4936,
+        "cachedInputTokens": 3840,
+        "outputTokens": 931,
+        "reasoningOutputTokens": 649
+      },
+      "seconds": 11.413
+    },
+    {
+      "task": 6,
+      "replicate": 2,
+      "arm": "new",
+      "name": "net_due",
+      "first_prepare": "PREPARED",
+      "first_parse_check_pass": true,
+      "published": true,
+      "callbacks": 3,
+      "first_diagnostic": null,
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 3047,
+        "inputTokens": 2697,
+        "cachedInputTokens": 1792,
+        "outputTokens": 350,
+        "reasoningOutputTokens": 154
+      },
+      "seconds": 5.375
+    },
+    {
+      "task": 6,
+      "replicate": 2,
+      "arm": "old",
+      "name": "net_due",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": false,
+      "callbacks": 24,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "CALLBACK_LIMIT",
+      "usage": {
+        "totalTokens": 133620,
+        "inputTokens": 123525,
+        "cachedInputTokens": 118528,
+        "outputTokens": 10095,
+        "reasoningOutputTokens": 8312
+      },
+      "seconds": 74.964
+    },
+    {
+      "task": 6,
+      "replicate": 2,
+      "arm": "sexpr",
+      "name": "net_due",
+      "first_prepare": "REJECTED",
+      "first_parse_check_pass": false,
+      "published": true,
+      "callbacks": 6,
+      "first_diagnostic": "sexpr_parse",
+      "stop": "PUBLISHED",
+      "usage": {
+        "totalTokens": 9154,
+        "inputTokens": 8332,
+        "cachedInputTokens": 6912,
+        "outputTokens": 822,
+        "reasoningOutputTokens": 328
+      },
+      "seconds": 10.0
+    }
+  ],
+  "registration_sha256": "aef7c8c235aa29329685c178ede96483290dfc8971f9105cbc699b10597b66fd",
+  "private_receipt_sha256": {
+    "001-private.json": "18b2272ff581dca8a2bc902d4f028e40b84de04a283faf90534db4eb75d07bee",
+    "002-private.json": "e372dd4e815f6363bfddb4f49afdd10bbf9ec8f8ac876fabc3a6fc81933d6820",
+    "003-private.json": "3bf398709f3d024f5beb3ee8374dbb8c45923eb703a6a99820b6f5cb9d338683",
+    "004-private.json": "0840bdecaab851d5e1688bf2485721c5e6d6f7814c0a819a84534ed05c0ad4f3",
+    "005-private.json": "36a09c103d1f47fcaa4b9fdfae320b3406992f035cf7002d662c85c2637b6de7",
+    "006-private.json": "413edf9cce3c6955ad5bcfc65080ddf61950051a73dc5d1fb8ca08c1a6602944",
+    "007-private.json": "1cdbd1c16f86cfda35a4c5d03fc2752516510dfd7d3b5da955fba87808a7e495",
+    "008-private.json": "ed1b818799c0173b8cdc75f56b17ab653402fd1c571109da0ca92213af30a0d8",
+    "009-private.json": "167fde33d464492f51483f32598f51a20d1a4c80603e54bc3a8425fea1c82ef4",
+    "010-private.json": "54c91aed0e98f32c0d2cd4a9ac161fc52959cd9b0b4b850955cf81577baf2b6d",
+    "011-private.json": "917200fa2b03bad587a4a14d1ae00e4c38f141637ea1b31cf57a534039679352",
+    "012-private.json": "e9e2c3dac839a45dc2174ef1950f55d1bbde95c3062424294611d7394e737715",
+    "013-private.json": "0ed1c0cdd8e7500c400515befb6f0e384a7780c90a250ade4fd250054ecdb700",
+    "014-private.json": "4380c1ce81c0f83589966b22f4829889c8911a5472a727f40127b1f7d6b82111",
+    "015-private.json": "f7a5953d25c883d456fa062f83362e8aaa6dfe9871361301d695c57b549e0238",
+    "016-private.json": "2ed02e48e80b47dfd60f8243574df7ed3213107ca22b89e3b6cb95d1000db97c",
+    "017-private.json": "dd7f7cb4bcc06d8aa4cff0bace4d5ecfb4c4276e3043f96edf359adc5db3fb4e",
+    "018-private.json": "717b8d49aa4752b019132169edb54ac71e608291925f400b91a7222028983b84",
+    "019-private.json": "35ac77a7f694cfa5913330ee41769948fce1613b0dbcef8b181e18e22871cb44",
+    "020-private.json": "5b46e4cb0ede47990105f5cff2d8fbbb8a0edc0cf173ecff3419eb8d289d5784",
+    "021-private.json": "a93dd1aef1c6ba0bc218855eba95a4ad583deb87f50f9d20af3a3ab800ff5d67",
+    "022-private.json": "9d2afd47ce7130eabf0d7d5168aeb1185c0b1d47e3138b085604802db736c7b2",
+    "023-private.json": "c8efaae053353a9d03f6b16998563662992c1fb4f5116fde8c285d1dcca50b83",
+    "024-private.json": "7b6ba0cb75f80de708cd84fc5457eeda35acae27f4580022b68fbb604f607884",
+    "025-private.json": "22e078245fd10db69b4d3fba22271116a3ecfdf8bfc1efbf854ddf6e4839ac06",
+    "026-private.json": "8302e4b899dfdbc5396bc37bc969428e89d2495f50493119e56bd2bcb1957270",
+    "027-private.json": "a6114076dd90a6b5d737e860d62da2b9c85edcbe71a9fd67b1cdf7188de29c80",
+    "028-private.json": "2acfd50d4a44c8112d008b314e335769ee3c232a261befdcc03839efe5f380d1",
+    "029-private.json": "8841d869f3b1813f8cf8797674d51e9180b86e4de9442c7555742b864146238a",
+    "030-private.json": "9416d422bdd8896627d4fb233e419cebbfa0283cccb619692dda51717cb9cc4d",
+    "031-private.json": "ea0fc3804c2a6ca544e2393cf5368be185b1536e1d972e3d90b39d3a6b041857",
+    "032-private.json": "d4f1f026c9e779838ca7275d8e3679d634968988ce75410f5f517ce0512f651c",
+    "033-private.json": "3dd2e3d74ce542a7c48633191368efcc490ad6b5710e92862e52aaeadc463e6d",
+    "034-private.json": "009a01680960a1341460f54cf016b9d8c838cf72ac7afbcff42b7f91492294cb",
+    "035-private.json": "e733067c563892ab016b13cd38aa9e5632a660dadabfdffe57ddd9fc7f8454d2",
+    "036-private.json": "9fc06a82507e2b8f3d573ae1f8baabc1caed257426d18f508dbe40adc990a4e0",
+    "037-private.json": "bb4799a18d50de030c3adfb8feb292fb3e9a4003c9b93654c4486e3dcd2d4d26",
+    "038-private.json": "27c1216bde280dd87a9634e0fb19da03d432537efd9eefb16699876cfc5ab1ec",
+    "039-private.json": "fba9ea75bd7e88abcb1baa4ec71f20cd0a035f27099719dac26ce2ef103c9763",
+    "040-private.json": "2c3b2fe3699583547c3cb039c6ffea756621d63041f48c335e4a510a447b71c3",
+    "041-private.json": "40b791e1e6f440fedcbb98fc936b4653be91dbd94ebfd8204df2f6db0eaccb84",
+    "042-private.json": "124e98f0fa558cdf81422435dc6abb7843e1ce54f205f6fbb5749d6427188d95",
+    "043-private.json": "0999c9a50a0937c061205aceee760b077ab15e9240eef5f06efc0d2938db372d",
+    "044-private.json": "3fd792dd9614db0c3efd198e47b442e7869a9fdb46ab83fe7d1df46e64e2631c",
+    "045-private.json": "88cdcdef595431651dd62d45e0cf10ef5ac3b5acf3172d8606ff1b02a76e747f",
+    "046-private.json": "4a419b4c6ee10c06a8f697d9be1abdc48a48e396c5f0eb096bddad8cb69b1470",
+    "047-private.json": "1bf8bdb22306b2de36d8dc26bc27d4694e10f18bb1cf44211edd2a8ea13a3e6b",
+    "048-private.json": "94074114bd7faffceebc3dc745926e4a9ea12a9ecae85731c28ac45449f1c220",
+    "049-private.json": "ffe485fb7bc6603c44e0b2f091ced1635a389c12d3ff24287146b4511ca5f9f7",
+    "050-private.json": "a5748fbc9e4226d373c3e7dc37bb3ae35d2f041e574a6beb8f3cbd8d602cf331",
+    "051-private.json": "db365a1f127c51b5a9216abd4a2c10a969d426573b5c3bf5cfb3a6f1de47ba76",
+    "052-private.json": "01700b46613418628072af6e79cd9110723a7cca02e5d29160f2ed3f1acd03a9",
+    "053-private.json": "5fcf513ca3481a46f24fde4a1f7b2f537c20ae423a3df7328857ca132e1576c2",
+    "054-private.json": "52db7b8129462af52802481871318872fdb6f02b484c9dab55330c242cb5fb5e",
+    "055-private.json": "41c982bc34fbfae99b11992cd27631fb1cb179eb3c96a932ba96210117144c64",
+    "056-private.json": "9f9304b5c1e049d7f83ff5092d75d2772c6b5b8b67fcf0224e09d74b94edf439",
+    "057-private.json": "564d4772ba0d5731587ca23a5d6ebe1a18e0631a92cc2aac240f7566dbd9754e",
+    "058-private.json": "8d70b49f9e048645ec540c07f9e92e01b518aaf53d6f1dc5f8f1d23176047808",
+    "059-private.json": "6510692efad6e6cf63a8c6cbb7a950977b848f539de709941ea2c445aead0d6c",
+    "060-private.json": "3b979119315e7d737e697e3e2034d062c37e191a4381b08072c41fe5cf547e38",
+    "061-private.json": "0c24a70ed00e4e8c76a6102866144d827624740f954df79aefe5344fa9936d1d",
+    "062-private.json": "d7091a177d7ff411467f2e8949a6eadad1e6b11b0917ea6f5a63c12236722397",
+    "063-private.json": "38d022377653e4791717cd01be68cb8c237fecc6ead5304cd5d909e78e60050b",
+    "064-private.json": "91965e8208c15a9c5006c4b6412eaef2fcb580200499f5f5fc59d7423199531d",
+    "065-private.json": "fb592b166fe93a0caaca3a63cedb8c491bb4d1367956001dbcac0b0c6420557b",
+    "066-private.json": "ef132016d5f0f20f66086e97e6778f4d96fbaf48d548da84ca3b00901c5159cd",
+    "067-private.json": "22c386bee26fca3f59dc05c6d8a017205eb443011390f85fa166d503666c33af",
+    "068-private.json": "c3cb9694599f38d30cd39b899666ea88e59c5b5746cf82d587dbb627656e44b4",
+    "069-private.json": "f10399ab943bf2b3522100c6a1b2e8a2db00b61d94261398869f5e3b9079a92d",
+    "070-private.json": "80fff2484c15d1399123d767bc45c3e8b5afbd798ae0b7199e9593eeb9d2e47f",
+    "071-private.json": "2b33a6a864c67bf649b98af889c3ab10ccce434fb5b18239b03be5cb13614e43",
+    "072-private.json": "ce0f8a392dc2bc839416f789093087fa2a0223686d66d36899bc1dc078898a90"
+  },
+  "observed_rejections": {
+    "sexpr": {
+      "E_AEP_BODY_PARSE": 136,
+      "E_AEP_BODY_CHECK": 25
+    },
+    "old": {
+      "E_AEP_BODY_PARSE": 264,
+      "E_AEP_BODY_CHECK": 72
+    },
+    "new": {
+      "E_AEP_COMPACT_PARSE": 4,
+      "E_AEP_BODY_PARSE": 12
+    }
+  },
+  "first_prepare_body_formats": {
+    "sexpr": {
+      "sexpr": 24
+    },
+    "old": {
+      "compact": 23,
+      "sexpr": 1
+    },
+    "new": {
+      "compact": 23,
+      "other": 1
+    }
+  }
+}

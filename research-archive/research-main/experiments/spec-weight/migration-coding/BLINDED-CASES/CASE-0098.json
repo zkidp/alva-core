@@ -1,0 +1,75 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0098",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CONSTRUCTION_INCOMPLETE": 1,
+  "E_AEP_CONSTRUCTION_NO_SOURCE": 1,
+  "E_AEP_CONSTRUCTION_TYPE_MISMATCH": 6,
+  "E_AEP_CONSTRUCTION_UNKNOWN_KIND": 3,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_AMBIGUOUS": 1,
+  "E_AEP_ENTITY_KIND_MISMATCH": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 4,
+  "E_AEP_NO_TRANSACTION": 5,
+  "E_AEP_OP": 13,
+  "E_AEP_OPERAND_AMBIGUOUS": 2,
+  "E_AEP_OPERAND_NOT_FOUND": 2,
+  "E_AEP_OPERAND_STALE": 2,
+  "E_AEP_OPERAND_TYPE_MISMATCH": 2,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 1,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_T07_BAD_LINE": 20,
+  "E_T07_UNKNOWN_SCENARIO": 1,
+  "E_TYPE_001": 7
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":298,\"ok\":false,\"error_code\":\"E_AEP_NO_TRANSACTION\",\"result\":null,\"diagnostics\":[],\"message\":\"E_AEP_NO_TRANSACTION\"}\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40259 replace_expression parent=b24f7a30299bae9ca5da6da6849ec26ec74b1f0e1abfd99aa1272aa0781303a0 child=d56e3b369eb9cf51362302c14124a5d6cf6b075bf22467965e5e24cc9e591226 position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40259 replace_expression parent=b24f7a30299bae9ca5da6da6849ec26ec74b1f0e1abfd99aa1272aa0781303a0 child=d56e3b369eb9cf51362302c14124a5d6cf6b075bf22467965e5e24cc9e591226 position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":66,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"b24f7a30299bae9ca5da6da6849ec26ec74b1f0e1abfd99aa1272aa0781303a0\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40259 replace_expression parent=725b4437032a91037bb2dc1ae15aed73465dfd79467da1d0ad915831e35676c0 child=3ac94903856f55828ec211c2f1916bb80981b0c2a64aac47af81f4d50f9c66aa position=then'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40259 replace_expression parent=725b4437032a91037bb2dc1ae15aed73465dfd79467da1d0ad915831e35676c0 child=3ac94903856f55828ec211c2f1916bb80981b0c2a64aac47af81f4d50f9c66aa position=then'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":73,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"725b4437032a91037bb2dc1ae15aed73465dfd79467da1d0ad915831e35676c0\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40259 replace_expression parent=3ac94903856f55828ec211c2f1916bb80981b0c2a64aac47af81f4d50f9c66aa child=179881a028f97b16c111b3905348bd9779ff0770079b0dbb1bc586eddd7f049e position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40259 replace_expression parent=3ac94903856f55828ec211c2f1916bb80981b0c2a64aac47af81f4d50f9c66aa child=179881a028f97b16c111b3905348bd9779ff0770079b0dbb1bc586eddd7f049e position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":81,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"3ac94903856f55828ec211c2f1916bb80981b0c2a64aac47af81f4d50f9c66aa\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 515,
+ "task_text": "# Task: TASKID \u2014 Maintenance store: persist a new derived field with full backward compatibility\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: persistence compatibility.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic equipment-maintenance module\n(`TASKID.store`). Each maintenance record has an `id`, accumulated `hours`, and\na `status` (`active` or `retired`). The store is a line-delimited text\npersistence format, one record per line:\n\n```text\n<id>:<hours>:<status>\n```\n\n`load` parses the store text (empty lines are ignored), `save` re-encodes it,\nand `due` reports whether an active record needs service (`hours >= 200`).\nMalformed lines are rejected explicitly with `E_T07_BAD_LINE: <line>`\n(empty id, non-numeric or negative hours, unknown status, wrong field count).\nThe program is driven by `T07_SCENARIO` and `T07_STORE` (the store text) and\nprints deterministic lines: `REC <id> <hours> <status>`, `DUE <id> <yes|no>`,\n`TOTAL <n>`, or `LOAD_ERROR <error>`; an empty store prints `EMPTY`.\n\n## Required change\n\nEvolve the persistence format with a new derived field `last_service`\n(hours at the last service):\n\n```text\nnew format:  <id>:<hours>:<status>:<last_service>\n```\n\nRequirements:\n\n1. **New data uses the new semantics**: `due` becomes\n   `status == \"active\" AND hours - last_service >= 200`.\n2. **Old data still loads**: legacy 3-field lines load with\n   `last_service = 0` (default); their `due` result must be exactly the old\n   rule (`hours >= 200`) \u2014 legacy data must **not** be misinterpreted as\n   four-field data.\n3. **Round-trip**: `save` always writes the new 4-field format; loading the\n   saved text yields the same records.\n4. **Malformed input is still rejected**: wrong field counts (including\n   2-field lines), empty ids, non-numeric/negative hours or last_service,\n   and unknown statuses all produce `E_T07_BAD_LINE: <line>`.\n5. The `REC` / `DUE` / `TOTAL` / `EMPTY` output formats must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program with `T07_SCENARIO` and\n`T07_STORE` and checks exact output lines: legacy-store compatibility,\nnew-format parsing with the derived `due` rule, malformed-line rejection,\nand round-trip consistency.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "ABORT": 10,
+  "CHECK": 8,
+  "CONSTRUCT": 34,
+  "INSPECT": 134,
+  "MUTATE": 8,
+  "OTHER": 2
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

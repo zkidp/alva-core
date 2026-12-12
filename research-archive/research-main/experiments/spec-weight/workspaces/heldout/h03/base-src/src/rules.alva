@@ -1,0 +1,14 @@
+(module
+  (name "pricing.rules")
+  (version "0.1.0")
+  (export adjust_price)
+
+  ;; adjusted price = base - base*pct/100 (integer math, deterministic)
+  (fn adjust_price
+    (params
+      (param base (prim i64))
+      (param pct (prim i64)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (- (ref base) (/ (* (ref base) (ref pct)) (int 100))))))

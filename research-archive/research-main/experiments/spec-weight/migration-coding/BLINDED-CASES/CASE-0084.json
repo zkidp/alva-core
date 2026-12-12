@@ -1,0 +1,92 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0084",
+ "diagnostics": {
+  "E_11V": 1,
+  "E_AEP_00": 1,
+  "E_AEP_001": 7,
+  "E_AEP_002": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 2,
+  "E_AEP_CONFLICT": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 6,
+  "E_AEP_LOCK_TIMEOUT": 3,
+  "E_AEP_NO_TRANSACTION": 5,
+  "E_AEP_OP": 31,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 181,
+  "E_AIR": 1,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_DANGLING_CHILD": 2,
+  "E_AIR_INPUT": 4,
+  "E_CALL_001": 64,
+  "E_CALL_001E_CALL_002E_CALL_003": 5,
+  "E_CALL_002": 1,
+  "E_EIN": 1,
+  "E_EXPERIMENTAL_A1": 5,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 2,
+  "E_H05": 2,
+  "E_H05_STATE": 6,
+  "E_H05_UNKNOWN_SCENARIO": 2,
+  "E_MODULE_004": 41,
+  "E_NAME_001": 3,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 3,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 2,
+  "E_PARSE_004": 3,
+  "E_QUERY_TARGET_MISSING": 2,
+  "E_RECO": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 3,
+  "E_RECORD_UPDATE": 1,
+  "E_RECORD_UPDATE_EMPTY": 2,
+  "E_RECORD_UPDATE_TYPE_MISSING": 2,
+  "E_TYPE_001": 1,
+  "E_TYPE_M": 1
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\nbuild_exit=1\n37:pub fn prepare(job: Job) -> Result<Job, String> {\n38-    { let st = label(job.clone().status.clone()); if (st.clone() == \"planned\".to_string()) { Ok({ let __base0 = job.clone(); Job { status: JobStatus::Prepared, id: __base0.id.clone(), note: __base0.note.clone() } }) } else { Err(state_error(\"prepare\".to_string(), st.clone())) } }\n39-}\n40-\n41:pub fn execute(job: Job) -> Result<Job, String> {\n42-    { let st = label(job.clone().status.clone()); { let op: String = \"execute\".to_string(); if (st.clone() == \"prepared\".to_string()) { Ok({ let __base0 = job.clone(); Job { status: JobStatus::Executed, id: __base0.id.clone(), note: __base0.note.clone() } }) } else { Err(state_error(op.clone(), st.clone())) } } }\n43-}\n44-\n45:pub fn cancel(job: Job) -> Result<Job, String> {\n46-    { let st = label(job.clone().status.clone()); { let op: String = \"cancel\".to_string(); if ((st.clone() == \"planned\".to_string()) || (st.clone() == \"prepared\".to_string())) { Ok({ let __base0 = job.clone(); Job { status: JobStatus::Cancelled, id: __base0.id.clone(), note: __base0.note.clone() } }) } else { Err(state_error(op.clone(), st.clone())) } } }\n47-}\n48-\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42769 replace_expression parent=81c98c2f58f028457b0b00ec4ea4027fd38ea1713c40638e5cf04fda1d130c4c child=e2bb26c19c48fa956d04a547b70fb9ec1250f1d36cfa969fa81e7aba0af247b6 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42769 replace_expression parent=81c98c2f58f028457b0b00ec4ea4027fd38ea1713c40638e5cf04fda1d130c4c child=e2bb26c19c48fa956d04a547b70fb9ec1250f1d36cfa969fa81e7aba0af247b6 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":398,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"81c98c2f58f028457b0b00ec4ea4027fd38ea1713c40638e5cf04fda1d130c4c\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42769 replace_expression parent=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 child=63b2382a8f64ea87571f093cad45e69a18b37261f14043d53452a12e17323d4e position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42769 replace_expression parent=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 child=63b2382a8f64ea87571f093cad45e69a18b37261f14043d53452a12e17323d4e position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":408,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42769 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42769 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":409,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 529,
+ "task_text": "# Task: TASKID \u2014 Staged job: tighten the transition graph\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic staged-job program (single\nmodule). A job has a status from `Planned / Prepared / Executed / Cancelled`\nand three operations: `prepare`, `execute`, `cancel`. The current rules are\n**looser** than the required contract (e.g., a planned job can be executed\ndirectly, a cancelled job can be prepared again, and a terminal job can be\ncancelled). There is no persistence, no wall-clock dependency, and no restart\nlogic.\n\nThe program is driven by the environment variable `H05_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the transition graph to exactly:\n\n```text\nprepare:  Planned  -> Prepared\nexecute:  Prepared -> Executed\ncancel:   Planned  -> Cancelled\n          Prepared -> Cancelled\n```\n\nwith the invariants:\n\n- `Executed` and `Cancelled` are **terminal** \u2014 no operation may move out of\n  them (no prepare, no execute, no cancel);\n- a `Planned` job may not be executed directly;\n- a `Cancelled` job may not be prepared;\n- an `Executed` job may not be cancelled;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H05_STATE:` and names the operation and the source state.\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly (same outputs for the same\ninputs).\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix\n(including terminal states), and the explicit error format.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 80,
+  "INSPECT": 126,
+  "MUTATE": 30,
+  "OTHER": 22
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

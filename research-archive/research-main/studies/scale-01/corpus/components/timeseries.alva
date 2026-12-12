@@ -1,0 +1,155 @@
+module observability.timeseries version "1";
+dep observability.telemetry "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Point, Series, Bucket, resample, derivative, moving_average, interpolate, merge, smoke;
+type Point = record { at: i64, value: i64, valid: bool };
+type Series = record { name: string, labels: map<string, string>, points: vec<Point> };
+type Bucket = record { start: i64, end: i64, count: i64, sum: i64, minimum: i64, maximum: i64 };
+type Forecast = record { intercept: i64, slope_per_second: i64, observed_from: i64, observed_to: i64 };
+fn validate(series: Series) -> result<nil, string> pure {
+  if series.name == "" { err("series name required") } else {
+    for i in range(0, len(series.points)) with checked: result<nil, string> = ok(nil) {
+      checked?;
+      let point = get(series.points, i);
+      if point.at < 0 { err("negative timestamp") } else {
+        if i > 0 && get(series.points, i - 1).at >= point.at { err("timestamps must increase") } else { ok(nil) }
+      }
+    }
+  }
+}
+fn append_point(series: Series, point: Point) -> result<Series, string> pure {
+  validate(series)?;
+  if point.at < 0 || (len(series.points) > 0 && get(series.points, len(series.points) - 1).at >= point.at) { err("out of order point") } else {
+    ok(Series { ..series, points: append(series.points, point) })
+  }
+}
+fn range(series: Series, start: i64, end: i64) -> Series pure {
+  let points = for i in range(0, len(series.points)) with selected: vec<Point> = vec<Point>[] {
+    let point = get(series.points, i);
+    if point.at >= start && point.at < end { append(selected, point) } else { selected }
+  };
+  Series { ..series, points: points }
+}
+fn bucket(series: Series, start: i64, end: i64) -> Bucket pure {
+  let selected = range(series, start, end);
+  let points = for i in range(0, len(selected.points)) with current: vec<Point> = vec<Point>[] {
+    let point = get(selected.points, i);
+    if point.valid { append(current, point) } else { current }
+  };
+  let initial = if len(points) == 0 { 0 } else { get(points, 0).value };
+  let sum = for i in range(0, len(points)) with value: i64 = 0 { value + get(points, i).value };
+  let minimum = for i in range(0, len(points)) with value: i64 = initial { if get(points, i).value < value { get(points, i).value } else { value } };
+  let maximum = for i in range(0, len(points)) with value: i64 = initial { if get(points, i).value > value { get(points, i).value } else { value } };
+  Bucket { start: start, end: end, count: len(points), sum: sum, minimum: minimum, maximum: maximum }
+}
+fn resample(series: Series, start: i64, end: i64, step: i64) -> result<vec<Bucket>, string> pure {
+  validate(series)?;
+  if start < 0 || end <= start || step <= 0 || (end - start) / step > 100000 { err("invalid bucket range") } else {
+    let count = (end - start + step - 1) / step;
+    ok(for i in range(0, count) with buckets: vec<Bucket> = vec<Bucket>[] {
+      let left = start + i * step;
+      let right = if left + step > end { end } else { left + step };
+      append(buckets, bucket(series, left, right))
+    })
+  }
+}
+fn derivative(series: Series, counter: bool) -> result<Series, string> pure {
+  validate(series)?;
+  let points = for i in range(1, len(series.points)) with output: vec<Point> = vec<Point>[] {
+    let previous = get(series.points, i - 1);
+    let current = get(series.points, i);
+    let valid = previous.valid && current.valid && (!counter || current.value >= previous.value);
+    let delta = current.value - previous.value;
+    append(output, Point { at: current.at, value: if valid { delta * 1000 / (current.at - previous.at) } else { 0 }, valid: valid })
+  };
+  ok(Series { ..series, name: concat(series.name, ".rate"), points: points })
+}
+fn moving_average(series: Series, width: i64, minimum: i64) -> result<Series, string> pure {
+  validate(series)?;
+  if width <= 0 || minimum <= 0 || minimum > width { err("invalid moving window") } else {
+    let points = for i in range(0, len(series.points)) with output: vec<Point> = vec<Point>[] {
+      let start = if i + 1 < width { 0 } else { i + 1 - width };
+      let values = for j in range(start, i + 1) with selected: vec<i64> = vec<i64>[] {
+        let point = get(series.points, j);
+        if point.valid { append(selected, point.value) } else { selected }
+      };
+      let total = for j in range(0, len(values)) with sum: i64 = 0 { sum + get(values, j) };
+      let valid = len(values) >= minimum;
+      append(output, Point { at: get(series.points, i).at, value: if valid { total / len(values) } else { 0 }, valid: valid })
+    };
+    ok(Series { ..series, name: concat(series.name, ".mean"), points: points })
+  }
+}
+fn interpolate(series: Series, at: i64, maximum_gap: i64) -> result<i64, string> pure {
+  validate(series)?;
+  let exact = for i in range(0, len(series.points)) with selected: i64 = 0 - 1 { let p = get(series.points, i); if p.valid && p.at == at { i } else { selected } };
+  if exact >= 0 { ok(get(series.points, exact).value) } else {
+    let left = for i in range(0, len(series.points)) with selected: i64 = 0 - 1 { let p = get(series.points, i); if p.valid && p.at < at { i } else { selected } };
+    let right = for i in range(0, len(series.points)) with selected: i64 = 0 - 1 { let p = get(series.points, i); if p.valid && p.at > at && selected < 0 { i } else { selected } };
+    if left < 0 || right < 0 { err("cannot extrapolate") } else {
+      let a = get(series.points, left);
+      let b = get(series.points, right);
+      if maximum_gap <= 0 || b.at - a.at > maximum_gap { err("gap too wide") } else { ok(a.value + (b.value - a.value) * (at - a.at) / (b.at - a.at)) }
+    }
+  }
+}
+fn insert_point(points: vec<Point>, point: Point, prefer_new: bool) -> vec<Point> pure {
+  let index = for i in range(0, len(points)) with selected: i64 = len(points) { if get(points, i).at >= point.at && selected == len(points) { i } else { selected } };
+  let prefix = for i in range(0, index) with values: vec<Point> = vec<Point>[] { append(values, get(points, i)) };
+  if index < len(points) && get(points, index).at == point.at {
+    let chosen = if prefer_new { point } else { get(points, index) };
+    for i in range(index + 1, len(points)) with values: vec<Point> = append(prefix, chosen) { append(values, get(points, i)) }
+  } else {
+    for i in range(index, len(points)) with values: vec<Point> = append(prefix, point) { append(values, get(points, i)) }
+  }
+}
+fn merge(left: Series, right: Series, prefer_right: bool) -> result<Series, string> pure {
+  validate(left)?;
+  validate(right)?;
+  if left.name != right.name { err("different series") } else {
+    let points = for i in range(0, len(right.points)) with values: vec<Point> = left.points { insert_point(values, get(right.points, i), prefer_right) };
+    ok(Series { ..left, points: points })
+  }
+}
+fn forecast(series: Series) -> result<Forecast, string> pure {
+  validate(series)?;
+  let points = for i in range(0, len(series.points)) with selected: vec<Point> = vec<Point>[] { let p = get(series.points, i); if p.valid { append(selected, p) } else { selected } };
+  if len(points) < 2 { err("two valid points required") } else {
+    let first = get(points, 0);
+    let last = get(points, len(points) - 1);
+    let slope = (last.value - first.value) * 1000 / (last.at - first.at);
+    ok(Forecast { intercept: first.value, slope_per_second: slope, observed_from: first.at, observed_to: last.at })
+  }
+}
+fn predict(model: Forecast, at: i64, maximum_horizon: i64) -> result<i64, string> pure {
+  if at < model.observed_from || at > model.observed_to + maximum_horizon || maximum_horizon < 0 { err("outside forecast horizon") } else {
+    ok(model.intercept + model.slope_per_second * (at - model.observed_from) / 1000)
+  }
+}
+fn from_samples(name: string, samples: vec<observability.telemetry.Sample>) -> Series pure {
+  let points = for i in range(0, len(samples)) with values: vec<Point> = vec<Point>[] {
+    let sample = get(samples, i);
+    insert_point(values, Point { at: sample.at, value: sample.value, valid: true }, true)
+  };
+  Series { name: name, labels: map<string, string>{}, points: points }
+}
+fn package_series(package: build.model.Package, points: vec<Point>) -> Series pure {
+  Series { name: package.name, labels: map<string, string>{ "state": build.model.state_label(package.state) }, points: points }
+}
+fn response(series: Series) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(to_string(len(series.points)))) }
+fn fixture() -> Series pure {
+  Series { name: "cpu", labels: map<string, string>{}, points: vec<Point>[Point { at: 0, value: 10, valid: true }, Point { at: 1000, value: 20, valid: true }, Point { at: 2000, value: 30, valid: true }] }
+}
+fn smoke() -> bool pure { unwrap(interpolate(fixture(), 500, 1000)) == 15 }
+test interpolation { smoke() }
+test extrapolation_rejected { !is_ok(interpolate(fixture(), 3000, 1000)) }
+test bucket_end_exclusive { get(unwrap(resample(fixture(), 0, 2000, 1000)), 0).count == 1 }
+test last_partial_bucket { get(unwrap(resample(fixture(), 0, 1500, 1000)), 1).end == 1500 }
+test derivative { get(unwrap(derivative(fixture(), true)).points, 0).value == 10 }
+test counter_reset { !get(unwrap(derivative(Series { ..fixture(), points: vec<Point>[Point { at: 0, value: 20, valid: true }, Point { at: 1000, value: 1, valid: true }] }, true)).points, 0).valid }
+test moving_mean { get(unwrap(moving_average(fixture(), 2, 2)).points, 2).value == 25 }
+test minimum_samples { !get(unwrap(moving_average(fixture(), 2, 2)).points, 0).valid }
+test merge_deduplicates { len(unwrap(merge(fixture(), fixture(), true)).points) == 3 }
+test forecast_horizon { unwrap(predict(unwrap(forecast(fixture())), 3000, 1000)) == 40 }
+test forecast_limit { !is_ok(predict(unwrap(forecast(fixture())), 4000, 1000)) }

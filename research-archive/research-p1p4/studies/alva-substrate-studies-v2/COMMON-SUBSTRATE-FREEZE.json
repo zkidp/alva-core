@@ -1,0 +1,39 @@
+{
+  "schema_version": "alva-substrate-v2-common-freeze-v1",
+  "status": "HOLD_PENDING_ONE_BINARY_CROSS_STUDY_QUALIFICATION",
+  "core_repository": "zkidp/alva-core",
+  "core_branch": "codex/core-substrate-v1",
+  "core_commit": "c4bcfb8c092a2e54736b7d7955a63e5dc2d72566",
+  "source_archive_sha256": "16c7f6b4561c66b6cd9eed0a2139198373d676f16d27f6b8610bf8e8e8915ebd",
+  "canonical_binary_candidate": {
+    "version": "alva 0.14.1-preview.2",
+    "sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+    "build_command": "cargo build --release --locked",
+    "container": "rust:1.89-bullseye@sha256:8f72d971a31b278cebdb2eb64a44c3900ff27c716a4ef6f4db05946d10c9ae4e",
+    "binding_source": "SS2 G1"
+  },
+  "candidate_artifact_bindings": {
+    "SS2_G1_freeze_raw_sha256": "b7ba85c717ab44178f5ee7ede57ba9890744dfb6ce350f4ce8c7bf7e7c4b82e1",
+    "compiler_runtime_binding_raw_sha256": "ad533cdc095650fdfcb95b3b5dfa27f6f5d4c2ee1ccd942514eb51eb7a877f11",
+    "arm_runtime_profiles_raw_sha256": "4bcde46d72a2f9fc96fb6ebfb9f7127002cc7e01f5bab9195c7707047516b09f",
+    "common_transactional_text_path_raw_sha256": "7d06e3b80527385b5b251dd7adff06fa7f6c5e5cdb127e41bb93d72b9a783ddc",
+    "plain_serializer_schema_raw_sha256": "95d1705e799bd61db36af09d5a235520fba8ffef73ce1f4a498239201ca8bd0d",
+    "structured_serializer_schema_raw_sha256": "bf332ade951df24f614749bf88937cca040057295f31fe2d498f6d07119327bc",
+    "repair_closure_schema_raw_sha256": "fb51836cf9d7762b32028a2de15e8059ffd1126a8e5dc73155fdd3e3f7c6e924",
+    "environment_lock_raw_sha256": "dedd2a67b4eb72825b0edd281a1001fefc5aebf65308fe2c894d900b71b0ffef",
+    "SS3_implementation_binding_03_raw_sha256": "32c73298db27520c72555f7fdfb7e3cf7e73f614ec16abf921f6f7e248bd2e8e"
+  },
+  "existing_binary_evidence": {
+    "SS2_G1_release_binary_sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+    "SS3_M1_M12_binary_sha256": "d6e29fb1087e552d45c0d191b0c4ee38a9998d175583d6209051b74f095a8db2",
+    "byte_identity": false
+  },
+  "required_before_pass": [
+    "bind exact compiler/runtime/tool schemas and transaction runtime hashes",
+    "replay SS2 G1/G2 qualification on the one canonical binary",
+    "replay SS3 M1-M12 on the same exact binary",
+    "qualify SS1-V2 transactional-text common path on the same exact binary"
+  ],
+  "claim_boundary": "Same core source commit is established; one common binary across all three studies is not yet established.",
+  "model_calls": 0
+}

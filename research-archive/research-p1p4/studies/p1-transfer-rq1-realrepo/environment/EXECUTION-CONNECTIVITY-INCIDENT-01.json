@@ -1,0 +1,30 @@
+{
+  "status": "REMOTE_HEALTH_UNOBSERVABLE_PENDING_RECONNECTION",
+  "formal_commit": "8d4bc120e65081aef951261c85fe790c642afc0f",
+  "freeze_sha256": "98436f11d16e2362a1165a36f0cc53d1c4dc240d0b54ca03d67ad401da9f776f",
+  "first_documented_diagnostic_utc": "2026-09-16T23:17:59Z",
+  "latest_failed_reconnection_utc": "2026-09-16T23:28:07Z",
+  "last_confirmed_health": {
+    "terminal_slots": 11,
+    "infrastructure_invalid_slots": 0,
+    "active_slot": "formal-012",
+    "active_slot_request_files": 16,
+    "runner_pid": 2726802,
+    "process_alive": true,
+    "local_free_GiB": 94.6,
+    "last_full_NAS_reverification": "10 of 10 then-terminal archives PASS"
+  },
+  "observations": [
+    "Existing authenticated SSH session stopped returning health output.",
+    "TCP connection to the configured SSH endpoint succeeded.",
+    "Four fresh SSH connections timed out during banner exchange before authentication.",
+    "Direct access to the configured LAN NAS SMB port from the Windows orchestrator was unavailable."
+  ],
+  "cause": "UNKNOWN",
+  "remote_execution_current_state": "UNKNOWN",
+  "remote_process_stop_requested": false,
+  "scientific_slots_restarted_or_replaced": 0,
+  "frozen_scientific_inputs_changed": false,
+  "outcomes_or_effects_inspected": false,
+  "interpretation": "Loss of monitoring access is not evidence that the remote runner stopped. Do not relaunch it or infer new completion counts. Recover access and inspect immutable health/archive evidence first."
+}

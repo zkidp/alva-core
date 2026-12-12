@@ -1,0 +1,17 @@
+\section{Introduction}
+Large-language-model (LLM) coding agents increasingly act through repository tools rather than emitting a single patch. Modern systems can search files, edit source, run checks, and react to feedback \cite{sweagent,swebench}. This interaction model exposes a basic allocation question: which parts of a change should consume model decisions, and which parts should be discharged mechanically by a program-aware substrate?
+
+Signature evolution makes this question concrete. Adding a required parameter can require changing one declaration and many callers. Locating callers and keeping their arities consistent is largely mechanical; choosing values and preserving behavior is not. Ordinary text editing leaves both kinds of work inside the LLM loop. A bounded operation could instead transform the declaration and callers together, validate the result, and return unresolved semantic choices to the agent. This resembles long-standing automated-refactoring and semantic-patch ideas \cite{dig2006,coccinelle,refaster}, but the dependent variable here is agent work allocation rather than transformation correctness alone.
+
+We report a prospective developmental study of this idea. Twenty-four generated Python programs span four difficulty regimes and six call-graph archetypes. Each task asks an agent to add a required public parameter and preserve a task-specific behavior. Every task is executed once per arm with fresh sessions and checkouts. The control offers revision-bound source reading, searching, exact editing, checking, testing, and finishing. The treatment adds one optional live adapter operation that parses the current Python source, adds a parameter through a supported reverse-caller closure, validates the staged tree, and publishes it in the serial study host. Python source remains authoritative. The target function's body semantics remain the agent's responsibility.
+
+We ask:
+\begin{itemize}
+\item \textbf{RQ1:} How does mechanical offload change the amount and timing of model-mediated mechanical maintenance?
+\item \textbf{RQ2:} How do interactions after closure and overall resource consumption differ?
+\item \textbf{RQ3:} Do process changes correspond to semantic completion and final correctness, and what safety events occur?
+\end{itemize}
+
+The answer is deliberately bounded. The operator was widely adopted and sharply reduced requests containing mechanical edits. Stable mechanical closure occurred earlier. However, treatment runs then used more observed requests after closure, and the study's predeclared task-utility gate failed. Thus, fewer mechanical steps did not automatically become greater agent productivity or correctness.
+
+This paper contributes (1) an operational account of \emph{agent--program work allocation}; (2) a live, source-authoritative signature-change treatment whose mechanical and semantic responsibilities are explicit; (3) paired request-level measures of mechanical work, stable closure, and subsequent interaction; and (4) evidence of process change without satisfaction of the predeclared utility criterion.

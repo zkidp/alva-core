@@ -1,0 +1,216 @@
+{
+  "B146": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B146-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "bzip2: slow compression performance"
+          },
+          {
+            "source": "body",
+            "exact_text": "Yet, bzip2 compression speed seems to be way lower than with my python variant."
+          },
+          {
+            "source": "body",
+            "exact_text": "Do you have any hints how I can speed it up?"
+          }
+        ],
+        "proposition": "bzip2 compression is currently slower than the user's Python variant, and the user asks for hints to speed it up.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive performance observation does not create a required obligation",
+          "rule2: a question/help request does not create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Performance report plus a question; no obligation asserted."
+  },
+  "B147": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B147-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "When the source YAML below is run through `yq .` it ends up with the last single-quote at the wrong/unexpected indentation level."
+          },
+          {
+            "source": "body",
+            "exact_text": "description: ' Get quacked.\n\n        - Duck\n\n'"
+          }
+        ],
+        "proposition": "yq currently outputs single-quoted multi-line flow scalars ending with a blank line at the wrong indentation level.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B147-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "**Expected behaviour**\n\n```yaml\npaths:\n  /v1/quack:\n    get:\n      description: '\n        Get quacked.\n\n        - Duck\n\n        '\n```"
+          }
+        ],
+        "proposition": "yq should preserve the indentation level of single-quoted multi-line flow scalars ending with a blank line.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B147-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B147-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: yq . on YAML containing a single-quoted multi-line flow scalar ending with a blank line."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the shown input shape."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The expected output is given explicitly, defining the observable formatting contract."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected output."
+  },
+  "B148": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B148-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "`go test` fails with golang v1.27"
+          },
+          {
+            "source": "body",
+            "exact_text": "golang v1.27 seems to have changed the error that gets returned for unterminated input, so the `stream_option_with_unterminated_input` test fails"
+          }
+        ],
+        "proposition": "go test currently fails on Go 1.27 because the unterminated-input error message changed.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Test-failure report without an explicit expected-behavior statement or asserted obligation."
+  },
+  "B149": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B149-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Unable to run minify 2.24.15 on DHI Docker images (permission denied on cpu)"
+          },
+          {
+            "source": "body",
+            "exact_text": "It seems that the 2.24.14 is trying to create a \"cpu\" file for no reason.\n\nIt looks like the bug is in `cmd/minify/main.go`, starting from commit d956d5f  at line 193."
+          }
+        ],
+        "proposition": "minify currently tries to open/create a 'cpu' file, failing with permission denied in non-privileged images.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; describes the permission failure and suspected cause but asserts no target-state proposition."
+  },
+  "B150": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B150-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "CSS parser ignoring comments within rulesets"
+          },
+          {
+            "source": "body",
+            "exact_text": "It doesn't seem to return comment grammar for comments in rulesets. It works fine for comments defined outside of rulesets however."
+          },
+          {
+            "source": "body",
+            "exact_text": "Is this a bug in the parser?"
+          }
+        ],
+        "proposition": "The CSS parser currently omits comments inside rulesets, and the user asks whether this is a bug.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive observation does not create a required obligation",
+          "rule2: a question does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Observation plus a question; no obligation asserted."
+  }
+}

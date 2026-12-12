@@ -1,0 +1,2390 @@
+[
+  {
+    "candidate_id": "B001",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "2ddaceae27ddba0ac5f799c9aa2ebf85374f6634257ca836f0ee636c95bd2af7",
+      "evidence_spans": [
+        {
+          "exact_text": "I expect gorilla/mux to follow suit, and the sooner the better.",
+          "source": "body"
+        },
+        {
+          "exact_text": "net/url used to split query params on both ampersands and semicolons, but it now ([since Go 1.17](https://go.dev/doc/go1.17#semicolons)) only splits query-param pairs on ampersands, in compliance with [the URL Living Standard](https://url.spec.whatwg.org/#urlencoded-parsing).",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "gorilla/mux query-string parsing must split query-parameter pairs only on ampersands (not semicolons), following net/url's post-Go-1.17 behavior."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B001"
+  },
+  {
+    "candidate_id": "B002",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "170450e131ddc61d3021ce0a354b86923292b07de46124639954e1f80f290b38",
+      "evidence_spans": [
+        {
+          "exact_text": "Gorilla should not normalise the case of allowed method names.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Gorilla's CORS middleware must not normalize (uppercase) the case of allowed method names."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B002"
+  },
+  {
+    "candidate_id": "B003",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B003"
+  },
+  {
+    "candidate_id": "B004",
+    "class": "A",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B004"
+  },
+  {
+    "candidate_id": "B005",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "a485def9efd3538c0801d4ef8fc676dfe1e6aae5a95eae980123381e5a743a42",
+      "evidence_spans": [
+        {
+          "exact_text": "kratos 版本应与使用的模板版本相匹配。",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The kratos version used by the CLI must match the version of the project template used to create the project."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B005"
+  },
+  {
+    "candidate_id": "B006",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 13,
+    "workload_id": "B006"
+  },
+  {
+    "candidate_id": "B007",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B007"
+  },
+  {
+    "candidate_id": "B008",
+    "class": "A",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B008"
+  },
+  {
+    "candidate_id": "B009",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B009"
+  },
+  {
+    "candidate_id": "B011",
+    "class": "A",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B010"
+  },
+  {
+    "candidate_id": "B012",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "ee1e3e3cf7f3954463d1966f7538ff86b0c0d2310820824228547b61ad62bfc3",
+      "evidence_spans": [
+        {
+          "exact_text": "A running REST service listening on `http://127.0.0.1:3000` for HTTP requests and a message in the terminal informing me about this.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "buffalo dev --debug should start a running REST service listening on http://127.0.0.1:3000 and print a terminal message informing the user."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B011"
+  },
+  {
+    "candidate_id": "B013",
+    "class": "A",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B012"
+  },
+  {
+    "candidate_id": "B014",
+    "class": "A",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B013"
+  },
+  {
+    "candidate_id": "B015",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B014"
+  },
+  {
+    "candidate_id": "B016",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B015"
+  },
+  {
+    "candidate_id": "B017",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 3,
+    "workload_id": "B016"
+  },
+  {
+    "candidate_id": "B020",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "8cbf4341c7879b821df499e3c5cc2dc03eacd915d883562694267716009ad61d",
+      "evidence_spans": [
+        {
+          "exact_text": "Expected: a view name ending in \".\" should be handled like any unresolved view — the callback should receive a normal \"Failed to lookup view\" error, not an opaque require(\"\") TypeError, and app.render() must never throw past its callback.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "A view name ending in '.' should be handled like any unresolved view: the callback should receive a normal 'Failed to lookup view' error, and app.render() must never throw past its callback."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B017"
+  },
+  {
+    "candidate_id": "B021",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B018"
+  },
+  {
+    "candidate_id": "B022",
+    "class": "C",
+    "domain": "API/error semantics",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B019"
+  },
+  {
+    "candidate_id": "B023",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "MULTIPLE_VALID_OBLIGATIONS",
+    "valid_obligation_count": 2,
+    "workload_id": "B020"
+  },
+  {
+    "candidate_id": "B024",
+    "class": "B",
+    "domain": "API/error semantics",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "564f4db28359c88506d0d642c663e071b9eaba9d15c60124c5d7d908dd78d5eb",
+      "evidence_spans": [
+        {
+          "exact_text": "`extract` completes and lays out the archive contents, treating `WEB-INF/lib-provided/` entries as libraries (or otherwise handling them) instead of asserting on the `Spring-Boot-Lib` prefix.",
+          "source": "body"
+        },
+        {
+          "exact_text": "we would welcome a fix that allows `tools extract` to work with executable WARs as well.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The tools jarmode extract command should complete on executable WARs, laying out archive contents and handling WEB-INF/lib-provided entries instead of asserting on the Spring-Boot-Lib prefix."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B021"
+  },
+  {
+    "candidate_id": "B025",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B022"
+  },
+  {
+    "candidate_id": "B026",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 3,
+    "workload_id": "B023"
+  },
+  {
+    "candidate_id": "B027",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 2,
+    "workload_id": "B024"
+  },
+  {
+    "candidate_id": "B028",
+    "class": "A",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B025"
+  },
+  {
+    "candidate_id": "B029",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B026"
+  },
+  {
+    "candidate_id": "B030",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B027"
+  },
+  {
+    "candidate_id": "B031",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "74f8b0154be7ec1932e736e091881f1635f6180e2c6ca828ec5f50e1bdf01930",
+      "evidence_spans": [
+        {
+          "exact_text": "The expected behavior is that the `_a` variable in `moduleB.js` would be given a different unique name.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Generated temporaries from object-rest lowering must be given unique names that do not collide with existing module variables when bundling."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B028"
+  },
+  {
+    "candidate_id": "B032",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B029"
+  },
+  {
+    "candidate_id": "B033",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B030"
+  },
+  {
+    "candidate_id": "B034",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 2,
+    "workload_id": "B031"
+  },
+  {
+    "candidate_id": "B035",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "MULTIPLE_VALID_OBLIGATIONS",
+    "valid_obligation_count": 2,
+    "workload_id": "B032"
+  },
+  {
+    "candidate_id": "B036",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "bafb34c37b28cedb010c9d75af219ddec36d8c27187914d28dbcf77078de9ccc",
+      "evidence_spans": [
+        {
+          "exact_text": "A useful (would have saved a minor production incident at my org, at least) extension to `SA5011` could be to recognize that the returned value of a checked lookup of a pointer-valued map is `nil` on the `!ok` path.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "SA5011 should recognize that a checked lookup of a pointer-valued map yields nil on the !ok path, and warn accordingly."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B033"
+  },
+  {
+    "candidate_id": "B037",
+    "class": "A",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B034"
+  },
+  {
+    "candidate_id": "B038",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "d6195953f094e93e25b0d1737d4324a13b8a888b4925c041e595726bd4610d9f",
+      "evidence_spans": [
+        {
+          "exact_text": "Code should get formatted to something like:\n\n```python\nmy_dict = {\n    \"key\": (\n        \"A very very very very very very very very very very very very very very very\"\n        \" very long string literal\"\n    )  # type: ignore\n}\n```",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Black should format the input successfully, splitting the long string and preserving the type: ignore comment, without an internal error."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B035"
+  },
+  {
+    "candidate_id": "B039",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "a62867803d8153f41c42012c63c76bfb58e82654d0090912ab7de9eecc0391f3",
+      "evidence_spans": [
+        {
+          "exact_text": "should not be marked safe when it would convert a non-docstring into a docstring, because that changes the program’s behavior.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The ISC003 fix must not be marked safe when it would convert a non-docstring into a docstring."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B036"
+  },
+  {
+    "candidate_id": "B040",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "1887cfffd4a307aae44b078b2b481f915bce53f43f8a8762fe38db92f10937ae",
+      "evidence_spans": [
+        {
+          "exact_text": "**Expected output:**\n\nOutput the 2nd output from the first run.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Markdown formatting of row-indented GFM tables should be idempotent: the first run should produce the stable second-run output."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B037"
+  },
+  {
+    "candidate_id": "B041",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "7939742dbc2a0428e3668d372f70d478e550d5603123028d195088d4811a7ace",
+      "evidence_spans": [
+        {
+          "exact_text": "It should not throw an error.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "useValidAnchor should not report an error for shorthand properties like {href} inside Astro expressions."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B038"
+  },
+  {
+    "candidate_id": "B042",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 2,
+    "workload_id": "B039"
+  },
+  {
+    "candidate_id": "B043",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "436fe6c354e7688a822a9ee8e7e7a681b6ed37af9bb672cdb6eefa5e036807a9",
+      "evidence_spans": [
+        {
+          "exact_text": "With `go tool pprof` on Go 1.17 I see:\r\n\r\n![image](https://github.com/google/pprof/assets/10168637/cd8be74a-b31c-43ed-a770-9511ffe0bf69)",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The disasm page should display the disassembly view for the profile instead of crashing with 'no matches found for regexp:'."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B040"
+  },
+  {
+    "candidate_id": "B044",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B041"
+  },
+  {
+    "candidate_id": "B045",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "2d84304c7500f0e46a8c0e079381f0e7240daa3739386c5ee2ceae5731e90100",
+      "evidence_spans": [
+        {
+          "exact_text": "README.md should probably mention this package is no longer needed after [Go 1.25 (Aug 2025) release](https://go.dev/doc/go1.25#container-aware-gomaxprocs).",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O1",
+      "proposition": "README.md should mention that automaxprocs is no longer needed after the Go 1.25 release."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B042"
+  },
+  {
+    "candidate_id": "B046",
+    "class": "B",
+    "domain": "build/tooling",
+    "fate": "MULTIPLE_VALID_OBLIGATIONS",
+    "valid_obligation_count": 2,
+    "workload_id": "B043"
+  },
+  {
+    "candidate_id": "B047",
+    "class": "A",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B044"
+  },
+  {
+    "candidate_id": "B048",
+    "class": "C",
+    "domain": "build/tooling",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B045"
+  },
+  {
+    "candidate_id": "B049",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B046"
+  },
+  {
+    "candidate_id": "B050",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B047"
+  },
+  {
+    "candidate_id": "B051",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B048"
+  },
+  {
+    "candidate_id": "B052",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B049"
+  },
+  {
+    "candidate_id": "B054",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B050"
+  },
+  {
+    "candidate_id": "B055",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B051"
+  },
+  {
+    "candidate_id": "B056",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B052"
+  },
+  {
+    "candidate_id": "B057",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B053"
+  },
+  {
+    "candidate_id": "B058",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 8,
+    "workload_id": "B054"
+  },
+  {
+    "candidate_id": "B059",
+    "class": "B",
+    "domain": "configuration",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "f656728cbb4e6be49d42b661f06c1df86ced36214693144f1b3ee1a15f1622fc",
+      "evidence_spans": [
+        {
+          "exact_text": "This works great but when I try to use a config I always only get the first value.",
+          "source": "body"
+        }
+      ],
+      "modality": "required",
+      "obligation_id": "O1",
+      "proposition": "multi-value flags should accumulate all values when parsed from a configuration file, matching command-line behavior"
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B055"
+  },
+  {
+    "candidate_id": "B060",
+    "class": "B",
+    "domain": "configuration",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "1ddea263bec31da01905d0c714e2861a0a534a8acf26a586d39864ee07c072b0",
+      "evidence_spans": [
+        {
+          "exact_text": "Respect Windows directory locations.",
+          "source": "title"
+        },
+        {
+          "exact_text": "TL;DR, change code to\r\n```go\r\nfunc dirWindows() (string, error) {\r\n\thome := os.Getenv(\"LOCALAPPDATA\")\r\n \tif home == \"\" {\r\n\t\treturn \"\", errors.New(\"LOCALAPPDATA environment variable is missing or empty\")\r\n\t}\r\n\treturn home, nil",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "dirWindows should return the LOCALAPPDATA directory as the Windows home location, erroring when LOCALAPPDATA is missing or empty."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B056"
+  },
+  {
+    "candidate_id": "B061",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B057"
+  },
+  {
+    "candidate_id": "B063",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B058"
+  },
+  {
+    "candidate_id": "B064",
+    "class": "B",
+    "domain": "configuration",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "97544c2854c93bc72ab215c833cf72505565727655ffcbab82ad1efb1b743bcc",
+      "evidence_spans": [
+        {
+          "exact_text": "Add syntax for hexadecimal floating point values",
+          "source": "title"
+        },
+        {
+          "exact_text": "So please add them, I believe the addition to be conflict-free to existing TOML files",
+          "source": "body"
+        },
+        {
+          "exact_text": "4) Hexadecimal digit-sequence representing a whole number without a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x1ffp10, 0X0p-1\r\n5) Hexadecimal digit-sequence representing a whole number with a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x1.p0, 0xf.p-1\r\n6) Hexadecimal digit-sequence representing a fractional number with a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x0.123p-1, 0xa.bp10",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "TOML should add hexadecimal floating-point literal syntax (0x...p...) as described by the C/C++ floating_literal forms."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B059"
+  },
+  {
+    "candidate_id": "B065",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B060"
+  },
+  {
+    "candidate_id": "B066",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B061"
+  },
+  {
+    "candidate_id": "B068",
+    "class": "B",
+    "domain": "configuration",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "c753847017089b34e5cb1a520b8d8405127a26706a2e5d85cdda34207be14f6c",
+      "evidence_spans": [
+        {
+          "exact_text": "Singleton resolvers that return error during resolution should not cache the concrete instance",
+          "source": "title"
+        },
+        {
+          "exact_text": "The registered singleton resolver should run again since the original resolution failed and return an error",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Singleton resolvers that return an error during resolution must not cache the failed (nil) instance; subsequent resolves should run the resolver again."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B062"
+  },
+  {
+    "candidate_id": "B069",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B063"
+  },
+  {
+    "candidate_id": "B070",
+    "class": "A",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B064"
+  },
+  {
+    "candidate_id": "B071",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B065"
+  },
+  {
+    "candidate_id": "B072",
+    "class": "C",
+    "domain": "configuration",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B066"
+  },
+  {
+    "candidate_id": "B073",
+    "class": "C",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B067"
+  },
+  {
+    "candidate_id": "B076",
+    "class": "A",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B068"
+  },
+  {
+    "candidate_id": "B078",
+    "class": "A",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B069"
+  },
+  {
+    "candidate_id": "B079",
+    "class": "A",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B070"
+  },
+  {
+    "candidate_id": "B081",
+    "class": "B",
+    "domain": "data-structure/algorithm",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "84e6ffffee3b1bf0463df1093af6174e7960ab2b6cb0c471d73b2f9fa1aa1f0a",
+      "evidence_spans": [
+        {
+          "exact_text": "Create SECURITY.md",
+          "source": "title"
+        },
+        {
+          "exact_text": "might you kindly add a `SECURITY.md` file with an email, or another contact method?",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O1",
+      "proposition": "A SECURITY.md file with an email or other contact method should be added to the repository."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B071"
+  },
+  {
+    "candidate_id": "B082",
+    "class": "B",
+    "domain": "data-structure/algorithm",
+    "fate": "MULTIPLE_VALID_OBLIGATIONS",
+    "valid_obligation_count": 3,
+    "workload_id": "B072"
+  },
+  {
+    "candidate_id": "B083",
+    "class": "B",
+    "domain": "data-structure/algorithm",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "a8602c191ccc4212da216fb139119aff8c20bcaf2f40905dd653301e05b7a684",
+      "evidence_spans": [
+        {
+          "exact_text": "Isn't it supposed to return \"How many people live in\"?",
+          "source": "body"
+        }
+      ],
+      "modality": "required",
+      "obligation_id": "O1",
+      "proposition": "LongestPrefix should return the longest matching prefix for partial matches"
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B073"
+  },
+  {
+    "candidate_id": "B085",
+    "class": "A",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B074"
+  },
+  {
+    "candidate_id": "B087",
+    "class": "C",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 6,
+    "workload_id": "B075"
+  },
+  {
+    "candidate_id": "B089",
+    "class": "C",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 2,
+    "workload_id": "B076"
+  },
+  {
+    "candidate_id": "B090",
+    "class": "B",
+    "domain": "data-structure/algorithm",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "0e02275c9b7621800931d55e95a099b674ca19ed9d6c3e62224f9be436b9db98",
+      "evidence_spans": [
+        {
+          "exact_text": "As an option, we could instead associate them with the synthetic edges created.",
+          "source": "body"
+        },
+        {
+          "exact_text": "add new `CondensedEdge` which contains a set of underlying edges",
+          "source": "body"
+        },
+        {
+          "exact_text": "add new method `getCondensationWithEdges`, same as current `getCondensation`, except synthesizes `CondensedEdge` instead of DefaultEdge",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "An option should be added to associate underlying edges with the synthetic condensation edges, e.g., via a CondensedEdge class and a getCondensationWithEdges method."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B077"
+  },
+  {
+    "candidate_id": "B091",
+    "class": "C",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B078"
+  },
+  {
+    "candidate_id": "B092",
+    "class": "C",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B079"
+  },
+  {
+    "candidate_id": "B093",
+    "class": "B",
+    "domain": "data-structure/algorithm",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "cac4b86b65ae435d2243b0cee6b11e4922751504cde712a29a65a8e2a49650e5",
+      "evidence_spans": [
+        {
+          "exact_text": "I think these four methods should be reverted back in the short-term, because they are now inconsistent with all of the `collect` methods on `MultiReaderFastList` which return the same type as a delegate, which would be `FastList`.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "The four methods select, selectWith, reject, rejectWith should be reverted to return FastList, consistent with the collect methods."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B080"
+  },
+  {
+    "candidate_id": "B094",
+    "class": "A",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B081"
+  },
+  {
+    "candidate_id": "B095",
+    "class": "B",
+    "domain": "data-structure/algorithm",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "5c46969350007cf96ffc91c6330ba05f9ce83d6542b179e534ddfdc0b533f3be",
+      "evidence_spans": [
+        {
+          "exact_text": "Collect the evicted key and value under the lock, release it, then invoke `onEvict`, matching what `lru.Cache` already does. `Remove`, `Add`, `Purge`, `DeleteExpired` and the cleanup goroutine would each need the callback moved past their unlock.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "onEvict should be invoked after releasing the cache lock (with evicted key/value collected under the lock), matching lru.Cache's behavior."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B082"
+  },
+  {
+    "candidate_id": "B096",
+    "class": "A",
+    "domain": "data-structure/algorithm",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B083"
+  },
+  {
+    "candidate_id": "B097",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "8e9a36e3f37fd46e34d217ab872213fe3b53bd1e415cf8d9b6978b2346709a7e",
+      "evidence_spans": [
+        {
+          "exact_text": "While it should have been:\r\n\r\nHijri Date: -1/12/25",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "islamic.from_jd should return -1 for the Hijri year before year 1 (mirroring 1 BCE in the Gregorian calendar)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B084"
+  },
+  {
+    "candidate_id": "B098",
+    "class": "A",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B085"
+  },
+  {
+    "candidate_id": "B100",
+    "class": "C",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B086"
+  },
+  {
+    "candidate_id": "B101",
+    "class": "C",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B087"
+  },
+  {
+    "candidate_id": "B102",
+    "class": "A",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B088"
+  },
+  {
+    "candidate_id": "B103",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "be4c8eec83e88acdc8e30ca6fe64e3e9354bf5762a07e34a940a260aa380063e",
+      "evidence_spans": [
+        {
+          "exact_text": "**Expected:** 6. **Actual:** 1.",
+          "source": "body"
+        },
+        {
+          "exact_text": "under which `croniter_range(a, b)` should yield a value outside `[a, b]`.",
+          "source": "body"
+        },
+        {
+          "exact_text": "Compare instants, not wall-clock readings",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "croniter_range should compare instants (UTC-normalized) rather than wall-clock readings, so it neither drops valid fire times nor yields values outside the requested interval."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B089"
+  },
+  {
+    "candidate_id": "B104",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "bf87509e45cec663e6aae7e20aa8e476a8f4867f6de305bc555f3cde99def901",
+      "evidence_spans": [
+        {
+          "exact_text": "Add input length validation before regex execution:\n\n```js\nfunction parse(str) {\n  str = String(str);\n  if (str.length > 100) return; // no valid time string is >100 chars\n  // ... existing regex logic\n}\n```",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "parse() should be made robust against catastrophic backtracking (e.g., by validating input length before regex execution)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B090"
+  },
+  {
+    "candidate_id": "B107",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "07b9ea937ae87fbf7f97f8325907eacfe71ea34d97d28a426a4c4097c2bc01bf",
+      "evidence_spans": [
+        {
+          "exact_text": "Create a new GitHub Action runnable from the GitHub UI to prepare releases.\n\n* The action should be named `prepare`.\n* It should create a commit that updates the version numbers in the repository\n* It should be based on the contents of commit 7102eec7 does\n* The action should raise a PR with the changes it makes, for a human to check and merge manually.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O1",
+      "proposition": "A GitHub Action named prepare should be created, runnable from the GitHub UI, that updates version numbers in a commit and raises a PR for manual review."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B091"
+  },
+  {
+    "candidate_id": "B108",
+    "class": "A",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B092"
+  },
+  {
+    "candidate_id": "B109",
+    "class": "C",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B093"
+  },
+  {
+    "candidate_id": "B110",
+    "class": "C",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B094"
+  },
+  {
+    "candidate_id": "B113",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "9d03adeded0f0ce27db4773414d5798cb845b337c7c9015f460cb7a310f55b1f",
+      "evidence_spans": [
+        {
+          "exact_text": "As a result, I would expect the output to use the current date in the specified timezone (`America/New_York`), which is `2025-01-01`, resulting in an output of: `2025-01-01T01:23:56-05:00`.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "moment.tz with an object containing only time fields should use the current date in the specified timezone for omitted date units."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B095"
+  },
+  {
+    "candidate_id": "B114",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "c2178f8ab1846f6bc4f03b8f451c24c303fb02620bb44dbc2c162a840050f4ee",
+      "evidence_spans": [
+        {
+          "exact_text": "Produces `3:39am` instead of the expected `1:39am`.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Converting a datetime with an ISO offset to its matching IANA timezone should preserve the wall-clock time (1:39am in the example)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B096"
+  },
+  {
+    "candidate_id": "B115",
+    "class": "C",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 5,
+    "workload_id": "B097"
+  },
+  {
+    "candidate_id": "B116",
+    "class": "A",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B098"
+  },
+  {
+    "candidate_id": "B117",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "762a26f7124f7da929ce553da1a4066aa3ae31644d0a7812dd39b99a1518cac1",
+      "evidence_spans": [
+        {
+          "exact_text": "2026a",
+          "source": "title"
+        },
+        {
+          "exact_text": "A new time zone database was released. I'd appreciate if we could get a new release with the latest version.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O1",
+      "proposition": "chrono-tz should release a new version containing the latest time zone database release (2026a)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B099"
+  },
+  {
+    "candidate_id": "B119",
+    "class": "C",
+    "domain": "date-time",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B100"
+  },
+  {
+    "candidate_id": "B120",
+    "class": "B",
+    "domain": "date-time",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "4d779bb06706944418224700ccc2fb8c8d025a7d43a1e3e89e271cf5b211c200",
+      "evidence_spans": [
+        {
+          "exact_text": "I am fine if it returns `nil`, but not an exception",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Chronic.parse('five years after 11 May 2017') should not raise an exception (returning nil is acceptable)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B101"
+  },
+  {
+    "candidate_id": "B121",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "d1518026567bc5a777989317af4360bddefa1caed57df9f3ed9e64435302c384",
+      "evidence_spans": [
+        {
+          "exact_text": "Expected all V1 UUIDs to be unique when generated concurrently, even with a fixed timestamp. The clock sequence mechanism should ensure uniqueness by incrementing when the timestamp doesn't advance.",
+          "source": "body"
+        },
+        {
+          "exact_text": "According to RFC-9562, v1 UUIDs should be unique even when generated in rapid succession using clock sequence increments.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "V1 UUIDs must be unique when generated concurrently, even with a fixed timestamp; the clock sequence must increment to ensure uniqueness."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B102"
+  },
+  {
+    "candidate_id": "B122",
+    "class": "A",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B103"
+  },
+  {
+    "candidate_id": "B123",
+    "class": "A",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B104"
+  },
+  {
+    "candidate_id": "B124",
+    "class": "A",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B105"
+  },
+  {
+    "candidate_id": "B126",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B106"
+  },
+  {
+    "candidate_id": "B127",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B107"
+  },
+  {
+    "candidate_id": "B128",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B108"
+  },
+  {
+    "candidate_id": "B129",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "de28941b9cf4e7621a298a7380d2c9dbbeee1d55bcf545cc8108f4075839e5b0",
+      "evidence_spans": [
+        {
+          "exact_text": "Quoted finite double values are accepted and decoded to their numeric value, while invalid strings continue to return an error. Add regression coverage for quoted finite values.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The OTLP/JSON decoder should accept quoted finite double values and decode them numerically, while invalid strings must continue to error."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B109"
+  },
+  {
+    "candidate_id": "B130",
+    "class": "A",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B110"
+  },
+  {
+    "candidate_id": "B131",
+    "class": "A",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B111"
+  },
+  {
+    "candidate_id": "B132",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B112"
+  },
+  {
+    "candidate_id": "B134",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 2,
+    "workload_id": "B113"
+  },
+  {
+    "candidate_id": "B135",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "bb5804f54256f682318e8e3daf8f64dc70dd538488c1970fe6339c99661d4dfc",
+      "evidence_spans": [
+        {
+          "exact_text": "Expected `0.910938 qg`, `0.000663 qJ s`, `10000 QB`.",
+          "source": "body"
+        },
+        {
+          "exact_text": "Clamp the exponent to the range the table can actually name and let the returned value carry the rest, so `SI(9.109e-31, \"g\")` gives `0.9109 qg`.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "SI/ComputeSI must produce correct prefix and value for magnitudes outside the table range (clamping the exponent so the value carries the remainder, preserving the SI/ParseSI round trip)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B114"
+  },
+  {
+    "candidate_id": "B136",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B115"
+  },
+  {
+    "candidate_id": "B137",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B116"
+  },
+  {
+    "candidate_id": "B138",
+    "class": "A",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B117"
+  },
+  {
+    "candidate_id": "B139",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "694c494ff15269a0cf7b5aa88eb553678fb1e357990f9980337639e2c044d730",
+      "evidence_spans": [
+        {
+          "exact_text": "Support DNS-over-QUIC upstreams in forward",
+          "source": "title"
+        },
+        {
+          "exact_text": "Add DNS-over-QUIC (DoQ, RFC 9250) as an upstream transport for the `forward` plugin, using `quic://` destinations.",
+          "source": "body"
+        },
+        {
+          "exact_text": "The implementation should:\n\n- use the `doq` ALPN and RFC 9250 two-octet DNS message framing;\n- verify upstream certificates by default, with no implicit insecure mode;\n- reuse QUIC connections while opening one bidirectional stream per query;\n- make dial, stream open, write, and read operations context-aware and bounded by the existing forward request budget;\n- discard and safely retry stale or closed connections within the existing forward retry semantics;\n- perform in-band health checks over DoQ;\n- preserve forward metrics, dnstap behavior, policy selection, failover, and shutdown semantics;\n- cover certificate/SNI validation, malformed framing, cancellation, connection reuse, concurrent streams, stale-connection retry, health checks, and an in-process DoQ integration path.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "The forward plugin should support DNS-over-QUIC upstreams via quic:// destinations, with the enumerated transport, security, health-check, and semantics requirements."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B118"
+  },
+  {
+    "candidate_id": "B140",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B119"
+  },
+  {
+    "candidate_id": "B141",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "6149431e2ba67f7a69e3dc393da023fd7e4685244ab9d7933ccee21a61a9f54e",
+      "evidence_spans": [
+        {
+          "exact_text": "What did you expect to see?\r\nThat memory metrics were being updated",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "With EnableMemory enabled, memory metrics should be updated."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B120"
+  },
+  {
+    "candidate_id": "B142",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "0078fe8dd4953eb0f0c188af79ed50a5e28203a94846313bad55b7c456572553",
+      "evidence_spans": [
+        {
+          "exact_text": "Support registering to globalThis",
+          "source": "title"
+        },
+        {
+          "exact_text": "} else if (typeof globalThis !== \"undefined\") { /* QuickJS */\r\n  $global = globalThis;\r\n} else { /* others (e.g. Nashorn) */\r\n    $global = this;",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "The gopherjs prelude should support registering to globalThis (e.g., by setting $global = globalThis in the environment-detection chain)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B121"
+  },
+  {
+    "candidate_id": "B143",
+    "class": "C",
+    "domain": "other",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B122"
+  },
+  {
+    "candidate_id": "B144",
+    "class": "B",
+    "domain": "other",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "a4f5ac5bfc22a76fe45820cd1cda2a280a427ef2b9716032893eca9a78affc5a",
+      "evidence_spans": [
+        {
+          "exact_text": "Expected:\r\n```\r\n5 / 5 [-------------------------------------------------------------------->] 100.00% ? p/s",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Finished bars with CleanOnFinish should be cleaned in a pool, leaving only the root bar output."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B123"
+  },
+  {
+    "candidate_id": "B146",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B124"
+  },
+  {
+    "candidate_id": "B147",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B125"
+  },
+  {
+    "candidate_id": "B148",
+    "class": "A",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B126"
+  },
+  {
+    "candidate_id": "B149",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B127"
+  },
+  {
+    "candidate_id": "B150",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B128"
+  },
+  {
+    "candidate_id": "B151",
+    "class": "B",
+    "domain": "security/privacy",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "7de104f345ec603addd91085c1c0c62730a0f3063bd46a2e685fc4bc1d31cba8",
+      "evidence_spans": [
+        {
+          "exact_text": "The format of id: xxxx-xxx.asp-sql should be supported",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Template IDs should support '.' characters (e.g., id: xxxx-xxx.asp-sql)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B129"
+  },
+  {
+    "candidate_id": "B152",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B130"
+  },
+  {
+    "candidate_id": "B153",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B131"
+  },
+  {
+    "candidate_id": "B154",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B132"
+  },
+  {
+    "candidate_id": "B155",
+    "class": "A",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B133"
+  },
+  {
+    "candidate_id": "B156",
+    "class": "B",
+    "domain": "security/privacy",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "923e369ceb2fdf241bc9471c673f8af9a17e98cca7a6c70829cdf98d1aa1ee98",
+      "evidence_spans": [
+        {
+          "exact_text": "We should migrate our direct usage over and drop the deprecated dependency.",
+          "source": "body"
+        },
+        {
+          "exact_text": "Replace `grpc_prometheus.DefaultServerMetrics` / `Register` / `UnaryServerInterceptor` in both `cmd/app/grpc.go` and `cmd/app/serve.go` with the equivalents from `github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus`",
+          "source": "body"
+        },
+        {
+          "exact_text": "No direct import of `go-grpc-prometheus` remains; it is dropped from `go.mod`.\n- `grpc_server_*` metrics are exposed and increment in both two-listener and duplex modes, with an unchanged label set",
+          "source": "body"
+        },
+        {
+          "exact_text": "`go build ./...`, `go vet ./...`, `golangci-lint run ./...`, and `go test ./...`  all pass.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Fulcio should migrate from go-grpc-prometheus to the go-grpc-middleware prometheus provider, drop the deprecated dependency, and keep grpc_server_* metrics and label sets unchanged."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B134"
+  },
+  {
+    "candidate_id": "B157",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B135"
+  },
+  {
+    "candidate_id": "B158",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B136"
+  },
+  {
+    "candidate_id": "B159",
+    "class": "B",
+    "domain": "security/privacy",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "f2202e15bf1a8f874d001d25af270fa53b38dcefec0b8b4ccc7143bd8f7f8366",
+      "evidence_spans": [
+        {
+          "exact_text": "It would be useful for `CheckHash` and `ComparePasswordAndHash` to return an error for parameters that cannot be passed safely to `argon2.IDKey`. A regression test covering zero iterations and zero parallelism would also help.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "CheckHash and ComparePasswordAndHash should return an error for parameters that cannot be passed safely to argon2.IDKey (e.g., zero iterations/parallelism), with regression tests."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B137"
+  },
+  {
+    "candidate_id": "B160",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B138"
+  },
+  {
+    "candidate_id": "B161",
+    "class": "B",
+    "domain": "security/privacy",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "cfafa9eeb92dad159a39d92270911409e078db38befb01c5e9ac02f9e733c71b",
+      "evidence_spans": [
+        {
+          "exact_text": "When initiating a login without the 'offline_access' scope, no offline sessions should be created in any storage.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "When a login is initiated without the offline_access scope, no offline sessions should be created in any storage."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B139"
+  },
+  {
+    "candidate_id": "B162",
+    "class": "B",
+    "domain": "security/privacy",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "2078a29ca6e5b31110eed51a6809b3c9d694a04632adcc1b087958e9d460a1c3",
+      "evidence_spans": [
+        {
+          "exact_text": "The selected Organization should be preserved for the duration of the existing SSO session.\n\nAfter a page refresh, Keycloak should be able to reuse the previously selected Organization without prompting the user again.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The selected Organization should be preserved for the SSO session, and Keycloak should reuse it after a page refresh without re-prompting."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B140"
+  },
+  {
+    "candidate_id": "B163",
+    "class": "A",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B141"
+  },
+  {
+    "candidate_id": "B164",
+    "class": "B",
+    "domain": "security/privacy",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "a4a310e715fa69dc30358f426287baae76ed522946be5e3098dbdf855519635e",
+      "evidence_spans": [
+        {
+          "exact_text": "The naive solution looks quite simple: replace [this](https://github.com/ory/fosite/blob/8052806a6efe52832867d24cd41b17463190903d/handler/rfc7523/handler.go#L268) conditional operator with just `issuedDate = time.Now()`.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The max JWT duration for the jwt-bearer grant should be validated against (exp - now), so future-issued JWTs beyond the max duration are rejected."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B142"
+  },
+  {
+    "candidate_id": "B165",
+    "class": "A",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B143"
+  },
+  {
+    "candidate_id": "B167",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B144"
+  },
+  {
+    "candidate_id": "B168",
+    "class": "C",
+    "domain": "security/privacy",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B145"
+  },
+  {
+    "candidate_id": "B170",
+    "class": "A",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B146"
+  },
+  {
+    "candidate_id": "B171",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "d496301e7f9b2897873610529e52fcd8e6fe3f5b418ce4ae67c135b7878af652",
+      "evidence_spans": [
+        {
+          "exact_text": "**Expected behaviour**\n\n```yaml\npaths:\n  /v1/quack:\n    get:\n      description: '\n        Get quacked.\n\n        - Duck\n\n        '\n```",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "yq should preserve the indentation level of single-quoted multi-line flow scalars ending with a blank line."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B147"
+  },
+  {
+    "candidate_id": "B172",
+    "class": "A",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B148"
+  },
+  {
+    "candidate_id": "B173",
+    "class": "A",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B149"
+  },
+  {
+    "candidate_id": "B174",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "e6565b2845fc7542cc09d5e9625b547d674da728f2674deee16179133c02b13f",
+      "evidence_spans": [
+        {
+          "exact_text": "Iterating over the above stylesheet leads to only one `Comment` instead of the expected two.",
+          "source": "body"
+        }
+      ],
+      "modality": "required",
+      "obligation_id": "O1",
+      "proposition": "CSS parser should return comment grammar for comments inside rulesets"
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B150"
+  },
+  {
+    "candidate_id": "B175",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "888545002209c8c936624f98b740ee9be22495d585ddc4bf0ebc5528b7f2e7cc",
+      "evidence_spans": [
+        {
+          "exact_text": "Trailing punctuation characters are not considered part of the URL",
+          "source": "body"
+        },
+        {
+          "exact_text": "Afterwards, the trailing parenthesis should be dropped as well, because there are more closing parentheses than opening ones.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Linkify should exclude trailing punctuation and unmatched closing parentheses from autolink URLs per the GFM extended-autolink rules."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B151"
+  },
+  {
+    "candidate_id": "B177",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "58a5dc6e8617f034b697341234a5a604dd98be13d083e483adece78b0a17e095",
+      "evidence_spans": [
+        {
+          "exact_text": "<p>my <a href=\"http://example.com/\" title=\"Optional Title Here\">link</a></p>",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Link definitions with angle-bracketed URLs should be converted with the correct href (without the '&gt;' suffix)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B152"
+  },
+  {
+    "candidate_id": "B179",
+    "class": "C",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B153"
+  },
+  {
+    "candidate_id": "B180",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "f12addb60ff7d1ab35c6d994fe6ef0637297c2e0ce2525506b9459aeb0787f45",
+      "evidence_spans": [
+        {
+          "exact_text": "The following selector matches only <a> elements that directly contain an <img> child:\r\n> `a:has(> img)`",
+          "source": "body"
+        },
+        {
+          "exact_text": "Is there any chance to get this implemented?",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "Cascadia should support :has() selectors with a direct child combinator (e.g., a:has(> img))."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B154"
+  },
+  {
+    "candidate_id": "B181",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "8e2d6b1a5593d27ff23eadb8e64bd58ec7921b4421c753f88cdd5993f7c002c3",
+      "evidence_spans": [
+        {
+          "exact_text": "I would expect this to filter all the nodes that have the class `test` *and* have a position == 1, so only the first `<a />` element.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "XPath position() should work per XPath semantics (e.g., //div[@class=\"test\" and position()=1] returns only the first matching node)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B155"
+  },
+  {
+    "candidate_id": "B182",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "d0bf931f24f21e17024702d78204d6a0d98182e0706ac478c6bfb9b3e467acd3",
+      "evidence_spans": [
+        {
+          "exact_text": "NamespaceURI: http://www.w3.org/1999/xlink\r\nPrefix: xlink\r\nData: href",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Attribute nodes returned for namespaced attributes should carry the correct NamespaceURI, Prefix, and Data."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B156"
+  },
+  {
+    "candidate_id": "B183",
+    "class": "A",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B157"
+  },
+  {
+    "candidate_id": "B184",
+    "class": "A",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B158"
+  },
+  {
+    "candidate_id": "B185",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "e646a1571fac04737ad649f37ffda810509c50651d772cdebd11e312ed1b065c",
+      "evidence_spans": [
+        {
+          "exact_text": "Version \"0.1.0\" matches \"~0.0.0\" although it should not.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The tilde constraint ~0.0.0 must not match version 0.1.0."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B159"
+  },
+  {
+    "candidate_id": "B186",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "e7049865b4c68cca1a2f232672f57033b943ad63859c98c7562080b82fc3c0c8",
+      "evidence_spans": [
+        {
+          "exact_text": "The Readme of `go-version` explicitly says\r\n\r\n> Versions used with go-version must follow [SemVer](http://semver.org/).\r\n\r\nTherefore I would treat this as a bug.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "go-version must treat versions that do not follow SemVer as invalid."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B160"
+  },
+  {
+    "candidate_id": "B187",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "d4fbb52f598c73f11bf1a8dabfed79b060c598860d595ffe55e2b611d2cf3613",
+      "evidence_spans": [
+        {
+          "exact_text": "Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "NewVersion should error on versions whose prerelease numeric identifiers have leading zeros (per SemVer 2.0)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B161"
+  },
+  {
+    "candidate_id": "B188",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "ade715874c887a334f305d79db6b507f84d15e234d5563d2050147efe8fc5f90",
+      "evidence_spans": [
+        {
+          "exact_text": "i want to exclude all the versions in `1.1.x`  and set a  range like this `\"!=1.1.x\"`,but all the versions are checked failure.",
+          "source": "body"
+        },
+        {
+          "exact_text": "if !expectedRange(v) { // expectedRange(v) == false,want true but got false",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The !=1.0.x wildcard range should be evaluated with OR semantics so versions outside the excluded range (e.g., 1.1.1) are accepted."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B162"
+  },
+  {
+    "candidate_id": "B190",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "b97745cba2128adb4a286dcfd6ee7949ff67b8ceeccc33ab5408bd1395f240b7",
+      "evidence_spans": [
+        {
+          "exact_text": "The fix will be instead of using \"d.String()\", it should be d.Text('f')",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "The conversion should use plain (non-scientific) notation for values with many decimals, such as 0.000001."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B163"
+  },
+  {
+    "candidate_id": "B191",
+    "class": "B",
+    "domain": "serialization/parsing",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "c24fedb8b0862bb7ef261f49ea1323086fab4d3a58fab08ec5b7b2cae68e2f7a",
+      "evidence_spans": [
+        {
+          "exact_text": "fromInt.Cmp(fromFloat) != 0",
+          "source": "body"
+        },
+        {
+          "exact_text": "from-float (%v) != from-int (%v)",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "NewFromFloat must not lose precision for integer-valued float64 inputs (the result must equal NewFromInt(int64(f64)) for exactly representable values)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B164"
+  },
+  {
+    "candidate_id": "B192",
+    "class": "A",
+    "domain": "serialization/parsing",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B165"
+  },
+  {
+    "candidate_id": "B193",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B166"
+  },
+  {
+    "candidate_id": "B194",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B167"
+  },
+  {
+    "candidate_id": "B195",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "80f489607cb5a7d09dbf57054881feadbae64cbd673b80a3978ac6548989fcf2",
+      "evidence_spans": [
+        {
+          "exact_text": "A timestamp produced by `fields.DateTime(format=\"timestamp\")` should be accepted by the corresponding deserializer, including valid negative POSIX timestamps representing dates before 1970.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Valid negative POSIX timestamps should be accepted by the timestamp deserializer, making timestamp serialization round-trippable for pre-1970 dates."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B168"
+  },
+  {
+    "candidate_id": "B197",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "3ca873163bb5e63e7a916d3fd6b1c51d18096b87ee541cd24bcddeaa5a871480",
+      "evidence_spans": [
+        {
+          "exact_text": "Expected: return `image_thumb` must be a list",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Validation should return 'image_thumb must be a list' instead of raising an exception."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B169"
+  },
+  {
+    "candidate_id": "B198",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "df05ac472a190cbe3746de8c196246e36e9e9775127167f94067d57cbd26af50",
+      "evidence_spans": [
+        {
+          "exact_text": "The same value for each case - either default value with or without transformation applied.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Schemas combining transform() and default() should return the same value for undefined and {} inputs."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B170"
+  },
+  {
+    "candidate_id": "B199",
+    "class": "A",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B171"
+  },
+  {
+    "candidate_id": "B200",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "12419dd72d236bd52f4f15d099f747b0a91a96a568f382a5da5c3f7d753f17bd",
+      "evidence_spans": [
+        {
+          "exact_text": "I would expect each call to `is` to return the same output.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Each call to is() with a pattern regex should return the same output (no stateful regex behavior)."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B172"
+  },
+  {
+    "candidate_id": "B202",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B173"
+  },
+  {
+    "candidate_id": "B203",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "ab13d874fd47873d1e57af0da85abbb06f790e6e41d156da2d125f3efb1d43d8",
+      "evidence_spans": [
+        {
+          "exact_text": "Add support for inode/* MIME types in DetectFile",
+          "source": "title"
+        },
+        {
+          "exact_text": "Only for DetectFile, `inode/*` MIME types could be detected.\n\ninode/blockdevice\ninode/chardevice\ninode/directory\ninode/fifo\ninode/mount-point\ninode/socket\ninode/symlink",
+          "source": "body"
+        },
+        {
+          "exact_text": "How to implement: with a call to `stat` before doing actual detection",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O1",
+      "proposition": "DetectFile should detect inode/* MIME types (blockdevice, chardevice, directory, fifo, mount-point, socket, symlink) via a stat call before detection."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B174"
+  },
+  {
+    "candidate_id": "B204",
+    "class": "A",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B175"
+  },
+  {
+    "candidate_id": "B205",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "b72a5ee1455ee094805a5f8ea6bcdd29e3c50657d7460b609a9745c384107edb",
+      "evidence_spans": [
+        {
+          "exact_text": "We request the maintainers to review and update github.com/kr/pretty to the latest stable release to ensure continued stability, compatibility, and security compliance.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "The github.com/kr/pretty dependency should be reviewed and updated to the latest stable release."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B176"
+  },
+  {
+    "candidate_id": "B206",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B177"
+  },
+  {
+    "candidate_id": "B207",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 2,
+    "workload_id": "B178"
+  },
+  {
+    "candidate_id": "B208",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "8742e7d11c6aab0a5f4fab826c5ffb16b22bd17f666c5752ac72294d943a2d11",
+      "evidence_spans": [
+        {
+          "exact_text": "`axe.run()` should not report a `button-name` violation for the internal `<button>` used by a customizable `<select>` (`<select><button>…</button><option>…</option></select>`). Per the HTML spec, that `<button>` and its `<selectedcontent>` child are inert — excluded from the accessibility tree and not focusable — so `button-name` (and any other rule relying on accessibility-tree visibility or focusability) should treat them as inapplicable, not as a naming violation.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Select-internal buttons and selectedcontent should be treated as inert, so button-name and related rules treat them as inapplicable."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B179"
+  },
+  {
+    "candidate_id": "B209",
+    "class": "A",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B180"
+  },
+  {
+    "candidate_id": "B210",
+    "class": "A",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 0,
+    "workload_id": "B181"
+  },
+  {
+    "candidate_id": "B211",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 3,
+    "workload_id": "B182"
+  },
+  {
+    "candidate_id": "B213",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "d4b7bcb1c1eeef62073d192cd49fd1a63ee21f3beb8a3d692c6890a2c89d2d55",
+      "evidence_spans": [
+        {
+          "exact_text": "This is a FR to locally pull in 2.4.0, and commit fixes to the issues so the new error prone is clean.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O1",
+      "proposition": "The repository should pull in errorprone 2.4.0 locally and commit fixes so the new errorprone is clean."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B183"
+  },
+  {
+    "candidate_id": "B214",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B184"
+  },
+  {
+    "candidate_id": "B215",
+    "class": "C",
+    "domain": "validation",
+    "fate": "NOT_GOLD_B",
+    "valid_obligation_count": 1,
+    "workload_id": "B185"
+  },
+  {
+    "candidate_id": "B216",
+    "class": "B",
+    "domain": "validation",
+    "fate": "TRANSFORMABILITY_CANDIDATE",
+    "o_star": {
+      "content_sha256": "f53c30a1dcf3bd2286e574d3fcdf482e94b1f23be6028374c9e3f0433966907a",
+      "evidence_spans": [
+        {
+          "exact_text": "Allow adding custom transform filters",
+          "source": "title"
+        },
+        {
+          "exact_text": "I think you should export the `transform` variable like you do in `dynamicDefaults` and allow people to add their own transformations",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "The transform keyword should export its transform variable (like dynamicDefaults exports DEFAULTS) so users can add custom transformations."
+    },
+    "valid_obligation_count": 1,
+    "workload_id": "B186"
+  }
+]

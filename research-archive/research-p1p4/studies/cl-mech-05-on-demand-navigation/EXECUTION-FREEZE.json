@@ -1,0 +1,159 @@
+{
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+  "bindings": {
+    "studies/cl-mech-02-immediate-post-edit-check/post_edit_check.py": {
+      "bytes": 3353,
+      "sha256": "f0a2872027959163fcf3b54ae8a3e94877ff5cab9fa8c3e4ab5dac9600aacbcb"
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/run_slot.py": {
+      "bytes": 18702,
+      "sha256": "3846c5ac93a2598d70b9629d3d7d6e9124aad076be047a2ccb6de70821d6320a"
+    },
+    "studies/cl-mech-05-on-demand-navigation/CONFIG.json": {
+      "bytes": 2107,
+      "sha256": "0731223393646d8e229445550bd98cf027e2fc06452808798b723adcf77b75a6"
+    },
+    "studies/cl-mech-05-on-demand-navigation/NAVIGATION-SEED.txt": {
+      "bytes": 154,
+      "sha256": "b71bdbfa80b69206b2916daa88ef9e0d464f4a6ec4bc8683052efb74b192408e"
+    },
+    "studies/cl-mech-05-on-demand-navigation/NAVIGATION-SPEC.json": {
+      "bytes": 1132,
+      "sha256": "bb7390e1c529fc397d1209e8c113fe1725b8a74537f691b6ff6ff78d59ec8b92"
+    },
+    "studies/cl-mech-05-on-demand-navigation/ZERO-MODEL-VALIDATION.json": {
+      "bytes": 17763,
+      "sha256": "5071606b6cc4a7342294c6f288b4c89da9112430ec0aa8a6d47656abd7f9079a"
+    },
+    "studies/cl-mech-05-on-demand-navigation/navigator.py": {
+      "bytes": 6870,
+      "sha256": "583188b5573240759db917e1c728f6c54ba475301ae42d8da112bfcb723de788"
+    },
+    "studies/cl-mech-05-on-demand-navigation/run_slot.py": {
+      "bytes": 9749,
+      "sha256": "f01969e8757b5802014a6c3271bbfb39f772d90cd8d8df41debf3e3678ed028f"
+    },
+    "studies/cl-mech-05-on-demand-navigation/validate_zero_model.py": {
+      "bytes": 9673,
+      "sha256": "4da9c4e7f6224ec2b8862d8b9888a4b4acae61e1552563b504b74fdb2ed8a27c"
+    },
+    "studies/cl-pilot-01-host-repair-01/host_repair.py": {
+      "bytes": 3261,
+      "sha256": "2bfd863f5ac0d69f5095bed3bbf029bdfa37102df4bec7c14ec386e37297f49b"
+    },
+    "studies/cl-pilot-01-raw-source/SLICE-AUDIT.json": {
+      "bytes": 29395,
+      "sha256": "2e8d800af8cd5fd832b965cc6b954290bfd6dc6a12f4a09f0ed084caf9b97266"
+    },
+    "studies/cl-pilot-01-raw-source/SYSTEM-PROMPT.txt": {
+      "bytes": 893,
+      "sha256": "cdf04c83dd7dc7c4a2a88810bc72eb14e02e06c6ed66f6b428558674c829af30"
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-1.md": {
+      "bytes": 673,
+      "sha256": "ff5a5b2b9354c22d206c8e5e26d436106892954d4f52ab41d064b8ce1d7dce74"
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-2.md": {
+      "bytes": 721,
+      "sha256": "9caa7215b6ee01d89d2f79d6664203849228467d47bb73d4b3fd86ce95a27ae7"
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-3.md": {
+      "bytes": 798,
+      "sha256": "ec15a4df6855ee62bd4cbd17ac5a4a711f1eb177effb4902a920389483d1d3bb"
+    },
+    "studies/cl-pilot-01-raw-source/prepare.py": {
+      "bytes": 12650,
+      "sha256": "b22079640df21458c3213ee493525f0fcd0bbb26201e28b6dede06ec00a19784"
+    },
+    "studies/cl-pilot-01-raw-source/unified_workbench.py": {
+      "bytes": 11023,
+      "sha256": "91727cb1f174904c3311b97c4e40b8ad4d703418e8c07a82af7a68980eead16a"
+    },
+    "studies/wf-02-common-workflow-repair/budget.py": {
+      "bytes": 4789,
+      "sha256": "69e37d361b1f466d6da41e443ac23812e3073b668b9e0fa97d107d5bd91ab7d8"
+    },
+    "studies/wf-02-tool-result-delivery-repair/workflow.py": {
+      "bytes": 2244,
+      "sha256": "ff3eae72cb9e6c94314cfd5d6d735f016b3dba9a243090d9a2e6dd38e8ff8ed4"
+    }
+  },
+  "conditions": {
+    "C0": "RAW_SOURCE_PLUS_IMMEDIATE_POST_EDIT_CHECK",
+    "C1": "TINY_NAVIGATION_SEED_PLUS_ON_DEMAND_NAVIGATE_PLUS_RAW_SOURCE_PLUS_IMMEDIATE_POST_EDIT_CHECK"
+  },
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "execution_order": [
+    {
+      "condition": "C0",
+      "id": "CLM05-W02-1-C0",
+      "language": "ALVA",
+      "ordinal": 1,
+      "task": "W02-1"
+    },
+    {
+      "condition": "C1",
+      "id": "CLM05-W02-1-C1",
+      "language": "ALVA",
+      "ordinal": 2,
+      "task": "W02-1"
+    },
+    {
+      "condition": "C1",
+      "id": "CLM05-W02-2-C1",
+      "language": "ALVA",
+      "ordinal": 3,
+      "task": "W02-2"
+    },
+    {
+      "condition": "C0",
+      "id": "CLM05-W02-2-C0",
+      "language": "ALVA",
+      "ordinal": 4,
+      "task": "W02-2"
+    },
+    {
+      "condition": "C0",
+      "id": "CLM05-W02-3-C0",
+      "language": "ALVA",
+      "ordinal": 5,
+      "task": "W02-3"
+    },
+    {
+      "condition": "C1",
+      "id": "CLM05-W02-3-C1",
+      "language": "ALVA",
+      "ordinal": 6,
+      "task": "W02-3"
+    }
+  ],
+  "limits": {
+    "concurrency": 1,
+    "max_generation_requests": 24,
+    "max_navigation_response_provider_tokens": 600,
+    "max_navigation_response_utf8_bytes": 2048,
+    "max_navigation_seed_tokens": 150,
+    "max_output_tokens": 8192,
+    "max_post_edit_check_delivery_utf8_bytes": 16384,
+    "max_request_bytes": 131072,
+    "max_tool_calls": 80,
+    "request_timeout_seconds": 180,
+    "total_token_budget": 240000,
+    "wall_seconds": 1800
+  },
+  "model": "gpt-5.6-luna",
+  "prohibitions": [
+    "STATIC_PROJECTION",
+    "TASK_DERIVED_NAVIGATION",
+    "RETRY",
+    "REPLACEMENT",
+    "EXTRA_RUN"
+  ],
+  "reasoning": "high",
+  "research_start_commit": "211a73612c220fb5b6733fa7db9d123b83b75103",
+  "schema": "alva.cl-mech-05.execution-freeze.v1",
+  "status": "FROZEN_BEFORE_FIRST_GENERATION_REQUEST",
+  "zero_model_generation_calls": 0,
+  "zero_model_input_token_counter_calls": 12
+}

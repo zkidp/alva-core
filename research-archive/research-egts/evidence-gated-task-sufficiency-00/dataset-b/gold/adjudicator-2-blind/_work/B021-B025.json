@@ -1,0 +1,493 @@
+{
+  "B021": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B021-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Running the `tools` jarmode `extract` command against an executable Spring Boot WAR fails with `IllegalStateException: Invalid library location WEB-INF/lib-provided/...`."
+          },
+          {
+            "source": "body",
+            "exact_text": "The extractor assumes every entry listed in `WEB-INF/classpath.idx` lives under the single `Spring-Boot-Lib` directory (`WEB-INF/lib/`), but an executable WAR legitimately also places the provided / embedded-container dependencies under `WEB-INF/lib-provided/` and records them in the classpath index."
+          }
+        ],
+        "proposition": "The tools jarmode extract command currently fails on executable WARs because lib-provided entries are not under the Spring-Boot-Lib directory.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B021-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`extract` completes and lays out the archive contents, treating `WEB-INF/lib-provided/` entries as libraries (or otherwise handling them) instead of asserting on the `Spring-Boot-Lib` prefix."
+          },
+          {
+            "source": "body",
+            "exact_text": "we would welcome a fix that allows `tools extract` to work with executable WARs as well."
+          }
+        ],
+        "proposition": "The tools jarmode extract command should complete on executable WARs, laying out archive contents and handling WEB-INF/lib-provided entries instead of asserting on the Spring-Boot-Lib prefix.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: '(or otherwise handling them)' preserves the provisional handling modality",
+          "rule6: expected behavior asserts a required target-state proposition"
+        ],
+        "alternative_solution_note": "The exact handling of lib-provided entries (as libraries vs otherwise) is left flexible; the required outcome is that extract completes."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B021-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B021-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: running the tools jarmode extract command against an executable WAR with WEB-INF/lib-provided entries."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: executable WARs whose classpath index includes entries under WEB-INF/lib-provided."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: extract must complete and lay out the archive contents without asserting on the Spring-Boot-Lib prefix; the specific layout treatment is implementation detail."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected behavior; current-failure description excluded per rule 1."
+  },
+  "B022": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B022-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Combining `gh issue view --comments` with `--json` silently ignores the `--comments` flag unless `comments` is also explicitly included in the JSON field list."
+          }
+        ],
+        "proposition": "gh issue view --comments --json currently silently ignores --comments unless comments is in the JSON field list.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B022-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Either:\n\n1. `--comments` should add `comments` to the requested JSON fields, or\n2. `--comments` and `--json` should be mutually exclusive and the command should return a clear validation error."
+          }
+        ],
+        "proposition": "The combination of --comments with --json must not silently ignore --comments: either --comments should add comments to the requested JSON fields, or the flags should be mutually exclusive with a clear validation error.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two listed remedies form a single disjunctive obligation, not two independent obligations",
+          "rule6: required target-state proposition asserted (silent no-op must be eliminated)"
+        ],
+        "alternative_solution_note": "Both remedy branches are acceptable within the single obligation."
+      },
+      {
+        "obligation_id": "B022-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Explicitly include `comments`:\n\n```bash\ngh issue view 14209 --repo cli/cli \\\n  --json number,title,body,comments\n```"
+          }
+        ],
+        "proposition": "Users can work around the issue by explicitly including comments in the JSON field list.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive workaround does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B022-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B022-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when gh issue view is invoked with both --comments and --json."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the gh issue view command and its --comments/--json combination."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The observable contract is underdetermined: two distinct outcomes (adding comments to JSON output vs a mutual-exclusivity validation error) are both offered with no basis to choose."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Required disjunctive fix with underdetermined CLI contract; descriptive parts excluded per rule 1."
+  },
+  "B023": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B023-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "When an OCI chart artifact is stored under a registry path whose **basename differs** from the chart's `Chart.yaml` `name`, `helm dependency update` can still pull the artifact (using `dependencies[].name` as the OCI basename), but `helm lint` then fails with a paired ERROR + WARNING"
+          }
+        ],
+        "proposition": "helm lint currently fails with paired ERROR/WARNING when the OCI pull basename differs from the chart identity.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B023-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Helm should allow **chart identity** (the packaged chart's `name`, used for `charts/`, lint, alias/values wiring) to differ from **pull identity** (OCI artifact basename / full OCI reference used to fetch)."
+          },
+          {
+            "source": "body",
+            "exact_text": "**Chart.yaml** can declare both, e.g. one of:\n   - an optional field such as `ociArtifact` / `artifactName` used only for OCI fetch, while `name` remains the Helm chart identity; or\n   - `repository` may be a full OCI reference to the artifact (without appending `name` again), while `name` stays the chart identity."
+          }
+        ],
+        "proposition": "Helm should allow chart identity to differ from pull identity, with Chart.yaml able to declare both (e.g., an optional artifact field or repository as full OCI reference).",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the field-shape alternatives form one disjunctive proposal",
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The concrete artifactName proposal in the discussion section instantiates this obligation; field name is explicitly TBD."
+      },
+      {
+        "obligation_id": "B023-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "**`helm dependency update`** pulls using pull identity, vendors under chart identity (`charts/metrics-server-chart/…` or matching `.tgz`)."
+          }
+        ],
+        "proposition": "helm dependency update should pull using the pull identity and vendor the chart under the chart identity.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: expectation in a feature proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B023-O4",
+        "evidence_order": 4,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "**`helm lint`** compares `dependencies[].name` (chart identity) to the vendored chart's `Chart.yaml` `name`, and does **not** require that identity to equal the OCI basename."
+          }
+        ],
+        "proposition": "helm lint should compare dependencies[].name (chart identity) to the vendored chart's name and must not require identity to equal the OCI basename.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: expectation in a feature proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B023-O5",
+        "evidence_order": 5,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "This is **not** a request to silently ignore lint mismatches."
+          }
+        ],
+        "proposition": "Lint mismatches should not be silently ignored.",
+        "modality": "CLARIFICATION",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: negative clarification preserved; it does not add a target-state obligation beyond the positive proposal",
+          "rule6: no separate required or proposed proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B023-O2",
+      "B023-O3",
+      "B023-O4"
+    ],
+    "valid_obligation_count": 3,
+    "gate_traces": [
+      {
+        "obligation_id": "B023-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: OCI dependencies whose registry basename differs from the chart's Chart.yaml name."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The schema boundary is open: which Chart.yaml shape (optional artifact field vs full-OCI-reference repository) becomes normative is not determined, and the field name is explicitly TBD."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The new Chart.yaml field/API contract (name, semantics, interaction with repository) is not specified."
+        }
+      },
+      {
+        "obligation_id": "B023-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: helm dependency update resolving an OCI dependency."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The behavior is bounded: pull by pull identity, vendor under chart identity (charts/<name>/ or matching .tgz)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable behavior (pull identity used to fetch; chart identity used for vendoring location) is stated."
+        }
+      },
+      {
+        "obligation_id": "B023-O4",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: helm lint comparing dependencies to vendored charts."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The comparison rule is bounded: dependencies[].name (chart identity) vs vendored chart Chart.yaml name."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The lint comparison contract is stated: identity equality with OCI basename must not be required."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature proposal with a valid core obligation whose schema/API contract is underdetermined; concrete expectations 2-3 are determinate."
+  },
+  "B024": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B024-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`argocd-cmp-server` runs as PID 1 in a CMP sidecar container and never reaps orphaned children."
+          },
+          {
+            "source": "body",
+            "exact_text": "After that **every `fork`/`exec` in the sidecar fails with `EAGAIN`**, and manifest generation stops working entirely."
+          }
+        ],
+        "proposition": "argocd-cmp-server as PID 1 currently never reaps orphaned children, accumulating zombies until manifest generation fails.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B024-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`argocd-cmp-server`, when it is PID 1, should reap orphaned children — or the documented sidecar command should put an init in front of it."
+          }
+        ],
+        "proposition": "argocd-cmp-server when PID 1 should reap orphaned children, or the documented sidecar command should put an init in front of it.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two remedies form a single disjunctive obligation",
+          "rule6: expected behavior asserts a required target-state proposition"
+        ],
+        "alternative_solution_note": "Both remedy branches (server-side reaping vs documented init wrapper) are acceptable within the single obligation."
+      },
+      {
+        "obligation_id": "B024-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Nothing should accumulate unboundedly during normal operation."
+          }
+        ],
+        "proposition": "Zombie processes should not accumulate unboundedly during normal CMP sidecar operation.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state outcome proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B024-O2",
+      "B024-O3"
+    ],
+    "valid_obligation_count": 2,
+    "gate_traces": [
+      {
+        "obligation_id": "B024-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when argocd-cmp-server runs as PID 1 and plugin tooling forks child processes."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the CMP sidecar container scenario."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The observable contract is underdetermined: two distinct remedies (server reaps orphans vs documented init wrapper) are offered with no basis to choose, and the chosen behavior's interface is unspecified."
+        }
+      },
+      {
+        "obligation_id": "B024-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: normal CMP sidecar operation."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the CMP sidecar container's process space."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable outcome is stated: no unbounded accumulation of zombies during normal operation."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Bug report with explicit expected behavior; the remedy is a disjunction whose contract is underdetermined."
+  },
+  "B025": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B025-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "windows-restart provisioner intermittently loses WinRM session after successful reboot on Azure Windows images"
+          },
+          {
+            "source": "body",
+            "exact_text": "The `windows-restart` provisioner can lose the WinRM session after a reboot when provisioning Azure Windows images."
+          }
+        ],
+        "proposition": "The windows-restart provisioner currently loses the WinRM session after a reboot, intermittently failing the build.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B025-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "This suggests the problem is related to the internal implementation of the `windows-restart` provisioner rather than the reboot itself."
+          }
+        ],
+        "proposition": "The problem is related to the internal implementation of the windows-restart provisioner.",
+        "modality": "ANALYTICAL",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: analytical observation does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; the report describes the failure and analysis but does not assert a required target-state proposition."
+  }
+}

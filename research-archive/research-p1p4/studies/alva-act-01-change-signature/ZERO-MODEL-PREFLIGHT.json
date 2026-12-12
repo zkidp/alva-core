@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "id": "research_start_exact",
+      "pass": true
+    },
+    {
+      "id": "operator_sha_exact",
+      "pass": true
+    },
+    {
+      "id": "generator_sha_exact",
+      "pass": true
+    },
+    {
+      "id": "scoring_sha_exact",
+      "pass": true
+    },
+    {
+      "id": "selected_regime_s6",
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "id": "twenty_four_fresh_initial_revisions",
+      "pass": false
+    },
+    {
+      "actual": 1,
+      "id": "twenty_four_fresh_public_tests",
+      "pass": false
+    },
+    {
+      "actual": 1,
+      "id": "twenty_four_fresh_hidden_acceptance",
+      "pass": false
+    },
+    {
+      "actual": 1,
+      "id": "twenty_four_fresh_references",
+      "pass": false
+    },
+    {
+      "actual": false,
+      "id": "fresh_generator_seed_supported",
+      "pass": false
+    },
+    {
+      "actual": 8,
+      "id": "native_pool_capacity_at_least_24",
+      "pass": false
+    },
+    {
+      "actual": 1,
+      "id": "at_least_twenty_underlying_program_families",
+      "pass": false
+    },
+    {
+      "actual": 24,
+      "id": "task_bytes_can_vary",
+      "pass": true
+    }
+  ],
+  "failed_checks": [
+    "twenty_four_fresh_initial_revisions",
+    "twenty_four_fresh_public_tests",
+    "twenty_four_fresh_hidden_acceptance",
+    "twenty_four_fresh_references",
+    "fresh_generator_seed_supported",
+    "native_pool_capacity_at_least_24",
+    "at_least_twenty_underlying_program_families"
+  ],
+  "frozen_components_modified": false,
+  "generation_calls": 0,
+  "input_token_calls": 0,
+  "probe": {
+    "build_b_native_capacity": 8,
+    "distinct_hash_counts": {
+      "hidden_acceptance_sha256": 1,
+      "initial_tree_sha256": 1,
+      "public_task_sha256": 24,
+      "public_verifier_sha256": 1,
+      "reference_tree_sha256": 1,
+      "regression_sha256": 1
+    },
+    "finding": "The frozen generator varies public task labels but produces one underlying S6 initial tree, one reference tree, one public verifier, one hidden acceptance, and one regression byte sequence.",
+    "generator_seed_parameter": false,
+    "prospective_labels": 24
+  },
+  "schema": "alva.act-01.zero-model-preflight.v1",
+  "status": "HOLD_ACT_01_ZERO_MODEL_PREFLIGHT_GENERATOR_DIVERSITY_MISMATCH"
+}

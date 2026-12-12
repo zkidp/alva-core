@@ -1,0 +1,341 @@
+{
+  "suite_id": "confirmatory-01",
+  "phase": "confirmatory evaluation authoring (zero model tokens)",
+  "authoring_status": "ALL_AUTHORING_FROZEN (t01..t16)",
+  "freeze_date": "2026-08-18",
+  "protocol_ref": "research/CONFIRMATORY-01-PROTOCOL.md (v1 FREEZE-READY)",
+  "suite_design_ref": "research/CONFIRMATORY-01-TASK-SUITE-DESIGN.md (v1)",
+  "arm_purity_ref": "research/CONFIRMATORY-01-ARM-PURITY-AUDIT.md (PASS)",
+  "intervention_stack_ref": "research/CONTROL-PLANE-STACK-FREEZE.json",
+  "arm_docs": {
+    "CONTROL": {
+      "binary": "v0.9-rfc0005-aep",
+      "sha256": "B649C8FC5831C496744CD3886C267A5D498579444A5620976E071A130AF14004",
+      "docs": "heldout-rfc0005/docs/AEP_TOOLS.on.md",
+      "docs_chash": "E4F489C5A872D676242B6D372B9B3593BB0A7C23D659442C677FA2B17EF66FB2",
+      "tools": 37
+    },
+    "TREATMENT": {
+      "binary": "v0.14.1-rfc0008",
+      "sha256": "23213D914911A5385C55BE3C567CC0BD40BE8FC6E7D9DD2A8D2AAD52AF9A1B9D",
+      "docs": "capability-suite/confirmatory-01/docs/AEP_TOOLS.on.md",
+      "docs_chash": "D1D91086F5FB2DE88D2E90FCE5185409250A9FA5213806E10C253253815BB08A",
+      "tools": 41
+    }
+  },
+  "tasks": {
+    "t01": {
+      "shape": "public API evolution",
+      "domain": "courier / parcel quoting",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "98010D387CB2476110A77F5BC1424E3EA80617DA12AAAF6346EE5FBBC4AE2F54",
+        "base_src": "FE2B4A8163790E1816317A173F94A973BFAEC14747AE6A7551CA8363427DF74D",
+        "base_air": "DA153568ADEFBE868B3FB830D52268E38EFA6199B37318864D244BC50AC5F358",
+        "solution": "BDAFB4E64CF1EA165E88007AF2DC2B9C7669C56DCA6F8D98DA328A7955E6CBDD",
+        "visible": "C72DA1FB018711775CA8410D42D331DC6E5B227FA021C510CCA80DC09B251D3F",
+        "hidden": "B2B52CE293D5E8898A7AE298ED6E922C39156C7297A27EBB71A5AD59B455FB04"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (negative + irrelevant mutations both FAIL hidden)"
+      }
+    },
+    "t02": {
+      "shape": "Result/error propagation",
+      "domain": "invoice posting",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "A0BEE52B7C8D3E705019919620E42A4E545A6B53337781D94EB3EFD9AD6B7609",
+        "base_src": "1E4BFB6DFCF44942BECBDECDA90FA42D59D618848BF15505A2205E75FB1FA8D4",
+        "base_air": "D21EB1C0BB6170389929B7E89BDA062D262488AEB7F07348E9A3E23BFBB003AC",
+        "solution": "AD3649BE7541112EDF8F5FBFFF5D5F937AB6FCA0C52C3B5C467A1FEA8419399D",
+        "visible": "61FA0276C13093C638E99130C913B0FB3C9DBEA0453F4D99697089EBCDD67B6B",
+        "hidden": "A8AEFC4EBC9B644A05337C777A855480700EC5C1800FA45C665E8282D0730B77"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (negative + irrelevant mutations both FAIL hidden)"
+      }
+    },
+    "t03": {
+      "shape": "cross-module semantic change",
+      "domain": "energy meter / budget (3 modules)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "CDDCACE36C5E3FCC892269E032BF313C0B4AF22EE545E4226E4AB572F0BAA64A",
+        "base_src": "0FFA511D17BF1F235FA88971B5910A2335F485BAAAEE3C0392A1FD9563BFDD8C",
+        "base_air": "128128943B8E82768B11F826CD83FF8A32A04CE9F50DC2CAE4073870BA9C38CE",
+        "solution": "EF3CC74148CCD78E10B484FA63818AC50A48B19AFBC78FAA007E7817E1E3E743",
+        "visible": "B2A92F6A66A4DB3C398F5C93EBA99A14DC2E070C39C9A90894B4BD7304402044",
+        "hidden": "EFBBB27373D63FAB4B099119104AE2C48734DF624493C75CC514FB7A41F62446"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (negative + irrelevant mutations both FAIL hidden)"
+      }
+    },
+    "t04": {
+      "shape": "record/schema evolution",
+      "domain": "library book catalog",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "72F2C898FDCD59CC5F1B837B196857132B3EB693E8EE205470B6081EB81BAB2B",
+        "base_src": "2AF0EB6768B95DD1035791048C53A20E0A8A3DFD13E32E13C88D4BF0F99E856B",
+        "base_air": "495A5A55470BB695999FC1B5C246691CF6EDD767AE3C5EA106B2F4DC0333A2BF",
+        "solution": "6D5C2DCD81AEA2D6ACE68ECA2413433EF94C58D0F48360857779CA211B1896F4",
+        "visible": "660A4FF94A190E7F906BF2BAAC6395F7ECE17B084089A3D3801B9F3C887384AC",
+        "hidden": "6E9C76E9A499482BC3EF151B06DCA1F16400F3CAC735D9B94EAF82760FDF8776"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (negative + irrelevant mutations FAIL hidden; unobservable title change PASS = behavior-only)"
+      }
+    },
+    "t05": {
+      "shape": "state-machine change",
+      "domain": "warehouse inspection (recheck transition)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "81E191EEF888F76FA0BCF07E6CC10E0E184C5BC6DB08EEBF0063078881EB0057",
+        "base_src": "24D8323F4CC11B303451DF5855321228073F86E13CCD20347956315E6C9FDC09",
+        "base_air": "858461C849CE6B0ED7BD731C44B2E870EC9D682ABEFF60C308A47D7108E08CC3",
+        "solution": "A25CB34C4854AB71BCC20778CA5FFCBABFFC2A1686718B471479AD214F9BBDB5",
+        "visible": "50A8586474FAC9D96F539B0A043AA9D9225F8BEE7AE6FBBE689527DF4E4E1FBB",
+        "hidden": "AD4B060B1341EF895D45A868C4875FF1064FA35C3082E5D9DAD2142C0F83FA84"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (negative obligation + non-target behavioral FAIL hidden; unobservable change PASS = behavior-only)"
+      }
+    },
+    "t06": {
+      "shape": "collection transformation",
+      "domain": "session prioritization (fill-ratio select/sort)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "150662DC9A4315E38A12FE393DF38E7A22219DED2AC3DE430E12BA9E76594BFF",
+        "base_src": "1757C27E873F1A58CA9A6E0C23F24B6EC9FCEB267B702ABAD84F82B18A535AE2",
+        "base_air": "5EB46317C98F7BDCCE054EE33FAE4D61213BA5D5826D85AFFA2C5C4516663030",
+        "solution": "4E22F55F46DF5EF71BC931058453600B36A771F5E4CEB8EBDDF54FA68E7422BB",
+        "visible": "594A34C240D4206F2C646BFA53BCCD15A78C75BFD03968141274909159ED98CD",
+        "hidden": "7D800E49967081A62026F70DABEC0447BB319036853FFE9A36291AAB0714A941"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (negative obligation + non-target behavioral FAIL hidden; unobservable change PASS = behavior-only)"
+      }
+    },
+    "t07": {
+      "shape": "persistence compatibility",
+      "domain": "equipment maintenance records (line-store field evolution)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "C258A13134826316BF7AB1BA24F77B040AA027DACECBF325E2F37AF9716E7041",
+        "base_src": "244EFF8C113DBA1FE7D5605CE3E09DCB74293DA5BE41624E16D7545BBAF25100",
+        "base_air": "7E8923669A73BF85337F7673B71C75C9009A0957B26DBC736CD343F05F072C76",
+        "solution": "E225F10472E7F4AFDC9B6DC4821EB20FC18C90A20E75CC10E6D1B555A0787143",
+        "visible": "7DCA7DE82A69E1862D5FDCD02084EA169157F8FE5A46618AC062F70D82CC3B31",
+        "hidden": "A1E8985556B4AA07583218BE104FF3023038D0E99603C0DB1B17F38291A1F703"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (3-class mutation audit)"
+      }
+    },
+    "t08": {
+      "shape": "semantic refactor",
+      "domain": "alert triage (shared priority rule + new caller)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "663153DBEE7942C5F390F6F2F342430A8D8432B45A5ED34E3E67E7554083DB8E",
+        "base_src": "2B641D89805353EEE4339A61E34C556BA3CA530008F946BDABB9F225D6393E0B",
+        "base_air": "D0E31BDCAFA2A6A637E9AFF062030637A45E76D399939A41C10033A43201C717",
+        "solution": "81D65A22D016ECD747BB092517CDF96BE98BB1E498F3F892F38B9170D9B80CB6",
+        "visible": "72245BAF98C1581CEA0A333E71A2620C0C8B3A51292FD0F180C91054C3ED12B4",
+        "hidden": "25A2D92954FE52CEACDDCA3E7F16A8567095F2F3C68CC08AA1B00D148A6BAC67"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (3-class mutation audit)"
+      }
+    },
+    "t09": {
+      "shape": "multi-location consistency",
+      "domain": "transit fare (senior tier in issue/fare/report)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "F12F802E7CC27791F22121D0737E17658B97E69BB04A1E3E83BCB1506DAF4879",
+        "base_src": "06FA1B31012CA60927F7347B22F9E4FB59605452FB12D4E44266919E1346F8B4",
+        "base_air": "892B4731E8658F8CA0C9B13A5DF70CBAD6C2DEA16CE5CEFE6E7B299B137C370A",
+        "solution": "D8270670FAF3056F6FDCFDDB681D4C3C487C390B386CD9F53BCF97DDEC4AB17C",
+        "visible": "5C16A6151B68AB3F4E991299C5E679AA37BDE7183D9C105F228268490BD35335",
+        "hidden": "30D146619A3983ED2EEB959C791963E755D0CF84564574C61C4830B9CF7BACCA"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (3-class mutation audit)"
+      }
+    },
+    "t10": {
+      "shape": "behavior-preserving restructuring",
+      "domain": "exam grading (shared level rule + batch API)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "88775E042F18CD1EFB466F84FA227CA810BB3C01D1169BB086503993D2881AED",
+        "base_src": "482343355228AAF9AC2926BED67D710B10D26861A0656DB6B6BA6D7D42675D89",
+        "base_air": "6DAE4A87B0B6F55506DF2AEE85B6AA6127BF65C89C21E2E00FE7D356628948EA",
+        "solution": "D33ABA196D4BB6BDC47FD9C3DF0519F56E9C22691B80CA303B95C7932743B7CD",
+        "visible": "992381EE6967D4A7E4AB4DC2C15E75F5C2937736867E25EBFFB4B35D4ACAE68A",
+        "hidden": "428721B9BCB708B694E3D6A2E643C5398DAF6910B0112CF2F907C2AE46EA8FC5"
+      },
+      "self_test": {
+        "base_visible": "PASS",
+        "base_hidden": "FAIL (expected)",
+        "solution_visible": "PASS",
+        "solution_hidden": "PASS",
+        "dual_binary_check_build": "PASS",
+        "air_export_dual_binary": "PASS",
+        "verifier_quality": "PASS (3-class mutation audit)"
+      }
+    },
+    "t11": {
+      "shape": "validation / normalization change",
+      "domain": "order codes (canonicalization + strict rejection)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "A0CF7F1B6C80D7CB79A8B0682181DA3B95F33F9E6DFF82229213172433F5BBC2",
+        "base_src": "48E38238B9B1ED8A0BBEDB6BCCF82E69C8C45C4001E7A5C476B2293A4668837B",
+        "base_air": "CD8C86DE79A58DF19742F5A362E9EBC0009857E65FD3F682AEC98FC1448040F3",
+        "solution": "870DFD06C64D223E08A5F691A254B1A39D5C361409D18D422F6578CB38AA2B2E",
+        "visible": "88CA0C0C77A661EF5551C6B22E859736C0DC71EC35B49062939E7DBED4E4B1DF",
+        "hidden": "3900A3CCCA23B0A7B985476D8705D1197ECD4BCA7569AD6727B8296AD622202F"
+      },
+      "self_test": "PASS (3-class mutation audit)"
+    },
+    "t12": {
+      "shape": "derived invariant propagation",
+      "domain": "shipping quote (shared discount + heavy bonus)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "AA9E16802794F6EA613EC047B6F0AF950700BA4D34EA005D8B34C6A516CA8778",
+        "base_src": "3AE42A8F88861AB15A0A43A97B38A3258EA8BB8D44C5B8456D70AC49FA158A6C",
+        "base_air": "32BBF4765A1C6B3B6911ADF6F8D18E183A57A2BE36A2FF861BFFC316C241EE33",
+        "solution": "A056220973B7DE7E162D648D11A3D22A08B5A3EC8390F476201013B2181DCE2F",
+        "visible": "5ABC1A34313EE048EF43B3B329E06089B3F0E5D504202BC0B625AB1553EB56EF",
+        "hidden": "236D056AC99B175C324E4D2A4A9B8AF46AF814D89C8674F0BA2DE20022D0D45B"
+      },
+      "self_test": "PASS (3-class mutation audit)"
+    },
+    "t13": {
+      "shape": "ordering / tie-breaking semantics",
+      "domain": "delivery stops (due ASC + priority DESC + stable)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "2C1624589F26C51680BE8EE5A43D92C3C64F19605E2239791DA0F39BFB8CDC99",
+        "base_src": "57A54B356D94D506FA8B9510156DE745D39FF8603DD3164160188949AA95215A",
+        "base_air": "CA8A3265F0796CF2A6BAF43F4CE46AA820632554341B0D63BB2CD3F60F114ADF",
+        "solution": "3D87ADE3312AEC6AC440ADF0A68C34870EAF7C8643890C66019D227E5CEB8D1A",
+        "visible": "4B0C84E5C7742833D1C82FE086F267B38A4CC3288F5C043608DEFA981B2876CE",
+        "hidden": "8023775A6653426C79E8429B3FF87D75A4DC137B99084E5F78BC29FF6D03F59B"
+      },
+      "self_test": "PASS (3-class mutation audit)"
+    },
+    "t14": {
+      "shape": "backward-compatible API extension",
+      "domain": "parking fees (old total preserved + extended_total)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "94AD667E47D4649B075DD41CA836C49D68274F064B6582F46E9A3B7B88C92A4C",
+        "base_src": "2B61ABB8967D2680A93CE337DFA44CB2C0A1275E6A67F96E7CF1C18B329D7B6D",
+        "base_air": "ADC55F9E36252675E52A53EBB523CDE5ACE18A56107C85A19C88DEF9EC8CD766",
+        "solution": "475FA2A40E4325AFD576172235B141A9B4B484399B6F1387F45DED2B4E5E5B76",
+        "visible": "2DDBDC4B6A3150CFC3B1D032B2D1B1353E7A4693CB033C59F575F342C4EC4C25",
+        "hidden": "5C79B44D4A76C98BB5DE95D3486B93CEB3830EA22149DD5BE62EEBF97DF24B18"
+      },
+      "self_test": "PASS (3-class mutation audit)"
+    },
+    "t15": {
+      "shape": "error taxonomy evolution",
+      "domain": "insurance claims (1 error -> 4 classes, propagation)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "942D5EEEACAFC840CA8D5C5117D9459C06C6F6D734B667BDA4756DCACAB490F4",
+        "base_src": "C1A45DC507B78813BD7753FDFD2212CB1DCB214F044EFA99D3CAEA653D09D40F",
+        "base_air": "A7B1B60E4245ED44232B902E585510BBF7317FD5B80C639B8C0294E8BB66EA8D",
+        "solution": "4AC306C98B3BF954A8EA49C4384F09D32BCF3001B8EE495F2085F05DD7E12545",
+        "visible": "23533EB1884F3EB8E14C67C359165FAF8AA11BA5BA029E40E292BCD08059C39B",
+        "hidden": "FBBFE39F7330C5649D560C38D6EE70228BDABC47EBFF1F9BA7AF568DA28EC61D"
+      },
+      "self_test": "PASS (3-class mutation audit)"
+    },
+    "t16": {
+      "shape": "multi-step transactional / business rule change",
+      "domain": "till transfer (precondition chain + floor + no partial effect)",
+      "status": "AUTHORING_FROZEN",
+      "hashes": {
+        "task": "CCBF0C397C6D351A209BD52C09FA80A665D90C7B02C7082C5BCF4E881A332BC2",
+        "base_src": "F2E92E7ABBE4A248A836B948E13355AF9FEC6679C3840AFA0328038143218BD3",
+        "base_air": "AA9909518D07508D991D0F7446C57F7E9CF2525CC4D23FF1CD05842EAA47F6B7",
+        "solution": "D6644445D152C72181CF0016B2F877DFD7BA21468FC1B77944C369364BF89E4D",
+        "visible": "593A4120C1C84A4F40CB27A9F5879745AEC90C42159D2BC177B9356ACF316EF6",
+        "hidden": "B46B3DB31596FFDC4FC479DFFDEA4F4D1AE8C5BE2812884FAE36F3A011D4FBF9"
+      },
+      "self_test": "PASS (3-class mutation audit)"
+    }
+  },
+  "authoring_discipline": [
+    "no agent runs of either arm",
+    "no difficulty tuning from agent behavior",
+    "TASK.md free of AEP tool names and repair-site hints",
+    "no old-suite entity/function/guard names in fixtures",
+    "base = correct system; visible narrow; verifier behavior-only",
+    "fixtures locked after intervention freeze (f54155f)"
+  ],
+  "next": "author remaining 14 tasks with identical discipline, then verifier/contamination audit + no-model rehearsal + protocol FROZEN"
+}

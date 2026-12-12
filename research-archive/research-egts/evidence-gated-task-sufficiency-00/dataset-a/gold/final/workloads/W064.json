@@ -1,0 +1,69 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "515f525807bb5993894e92bfd4350cd23f285f049186122f81f6a68e5be75810",
+  "authoritative_title_sha256": "d2baaaf696fb9fe32a7dcad0dea33d5911c666a0914cfde33baa112060913f98",
+  "bundle_manifest_sha256": "52c3e086847ec864e4fa8378937f35f61ab913aac74b662642cee2fa94a64c4f",
+  "candidate_id": "C077",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Support alternative syntax for defining default values for environment variables",
+          "source": "title"
+        }
+      ],
+      "modality": "feature request",
+      "obligation_id": "W064-O01",
+      "proposition": "Support an alternative Docker-Compose-compatible syntax for environment-variable defaults.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "C_PRECEDENCE_ANY_DETERMINATE_YES_GATE",
+  "domain": "configuration",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W064-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text leaves this dimension incomplete for: Support an alternative Docker-Compose-compatible syntax for environment-variable defaults.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Support an alternative Docker-Compose-compatible syntax for environment-variable defaults.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Support an alternative Docker-Compose-compatible syntax for environment-variable defaults."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 189,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "gookit/config",
+  "repository_id": 140065565,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "C",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Support an alternative Docker-Compose-compatible syntax for environment-variable defaults.” under Rule 6, but MISSING_API_CONTRACT is DETERMINATE_YES for the recorded reason. C precedence therefore fixes the workload class as C.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W064-O01"
+  ],
+  "workload_id": "W064"
+}

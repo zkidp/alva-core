@@ -1,0 +1,32 @@
+{
+  "schema_version": "alva-v2-deterministic-universe-derivation-spec-v1",
+  "status": "FROZEN_CANDIDATE",
+  "domain": "ALVA-V2-DETERMINISTIC-UNIVERSE-V1",
+  "frozen_inputs": {
+    "R2_MANIFEST_SHA256": "9815106a8a14cf708730a96fb295d173d2fbc4321f462b0fef9de32a5d56bffa",
+    "R2_MANIFEST_PATH": "studies/alva-substrate-studies-v2/SUBSTRATE-STUDIES-V2-DESIGN-PACKAGE-MANIFEST-R2.json",
+    "PRE_ENTROPY_FREEZE04_SHA256": "b7a0ba622ffb608c06a41cf86c7887ad315a63a435bce63b12c3f155cadd84a7",
+    "PRE_ENTROPY_FREEZE04_PATH": "studies/alva-substrate-studies-v2/pre-entropy/PRE-ENTROPY-IMPLEMENTATION-FREEZE-04.json",
+    "COMMON_SUBSTRATE_FREEZE_SHA256": "f3a76f61a6b24b3ef510deca30808d63c7dbe27112a5bce32b55d718834a16c2",
+    "COMMON_SUBSTRATE_FREEZE_PATH": "studies/alva-substrate-studies-v2/common-substrate/COMMON-SUBSTRATE-QUALIFICATION-AMENDMENT-01-FREEZE.json",
+    "COMMON_SUBSTRATE_DISPOSITION": "FROZEN_PASS"
+  },
+  "study_ids": ["SS1-V2", "SS2-V2", "SS3-V2"],
+  "study_seed_material_utf8": "ALVA-V2-DETERMINISTIC-UNIVERSE-V1 + LF + lowercase(R2_MANIFEST_SHA256) + LF + lowercase(PRE_ENTROPY_FREEZE04_SHA256) + LF + lowercase(COMMON_SUBSTRATE_FREEZE_SHA256) + LF + study_id",
+  "study_seed": "SHA256(study_seed_material_utf8)",
+  "candidate_seed_material_utf8": "lowercase(study_seed) + LF + decimal(stratum) + LF + zero-padded-six-digit candidate_index",
+  "candidate_seed": "SHA256(candidate_seed_material_utf8)",
+  "forbidden_inputs": [
+    "clock",
+    "date",
+    "external_entropy",
+    "nonce",
+    "salt",
+    "researcher_seed",
+    "fallback",
+    "retry_seed"
+  ],
+  "cardinality": "EXACTLY_ONE_OUTPUT_PER_STUDY_STRATUM_INDEX",
+  "toy_mode": "PERMANENTLY_EXCLUDED",
+  "candidate_generation": "NOT_AUTHORIZED_PENDING_NARROW_REVIEW"
+}

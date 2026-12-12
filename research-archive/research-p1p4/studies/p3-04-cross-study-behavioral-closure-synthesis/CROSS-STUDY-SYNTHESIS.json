@@ -1,0 +1,123 @@
+{
+  "conclusion_sources": {
+    "P3-01_RESULTS_sha256": "947e18ea3c263db6bb40d7d8aac6fdf51603bdc6c6a0c719d86a064abf1f21a9",
+    "P3-02_REPORT_sha256": "fbb850c71959431e3a6ae186c0547bd66b7bd4e8dc56e8147a61d05ce1665dd0",
+    "P3-03_RESULTS_sha256": "e056255137d9eb8594f8d946669e6a9200b970b20a4a18eaa32836dcc3af2318"
+  },
+  "decision": "DESIGN_COMPACT_BEHAVIORAL_CLOSURE_FEEDBACK_AS_NEW_HYPOTHESIS",
+  "decision_basis": "Behavioral-open outcomes recur across independent W02, explicit-transaction, and transparent-transaction task families after compiler/transaction safety closure. A compact feedback treatment is a distinct unexecuted hypothesis, not a rescue or pooled effect claim.",
+  "descriptive_counts_not_a_formal_pool": {
+    "check_valid_task_fail": 24,
+    "construction_fail": 22,
+    "task_pass": 14,
+    "total_runs": 60
+  },
+  "frozen_conclusions": {
+    "P3-01": [
+      "CLOSED_COMPLETE",
+      "TRANSACTIONAL_SUBSTRATE_COST_WITHOUT_UTILITY"
+    ],
+    "P3-02": "DESIGN_TRANSPARENT_SUBSTRATE_AS_DISTINCT_NEW_HYPOTHESIS",
+    "P3-03": [
+      "CLOSED_COMPLETE",
+      "MIXED_TRANSPARENT_SUBSTRATE_EFFECT"
+    ]
+  },
+  "input_token_calls": 0,
+  "language_superiority_claim": "NOT_MADE",
+  "mechanical_safety_value_negated": false,
+  "model_generation_calls": 0,
+  "program_disposition": "TRANSACTIONAL_SUBSTRATE_AGENT_UTILITY_NOT_ESTABLISHED",
+  "questions": {
+    "behavioral_feedback_seen": {
+      "no": 10,
+      "yes": 14
+    },
+    "check_valid_or_atomic_still_behavioral_fail": {
+      "all_check_valid_task_fail": 24,
+      "p3_01_successful_atomic_commits": 5,
+      "p3_01_successful_atomic_commits_final_task_fail": 3,
+      "selected_trajectory_count": 24
+    },
+    "failure_before_or_after_construction": "Both recur: 22 construction failures and 24 check-valid behavioral failures in separate heterogeneous study counts; post-construction failure is slightly more frequent but not dominant.",
+    "repair_headroom_after_feedback": {
+      "feedback_no_repair": 0,
+      "generation_headroom_max": 13,
+      "generation_headroom_median": 9.0,
+      "generation_headroom_min": 2,
+      "headroom_at_most_5": 4,
+      "note": "All feedback-visible cases attempted later edits but remained task-failing. Headroom ranged from 2 to 13 requests, so a narrow late-window explanation fits only a subset.",
+      "repair_attempted_but_incomplete": 14
+    },
+    "repeatable_patterns": [
+      "partial acceptance-row closure with invalid/legacy/state/config cases left open",
+      "host test feedback followed by incomplete repair",
+      "budget termination before behavioral closure",
+      "atomic/check-valid publication without task completion"
+    ]
+  },
+  "research_start": "54807bf937204c6b09f101b1e40c4b56e2d316a8",
+  "schema": "alva.p3-04.cross-study-synthesis.v1",
+  "significance_test": "NOT_PERFORMED",
+  "status": "CLOSED_COMPLETE",
+  "study_boundaries": [
+    {
+      "check_valid_task_fail": 1,
+      "construction_fail": 2,
+      "result_sha256": "7c5b91c7297b8753adf53e68645aff6bf37999420ce01d915fc600ade997e842",
+      "runs": 6,
+      "study": "CL-PILOT-02",
+      "task_pass": 3
+    },
+    {
+      "check_valid_task_fail": 0,
+      "construction_fail": 6,
+      "result_sha256": "1a917d5de1627f3c8146f291f1cae7fa54732285ed1adb938769e601080ffd86",
+      "runs": 6,
+      "study": "CL-MECH-02",
+      "task_pass": 0
+    },
+    {
+      "check_valid_task_fail": 1,
+      "construction_fail": 4,
+      "result_sha256": "fe64e766e6658e5d198f841a163899c8636472583b00a2fd5ca5282f1d380630",
+      "runs": 6,
+      "study": "CL-MECH-03",
+      "task_pass": 1
+    },
+    {
+      "check_valid_task_fail": 3,
+      "construction_fail": 8,
+      "result_sha256": "79612364c5cace0e44ca7929ea102b369bec4bf913ced5baf51880b3f22042c4",
+      "runs": 12,
+      "study": "CL-REP-01",
+      "task_pass": 1
+    },
+    {
+      "check_valid_task_fail": 4,
+      "construction_fail": 2,
+      "result_sha256": "18b7398999f775bc74b8c6cf1a68f9dc93fa703e69b2f2d7b650882f5bd85548",
+      "runs": 6,
+      "study": "CL-MECH-05",
+      "task_pass": 0
+    },
+    {
+      "check_valid_task_fail": 6,
+      "construction_fail": 0,
+      "result_sha256": "947e18ea3c263db6bb40d7d8aac6fdf51603bdc6c6a0c719d86a064abf1f21a9",
+      "runs": 12,
+      "study": "P3-01",
+      "successful_atomic_commits": 5,
+      "successful_atomic_commits_final_task_fail": 3,
+      "task_pass": 6
+    },
+    {
+      "check_valid_task_fail": 9,
+      "construction_fail": 0,
+      "result_sha256": "e056255137d9eb8594f8d946669e6a9200b970b20a4a18eaa32836dcc3af2318",
+      "runs": 12,
+      "study": "P3-03",
+      "task_pass": 3
+    }
+  ]
+}

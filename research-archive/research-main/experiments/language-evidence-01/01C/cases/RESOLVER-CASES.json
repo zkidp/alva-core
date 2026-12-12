@@ -1,0 +1,144 @@
+[
+  {
+    "id": "R01",
+    "description": "happy path: two root deps, one transitive",
+    "input": {
+      "root": { "name": "app", "dependencies": { "a": ">=1.0", "b": "1.2" } },
+      "registry": {
+        "a": [ { "version": "1.0", "dependencies": { "c": "any" } }, { "version": "1.1" } ],
+        "b": [ { "version": "1.2" } ],
+        "c": [ { "version": "1.0" }, { "version": "0.9" } ]
+      }
+    },
+    "expected": {
+      "status": "resolved",
+      "plan": [
+        { "name": "c", "version": "1.0" },
+        { "name": "a", "version": "1.1" },
+        { "name": "b", "version": "1.2" }
+      ]
+    }
+  },
+  {
+    "id": "R02",
+    "description": "range constraint picks highest satisfying version, not registry-first",
+    "input": {
+      "root": { "name": "app", "dependencies": { "a": ">=1.0,<3" } },
+      "registry": {
+        "a": [ { "version": "1.0" }, { "version": "3.0" }, { "version": "2.5" }, { "version": "2.0" } ]
+      }
+    },
+    "expected": { "status": "resolved", "plan": [ { "name": "a", "version": "2.5" } ] }
+  },
+  {
+    "id": "R03",
+    "description": "conflict: two dependents impose disjoint constraints",
+    "input": {
+      "root": { "name": "app", "dependencies": { "x": ">=2.0", "y": "any" } },
+      "registry": {
+        "x": [ { "version": "2.0" }, { "version": "1.0" } ],
+        "y": [ { "version": "1.0", "dependencies": { "x": "<2.0" } } ]
+      }
+    },
+    "expected": { "status": "conflict", "package": "x", "constraints": [ ">=2.0", "<2.0" ] }
+  },
+  {
+    "id": "R04",
+    "description": "missing package",
+    "input": {
+      "root": { "name": "app", "dependencies": { "d": "any" } },
+      "registry": { "a": [ { "version": "1.0" } ] }
+    },
+    "expected": { "status": "missing", "package": "d" }
+  },
+  {
+    "id": "R05",
+    "description": "cycle a -> b -> a",
+    "input": {
+      "root": { "name": "app", "dependencies": { "a": "any" } },
+      "registry": {
+        "a": [ { "version": "1.0", "dependencies": { "b": "any" } } ],
+        "b": [ { "version": "1.0", "dependencies": { "a": "any" } } ]
+      }
+    },
+    "expected": { "status": "cycle", "packages": [ "a", "b" ] }
+  },
+  {
+    "id": "R06",
+    "description": "diamond dependency converges to one version",
+    "input": {
+      "root": { "name": "app", "dependencies": { "a": "any", "b": "any" } },
+      "registry": {
+        "a": [ { "version": "1.0", "dependencies": { "c": ">=1.0" } } ],
+        "b": [ { "version": "1.0", "dependencies": { "c": "<2.0" } } ],
+        "c": [ { "version": "1.0" }, { "version": "2.0" } ]
+      }
+    },
+    "expected": {
+      "status": "resolved",
+      "plan": [
+        { "name": "c", "version": "1.0" },
+        { "name": "a", "version": "1.0" },
+        { "name": "b", "version": "1.0" }
+      ]
+    }
+  },
+  {
+    "id": "R07",
+    "description": "exact constraint",
+    "input": {
+      "root": { "name": "app", "dependencies": { "p": "2.0" } },
+      "registry": { "p": [ { "version": "1.9" }, { "version": "2.0" }, { "version": "2.1" } ] }
+    },
+    "expected": { "status": "resolved", "plan": [ { "name": "p", "version": "2.0" } ] }
+  },
+  {
+    "id": "R08",
+    "description": "no dependencies -> empty plan",
+    "input": {
+      "root": { "name": "app", "dependencies": {} },
+      "registry": {}
+    },
+    "expected": { "status": "resolved", "plan": [] }
+  },
+  {
+    "id": "R09",
+    "description": "transitive depth 3 with lexicographic tie in plan order",
+    "input": {
+      "root": { "name": "app", "dependencies": { "z": "any" } },
+      "registry": {
+        "z": [ { "version": "1.0", "dependencies": { "m": "any", "n": "any" } } ],
+        "m": [ { "version": "1.0", "dependencies": { "k": "any" } } ],
+        "n": [ { "version": "1.0" } ],
+        "k": [ { "version": "1.0" } ]
+      }
+    },
+    "expected": {
+      "status": "resolved",
+      "plan": [
+        { "name": "k", "version": "1.0" },
+        { "name": "m", "version": "1.0" },
+        { "name": "n", "version": "1.0" },
+        { "name": "z", "version": "1.0" }
+      ]
+    }
+  },
+  {
+    "id": "R10",
+    "description": "numeric component comparison: 1.10 > 1.9",
+    "input": {
+      "root": { "name": "app", "dependencies": { "v": ">=1.10" } },
+      "registry": { "v": [ { "version": "1.9" }, { "version": "1.10" } ] }
+    },
+    "expected": { "status": "resolved", "plan": [ { "name": "v", "version": "1.10" } ] }
+  },
+  {
+    "id": "R11",
+    "description": "no satisfying version for exact constraint",
+    "input": {
+      "root": { "name": "app", "dependencies": { "q": "3.0" } },
+      "registry": { "q": [ { "version": "3.1" }, { "version": "2.0" } ] }
+    },
+    "expected": { "status": "conflict", "package": "q", "constraints": [ "3.0" ] }
+  }
+]

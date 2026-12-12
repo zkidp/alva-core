@@ -1,0 +1,31 @@
+(module
+  (name "t03.budget")
+  (version "0.1.0")
+  (dep "t03.meter" "0.1.0")
+  (export Verdict verdict)
+
+  ;; T03 base v1: budget verdict over raw consumption.
+  ;;  status = OK if total <= limit else OVER
+  ;;  The task changes the semantics: only `budgetable` amounts count, and
+  ;;  the verdict must also report the number of eco devices.
+
+  (type Verdict
+    (record
+      (field status (prim string))
+      (field total (prim i64))))
+
+  (fn verdict
+    (params (param devices (vec t03.meter.Device)) (param limit (prim i64)))
+    (returns Verdict)
+    (pure)
+    (body
+      (let total
+        (fold i (range (int 0) (call len (ref devices)))
+          (acc out (prim i64) (int 0))
+          (+ (ref out)
+            (call t03.meter.consumption (call get (ref devices) (ref i)))))
+        (record Verdict
+          (status (if (> (ref total) (ref limit))
+                   (string "OVER")
+                   (string "OK")))
+          (total (ref total)))))))

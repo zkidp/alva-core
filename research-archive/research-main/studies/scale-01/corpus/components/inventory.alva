@@ -1,0 +1,141 @@
+module warehouse.inventory version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Item, Reservation, Stock, reserve, release, commit, receive, available, response, smoke;
+type Item = record { sku: string, on_hand: i64, reserved: i64, reorder_point: i64, batch: string };
+type Reservation = record { id: string, sku: string, quantity: i64, expires: i64, committed: bool };
+type Stock = record { items: vec<Item>, reservations: vec<Reservation>, version: i64 };
+fn item_index(items: vec<Item>, sku: string) -> i64 pure {
+  for i in range(0, len(items)) with found: i64 = 0 - 1 {
+    if get(items, i).sku == sku { i } else { found }
+  }
+}
+fn reservation_index(entries: vec<Reservation>, id: string) -> i64 pure {
+  for i in range(0, len(entries)) with found: i64 = 0 - 1 {
+    if get(entries, i).id == id { i } else { found }
+  }
+}
+fn available(item: Item) -> i64 pure { item.on_hand - item.reserved }
+fn replace_item(items: vec<Item>, index: i64, item: Item) -> vec<Item> pure {
+  for i in range(0, len(items)) with updated: vec<Item> = vec<Item>[] {
+    append(updated, if i == index { item } else { get(items, i) })
+  }
+}
+fn replace_reservation(entries: vec<Reservation>, index: i64, value: Reservation) -> vec<Reservation> pure {
+  for i in range(0, len(entries)) with updated: vec<Reservation> = vec<Reservation>[] {
+    append(updated, if i == index { value } else { get(entries, i) })
+  }
+}
+fn validate(stock: Stock) -> result<nil, string> pure {
+  for i in range(0, len(stock.items)) with checked: result<nil, string> = ok(nil) {
+    checked?;
+    let item = get(stock.items, i);
+    if item.sku == "" || item.on_hand < 0 || item.reserved < 0 || item.reserved > item.on_hand {
+      err("invalid stock")
+    } else {
+      let duplicates = for j in range(0, i) with count: i64 = 0 {
+        count + if get(stock.items, j).sku == item.sku { 1 } else { 0 }
+      };
+      if duplicates > 0 { err("duplicate sku") } else { ok(nil) }
+    }
+  }
+}
+fn reserve(stock: Stock, id: string, sku: string, quantity: i64, now: i64, ttl: i64) -> result<Stock, string> pure {
+  validate(stock)?;
+  if id == "" || quantity <= 0 || ttl <= 0 { err("invalid reservation") } else {
+    if reservation_index(stock.reservations, id) >= 0 { err("duplicate reservation") } else {
+      let index = item_index(stock.items, sku);
+      if index < 0 { err("unknown sku") } else {
+        let item = get(stock.items, index);
+        if available(item) < quantity { err("insufficient stock") } else {
+          ok(Stock { ..stock,
+            items: replace_item(stock.items, index, Item { ..item, reserved: item.reserved + quantity }),
+            reservations: append(stock.reservations, Reservation { id: id, sku: sku, quantity: quantity, expires: now + ttl, committed: false }),
+            version: stock.version + 1 })
+        }
+      }
+    }
+  }
+}
+fn remove_reservation(entries: vec<Reservation>, index: i64) -> vec<Reservation> pure {
+  for i in range(0, len(entries)) with updated: vec<Reservation> = vec<Reservation>[] {
+    if i == index { updated } else { append(updated, get(entries, i)) }
+  }
+}
+fn release(stock: Stock, id: string) -> result<Stock, string> pure {
+  let index = reservation_index(stock.reservations, id);
+  if index < 0 { err("unknown reservation") } else {
+    let reservation = get(stock.reservations, index);
+    if reservation.committed { err("already committed") } else {
+      let position = item_index(stock.items, reservation.sku);
+      if position < 0 { err("missing reserved item") } else {
+        let item = get(stock.items, position);
+        ok(Stock { ..stock,
+          items: replace_item(stock.items, position, Item { ..item, reserved: item.reserved - reservation.quantity }),
+          reservations: remove_reservation(stock.reservations, index), version: stock.version + 1 })
+      }
+    }
+  }
+}
+fn commit(stock: Stock, id: string, now: i64) -> result<Stock, string> pure {
+  let index = reservation_index(stock.reservations, id);
+  if index < 0 { err("unknown reservation") } else {
+    let reservation = get(stock.reservations, index);
+    if reservation.committed { ok(stock) } else {
+      if reservation.expires <= now { err("reservation expired") } else {
+        let position = item_index(stock.items, reservation.sku);
+        if position < 0 { err("missing reserved item") } else {
+          let item = get(stock.items, position);
+          ok(Stock { ..stock,
+            items: replace_item(stock.items, position, Item { ..item, reserved: item.reserved - reservation.quantity, on_hand: item.on_hand - reservation.quantity }),
+            reservations: replace_reservation(stock.reservations, index, Reservation { ..reservation, committed: true }),
+            version: stock.version + 1 })
+        }
+      }
+    }
+  }
+}
+fn receive(stock: Stock, sku: string, quantity: i64, batch: string) -> result<Stock, string> pure {
+  if quantity <= 0 || batch == "" { err("invalid delivery") } else {
+    let index = item_index(stock.items, sku);
+    if index < 0 { err("unknown sku") } else {
+      let item = get(stock.items, index);
+      ok(Stock { ..stock, items: replace_item(stock.items, index, Item { ..item, on_hand: item.on_hand + quantity, batch: batch }), version: stock.version + 1 })
+    }
+  }
+}
+fn expire(stock: Stock, now: i64) -> result<Stock, string> pure {
+  for i in range(0, len(stock.reservations)) with current: result<Stock, string> = ok(stock) {
+    let previous = current?;
+    let entry = get(stock.reservations, i);
+    if !entry.committed && entry.expires <= now { release(previous, entry.id) } else { ok(previous) }
+  }
+}
+fn reorder(stock: Stock) -> vec<string> pure {
+  for i in range(0, len(stock.items)) with selected: vec<string> = vec<string>[] {
+    let item = get(stock.items, i);
+    if available(item) <= item.reorder_point { append(selected, item.sku) } else { selected }
+  }
+}
+fn allocation_key(package: build.model.Package, sku: string) -> string pure {
+  concat(package.name, concat(":", concat(build.model.state_label(package.state), concat(":", sku))))
+}
+fn response(stock: Stock) -> store.model.RouteResult pure {
+  store.model.text_response(200, to_bytes(to_string(len(reorder(stock)))))
+}
+fn fixture() -> Stock pure {
+  Stock { items: vec<Item>[Item { sku: "bolt", on_hand: 20, reserved: 0, reorder_point: 5, batch: "B1" }],
+    reservations: vec<Reservation>[], version: 0 }
+}
+fn smoke() -> bool pure {
+  let stock = reserve(fixture(), "R1", "bolt", 3, 100, 10);
+  is_ok(stock) && available(get(unwrap(stock).items, 0)) == 17
+}
+test reservation { smoke() }
+test idempotent_commit { let s = unwrap(commit(unwrap(reserve(fixture(), "R", "bolt", 2, 0, 10)), "R", 1)); unwrap(commit(s, "R", 2)).version == s.version }
+test expiration_boundary { !is_ok(commit(unwrap(reserve(fixture(), "R", "bolt", 2, 0, 10)), "R", 10)) }
+test release_restores { available(get(unwrap(release(unwrap(reserve(fixture(), "R", "bolt", 3, 0, 10)), "R")).items, 0)) == 20 }
+test expired_removed { len(unwrap(expire(unwrap(reserve(fixture(), "R", "bolt", 3, 0, 10)), 10)).reservations) == 0 }
+test insufficient { !is_ok(reserve(fixture(), "R", "bolt", 21, 0, 10)) }
+test unknown_sku { !is_ok(receive(fixture(), "missing", 1, "B")) }
+test receipt { get(unwrap(receive(fixture(), "bolt", 4, "B2")).items, 0).on_hand == 24 }

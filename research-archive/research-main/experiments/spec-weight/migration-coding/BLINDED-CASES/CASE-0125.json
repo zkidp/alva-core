@@ -1,0 +1,90 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0125",
+ "diagnostics": {
+  "E_AEP": 2,
+  "E_AEP_": 2,
+  "E_AEP_001": 3,
+  "E_AEP_002": 18,
+  "E_AEP_004": 1,
+  "E_AEP_007": 6,
+  "E_AEP_BAD_JSON": 5,
+  "E_AEP_BAD_REQUEST": 1,
+  "E_AEP_CONFLICT": 1,
+  "E_AEP_CYCLE": 4,
+  "E_AEP_ENTITY_NOT_FOUND": 24,
+  "E_AEP_LOCK_TIMEOUT": 1,
+  "E_AEP_NO_TRANSACTION": 29,
+  "E_AEP_OP": 35,
+  "E_AEP_SCHEMA": 4,
+  "E_AEP_STALE_REVISION": 5,
+  "E_AEP_UNKNOWN_TOOL": 119,
+  "E_AIR_CYCLE": 1,
+  "E_AIR_DANGLING_CHILD": 12,
+  "E_AIR_INVARIANT": 4,
+  "E_CALL": 2,
+  "E_CALL_001": 51,
+  "E_CALL_002": 57,
+  "E_CALL_003": 8,
+  "E_DIAG": 8,
+  "E_EXPERIMENTAL_A1": 5,
+  "E_H11_UNKNOWN_SCENARIO": 1,
+  "E_NAME_001": 22,
+  "E_NAME_002": 1,
+  "E_NAME_003": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 2,
+  "E_PARSE_001": 1,
+  "E_QUERY_ELEM_VAR_MISSING": 2,
+  "E_RECORD_SCHEMA_INCOMPLETE": 2,
+  "E_RECORD_UPDATE_DUPLICATE_FIELD": 1,
+  "E_RECORD_UPDATE_EMPTY": 2,
+  "E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_RECORD_UPDATE_TYPE_MISMATCH": 3,
+  "E_TYPE_001": 5
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\nexit=0\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33007 replace_expression parent='a8963c982c14dc55f78fee25e665f5bca5cba743cb4e73b0441b76483b65b390' child='f47642dae7404ce2ba6c644166614c5949781ff145426c1eb84cc4a0f79d0b84' position='step'; echo '==='; python3 /opt/alva/aep.py --port 33007 check_transactio",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33007 replace_expression parent='a8963c982c14dc55f78fee25e665f5bca5cba743cb4e73b0441b76483b65b390' child='f47642dae7404ce2ba6c644166614c5949781ff145426c1eb84cc4a0f79d0b84' position='step'; echo '==='; python3 /opt/alva/aep.py --port 33007 check_transactio",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":788,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"a8963c982c14dc55f78fee25e665f5bca5cba743cb4e73b0441b76483b65b390\"},\"diagnostics\":[],\"message\":\"ok\"}\n===\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":789,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":null,\"diagnostics\":[],\"message\":\"check failed: 0:0: error: E_CALL_002: rust function 'Candidate.id' must be declared via (extern ...)\"}\n=== build\nexit=1\n    glue::fs_env_string(name, def)\n}\n\nfn better(a: Candidate, b: Candidate) -> bool {\n    a.clone().score.clone() > b.clone().score.clone()\n}\n\npub fn filter_active(items: Vec<Candidate>) -> Vec<Candidate> {\n    { let mut __acc1: Vec<Candidate> = Vec::new(); for __i0 in 0i64..(items.clone().len() as i64) { __acc1 = { let c = items.clone()[(__i0.clone()) as usize].clone(); if c.clone().active.clone() { { l"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33007 replace_expression parent='a8963c982c14dc55f78fee25e665f5bca5cba743cb4e73b0441b76483b65b390' child='ab9adfdebb3555e90a5adef1cac7166e7d80fbec72d367752afb0e6dee2b72d5' position='step'; echo '==='; python3 /opt/alva/aep.py --port 33007 check_transactio",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33007 replace_expression parent='a8963c982c14dc55f78fee25e665f5bca5cba743cb4e73b0441b76483b65b390' child='ab9adfdebb3555e90a5adef1cac7166e7d80fbec72d367752afb0e6dee2b72d5' position='step'; echo '==='; python3 /opt/alva/aep.py --port 33007 check_transactio",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":831,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"a8963c982c14dc55f78fee25e665f5bca5cba743cb4e73b0441b76483b65b390\"},\"diagnostics\":[],\"message\":\"ok\"}\n===\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":832,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":null,\"diagnostics\":[],\"message\":\"check failed: unknown binary op .\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33007 replace_expression parent='f106a400c07433812766d2fd1faf86304977f9fd0b4a1df3d9aae4b903d047ba' child='cfc672596475f867a352c1432d4071a727ad10b05123a7db538c48ca9f73accc' position='step'; echo '==='; python3 /opt/alva/aep.py --port 33007 check_transactio",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33007 replace_expression parent='f106a400c07433812766d2fd1faf86304977f9fd0b4a1df3d9aae4b903d047ba' child='cfc672596475f867a352c1432d4071a727ad10b05123a7db538c48ca9f73accc' position='step'; echo '==='; python3 /opt/alva/aep.py --port 33007 check_transactio",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":1453,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"eff\":\"\",\"pure\":\"true\",\"body\":\"(block rev=f106a400c07433812766d2fd1faf86304977f9fd0b4a1df3d9aae4b903d047ba steps:((binary rev=8dfd756f3ec32a2dea103f85d4bad47009784e1f0e4c25ee8e6d3cb1a64dfd21 l"
+   }
+  ]
+ },
+ "n_items": 1021,
+ "task_text": "# Task: TASKID \u2014 Candidate normalization: stable filter + dedup + ordering\n\n> Held-out RFC suite \u00b7 Shape: Collection/data transformation (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic candidate-normalization\nmodule (`TASKID.dispatch`). Candidates have `id`, `zone`, `score`, `seq`, and\n`active`. The current `normalize` keeps only active candidates and sorts them\nby score descending (ties keep input order); it does **not** remove duplicate\nids and does not apply a secondary tie-break. The program is driven by the\nenvironment variable `H11_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nExtend `normalize` to the full contract:\n\n1. keep only `active = true`;\n2. when the same `id` appears more than once, keep only the **best** record\n   (higher `score` wins; equal score -> smaller `seq` wins; fully identical\n   records -> first occurrence);\n3. order the result by `score` **descending**;\n4. on equal score, order by `seq` **ascending**;\n5. records that rank fully equal must keep their **original stable order**.\n\nThe result still contains multiple distinct ids (this is not a\nbest-candidate pick). Empty input produces the fixed output `EMPTY`.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios (including\npermuted input arrangements) and checks exact output lines: filtering,\ndedup identity, dedup winner selection, primary ordering, tie-break ordering,\nstability, and empty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "CHECK": 2,
+  "CONSTRUCT": 120,
+  "INSPECT": 178,
+  "MUTATE": 34,
+  "OTHER": 102
+ },
+ "trajectory_first_last": [
+  "INSPECT",
+  "OTHER"
+ ],
+ "verifier_outcome": false
+}

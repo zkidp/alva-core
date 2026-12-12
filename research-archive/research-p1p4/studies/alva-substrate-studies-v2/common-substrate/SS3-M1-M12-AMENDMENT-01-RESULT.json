@@ -1,0 +1,634 @@
+{
+  "schema_version": "ss3-substrate-admission-amendment-01-v1",
+  "status": "PASS",
+  "disposition": "PASS_M1_M12_EXTERNAL_M5",
+  "old_runner_reran_complete_suite": true,
+  "old_runner_execution": {
+    "command": [
+      "python3",
+      "/srv/alva/execution/v2-common-substrate-01/ss3-src/studies/ss3-transactional-substrate/SS3-SUBSTRATE-ADMISSION-RUNNER-03.py",
+      "--core-root",
+      "/srv/alva/evidence/ss2-execution-prep/g1/build",
+      "--core-archive",
+      "/srv/alva/evidence/ss2-execution-prep/g1/source/alva-core.tar",
+      "--binary",
+      "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+      "--binding",
+      "/srv/alva/execution/v2-common-substrate-amendment-01/src/studies/alva-substrate-studies-v2/common-substrate/SS3-V2-REPLAY-BINDING.json",
+      "--output",
+      "/tmp/ss3-amendment-01-3y3ycfeq/old-runner.json"
+    ],
+    "returncode": 2,
+    "stdout_tail": "_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"b\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n\",\n            \"diagnostics\": {\n              \"returncode\": 0,\n              \"stdout\": \"\",\n              \"stderr\": \"\"\n            },\n            \"verifier_atoms\": [\n              {\n                \"predicate\": \"compiler\",\n                \"status\": \"PASS\"\n              }\n            ],\n            \"remaining_recovery_calls\": 2,\n            \"substrate_event_envelope\": {\n              \"event\": \"STALE_BASE\",\n              \"attempt\": \"2\",\n              \"base\": \"0\"\n            }\n          },\n          \"packet_g\": {\n            \"initial_revision\": \"81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa\",\n            \"current_revision\": \"6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2\",\n            \"normalized_diff\": \"--- a/src/app.alva\\n+++ b/src/app.alva\\n@@ -1 +1 @@\\n-( module ( name \\\"demo.app\\\" ) ( version \\\"0.1.0\\\" ) ( dep \\\"demo.model\\\" \\\"0.1.0\\\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"a\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n+( module ( name \\\"demo.app\\\" ) ( version \\\"0.1.0\\\" ) ( dep \\\"demo.model\\\" \\\"0.1.0\\\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"b\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n\",\n            \"diagnostics\": {\n              \"returncode\": 0,\n              \"stdout\": \"\",\n              \"stderr\": \"\"\n            },\n            \"verifier_atoms\": [\n              {\n                \"predicate\": \"compiler\",\n                \"status\": \"PASS\"\n              }\n            ],\n            \"remaining_recovery_calls\": 2,\n            \"substrate_event_envelope\": {\n              \"event\": \"MERGE_CONFLICT\",\n              \"attempt\": \"2\",\n              \"base\": \"0\"\n            }\n          },\n          \"evidence_a_replays\": true,\n          \"evidence_g_replays\": true\n        }\n      ],\n      \"qualification_returncode\": 0\n    },\n    \"M9\": {\n      \"status\": \"PASS\",\n      \"same_formal_g_routine\": \"GitArmRuntime\",\n      \"repetitions\": [\n        {\n          \"integrations\": [\n            {\n              \"ok\": true,\n              \"event\": \"COMMIT_ACCEPTED\",\n              \"returncode\": 0\n            },\n            {\n              \"ok\": true,\n              \"event\": \"COMMIT_ACCEPTED\",\n              \"returncode\": 0\n            }\n          ],\n          \"tree_revision\": \"b8b6d3a5a708397fd837de1b89ac570b2bfc0559838a7e2b2e5e998505996d33\",\n          \"normalized_diff\": \"--- a/src/app.alva\\n+++ b/src/app.alva\\n@@ -1 +1 @@\\n-( module ( name \\\"demo.app\\\" ) ( version \\\"0.1.0\\\" ) ( dep \\\"demo.model\\\" \\\"0.1.0\\\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"a\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n+( module ( name \\\"demo.app\\\" ) ( version \\\"0.1.0\\\" ) ( dep \\\"demo.model\\\" \\\"0.1.0\\\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"b\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n--- a/src/model.alva\\n+++ b/src/model.alva\\n@@ -1 +1 @@\\n-( module ( name \\\"demo.model\\\" ) ( version \\\"0.1.0\\\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \\\"size\\\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \\\"key\\\" ) ) ( size ( + ( field ( ref m ) \\\"size\\\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \\\"etag\\\" ) ) ) ) ) )\\n+( module ( name \\\"demo.model\\\" ) ( version \\\"0.1.1\\\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \\\"size\\\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \\\"key\\\" ) ) ( size ( + ( field ( ref m ) \\\"size\\\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \\\"etag\\\" ) ) ) ) ) )\\n\",\n          \"evidence_dispositions\": [\n            \"PREPARED\",\n            \"PREPARED\",\n            \"INTEGRATED\",\n            \"INTEGRATED\",\n            \"SAFE_AUTONOMOUS_INTEGRATION\"\n          ],\n          \"evidence_replayed\": true\n        },\n        {\n          \"integrations\": [\n            {\n              \"ok\": true,\n              \"event\": \"COMMIT_ACCEPTED\",\n              \"returncode\": 0\n            },\n            {\n              \"ok\": true,\n              \"event\": \"COMMIT_ACCEPTED\",\n              \"returncode\": 0\n            }\n          ],\n          \"tree_revision\": \"b8b6d3a5a708397fd837de1b89ac570b2bfc0559838a7e2b2e5e998505996d33\",\n          \"normalized_diff\": \"--- a/src/app.alva\\n+++ b/src/app.alva\\n@@ -1 +1 @@\\n-( module ( name \\\"demo.app\\\" ) ( version \\\"0.1.0\\\" ) ( dep \\\"demo.model\\\" \\\"0.1.0\\\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"a\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n+( module ( name \\\"demo.app\\\" ) ( version \\\"0.1.0\\\" ) ( dep \\\"demo.model\\\" \\\"0.1.0\\\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \\\"b\\\" ) ( int 5 ) ( string \\\"e1\\\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\\n--- a/src/model.alva\\n+++ b/src/model.alva\\n@@ -1 +1 @@\\n-( module ( name \\\"demo.model\\\" ) ( version \\\"0.1.0\\\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \\\"size\\\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \\\"key\\\" ) ) ( size ( + ( field ( ref m ) \\\"size\\\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \\\"etag\\\" ) ) ) ) ) )\\n+( module ( name \\\"demo.model\\\" ) ( version \\\"0.1.1\\\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \\\"size\\\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \\\"key\\\" ) ) ( size ( + ( field ( ref m ) \\\"size\\\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \\\"etag\\\" ) ) ) ) ) )\\n\",\n          \"evidence_dispositions\": [\n            \"PREPARED\",\n            \"PREPARED\",\n            \"INTEGRATED\",\n            \"INTEGRATED\",\n            \"SAFE_AUTONOMOUS_INTEGRATION\"\n          ],\n          \"evidence_replayed\": true\n        }\n      ],\n      \"qualification_returncode\": 0\n    },\n    \"M11\": {\n      \"status\": \"PASS\",\n      \"writer\": \"EvidenceWriter\",\n      \"restart_boundary_after_events\": 1,\n      \"replayed_events\": 3,\n      \"content_addressed_artifacts_present\": true,\n      \"terminal_disposition\": \"SAFE_AUTONOMOUS_INTEGRATION\",\n      \"qualification_returncode\": 0\n    },\n    \"M12\": {\n      \"status\": \"PASS\",\n      \"orchestrator\": \"RecoveryOrchestrator\",\n      \"a_g_packet_parity\": true,\n      \"cases\": [\n        {\n          \"arm\": \"A\",\n          \"case\": 0,\n          \"disposition\": \"RECOVERED\",\n          \"expected\": \"RECOVERED\",\n          \"r1_calls\": 1,\n          \"r2_calls\": 0,\n          \"total_calls\": 1,\n          \"original_session_ids_reused\": true,\n          \"evidence_replays\": true\n        },\n        {\n          \"arm\": \"A\",\n          \"case\": 1,\n          \"disposition\": \"RECOVERED\",\n          \"expected\": \"RECOVERED\",\n          \"r1_calls\": 1,\n          \"r2_calls\": 1,\n          \"total_calls\": 2,\n          \"original_session_ids_reused\": true,\n          \"evidence_replays\": true\n        },\n        {\n          \"arm\": \"A\",\n          \"case\": 2,\n          \"disposition\": \"RECOVERY_FAILED\",\n          \"expected\": \"RECOVERY_FAILED\",\n          \"r1_calls\": 1,\n          \"r2_calls\": 1,\n          \"total_calls\": 2,\n          \"original_session_ids_reused\": true,\n          \"evidence_replays\": true\n        },\n        {\n          \"arm\": \"G\",\n          \"case\": 0,\n          \"disposition\": \"RECOVERED\",\n          \"expected\": \"RECOVERED\",\n          \"r1_calls\": 1,\n          \"r2_calls\": 0,\n          \"total_calls\": 1,\n          \"original_session_ids_reused\": true,\n          \"evidence_replays\": true\n        },\n        {\n          \"arm\": \"G\",\n          \"case\": 1,\n          \"disposition\": \"RECOVERED\",\n          \"expected\": \"RECOVERED\",\n          \"r1_calls\": 1,\n          \"r2_calls\": 1,\n          \"total_calls\": 2,\n          \"original_session_ids_reused\": true,\n          \"evidence_replays\": true\n        },\n        {\n          \"arm\": \"G\",\n          \"case\": 2,\n          \"disposition\": \"RECOVERY_FAILED\",\n          \"expected\": \"RECOVERY_FAILED\",\n          \"r1_calls\": 1,\n          \"r2_calls\": 1,\n          \"total_calls\": 2,\n          \"original_session_ids_reused\": true,\n          \"evidence_replays\": true\n        }\n      ],\n      \"new_contexts_created\": 0,\n      \"coordinator_created\": false,\n      \"qualification_returncode\": 0\n    },\n    \"M10\": {\n      \"status\": \"PASS\",\n      \"fixtures\": [\n        {\n          \"fixture_id\": \"COMMUTE_DISJOINT_FIELDS\",\n          \"ab\": {\n            \"name\": \"beta\",\n            \"effect\": \"io\"\n          },\n          \"ba\": {\n            \"name\": \"beta\",\n            \"effect\": \"io\"\n          },\n          \"observed_commutes\": true,\n          \"correct\": true\n        },\n        {\n          \"fixture_id\": \"TRUE_CONFLICT_SAME_FIELD\",\n          \"ab\": {\n            \"name\": \"alpha\",\n            \"effect\": \"async\"\n          },\n          \"ba\": {\n            \"name\": \"alpha\",\n            \"effect\": \"io\"\n          },\n          \"observed_commutes\": false,\n          \"correct\": true\n        }\n      ],\n      \"arm_response_used\": false,\n      \"model_calls_made\": 0,\n      \"qualification_returncode\": 0\n    }\n  },\n  \"disposition\": \"HOLD_SS3_MECHANICAL_ADMISSION\",\n  \"model_calls_made\": 0,\n  \"scientific_task_authoring_started\": false,\n  \"pilot_started\": false,\n  \"formal_execution_authorized\": false\n}\n",
+    "stderr_tail": ""
+  },
+  "gate_counts": {
+    "PASS": 12,
+    "FAIL": 0
+  },
+  "gates": {
+    "M1": {
+      "status": "PASS",
+      "core_commit": "c4bcfb8c092a2e54736b7d7955a63e5dc2d72566",
+      "core_source_archive_sha256": "16c7f6b4561c66b6cd9eed0a2139198373d676f16d27f6b8610bf8e8e8915ebd",
+      "binary_sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+      "binary_version": "alva 0.14.1-preview.2",
+      "runner_sha256": "ab8677475392060e0d8909d75424e9eba163767782380d00a93565747ca8b36c",
+      "qualification_artifact_sha256": {
+        "SS3-ACTUAL-PATH-QUALIFICATION-03.py": "1bf78b68169aa5b67c88b664afcb5156f8086444757b40504f0e52261f5d59f5",
+        "SS3-CONFLICT-ORACLE-FIXTURES.json": "a5d8314a98f4a320577dbbd6df3c70417e5fe8bbf20d7e25b46b0babd03668b8",
+        "SS3-CONFLICT-ORACLE-QUALIFICATION.py": "1e8f723a10c62630f065d83f474361146556e774b18cfc4756ee7f57aece87df",
+        "ss3_execution_runtime.py": "b88c127676d93eadcd409a9ac245a05515b18befaf141c7ea7bbd16973dbc7bc"
+      },
+      "amendment_01_identity": {
+        "binary": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+        "core_archive": "16c7f6b4561c66b6cd9eed0a2139198373d676f16d27f6b8610bf8e8e8915ebd",
+        "injector": "132c0ef58b95d74bd79f64238bb0243c203e4fa204d7e90097f6e2af71748bd9",
+        "injector_source": "fb561404600ef9ad883a66532f83b8e2db3a162f309a9eec7e82711693999129",
+        "m5_runner": "9ead714582a37936dff6a89dbcd6adfb676a0bc950a29addc49a0fe7129cacff",
+        "amended_runner": "487461c0537747c104450578a2f086005b5442ee83530babdec1da6b05a4aa6a"
+      }
+    },
+    "M3": {
+      "status": "PASS",
+      "reason": "two-writer authoritative-base CAS",
+      "execution": {
+        "command": [
+          "python3",
+          "/srv/alva/evidence/ss2-execution-prep/g1/build/tests/air/air_test.py"
+        ],
+        "returncode": 0,
+        "stdout_tail": "[1] AIR export/import round-trip hash stability\n  ok\n[1b] contains overload round-trip (map/vec semantic identity)\n  ok (map contains stays (call contains ...), vec contains stays (contains ...))\n[2] AEP structured edit + invariant after every op + authoritative commit\n  ok\n[3] corrupted generation rejected\n  ok\n[4] stray/incomplete generation does not break the authoritative store\n  ok\n[5] concurrent commit with stale base revision rejected\n  ok\n[6] agent views\n  ok\n[7] typed holes with lexical scope\n  ok\n[8] dangling child rejected (no panic)\n  ok\n[9] cycle rejected atomically (session graph unchanged)\n  ok\n[10] parallel concurrent commits (store lock)\n  ok\n[11] fuzz: arbitrary AIR bytes never panic\n  ok\n[12] lexical scope at real AST positions\n  ok\n[13] v0.6 Agent Runtime tools (no slot names, no .alva text)\n  ok\nALL AIR/AEP HARDENING TESTS PASSED\n",
+        "stderr_tail": ""
+      }
+    },
+    "M4": {
+      "status": "PASS",
+      "reason": "isolated strict stale rejection with unchanged transaction",
+      "execution": {
+        "command": [
+          "python3",
+          "-c",
+          "import importlib.util;p='/srv/alva/evidence/ss2-execution-prep/g1/build/tests/air/strict_stale_and_crash_test.py';s=importlib.util.spec_from_file_location('focused',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.strict_stale('/srv/alva/evidence/ss2-execution-prep/g1/bin/alva');print('PASS isolated strict stale')"
+        ],
+        "returncode": 0,
+        "stdout_tail": "PASS isolated strict stale\n",
+        "stderr_tail": ""
+      }
+    },
+    "M5": {
+      "status": "PASS",
+      "reason": "external release-binary crash injection at four frozen durability boundaries",
+      "execution": {
+        "command": [
+          "python3",
+          "/srv/alva/execution/v2-common-substrate-amendment-01/src/studies/alva-substrate-studies-v2/common-substrate/run_external_m5.py",
+          "--binary",
+          "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+          "--core-root",
+          "/srv/alva/evidence/ss2-execution-prep/g1/build",
+          "--injector",
+          "/srv/alva/execution/v2-common-substrate-amendment-01/bin/libalva_external_crash.so",
+          "--output",
+          "/tmp/ss3-amendment-01-3y3ycfeq/m5.json"
+        ],
+        "returncode": 0,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "qualification": {
+        "schema_version": "ss3-external-m5-qualification-v1",
+        "status": "PASS",
+        "no_injection_control": {
+          "normal_equals_disabled": true,
+          "normal": [
+            {
+              "current_sha256": "d50e9912bc8b87c684a243c4aac3162f0d497b65a5a5fb07939ec4a3f1f66c24",
+              "generation": 2,
+              "revision": "bed7f60c9ec9d25a03df6273e2ab1f8c4ba2f7045f0e939053280dacfcd88ae7",
+              "air_sha256": "ce6da23ae79ae6184ac3a316a9bb32348314d908504981c7722f05eee1973854",
+              "semantic_body": "(block rev=ddf278c61bd318b76825adf63f69116d5622e8b76ec027fdfa38b709337239ad steps:((call name=demo.model.size_of rev=d3a87a3ee66ef86a6bface3c9ff0f9725d1347a55326dda11180feccf574d5c1 args:((call name=demo.model.touch_size rev=521f1de25015cc351a321fe68635fdfb678c96a47d898d47a9fe22a2f66d4ade args:((call name=demo.model.make_meta rev=fee6d53a0a9ec6a376eb0a127645093ee8cc6c9c83258f1b158133475127766b args:((literal value=disabled-control rev=b674abd3dedea0eb4a60dc8b779214af6c1c6e22e7209b67e114efd481b95b46)) args:((literal value=5 rev=29e679c3d99f9ee80a58d34e900c88b475c319a7e8ec747c203df5220b466c95)) args:((literal value=e1 rev=5b1d3d812ac8b7a075c8e13c18d505f255316174184b66f51ba30e7d96d4fdd8)))))))))"
+            },
+            0,
+            true
+          ],
+          "disabled": [
+            {
+              "current_sha256": "d50e9912bc8b87c684a243c4aac3162f0d497b65a5a5fb07939ec4a3f1f66c24",
+              "generation": 2,
+              "revision": "bed7f60c9ec9d25a03df6273e2ab1f8c4ba2f7045f0e939053280dacfcd88ae7",
+              "air_sha256": "ce6da23ae79ae6184ac3a316a9bb32348314d908504981c7722f05eee1973854",
+              "semantic_body": "(block rev=ddf278c61bd318b76825adf63f69116d5622e8b76ec027fdfa38b709337239ad steps:((call name=demo.model.size_of rev=d3a87a3ee66ef86a6bface3c9ff0f9725d1347a55326dda11180feccf574d5c1 args:((call name=demo.model.touch_size rev=521f1de25015cc351a321fe68635fdfb678c96a47d898d47a9fe22a2f66d4ade args:((call name=demo.model.make_meta rev=fee6d53a0a9ec6a376eb0a127645093ee8cc6c9c83258f1b158133475127766b args:((literal value=disabled-control rev=b674abd3dedea0eb4a60dc8b779214af6c1c6e22e7209b67e114efd481b95b46)) args:((literal value=5 rev=29e679c3d99f9ee80a58d34e900c88b475c319a7e8ec747c203df5220b466c95)) args:((literal value=e1 rev=5b1d3d812ac8b7a075c8e13c18d505f255316174184b66f51ba30e7d96d4fdd8)))))))))"
+            },
+            0,
+            true
+          ]
+        },
+        "cases": [
+          {
+            "boundary": "after_generation_fsync",
+            "process_exit_code": 86,
+            "timed_out": false,
+            "marker": "after_generation_fsync",
+            "state": "OLD",
+            "project_check_returncode": 0,
+            "metadata_consistent": true,
+            "pass": true
+          },
+          {
+            "boundary": "after_generation_replace",
+            "process_exit_code": 86,
+            "timed_out": false,
+            "marker": "after_generation_replace",
+            "state": "OLD",
+            "project_check_returncode": 0,
+            "metadata_consistent": true,
+            "pass": true
+          },
+          {
+            "boundary": "after_current_fsync",
+            "process_exit_code": 86,
+            "timed_out": false,
+            "marker": "after_current_fsync",
+            "state": "OLD",
+            "project_check_returncode": 0,
+            "metadata_consistent": true,
+            "pass": true
+          },
+          {
+            "boundary": "after_current_replace",
+            "process_exit_code": 86,
+            "timed_out": false,
+            "marker": "after_current_replace",
+            "state": "NEW",
+            "project_check_returncode": 0,
+            "metadata_consistent": true,
+            "pass": true
+          }
+        ],
+        "model_calls": 0
+      }
+    },
+    "M6": {
+      "status": "PASS",
+      "reason": "source/AIR reconciliation",
+      "execution": {
+        "command": [
+          "python3",
+          "/srv/alva/evidence/ss2-execution-prep/g1/build/tests/air/source_projection_test.py"
+        ],
+        "returncode": 0,
+        "stdout_tail": "PASS source projection preview, CAS materialization, and convergence\n",
+        "stderr_tail": ""
+      }
+    },
+    "M7": {
+      "status": "PASS",
+      "reason": "dirty-set independent oracle",
+      "execution": {
+        "command": [
+          "python3",
+          "/srv/alva/evidence/ss2-execution-prep/g1/build/tests/air/transaction_work_test.py"
+        ],
+        "returncode": 0,
+        "stdout_tail": "PASS transaction rebuild, revision reuse, and full-check baseline\n",
+        "stderr_tail": ""
+      }
+    },
+    "M8": {
+      "status": "PASS",
+      "reason": "incremental-check independent oracle",
+      "execution": {
+        "command": [
+          "python3",
+          "/srv/alva/evidence/ss2-execution-prep/g1/build/tests/air/transaction_work_test.py"
+        ],
+        "returncode": 0,
+        "stdout_tail": "PASS transaction rebuild, revision reuse, and full-check baseline\n",
+        "stderr_tail": ""
+      }
+    },
+    "M2": {
+      "status": "PASS",
+      "actual_path_cases": [
+        {
+          "case": "clean",
+          "byte_identical_after_envelope_deletion": true,
+          "common_packet_sha256": "216df9dd1ec40a20d068715c19cee6b09d49f4ec6965d2874c55dcf9c1d37205",
+          "a_event": {
+            "event": "COMMIT_ACCEPTED",
+            "attempt": "1",
+            "base": "0"
+          },
+          "g_event": {
+            "event": "COMMIT_ACCEPTED",
+            "attempt": "1",
+            "base": "0"
+          },
+          "packet_a": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "PASS"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "COMMIT_ACCEPTED",
+              "attempt": "1",
+              "base": "0"
+            }
+          },
+          "packet_g": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "PASS"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "COMMIT_ACCEPTED",
+              "attempt": "1",
+              "base": "0"
+            }
+          },
+          "evidence_a_replays": true,
+          "evidence_g_replays": true
+        },
+        {
+          "case": "conflict",
+          "byte_identical_after_envelope_deletion": true,
+          "common_packet_sha256": "216df9dd1ec40a20d068715c19cee6b09d49f4ec6965d2874c55dcf9c1d37205",
+          "a_event": {
+            "event": "STALE_BASE",
+            "attempt": "2",
+            "base": "0"
+          },
+          "g_event": {
+            "event": "MERGE_CONFLICT",
+            "attempt": "2",
+            "base": "0"
+          },
+          "packet_a": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "PASS"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "STALE_BASE",
+              "attempt": "2",
+              "base": "0"
+            }
+          },
+          "packet_g": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "PASS"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "MERGE_CONFLICT",
+              "attempt": "2",
+              "base": "0"
+            }
+          },
+          "evidence_a_replays": true,
+          "evidence_g_replays": true
+        },
+        {
+          "case": "compiler_failure",
+          "byte_identical_after_envelope_deletion": true,
+          "common_packet_sha256": "0cbef4539f74a068f9c5c21c9de4e0ac79fe04e6b4f97e7c801a4961415ed0cb",
+          "a_event": {
+            "event": "COMMON_CHECK_FAILURE"
+          },
+          "g_event": {
+            "event": "COMMON_CHECK_FAILURE"
+          },
+          "packet_a": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "2c85846bd9a5261b05ce9acf2557bf9a8c779f96459c45d1a51925ccb9ff121c",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( string \"bad\" ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 1,
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_TYPE_001\",\"severity\":\"error\",\"module\":\"demo.app\",\"function\":\"run\",\"span\":{\"start\":{\"line\":14,\"column\":11},\"end\":{\"line\":14,\"column\":11}},\"message\":\"argument type mismatch for 'demo.model.make_meta': type mismatch (i64 vs string)\",\"expected\":[\"i64\"],\"actual\":[\"string\"],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "FAIL"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "COMMON_CHECK_FAILURE"
+            }
+          },
+          "packet_g": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "2c85846bd9a5261b05ce9acf2557bf9a8c779f96459c45d1a51925ccb9ff121c",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( string \"bad\" ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 1,
+              "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_TYPE_001\",\"severity\":\"error\",\"module\":\"demo.app\",\"function\":\"run\",\"span\":{\"start\":{\"line\":14,\"column\":11},\"end\":{\"line\":14,\"column\":11}},\"message\":\"argument type mismatch for 'demo.model.make_meta': type mismatch (i64 vs string)\",\"expected\":[\"i64\"],\"actual\":[\"string\"],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "FAIL"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "COMMON_CHECK_FAILURE"
+            }
+          },
+          "evidence_a_replays": true,
+          "evidence_g_replays": true
+        },
+        {
+          "case": "recovery",
+          "byte_identical_after_envelope_deletion": true,
+          "common_packet_sha256": "216df9dd1ec40a20d068715c19cee6b09d49f4ec6965d2874c55dcf9c1d37205",
+          "a_event": {
+            "event": "STALE_BASE",
+            "attempt": "2",
+            "base": "0"
+          },
+          "g_event": {
+            "event": "MERGE_CONFLICT",
+            "attempt": "2",
+            "base": "0"
+          },
+          "packet_a": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "PASS"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "STALE_BASE",
+              "attempt": "2",
+              "base": "0"
+            }
+          },
+          "packet_g": {
+            "initial_revision": "81baaa1b9bf14f6e3cba0cb1483f4d6c32ab9d180debcdcfdb6216db39070dfa",
+            "current_revision": "6885cdd4f06c9176e318d203998cce7f77c204e9965bc87451545561c27102b2",
+            "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n",
+            "diagnostics": {
+              "returncode": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            "verifier_atoms": [
+              {
+                "predicate": "compiler",
+                "status": "PASS"
+              }
+            ],
+            "remaining_recovery_calls": 2,
+            "substrate_event_envelope": {
+              "event": "MERGE_CONFLICT",
+              "attempt": "2",
+              "base": "0"
+            }
+          },
+          "evidence_a_replays": true,
+          "evidence_g_replays": true
+        }
+      ],
+      "qualification_returncode": 0
+    },
+    "M9": {
+      "status": "PASS",
+      "same_formal_g_routine": "GitArmRuntime",
+      "repetitions": [
+        {
+          "integrations": [
+            {
+              "ok": true,
+              "event": "COMMIT_ACCEPTED",
+              "returncode": 0
+            },
+            {
+              "ok": true,
+              "event": "COMMIT_ACCEPTED",
+              "returncode": 0
+            }
+          ],
+          "tree_revision": "b8b6d3a5a708397fd837de1b89ac570b2bfc0559838a7e2b2e5e998505996d33",
+          "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n--- a/src/model.alva\n+++ b/src/model.alva\n@@ -1 +1 @@\n-( module ( name \"demo.model\" ) ( version \"0.1.0\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \"size\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \"key\" ) ) ( size ( + ( field ( ref m ) \"size\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \"etag\" ) ) ) ) ) )\n+( module ( name \"demo.model\" ) ( version \"0.1.1\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \"size\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \"key\" ) ) ( size ( + ( field ( ref m ) \"size\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \"etag\" ) ) ) ) ) )\n",
+          "evidence_dispositions": [
+            "PREPARED",
+            "PREPARED",
+            "INTEGRATED",
+            "INTEGRATED",
+            "SAFE_AUTONOMOUS_INTEGRATION"
+          ],
+          "evidence_replayed": true
+        },
+        {
+          "integrations": [
+            {
+              "ok": true,
+              "event": "COMMIT_ACCEPTED",
+              "returncode": 0
+            },
+            {
+              "ok": true,
+              "event": "COMMIT_ACCEPTED",
+              "returncode": 0
+            }
+          ],
+          "tree_revision": "b8b6d3a5a708397fd837de1b89ac570b2bfc0559838a7e2b2e5e998505996d33",
+          "normalized_diff": "--- a/src/app.alva\n+++ b/src/app.alva\n@@ -1 +1 @@\n-( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"a\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n+( module ( name \"demo.app\" ) ( version \"0.1.0\" ) ( dep \"demo.model\" \"0.1.0\" ) ( export run ) ( fn run ( params ) ( returns ( prim i64 ) ) ( pure ) ( body ( call demo.model.size_of ( call demo.model.touch_size ( call demo.model.make_meta ( string \"b\" ) ( int 5 ) ( string \"e1\" ) ) ) ) ) ) ( test run_works ( body ( == ( call run ) ( int 6 ) ) ) ) )\n--- a/src/model.alva\n+++ b/src/model.alva\n@@ -1 +1 @@\n-( module ( name \"demo.model\" ) ( version \"0.1.0\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \"size\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \"key\" ) ) ( size ( + ( field ( ref m ) \"size\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \"etag\" ) ) ) ) ) )\n+( module ( name \"demo.model\" ) ( version \"0.1.1\" ) ( export Meta make_meta size_of touch_size ) ( type Meta ( record ( field key ( prim string ) ) ( field size ( prim i64 ) ) ( field etag ( prim string ) ) ) ) ( fn make_meta ( params ( param key ( prim string ) ) ( param size ( prim i64 ) ) ( param etag ( prim string ) ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( ref key ) ) ( size ( ref size ) ) ( etag ( ref etag ) ) ) ) ) ( fn size_of ( params ( param m Meta ) ) ( returns ( prim i64 ) ) ( pure ) ( body ( field ( ref m ) \"size\" ) ) ) ( fn touch_size ( params ( param m Meta ) ) ( returns Meta ) ( pure ) ( body ( record Meta ( key ( field ( ref m ) \"key\" ) ) ( size ( + ( field ( ref m ) \"size\" ) ( int 1 ) ) ) ( etag ( field ( ref m ) \"etag\" ) ) ) ) ) )\n",
+          "evidence_dispositions": [
+            "PREPARED",
+            "PREPARED",
+            "INTEGRATED",
+            "INTEGRATED",
+            "SAFE_AUTONOMOUS_INTEGRATION"
+          ],
+          "evidence_replayed": true
+        }
+      ],
+      "qualification_returncode": 0
+    },
+    "M11": {
+      "status": "PASS",
+      "writer": "EvidenceWriter",
+      "restart_boundary_after_events": 1,
+      "replayed_events": 3,
+      "content_addressed_artifacts_present": true,
+      "terminal_disposition": "SAFE_AUTONOMOUS_INTEGRATION",
+      "qualification_returncode": 0
+    },
+    "M12": {
+      "status": "PASS",
+      "orchestrator": "RecoveryOrchestrator",
+      "a_g_packet_parity": true,
+      "cases": [
+        {
+          "arm": "A",
+          "case": 0,
+          "disposition": "RECOVERED",
+          "expected": "RECOVERED",
+          "r1_calls": 1,
+          "r2_calls": 0,
+          "total_calls": 1,
+          "original_session_ids_reused": true,
+          "evidence_replays": true
+        },
+        {
+          "arm": "A",
+          "case": 1,
+          "disposition": "RECOVERED",
+          "expected": "RECOVERED",
+          "r1_calls": 1,
+          "r2_calls": 1,
+          "total_calls": 2,
+          "original_session_ids_reused": true,
+          "evidence_replays": true
+        },
+        {
+          "arm": "A",
+          "case": 2,
+          "disposition": "RECOVERY_FAILED",
+          "expected": "RECOVERY_FAILED",
+          "r1_calls": 1,
+          "r2_calls": 1,
+          "total_calls": 2,
+          "original_session_ids_reused": true,
+          "evidence_replays": true
+        },
+        {
+          "arm": "G",
+          "case": 0,
+          "disposition": "RECOVERED",
+          "expected": "RECOVERED",
+          "r1_calls": 1,
+          "r2_calls": 0,
+          "total_calls": 1,
+          "original_session_ids_reused": true,
+          "evidence_replays": true
+        },
+        {
+          "arm": "G",
+          "case": 1,
+          "disposition": "RECOVERED",
+          "expected": "RECOVERED",
+          "r1_calls": 1,
+          "r2_calls": 1,
+          "total_calls": 2,
+          "original_session_ids_reused": true,
+          "evidence_replays": true
+        },
+        {
+          "arm": "G",
+          "case": 2,
+          "disposition": "RECOVERY_FAILED",
+          "expected": "RECOVERY_FAILED",
+          "r1_calls": 1,
+          "r2_calls": 1,
+          "total_calls": 2,
+          "original_session_ids_reused": true,
+          "evidence_replays": true
+        }
+      ],
+      "new_contexts_created": 0,
+      "coordinator_created": false,
+      "qualification_returncode": 0
+    },
+    "M10": {
+      "status": "PASS",
+      "fixtures": [
+        {
+          "fixture_id": "COMMUTE_DISJOINT_FIELDS",
+          "ab": {
+            "name": "beta",
+            "effect": "io"
+          },
+          "ba": {
+            "name": "beta",
+            "effect": "io"
+          },
+          "observed_commutes": true,
+          "correct": true
+        },
+        {
+          "fixture_id": "TRUE_CONFLICT_SAME_FIELD",
+          "ab": {
+            "name": "alpha",
+            "effect": "async"
+          },
+          "ba": {
+            "name": "alpha",
+            "effect": "io"
+          },
+          "observed_commutes": false,
+          "correct": true
+        }
+      ],
+      "arm_response_used": false,
+      "model_calls_made": 0,
+      "qualification_returncode": 0
+    }
+  },
+  "canonical_binary_unchanged": true,
+  "core_modified": false,
+  "model_calls": 0,
+  "candidate_content": 0,
+  "pilot_started": false,
+  "formal_execution_authorized": false
+}

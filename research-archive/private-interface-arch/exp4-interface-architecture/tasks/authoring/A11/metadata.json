@@ -1,0 +1,27 @@
+{
+  "task_id": "A11",
+  "module": "a11",
+  "title": "data-model propagation across modules",
+  "affordance": "NEUTRAL",
+  "coordination": {
+    "fan_out": 5,
+    "affected_modules": 2,
+    "dependent_sites": 6,
+    "level": "high"
+  },
+  "modules": [
+    "core",
+    "svc"
+  ],
+  "functions": [
+    "core.new_request",
+    "svc.consume1",
+    "svc.consume2",
+    "svc.consume3",
+    "svc.consume4"
+  ],
+  "wrong_variants": {
+    "w1": "consumers unchanged (still len(name))",
+    "w2": "consumers read wrong field (name, string -> type error)"
+  }
+}

@@ -1,0 +1,199 @@
+(module
+  (name "h01.sel")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Item eligible select_best pick_for_shipment report_selected main)
+
+  ;; ------------------------------------------------------------------
+  ;; H01 v1 base: inventory selector by eligibility + priority.
+  ;; Correct system; the task will add an explicit policy parameter.
+  ;; ------------------------------------------------------------------
+
+  (type Item
+    (record
+      (field id (prim string))
+      (field qty (prim i64))
+      (field priority (prim i64))
+      (field seq (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; eligibility: qty >= min_qty
+  (fn eligible
+    (params (param it Item) (param min_qty (prim i64)))
+    (returns (prim bool))
+    (pure)
+    (body
+      (>= (field (ref it) "qty") (ref min_qty))))
+
+  ;; priority comparison; tie-break by seq ascending (deterministic)
+  (fn better
+    (params (param a Item) (param b Item))
+    (returns (prim bool))
+    (pure)
+    (body
+      (if (== (field (ref a) "priority") (field (ref b) "priority"))
+        (< (field (ref a) "seq") (field (ref b) "seq"))
+        (> (field (ref a) "priority") (field (ref b) "priority")))))
+
+  ;; select the eligible item with highest priority; tie-break seq ascending
+  (fn select_best
+    (params (param items (vec Item)) (param min_qty (prim i64)))
+    (returns (result Item (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref items)))
+        (acc best (result Item (prim string)) (err (string "E_H01_NO_ELIGIBLE")))
+        (let it (call get (ref items) (ref i))
+          (if (call eligible (ref it) (ref min_qty))
+            (if (call is-ok (ref best))
+              (let cur (call unwrap (ref best))
+                (if (call better (ref it) (ref cur))
+                  (ok (ref it))
+                  (ref best)))
+              (ok (ref it)))
+            (ref best))))))
+
+  ;; --- local call sites (same module) ---
+  (fn pick_for_shipment
+    (params (param items (vec Item)) (param min_qty (prim i64)))
+    (returns (result Item (prim string)))
+    (pure)
+    (body
+      (call select_best (ref items) (ref min_qty))))
+
+  (fn report_selected
+    (params (param items (vec Item)) (param min_qty (prim i64)))
+    (returns (prim string))
+    (pure)
+    (body
+      (let r (call select_best (ref items) (ref min_qty))
+        (if (call is-ok (ref r))
+          (field (call unwrap (ref r)) "id")
+          (string "none")))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver (deterministic scenarios, env-driven)
+  ;; ------------------------------------------------------------------
+
+  (fn mk_item
+    (params (param id (prim string)) (param qty (prim i64))
+            (param prio (prim i64)) (param n (prim i64)))
+    (returns Item)
+    (pure)
+    (body
+      (record Item
+        (id (ref id))
+        (qty (ref qty))
+        (priority (ref prio))
+        (seq (ref n)))))
+
+  (fn base_items
+    (params)
+    (returns (vec Item))
+    (pure)
+    (body
+      (vec Item
+        (call mk_item (string "a") (int 5) (int 1) (int 1))
+        (call mk_item (string "b") (int 3) (int 2) (int 2))
+        (call mk_item (string "c") (int 0) (int 9) (int 3)))))
+
+  (fn tie_items
+    (params)
+    (returns (vec Item))
+    (pure)
+    (body
+      (vec Item
+        (call mk_item (string "x") (int 4) (int 7) (int 1))
+        (call mk_item (string "y") (int 4) (int 7) (int 2)))))
+
+  (fn sc_priority
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call select_best (call base_items) (int 1))
+        (if (call is-ok (ref r))
+          (block
+            (call io.print (call concat (string "SELECTED=") (field (call unwrap (ref r)) "id")))
+            (ok (nil)))
+          (block
+            (call io.print (err-value (ref r)))
+            (ok (nil)))))))
+
+  (fn sc_tie
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call select_best (call tie_items) (int 1))
+        (if (call is-ok (ref r))
+          (block
+            (call io.print (call concat (string "SELECTED=") (field (call unwrap (ref r)) "id")))
+            (ok (nil)))
+          (block
+            (call io.print (err-value (ref r)))
+            (ok (nil)))))))
+
+  (fn sc_no_eligible
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call select_best (call base_items) (int 99))
+        (if (call is-ok (ref r))
+          (block
+            (call io.print (call concat (string "SELECTED=") (field (call unwrap (ref r)) "id")))
+            (ok (nil)))
+          (block
+            (call io.print (err-value (ref r)))
+            (ok (nil)))))))
+
+  (fn sc_pick
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call pick_for_shipment (call base_items) (int 1))
+        (if (call is-ok (ref r))
+          (block
+            (call io.print (call concat (string "SELECTED=") (field (call unwrap (ref r)) "id")))
+            (ok (nil)))
+          (block
+            (call io.print (err-value (ref r)))
+            (ok (nil)))))))
+
+  (fn sc_report
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call io.print
+        (call concat (string "REPORT=") (call report_selected (call base_items) (int 1))))
+      (ok (nil))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H01_SCENARIO") (string "priority"))
+        (if (== (ref scenario) (string "priority"))
+          (call sc_priority)
+          (if (== (ref scenario) (string "tie"))
+            (call sc_tie)
+            (if (== (ref scenario) (string "no_eligible"))
+              (call sc_no_eligible)
+              (if (== (ref scenario) (string "pick"))
+                (call sc_pick)
+                (if (== (ref scenario) (string "report"))
+                  (call sc_report)
+                  (err (call concat (string "E_H01_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))
+)

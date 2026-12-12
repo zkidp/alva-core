@@ -1,0 +1,262 @@
+{
+  "schema": "alva.cl-mech-01.edit-replay.v1",
+  "slots": [
+    {
+      "slot": "CLP02-W02-1-ALVA",
+      "task": "W02-1",
+      "language": "ALVA",
+      "baseline_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1",
+      "baseline_matches_frozen": true,
+      "accepted_edits": 3,
+      "edits": [
+        {
+          "edit_ordinal": 1,
+          "request_ordinal": 19,
+          "tool_index": 0,
+          "path": "src/model.alva",
+          "affected_declaration": "module:exports",
+          "baseline_line_at_edit": 10,
+          "inside_reference_slice": false,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "FAIL",
+          "diagnostic": {
+            "category": "NAME_RESOLUTION",
+            "code": "E_MODULE_002",
+            "message_digest_sha256": "da5cf9418fb3c06bb707fa635468a12f97c4720e2b9ae7cd8d95a57c1b6d9446",
+            "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_MODULE_002\",\"severity\":\"error\",\"module\":\"build.model\",\"message\":\"export 'missing_dependency' is not defined in module 'build.model'\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"build.model\"],\"repairs\":[]}]"
+          },
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        },
+        {
+          "edit_ordinal": 2,
+          "request_ordinal": 20,
+          "tool_index": 0,
+          "path": "src/model.alva",
+          "affected_declaration": "fn:missing_dependency",
+          "baseline_line_at_edit": 192,
+          "inside_reference_slice": false,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "FAIL",
+          "diagnostic": {
+            "category": "PARSER_SYNTAX",
+            "code": "E_PARSE_001",
+            "message_digest_sha256": "884e4ceed7ff2d2c46969daef6cb15891a7c5b1d305b92ea30e409700a7f2876",
+            "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_PARSE_001\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":1,\"column\":1},\"end\":{\"line\":1,\"column\":1}},\"message\":\"unclosed '(' opened at line 1 col 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repairs\":[]}]"
+          },
+          "diagnostic_returned_to_model_in_original_trajectory": true
+        },
+        {
+          "edit_ordinal": 3,
+          "request_ordinal": 21,
+          "tool_index": 0,
+          "path": "src/engine.alva",
+          "affected_declaration": "fn:run_build",
+          "baseline_line_at_edit": 318,
+          "inside_reference_slice": true,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "FAIL",
+          "diagnostic": {
+            "category": "PARSER_SYNTAX",
+            "code": "E_PARSE_001",
+            "message_digest_sha256": "bca058d97b74e8a70af868b5baefa91c37c5e43eed1ae04768c0189dfba7ca4d",
+            "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_PARSE_001\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":1,\"column\":1},\"end\":{\"line\":1,\"column\":1}},\"message\":\"unclosed '(' opened at line 1 col 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repairs\":[]},{\"schema_version\":\"1\",\"code\":\"E_PARSE_001\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":1,\"column\":1},\"end\":{\"line\":1,\"column\":1}},\"message\":\"unclosed '(' opened at line 1 col 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repa"
+          },
+          "diagnostic_returned_to_model_in_original_trajectory": true
+        }
+      ],
+      "final_revision": "9b0d02e59bb29e577727d6498c0c341b360a47616f000ea22a1647ba49d62455",
+      "final_revision_matches_frozen": true,
+      "final_source_bytes_match_archive": true
+    },
+    {
+      "slot": "CLP02-W02-1-PYTHON",
+      "task": "W02-1",
+      "language": "Python",
+      "baseline_revision": "57ed0ab7803a735fc823f269395881adb4a5ce417ae5b62f372a57aef4d27630",
+      "baseline_matches_frozen": true,
+      "accepted_edits": 1,
+      "edits": [
+        {
+          "edit_ordinal": 1,
+          "request_ordinal": 11,
+          "tool_index": 0,
+          "path": "pybuild/model.py",
+          "affected_declaration": "fn:topological_order",
+          "baseline_line_at_edit": 17,
+          "inside_reference_slice": true,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "PASS",
+          "diagnostic": null,
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        }
+      ],
+      "final_revision": "8fe08b7663af9b9454fd6da4d2f1ec038e34c656e130fc16de4bb222241d7fea",
+      "final_revision_matches_frozen": true,
+      "final_source_bytes_match_archive": true
+    },
+    {
+      "slot": "CLP02-W02-2-PYTHON",
+      "task": "W02-2",
+      "language": "Python",
+      "baseline_revision": "525e884cd5bfef6e1da414f8e1d8f9851ca6afdda0aad78b12b45b9eea0594ae",
+      "baseline_matches_frozen": true,
+      "accepted_edits": 2,
+      "edits": [
+        {
+          "edit_ordinal": 1,
+          "request_ordinal": 12,
+          "tool_index": 0,
+          "path": "pybuild/engine.py",
+          "affected_declaration": "fn:load_packages",
+          "baseline_line_at_edit": 9,
+          "inside_reference_slice": true,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "PASS",
+          "diagnostic": null,
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        },
+        {
+          "edit_ordinal": 2,
+          "request_ordinal": 13,
+          "tool_index": 0,
+          "path": "pybuild/engine.py",
+          "affected_declaration": "fn:build",
+          "baseline_line_at_edit": 84,
+          "inside_reference_slice": true,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "PASS",
+          "diagnostic": null,
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        }
+      ],
+      "final_revision": "336aef061a78d237b05531032a1e2a043341f3accfaf8542f10d9ad2c5af6e85",
+      "final_revision_matches_frozen": true,
+      "final_source_bytes_match_archive": true
+    },
+    {
+      "slot": "CLP02-W02-2-ALVA",
+      "task": "W02-2",
+      "language": "ALVA",
+      "baseline_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117",
+      "baseline_matches_frozen": true,
+      "accepted_edits": 1,
+      "edits": [
+        {
+          "edit_ordinal": 1,
+          "request_ordinal": 23,
+          "tool_index": 0,
+          "path": "src/engine.alva",
+          "affected_declaration": "fn:validate_target_parts",
+          "baseline_line_at_edit": 304,
+          "inside_reference_slice": false,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "FAIL",
+          "diagnostic": {
+            "category": "PARSER_SYNTAX",
+            "code": "E_PARSE_001",
+            "message_digest_sha256": "41acd3e81cf8afd8a7c13f8d8d0a0897364e4b526c6da56bb46399a09d09ba49",
+            "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_PARSE_001\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":386,\"column\":5},\"end\":{\"line\":386,\"column\":5}},\"message\":\"unclosed '(' opened at line 386 col 5\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repairs\":[]}]"
+          },
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        }
+      ],
+      "final_revision": "a23d3a1c659497be66bee36c34c721c5777ce101701f5a07b4762575807905f5",
+      "final_revision_matches_frozen": true,
+      "final_source_bytes_match_archive": true
+    },
+    {
+      "slot": "CLP02-W02-3-ALVA",
+      "task": "W02-3",
+      "language": "ALVA",
+      "baseline_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93",
+      "baseline_matches_frozen": true,
+      "accepted_edits": 3,
+      "edits": [
+        {
+          "edit_ordinal": 1,
+          "request_ordinal": 19,
+          "tool_index": 0,
+          "path": "src/model.alva",
+          "affected_declaration": "module:exports",
+          "baseline_line_at_edit": 15,
+          "inside_reference_slice": false,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "FAIL",
+          "diagnostic": {
+            "category": "EFFECT_CONTROL_FLOW",
+            "code": "E_DIAG",
+            "message_digest_sha256": "96f6e925e200bac928ac9c7bb0f0ef67c83618f22cd5de0d966b463af45fe2e2",
+            "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_DIAG\",\"severity\":\"error\",\"module\":\"build.model\",\"span\":{\"start\":{\"line\":36,\"column\":7},\"end\":{\"line\":36,\"column\":7}},\"message\":\"match on 'BuildState' is not exhaustive: missing variant 'would_build'\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"build.model\"],\"repairs\":[]}]"
+          },
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        },
+        {
+          "edit_ordinal": 2,
+          "request_ordinal": 20,
+          "tool_index": 0,
+          "path": "src/model.alva",
+          "affected_declaration": "fn:state_label",
+          "baseline_line_at_edit": 37,
+          "inside_reference_slice": false,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "PASS",
+          "diagnostic": null,
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        },
+        {
+          "edit_ordinal": 3,
+          "request_ordinal": 23,
+          "tool_index": 0,
+          "path": "src/model.alva",
+          "affected_declaration": "fn:state_from_label",
+          "baseline_line_at_edit": 49,
+          "inside_reference_slice": false,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "PASS",
+          "diagnostic": null,
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        }
+      ],
+      "final_revision": "b38cc56029f569eb1fbf24f9653f668ae5f497e9e5400734e2aaeba7e192cd75",
+      "final_revision_matches_frozen": true,
+      "final_source_bytes_match_archive": true
+    },
+    {
+      "slot": "CLP02-W02-3-PYTHON",
+      "task": "W02-3",
+      "language": "Python",
+      "baseline_revision": "c2fae24334c49023fd7d9b3282ed33d2765ae19b3318928f3ed2fc40f32e4ca1",
+      "baseline_matches_frozen": true,
+      "accepted_edits": 1,
+      "edits": [
+        {
+          "edit_ordinal": 1,
+          "request_ordinal": 12,
+          "tool_index": 0,
+          "path": "pybuild/engine.py",
+          "affected_declaration": "fn:build",
+          "baseline_line_at_edit": 52,
+          "inside_reference_slice": true,
+          "replay_edit_ok": true,
+          "replay_revision_matches_frozen": true,
+          "check": "PASS",
+          "diagnostic": null,
+          "diagnostic_returned_to_model_in_original_trajectory": false
+        }
+      ],
+      "final_revision": "a4318710cd2741ad659693e35a71bf7b5b50c0a89d10234e1b0a557af89d3102",
+      "final_revision_matches_frozen": true,
+      "final_source_bytes_match_archive": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+(module
+  (name "app")
+  (version "0.1.0")
+(dep "core" "0.1.0")
+  (export run1 run2 run3 run4)
+  (fn run1 (params) (returns (prim i64)) (pure) (body (call core.publish (int 1))))
+  (fn run2 (params) (returns (prim i64)) (pure) (body (call core.publish (int 2))))
+  (fn run3 (params) (returns (prim i64)) (pure) (body (call core.publish (int 3))))
+  (fn run4 (params) (returns (prim i64)) (pure) (body (call core.emit (int 4)))))

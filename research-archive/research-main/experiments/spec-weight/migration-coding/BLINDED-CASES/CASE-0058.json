@@ -1,0 +1,86 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0058",
+ "diagnostics": {
+  "E_AEP": 2,
+  "E_AEP_001": 4,
+  "E_AEP_002": 1,
+  "E_AEP_003": 1,
+  "E_AEP_004": 2,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_007": 1,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 6,
+  "E_AEP_CONFLICT": 3,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 19,
+  "E_AEP_LOCK_TIMEOUT": 4,
+  "E_AEP_NO_TRANSACTION": 4,
+  "E_AEP_OP": 46,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 69,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_DANGLING_CHILD": 4,
+  "E_AIR_INPUT": 4,
+  "E_CALL_001": 1,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_DIAG": 1,
+  "E_EXPERIMENTAL_A1": 8,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 4,
+  "E_H11_UNKNOWN_SCENARIO": 2,
+  "E_NAME_001": 53,
+  "E_NAME_003": 20,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 3,
+  "E_PARSE_004": 3,
+  "E_QUERY_TARGET_MISSING": 4,
+  "E_QUERY_UNKNOWN_KIND": 18,
+  "E_RECORD_SCHEMA_INCOMPLETE": 3,
+  "E_RECORD_UPDATE_EMPTY": 10,
+  "E_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_RECORD_UPDATE_TYPE_MISSING": 4,
+  "E_STORAGE_002": 10,
+  "E_STORAGE_003": 2,
+  "E_TYPE_001": 1
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\nbuild_exit=1\n25:fn better(a: Candidate, b: Candidate) -> bool {\n26-    { { a.clone().score.clone() > b.clone().score.clone(); }; (a.clone().score.clone() > b.clone().score.clone()) || ((a.clone().score.clone() == b.clone().score.clone()) && (a.clone().seq.clone() < b.clone().seq.clone())) }\n27-}\n28-\n33:fn insert_one(st: SortState, item: Candidate) -> SortState {\n34-    { let n = st.clone().out.clone().len() as i64; { let res = { let mut __acc1: SortState = SortState { out: Vec::new(), inserted: false }; for __i0 in 0i64..n.clone() { __acc1 = { let a = st.clone().out.clone()[(__i0.clone()) as usize].clone(); if ({ let __c2 = __acc1.clone().out.clone(); let mut __found = false; for __e3 in __c2 { if (__e3.clone().id.clone() == item.clone().id.clone()) { __found = true; break; } } __found }) { if (a.clone().id.clone() == item.clone().id.clone()) { __acc1.clone() } else { { let __base2 = SortState { out: Vec::new(), inserted: false }; SortState { out: { let mut __v = __acc1.clone().out.clone(); __v.push(a.clone()); __v }, inserted: __base2.inserted.clone() } } } } else { if (a.clone().id.clone() == item.clone().id.clone()) { if (better(item.clone(), a.clone())) { { let __base2 = __acc1.clone(); SortState { out: { let mut __v = __acc1.clone().out.clone(); __v.push(item.clone()); __v }, inserted: __base2.inserted.clone() } } } else { { let __base2 = SortState { out: Vec::new(), inserted: false }; SortState { out: { let mut __v = __acc1.clone().out.clone(); __v.push(a.clone()); __v }, inserted: __base2.inserted.clone() } } } } else { if (better(item.clone(), a.clone())) { { let __base2 = SortState { out: Vec::new(), inserted: false }; SortState { out: { let mut __v = { let mut __v = __acc1.clone().out.clone(); __v.push(item.clone()); __v }; __v.push(a.clone()); __v }, inserted: __base2.inserted.clone() } } } else { { let __base2 = SortState { out: Vec::new(), inserted: false }; SortState { out: { let mut __v = __acc1.clone().out.clone(); __v.push(a.clone()); __v }, inserted: __base2.inserted.clone() } } } } } }; } __acc1 }; if ({ let __c0 = res.clone().out.clone(); let mut __found = false; for __e1 in __c0 { if (__e1.clone().id.clone() == item.clone().id.clone()) { __found = true; break; } } __found }) { res.clone() } else { { let __base0 = res.clone(); SortState { out: { let mut __v = res.clone().out.clone(); __v.push(item.clone()); __v }, inserted: __base0.inserted.clone() } } } } }\n35-}\n36-\n37-pub fn sort_by_score(items: Vec",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc \"echo '== A =='; python3 /opt/alva/aep.py --port 43811 update_record_fields type=SortState base=e250cd269d6d2031ee6374812f2165c67efabdb7832968a56b6de725dadfc981 'updates={out:511324a78197aa0b860be5648d76cefdee7e366af0cadd960702e353180323ea}' 2>&1 | head -c 300; echo; echo '== B =='; pyth",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"echo '== A =='; python3 /opt/alva/aep.py --port 43811 update_record_fields type=SortState base=e250cd269d6d2031ee6374812f2165c67efabdb7832968a56b6de725dadfc981 'updates={out:511324a78197aa0b860be5648d76cefdee7e366af0cadd960702e353180323ea}' 2>&1 | head -c 300; echo; echo '== B =='; pyth",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":389,\"ok\":false,\"error_code\":\"E_RECORD_UPDATE_EMPTY\",\"result\":null,\"diagnostics\":[],\"message\":\"E_RECORD_UPDATE_EMPTY: record-update must update at least one field\"}\n\n== D ==\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":390,\"ok\":false,\"error_code\":\"E_RECORD_UPDATE_EMPTY\",\"result\":null,\"diagnostics\":[],\"message\":\"E_RECORD_UPDATE_EMPTY: record-update must update at least one field\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/ac_client.py call --port 43811 --request '{\\\"tool\\\":\\\"create_call\\\",\\\"kind\\\":\\\"field\\\",\\\"name\\\":\\\"id\\\",\\\"args\\\":[\\\"a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294\\\"]}'\necho '== add_record_field =='\npython3 /opt/alva/aep.py --port 43811 add_record_field",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/ac_client.py call --port 43811 --request '{\\\"tool\\\":\\\"create_call\\\",\\\"kind\\\":\\\"field\\\",\\\"name\\\":\\\"id\\\",\\\"args\\\":[\\\"a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294\\\"]}'\necho '== add_record_field =='\npython3 /opt/alva/aep.py --port 43811 add_record_field",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":411,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"67ffbd986c5a0c8c46cb4365b5339751cd842be30b5edaa69af7fd6d9149b9d8\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 514,
+ "task_text": "# Task: TASKID \u2014 Candidate normalization: stable filter + dedup + ordering\n\n> Held-out RFC suite \u00b7 Shape: Collection/data transformation (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic candidate-normalization\nmodule (`TASKID.dispatch`). Candidates have `id`, `zone`, `score`, `seq`, and\n`active`. The current `normalize` keeps only active candidates and sorts them\nby score descending (ties keep input order); it does **not** remove duplicate\nids and does not apply a secondary tie-break. The program is driven by the\nenvironment variable `H11_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nExtend `normalize` to the full contract:\n\n1. keep only `active = true`;\n2. when the same `id` appears more than once, keep only the **best** record\n   (higher `score` wins; equal score -> smaller `seq` wins; fully identical\n   records -> first occurrence);\n3. order the result by `score` **descending**;\n4. on equal score, order by `seq` **ascending**;\n5. records that rank fully equal must keep their **original stable order**.\n\nThe result still contains multiple distinct ids (this is not a\nbest-candidate pick). Empty input produces the fixed output `EMPTY`.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios (including\npermuted input arrangements) and checks exact output lines: filtering,\ndedup identity, dedup winner selection, primary ordering, tie-break ordering,\nstability, and empty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 38,
+  "CONSTRUCT": 8,
+  "INSPECT": 72,
+  "MUTATE": 4,
+  "OTHER": 40
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "OTHER"
+ ],
+ "verifier_outcome": true
+}

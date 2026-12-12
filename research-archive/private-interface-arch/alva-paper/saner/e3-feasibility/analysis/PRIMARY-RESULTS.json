@@ -1,0 +1,91 @@
+{
+  "A1": {
+    "prespecified_matched_tasks": 12,
+    "evaluable_matched_tasks": 12,
+    "non_evaluable_task_ids": [],
+    "mean_delta": -2.1666666666666665,
+    "median_delta_descriptive_only": -0.25,
+    "n_permutations": 4096,
+    "p_two_sided_sign_flip": 0.28369140625,
+    "estimator": "MEAN task-level paired HIGH-LOW churn diff",
+    "test": "exact sign-flip permutation over evaluable matched pairs, two-sided"
+  },
+  "A2": {
+    "statistic": -3.2777777777777777,
+    "estimator": "mean(delta matched) - mean(delta neutral)",
+    "prespecified_tasks": 24,
+    "evaluable_tasks": 21,
+    "non_evaluable_task_ids": [
+      "N03",
+      "N07",
+      "N11"
+    ],
+    "n_permutations_total": 2704156,
+    "n_permutations_valid": 2704156,
+    "mean_permutation_statistic": -1.537980744885584e-17,
+    "p_two_sided": 0.22897347638227972,
+    "directional_proportion_stat_le_obs": 0.11448673819113986,
+    "test": "exhaustive task-label permutation C(24,12) under prespecified exchangeability; two-sided; conditioned on the evaluable subset inside each permutation (zero-window rule)",
+    "interpretation_scope": "specificity within this prospectively constructed matched/neutral task set, not a universal causal interaction"
+  },
+  "B": {
+    "task_level": {
+      "n_tasks": 24,
+      "mean_B_delta": -0.0625,
+      "median_B_delta": 0.0,
+      "n_positive": 2,
+      "n_negative": 4,
+      "n_zero": 18,
+      "sign_test_p_two_sided": 0.6875,
+      "bootstrap_95_ci_mean": [
+        -0.1875,
+        0.041666666666666664
+      ],
+      "bootstrap_seed": 20260827,
+      "n_bootstrap": 9999
+    },
+    "run_level_descriptive": {
+      "HIGH_matched": {
+        "n_runs": 24,
+        "n_window_reached": 24,
+        "p_window_reached": 1.0,
+        "clopper_pearson_95": [
+          0.8575264022774743,
+          1.0
+        ],
+        "descriptive_only": true
+      },
+      "HIGH_neutral": {
+        "n_runs": 24,
+        "n_window_reached": 15,
+        "p_window_reached": 0.625,
+        "clopper_pearson_95": [
+          0.405936384007944,
+          0.8120070718039977
+        ],
+        "descriptive_only": true
+      },
+      "LOW_matched": {
+        "n_runs": 24,
+        "n_window_reached": 24,
+        "p_window_reached": 1.0,
+        "clopper_pearson_95": [
+          0.8575264022774743,
+          1.0
+        ],
+        "descriptive_only": true
+      },
+      "LOW_neutral": {
+        "n_runs": 24,
+        "n_window_reached": 18,
+        "p_window_reached": 0.75,
+        "clopper_pearson_95": [
+          0.5328871975773307,
+          0.902269590525467
+        ],
+        "descriptive_only": true
+      }
+    },
+    "note": "task-level paired is the primary level for B; run-level Clopper-Pearson is descriptive only because runs are nested in tasks and not iid Bernoulli"
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "B151": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B151-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "There seems to be a bug in the Linkify extension when parsing URLs in parenthesis, but only if the closing parenthesis is followed by a punctuation character.\n\nFor example, when parsing  `(https://example.org/).` then the trailing parenthesis becomes part of the URL."
+          }
+        ],
+        "proposition": "Linkify currently includes a trailing parenthesis in the URL when followed by punctuation.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B151-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Trailing punctuation characters are not considered part of the URL"
+          },
+          {
+            "source": "body",
+            "exact_text": "Afterwards, the trailing parenthesis should be dropped as well, because there are more closing parentheses than opening ones."
+          }
+        ],
+        "proposition": "Linkify should exclude trailing punctuation and unmatched closing parentheses from autolink URLs per the GFM extended-autolink rules.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the report asserts the required target-state URL handling with spec citations"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B151-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B151-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: Linkify autolinking URLs in parentheses followed by punctuation."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the GFM trailing-punctuation and parenthesis-balance rules cited in the issue."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: trailing punctuation and unmatched closing parentheses are excluded from the URL, per the cited GFM spec."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit spec-based expected behavior."
+  },
+  "B152": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B152-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The following \"classic\" markdown [1]\r\n\r\n    my [link][id]\r\n    [id]: <http://example.com/>  \"Optional Title Here\"\r\n\r\nfails to be properly converted in Hugo which uses Blackfriday to convert markdown.\r\n\r\nIt results in\r\n\r\n    <p>my <a href=\"http://example.com/&gt;\" title=\"Optional Title Here\">link</a></p>"
+          }
+        ],
+        "proposition": "Link definitions with angle-bracketed URLs currently produce an href that includes the trailing '&gt;'.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B152-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "<p>my <a href=\"http://example.com/\" title=\"Optional Title Here\">link</a></p>"
+          }
+        ],
+        "proposition": "Link definitions with angle-bracketed URLs should be converted with the correct href (without the '&gt;' suffix).",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the expected conversion output asserts a required target-state proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B152-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B152-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing a link definition whose URL is wrapped in angle brackets."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: angle-bracketed link-definition destinations."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: href is http://example.com/ without the escaped trailing bracket."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report whose expected conversion output is explicitly shown."
+  },
+  "B153": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B153-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "At the moment it is only easy to output inline diff outputs but something like this https://github.com/sergi/go-diff/pull/67/files?diff=unified would be a nice addition for the output functions."
+          }
+        ],
+        "proposition": "Line-by-line (unified) diff output should be added to the output functions.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'would be a nice addition' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B153-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B153-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: generating diff output."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The exact output format is only referenced via a PR ('something like this'), not specified."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The output function's interface and format are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Diff-output feature proposal with unspecified format and interface."
+  },
+  "B154": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B154-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Fails with has and direct child selector"
+          },
+          {
+            "source": "body",
+            "exact_text": "Cascadia seems to fail with the `has` psudo-class and a direct child selector"
+          }
+        ],
+        "proposition": "Cascadia currently fails to compile :has() selectors containing a direct child combinator.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B154-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The following selector matches only <a> elements that directly contain an <img> child:\r\n> `a:has(> img)`"
+          },
+          {
+            "source": "body",
+            "exact_text": "Is there any chance to get this implemented?"
+          }
+        ],
+        "proposition": "Cascadia should support :has() selectors with a direct child combinator (e.g., a:has(> img)).",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: request preserved as a proposal",
+          "rule6: proposed target-state proposition asserted with a test example"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B154-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B154-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: compiling/matching :has() with a direct child combinator."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the a:has(> img) form per the MDN/CSS definition."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated by the failing test: the selector compiles and matches the expected element."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Selector-support request with a concrete failing test defining expected behavior."
+  },
+  "B155": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B155-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I've been having issues with the `position` function"
+          },
+          {
+            "source": "body",
+            "exact_text": "I would expect this to filter all the nodes that have the class `test` *and* have a position == 1, so only the first `<a />` element. But instead, I get all the nodes."
+          }
+        ],
+        "proposition": "The position() XPath function currently does not filter as expected in htmlquery.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B155-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I would expect this to filter all the nodes that have the class `test` *and* have a position == 1, so only the first `<a />` element."
+          }
+        ],
+        "proposition": "XPath position() should work per XPath semantics (e.g., //div[@class=\"test\" and position()=1] returns only the first matching node).",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the explicit expectation asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B155-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "What could be the problem?"
+          }
+        ],
+        "proposition": "The maintainers should identify the cause of the position() issue.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B155-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B155-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: evaluating an XPath expression using position() with a predicate."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: XPath position() semantics in node predicates."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: only the first matching node is returned for position()=1."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected XPath filtering behavior; closing question excluded per rule 2."
+  }
+}

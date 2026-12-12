@@ -1,0 +1,189 @@
+{
+  "all_studies_formal_admission": true,
+  "amendment_timing": "POST_PILOT_PRE_FORMAL",
+  "descriptive_pilot_warnings_non_admission_bearing": {
+    "SS1-V2": {
+      "C_correctness": "24/32",
+      "V_correctness": "24/32",
+      "compact_token_burden": "observed reduction",
+      "interpretation": "EXPLORATORY_ONLY",
+      "paired_correctness_discordance": 0
+    },
+    "SS2-V2-R1": {
+      "P": "32/32",
+      "R": "25/32",
+      "R_minus_S": -0.21875,
+      "S": "32/32",
+      "interpretation": "ADVERSE_EXPLORATORY_WARNING; PASS does not imply preliminary support for R"
+    },
+    "SS3-V2-R1": {
+      "A_accepted_stale_write_events": 0,
+      "A_atomicity_or_partial_application_events": 0,
+      "A_recovery": "24/24",
+      "COMMUTES": {
+        "A": 1.0,
+        "G": 1.0
+      },
+      "CONFLICTS": {
+        "A": 0.416666667,
+        "G": 0.583333333
+      },
+      "integrated_groups": {
+        "SAFE": 36,
+        "UNSAFE": 12
+      },
+      "interpretation": "EXPLORATORY_ONLY",
+      "task_arm_mean_A_minus_G": -0.083333333
+    }
+  },
+  "formal_design_independence": {
+    "aggregation_frozen_pre_pilot": true,
+    "all_remain_unchanged": true,
+    "endpoint_frozen_pre_pilot": true,
+    "hypotheses_frozen_pre_pilot": true,
+    "membership_frozen_pre_pilot": true,
+    "population_frozen_pre_pilot": true,
+    "sample_size_frozen_pre_pilot": true,
+    "sesoi_frozen_pre_pilot": true,
+    "statistical_procedure_frozen_pre_pilot": true
+  },
+  "formal_execution": "NOT_STARTED",
+  "formal_model_calls": 0,
+  "pilot_integrity": {
+    "allowed_tools_only": true,
+    "closure_validation_pass": true,
+    "evaluated_model_matches_contract": true,
+    "execution_package_hash_exact": true,
+    "frozen_schedule_execution_exact": true,
+    "hidden_information_leakage_checks_pass": true,
+    "model_contract_exact": true,
+    "model_stage_verifier_frozen_pass": true,
+    "no_formal_session_executed": true,
+    "no_frozen_scientific_artifact_changed": true,
+    "pilot_result_freeze_hash_exact": true,
+    "provider_harness_incidents_zero": true,
+    "raw_response_count_exact": true,
+    "raw_response_hashes_exact": true,
+    "reference_access_zero": true,
+    "schedule_hash_exact": true,
+    "secret_value_matches_zero": true,
+    "task_manifest_hash_exact": true,
+    "task_statements_frozen": true,
+    "verifier_coverage_frozen_pass": true,
+    "zero_model_dry_run_exact": true
+  },
+  "schema_version": "alva-v2-formal-admission-review-v1",
+  "scientific_endorsement": false,
+  "status": "PASS",
+  "studies": {
+    "SS1-V2": {
+      "admission_logic": {
+        "operator": "ALL",
+        "predicate_ids": [
+          "A_OPERATIVE_POPULATION",
+          "B_TREATMENT_INTEGRITY",
+          "C_TASK_VERIFIER_INTEGRITY",
+          "D_MODEL_HARNESS_INTEGRITY",
+          "E_INFORMATION_INTEGRITY",
+          "F_SCHEDULE_MEMBERSHIP_INTEGRITY",
+          "G_FORMAL_DESIGN_INDEPENDENCE",
+          "H_NO_CONCRETE_IMPLEMENTATION_DEFECT"
+        ]
+      },
+      "formal_admission": "PASS",
+      "formal_execution_authorized_by_this_review": false,
+      "membership_counts": {
+        "FORMAL": 120,
+        "PILOT": 16,
+        "RESERVE": 24,
+        "RETIRED": 40
+      },
+      "operative_revision": "BASE",
+      "predicates": {
+        "A_OPERATIVE_POPULATION": true,
+        "B_TREATMENT_INTEGRITY": true,
+        "C_TASK_VERIFIER_INTEGRITY": true,
+        "D_MODEL_HARNESS_INTEGRITY": true,
+        "E_INFORMATION_INTEGRITY": true,
+        "F_SCHEDULE_MEMBERSHIP_INTEGRITY": true,
+        "G_FORMAL_DESIGN_INDEPENDENCE": true,
+        "H_NO_CONCRETE_IMPLEMENTATION_DEFECT": true
+      },
+      "scientific_endorsement": false,
+      "study": "SS1-V2"
+    },
+    "SS2-V2-R1": {
+      "admission_logic": {
+        "operator": "ALL",
+        "predicate_ids": [
+          "A_OPERATIVE_POPULATION",
+          "B_TREATMENT_INTEGRITY",
+          "C_TASK_VERIFIER_INTEGRITY",
+          "D_MODEL_HARNESS_INTEGRITY",
+          "E_INFORMATION_INTEGRITY",
+          "F_SCHEDULE_MEMBERSHIP_INTEGRITY",
+          "G_FORMAL_DESIGN_INDEPENDENCE",
+          "H_NO_CONCRETE_IMPLEMENTATION_DEFECT"
+        ]
+      },
+      "formal_admission": "PASS",
+      "formal_execution_authorized_by_this_review": false,
+      "membership_counts": {
+        "FORMAL": 96,
+        "PILOT": 16,
+        "RESERVE": 24,
+        "RETIRED": 40
+      },
+      "operative_revision": "R1",
+      "predicates": {
+        "A_OPERATIVE_POPULATION": true,
+        "B_TREATMENT_INTEGRITY": true,
+        "C_TASK_VERIFIER_INTEGRITY": true,
+        "D_MODEL_HARNESS_INTEGRITY": true,
+        "E_INFORMATION_INTEGRITY": true,
+        "F_SCHEDULE_MEMBERSHIP_INTEGRITY": true,
+        "G_FORMAL_DESIGN_INDEPENDENCE": true,
+        "H_NO_CONCRETE_IMPLEMENTATION_DEFECT": true
+      },
+      "scientific_endorsement": false,
+      "study": "SS2-V2"
+    },
+    "SS3-V2-R1": {
+      "admission_logic": {
+        "operator": "ALL",
+        "predicate_ids": [
+          "A_OPERATIVE_POPULATION",
+          "B_TREATMENT_INTEGRITY",
+          "C_TASK_VERIFIER_INTEGRITY",
+          "D_MODEL_HARNESS_INTEGRITY",
+          "E_INFORMATION_INTEGRITY",
+          "F_SCHEDULE_MEMBERSHIP_INTEGRITY",
+          "G_FORMAL_DESIGN_INDEPENDENCE",
+          "H_NO_CONCRETE_IMPLEMENTATION_DEFECT"
+        ]
+      },
+      "formal_admission": "PASS",
+      "formal_execution_authorized_by_this_review": false,
+      "membership_counts": {
+        "FORMAL": 72,
+        "PILOT": 8,
+        "RESERVE": 16,
+        "RETIRED": 32
+      },
+      "operative_revision": "R1",
+      "predicates": {
+        "A_OPERATIVE_POPULATION": true,
+        "B_TREATMENT_INTEGRITY": true,
+        "C_TASK_VERIFIER_INTEGRITY": true,
+        "D_MODEL_HARNESS_INTEGRITY": true,
+        "E_INFORMATION_INTEGRITY": true,
+        "F_SCHEDULE_MEMBERSHIP_INTEGRITY": true,
+        "G_FORMAL_DESIGN_INDEPENDENCE": true,
+        "H_NO_CONCRETE_IMPLEMENTATION_DEFECT": true
+      },
+      "scientific_endorsement": false,
+      "study": "SS3-V2"
+    }
+  },
+  "tool_violations": []
+}

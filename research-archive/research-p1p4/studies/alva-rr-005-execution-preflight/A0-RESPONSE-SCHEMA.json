@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alva.rr01.a0-recovery-response.v1",
+  "title": "A0 coarse recovery result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "base_revision", "current_revision", "resulting_revision"],
+  "properties": {
+    "status": {"const": "SUCCESS"},
+    "base_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "current_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "resulting_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

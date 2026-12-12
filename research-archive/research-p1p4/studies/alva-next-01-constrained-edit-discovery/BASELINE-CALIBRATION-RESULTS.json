@@ -1,0 +1,2161 @@
+{
+  "calibration_tasks_eligible_for_future_treatment": false,
+  "provider_accounting": {
+    "actual_cached": 1007748,
+    "actual_input": 1214802,
+    "actual_output": 61532,
+    "actual_total": 1276334,
+    "generation_requests": 570,
+    "input_token_calls": 570
+  },
+  "regimes": {
+    "D1": {
+      "completed": 8,
+      "failure_family_counts": {
+        "ENUM_VARIANT_EVOLUTION": 0,
+        "MODULE_INTERFACE_EVOLUTION": 0,
+        "RETURN_TYPE_EVOLUTION": 0,
+        "SIGNATURE_EVOLUTION": 0
+      },
+      "failure_stops": {},
+      "family_correct": {
+        "ENUM_VARIANT_EVOLUTION": 2,
+        "MODULE_INTERFACE_EVOLUTION": 2,
+        "RETURN_TYPE_EVOLUTION": 2,
+        "SIGNATURE_EVOLUTION": 2
+      },
+      "final_correct": 8,
+      "final_correct_rate": 1.0,
+      "provider_requests": 117,
+      "provider_tokens": 213252,
+      "scheduled": 8,
+      "usability_gates": {
+        "all_valid": true,
+        "complete": true,
+        "failure_family_diversity": false,
+        "no_infrastructure_dominance": true,
+        "no_single_family_dominance": true,
+        "target_rate": false
+      },
+      "valid": 8
+    },
+    "D2": {
+      "completed": 8,
+      "failure_family_counts": {
+        "ENUM_VARIANT_EVOLUTION": 2,
+        "MODULE_INTERFACE_EVOLUTION": 0,
+        "RETURN_TYPE_EVOLUTION": 0,
+        "SIGNATURE_EVOLUTION": 0
+      },
+      "failure_stops": {
+        "STALE_CONFLICT": 2
+      },
+      "family_correct": {
+        "ENUM_VARIANT_EVOLUTION": 0,
+        "MODULE_INTERFACE_EVOLUTION": 2,
+        "RETURN_TYPE_EVOLUTION": 2,
+        "SIGNATURE_EVOLUTION": 2
+      },
+      "final_correct": 6,
+      "final_correct_rate": 0.75,
+      "provider_requests": 109,
+      "provider_tokens": 224362,
+      "scheduled": 8,
+      "usability_gates": {
+        "all_valid": true,
+        "complete": true,
+        "failure_family_diversity": false,
+        "no_infrastructure_dominance": true,
+        "no_single_family_dominance": false,
+        "target_rate": false
+      },
+      "valid": 8
+    },
+    "D3": {
+      "completed": 8,
+      "failure_family_counts": {
+        "ENUM_VARIANT_EVOLUTION": 1,
+        "MODULE_INTERFACE_EVOLUTION": 0,
+        "RETURN_TYPE_EVOLUTION": 0,
+        "SIGNATURE_EVOLUTION": 0
+      },
+      "failure_stops": {
+        "STALE_CONFLICT": 1
+      },
+      "family_correct": {
+        "ENUM_VARIANT_EVOLUTION": 1,
+        "MODULE_INTERFACE_EVOLUTION": 2,
+        "RETURN_TYPE_EVOLUTION": 2,
+        "SIGNATURE_EVOLUTION": 2
+      },
+      "final_correct": 7,
+      "final_correct_rate": 0.875,
+      "provider_requests": 170,
+      "provider_tokens": 416954,
+      "scheduled": 8,
+      "usability_gates": {
+        "all_valid": true,
+        "complete": true,
+        "failure_family_diversity": false,
+        "no_infrastructure_dominance": true,
+        "no_single_family_dominance": true,
+        "target_rate": false
+      },
+      "valid": 8
+    },
+    "D4": {
+      "completed": 8,
+      "failure_family_counts": {
+        "ENUM_VARIANT_EVOLUTION": 2,
+        "MODULE_INTERFACE_EVOLUTION": 0,
+        "RETURN_TYPE_EVOLUTION": 0,
+        "SIGNATURE_EVOLUTION": 0
+      },
+      "failure_stops": {
+        "MAX_REQUESTS": 1,
+        "STALE_CONFLICT": 1
+      },
+      "family_correct": {
+        "ENUM_VARIANT_EVOLUTION": 0,
+        "MODULE_INTERFACE_EVOLUTION": 2,
+        "RETURN_TYPE_EVOLUTION": 2,
+        "SIGNATURE_EVOLUTION": 2
+      },
+      "final_correct": 6,
+      "final_correct_rate": 0.75,
+      "provider_requests": 174,
+      "provider_tokens": 421766,
+      "scheduled": 8,
+      "usability_gates": {
+        "all_valid": true,
+        "complete": true,
+        "failure_family_diversity": false,
+        "no_infrastructure_dominance": true,
+        "no_single_family_dominance": false,
+        "target_rate": false
+      },
+      "valid": 8
+    }
+  },
+  "runs": [
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "205ab6d47354b1001c9c735d1562fc2705cf9efd957b8a5618ef9f0f98a837b9",
+      "id": "NEXTCAL-01",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 5,
+        "actual_cached": 26454,
+        "actual_input": 33245,
+        "actual_output": 1739,
+        "actual_total": 34984,
+        "failed_edits": 0,
+        "first_edit_request": 11,
+        "generation_requests": 19,
+        "input_token_calls": 19,
+        "tool_calls": 19
+      },
+      "program_change_family": "billing",
+      "regime": "D1",
+      "slot": 1,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "3dc734b79d4cadedfc9f5b6414be7897d33e0966323045fdcf9881a774a605fa",
+      "id": "NEXTCAL-09",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 6,
+        "actual_cached": 41045,
+        "actual_input": 48886,
+        "actual_output": 2235,
+        "actual_total": 51121,
+        "failed_edits": 0,
+        "first_edit_request": 12,
+        "generation_requests": 22,
+        "input_token_calls": 22,
+        "tool_calls": 22
+      },
+      "program_change_family": "billing",
+      "regime": "D2",
+      "slot": 2,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "faef727fb7349196628f48bd4a29b7f168e83b34a13b0f3b2a2719242a69d798",
+      "id": "NEXTCAL-17",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 7,
+        "actual_cached": 48512,
+        "actual_input": 54947,
+        "actual_output": 2378,
+        "actual_total": 57325,
+        "failed_edits": 0,
+        "first_edit_request": 13,
+        "generation_requests": 23,
+        "input_token_calls": 23,
+        "tool_calls": 23
+      },
+      "program_change_family": "billing",
+      "regime": "D3",
+      "slot": 3,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "5933813e2b7ede66e2656b3f8b7d748a72aa57a5cbad57407db9173db556ea2d",
+      "id": "NEXTCAL-25",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 8,
+        "actual_cached": 49883,
+        "actual_input": 56120,
+        "actual_output": 2305,
+        "actual_total": 58425,
+        "failed_edits": 0,
+        "first_edit_request": 13,
+        "generation_requests": 23,
+        "input_token_calls": 23,
+        "tool_calls": 23
+      },
+      "program_change_family": "billing",
+      "regime": "D4",
+      "slot": 4,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "73a4811983909ac0a14a4061e2f01cadadcfc56b79b8f6e9493ff65429e46494",
+      "id": "NEXTCAL-02",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 5,
+        "actual_cached": 29613,
+        "actual_input": 36684,
+        "actual_output": 1898,
+        "actual_total": 38582,
+        "failed_edits": 0,
+        "first_edit_request": 12,
+        "generation_requests": 19,
+        "input_token_calls": 19,
+        "tool_calls": 19
+      },
+      "program_change_family": "routing",
+      "regime": "D1",
+      "slot": 5,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "4f6efeb4535039e3ff37c5e17abcd5daf798e4ce6bc39bf2e7641de352426ab9",
+      "id": "NEXTCAL-10",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 6,
+        "actual_cached": 37150,
+        "actual_input": 41978,
+        "actual_output": 1706,
+        "actual_total": 43684,
+        "failed_edits": 0,
+        "first_edit_request": 9,
+        "generation_requests": 18,
+        "input_token_calls": 18,
+        "tool_calls": 18
+      },
+      "program_change_family": "routing",
+      "regime": "D2",
+      "slot": 6,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "3f1c50d35426f51d92d38ad836dc703d1fe765cffa22db9b66962721b8e9db41",
+      "id": "NEXTCAL-18",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 7,
+        "actual_cached": 47268,
+        "actual_input": 52664,
+        "actual_output": 2281,
+        "actual_total": 54945,
+        "failed_edits": 0,
+        "first_edit_request": 10,
+        "generation_requests": 20,
+        "input_token_calls": 20,
+        "tool_calls": 20
+      },
+      "program_change_family": "routing",
+      "regime": "D3",
+      "slot": 7,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8f32e1ceb99d8a1bdc56616bb38320fc490978ec7d8994664fd542e36c90295c",
+      "id": "NEXTCAL-26",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 8,
+        "actual_cached": 50012,
+        "actual_input": 58131,
+        "actual_output": 2369,
+        "actual_total": 60500,
+        "failed_edits": 0,
+        "first_edit_request": 14,
+        "generation_requests": 24,
+        "input_token_calls": 24,
+        "tool_calls": 24
+      },
+      "program_change_family": "routing",
+      "regime": "D4",
+      "slot": 8,
+      "stop": "MAX_REQUESTS",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "2fcb700a3a425d0aa994154d44ff0a167c4f8521dc7ce7bcf0574b5b1717a7ca",
+      "id": "NEXTCAL-03",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 1,
+        "actual_cached": 2484,
+        "actual_input": 7107,
+        "actual_output": 621,
+        "actual_total": 7728,
+        "failed_edits": 0,
+        "first_edit_request": 5,
+        "generation_requests": 8,
+        "input_token_calls": 8,
+        "tool_calls": 8
+      },
+      "program_change_family": "storage",
+      "regime": "D1",
+      "slot": 9,
+      "stop": "MODEL_FINISHED",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "EXCEPTION",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "EXCEPTION",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "id": "NEXTCAL-11",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 0,
+        "actual_cached": 0,
+        "actual_input": 2223,
+        "actual_output": 211,
+        "actual_total": 2434,
+        "failed_edits": 0,
+        "first_edit_request": null,
+        "generation_requests": 4,
+        "input_token_calls": 4,
+        "tool_calls": 4
+      },
+      "program_change_family": "storage",
+      "regime": "D2",
+      "slot": 10,
+      "stop": "STALE_CONFLICT",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "3b7be01829abfd75a8224a5d62ef61b18e5b3cca4c1f1f0ec446d98a216cee15",
+      "id": "NEXTCAL-19",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 2,
+        "actual_cached": 24542,
+        "actual_input": 31185,
+        "actual_output": 2211,
+        "actual_total": 33396,
+        "failed_edits": 0,
+        "first_edit_request": 14,
+        "generation_requests": 18,
+        "input_token_calls": 18,
+        "tool_calls": 18
+      },
+      "program_change_family": "storage",
+      "regime": "D3",
+      "slot": 11,
+      "stop": "STALE_CONFLICT",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "108d45366d2f8a0d6e94d5f925ea5f7e06a0786b20e2f6883ad029fa48727685",
+      "id": "NEXTCAL-27",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 2,
+        "actual_cached": 25314,
+        "actual_input": 32025,
+        "actual_output": 1772,
+        "actual_total": 33797,
+        "failed_edits": 0,
+        "first_edit_request": 14,
+        "generation_requests": 18,
+        "input_token_calls": 18,
+        "tool_calls": 18
+      },
+      "program_change_family": "storage",
+      "regime": "D4",
+      "slot": 12,
+      "stop": "STALE_CONFLICT",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "a6771515811a2f1706ca9f06b242a29aa7fc5ffeb2950e1f09858852fcbe962b",
+      "id": "NEXTCAL-04",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 15399,
+        "actual_input": 21591,
+        "actual_output": 1047,
+        "actual_total": 22638,
+        "failed_edits": 0,
+        "first_edit_request": 7,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "program_change_family": "jobs",
+      "regime": "D1",
+      "slot": 13,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "2fe4f38aabd17dc92a5e8223375b7dec14a14adc3d35da47603dd08456efe147",
+      "id": "NEXTCAL-12",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13343,
+        "actual_input": 19314,
+        "actual_output": 958,
+        "actual_total": 20272,
+        "failed_edits": 0,
+        "first_edit_request": 6,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "program_change_family": "jobs",
+      "regime": "D2",
+      "slot": 14,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "cd888221d4fa68317fd8e22f810d748ed2b6ac3a8644918923f008515d896754",
+      "id": "NEXTCAL-20",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 27766,
+        "actual_input": 34927,
+        "actual_output": 1610,
+        "actual_total": 36537,
+        "failed_edits": 0,
+        "first_edit_request": 11,
+        "generation_requests": 18,
+        "input_token_calls": 18,
+        "tool_calls": 18
+      },
+      "program_change_family": "jobs",
+      "regime": "D3",
+      "slot": 15,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "fb066ac71c6e9219e2b8e8baf5a93cec8e72213c318c10cb216ba61c217f770a",
+      "id": "NEXTCAL-28",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 31948,
+        "actual_input": 39516,
+        "actual_output": 1805,
+        "actual_total": 41321,
+        "failed_edits": 0,
+        "first_edit_request": 12,
+        "generation_requests": 19,
+        "input_token_calls": 19,
+        "tool_calls": 19
+      },
+      "program_change_family": "jobs",
+      "regime": "D4",
+      "slot": 16,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "3797edc5fcbd20983a2fc8f271909bc0bd1762f688d6ff24ba60c108a2dfee61",
+      "id": "NEXTCAL-05",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 5,
+        "actual_cached": 36427,
+        "actual_input": 43686,
+        "actual_output": 2068,
+        "actual_total": 45754,
+        "failed_edits": 0,
+        "first_edit_request": 11,
+        "generation_requests": 21,
+        "input_token_calls": 21,
+        "tool_calls": 21
+      },
+      "program_change_family": "access",
+      "regime": "D1",
+      "slot": 17,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "3dc734b79d4cadedfc9f5b6414be7897d33e0966323045fdcf9881a774a605fa",
+      "id": "NEXTCAL-13",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 6,
+        "actual_cached": 35490,
+        "actual_input": 40422,
+        "actual_output": 1959,
+        "actual_total": 42381,
+        "failed_edits": 0,
+        "first_edit_request": 9,
+        "generation_requests": 17,
+        "input_token_calls": 17,
+        "tool_calls": 17
+      },
+      "program_change_family": "access",
+      "regime": "D2",
+      "slot": 18,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "295934d6d005dd7edb6af06bd604619c31986234dcf9bb48e27fea8d462f7fb3",
+      "id": "NEXTCAL-21",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 7,
+        "actual_cached": 41256,
+        "actual_input": 48626,
+        "actual_output": 1940,
+        "actual_total": 50566,
+        "failed_edits": 0,
+        "first_edit_request": 12,
+        "generation_requests": 23,
+        "input_token_calls": 23,
+        "tool_calls": 23
+      },
+      "program_change_family": "access",
+      "regime": "D3",
+      "slot": 19,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "5933813e2b7ede66e2656b3f8b7d748a72aa57a5cbad57407db9173db556ea2d",
+      "id": "NEXTCAL-29",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 8,
+        "actual_cached": 54423,
+        "actual_input": 62155,
+        "actual_output": 2491,
+        "actual_total": 64646,
+        "failed_edits": 0,
+        "first_edit_request": 14,
+        "generation_requests": 24,
+        "input_token_calls": 24,
+        "tool_calls": 24
+      },
+      "program_change_family": "access",
+      "regime": "D4",
+      "slot": 20,
+      "stop": "MODEL_FINISHED",
+      "task_family": "SIGNATURE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "e45a1db3e71d39814a1d75e098ea20da6a452a75cc41d0b8a33586aea33313af",
+      "id": "NEXTCAL-06",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 5,
+        "actual_cached": 27482,
+        "actual_input": 32278,
+        "actual_output": 1903,
+        "actual_total": 34181,
+        "failed_edits": 0,
+        "first_edit_request": 8,
+        "generation_requests": 15,
+        "input_token_calls": 15,
+        "tool_calls": 15
+      },
+      "program_change_family": "events",
+      "regime": "D1",
+      "slot": 21,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8325d9851d498c549440119c32af96d86d2667399bb60e3d56ac5b98334f82b5",
+      "id": "NEXTCAL-14",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 6,
+        "actual_cached": 32713,
+        "actual_input": 37352,
+        "actual_output": 1653,
+        "actual_total": 39005,
+        "failed_edits": 0,
+        "first_edit_request": 9,
+        "generation_requests": 17,
+        "input_token_calls": 17,
+        "tool_calls": 17
+      },
+      "program_change_family": "events",
+      "regime": "D2",
+      "slot": 22,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "da6f29fc36444ab8ae575bf7efa26183dc9aa2c90179b8bf631d42ce85324a3a",
+      "id": "NEXTCAL-22",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 7,
+        "actual_cached": 50665,
+        "actual_input": 58830,
+        "actual_output": 2470,
+        "actual_total": 61300,
+        "failed_edits": 0,
+        "first_edit_request": 13,
+        "generation_requests": 24,
+        "input_token_calls": 24,
+        "tool_calls": 24
+      },
+      "program_change_family": "events",
+      "regime": "D3",
+      "slot": 23,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "94dc7ff17496d8e43f6357d3d2f9806672af1e5065078b9312efe53b2645ee55",
+      "id": "NEXTCAL-30",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 8,
+        "actual_cached": 50613,
+        "actual_input": 56997,
+        "actual_output": 2522,
+        "actual_total": 59519,
+        "failed_edits": 0,
+        "first_edit_request": 13,
+        "generation_requests": 23,
+        "input_token_calls": 23,
+        "tool_calls": 23
+      },
+      "program_change_family": "events",
+      "regime": "D4",
+      "slot": 24,
+      "stop": "MODEL_FINISHED",
+      "task_family": "RETURN_TYPE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "2fcb700a3a425d0aa994154d44ff0a167c4f8521dc7ce7bcf0574b5b1717a7ca",
+      "id": "NEXTCAL-07",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 1,
+        "actual_cached": 2286,
+        "actual_input": 5937,
+        "actual_output": 575,
+        "actual_total": 6512,
+        "failed_edits": 0,
+        "first_edit_request": 4,
+        "generation_requests": 7,
+        "input_token_calls": 7,
+        "tool_calls": 7
+      },
+      "program_change_family": "pricing",
+      "regime": "D1",
+      "slot": 25,
+      "stop": "MODEL_FINISHED",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "EXCEPTION",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "EXCEPTION",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "id": "NEXTCAL-15",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 0,
+        "actual_cached": 0,
+        "actual_input": 2220,
+        "actual_output": 220,
+        "actual_total": 2440,
+        "failed_edits": 0,
+        "first_edit_request": null,
+        "generation_requests": 4,
+        "input_token_calls": 4,
+        "tool_calls": 4
+      },
+      "program_change_family": "pricing",
+      "regime": "D2",
+      "slot": 26,
+      "stop": "STALE_CONFLICT",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "65950a83e48da7c488ad38bdea507ee57cf0670de425ace8fd5ba650acb172da",
+      "id": "NEXTCAL-23",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 58450,
+        "actual_input": 72362,
+        "actual_output": 7645,
+        "actual_total": 80007,
+        "failed_edits": 0,
+        "first_edit_request": 13,
+        "generation_requests": 24,
+        "input_token_calls": 24,
+        "tool_calls": 24
+      },
+      "program_change_family": "pricing",
+      "regime": "D3",
+      "slot": 27,
+      "stop": "MAX_REQUESTS",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "18048bdc656ce402b9b236f764ba831774dd37743cfbc30183d9610301eb4a6c",
+      "id": "NEXTCAL-31",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 5,
+        "actual_cached": 50749,
+        "actual_input": 59604,
+        "actual_output": 3574,
+        "actual_total": 63178,
+        "failed_edits": 0,
+        "first_edit_request": 14,
+        "generation_requests": 24,
+        "input_token_calls": 24,
+        "tool_calls": 24
+      },
+      "program_change_family": "pricing",
+      "regime": "D4",
+      "slot": 28,
+      "stop": "MAX_REQUESTS",
+      "task_family": "ENUM_VARIANT_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "a6771515811a2f1706ca9f06b242a29aa7fc5ffeb2950e1f09858852fcbe962b",
+      "id": "NEXTCAL-08",
+      "initial_revision": "bae02fec2f474e4f548dda072e50f1227457f72ba8a99a901342c36c2e01166b",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 15603,
+        "actual_input": 21836,
+        "actual_output": 1037,
+        "actual_total": 22873,
+        "failed_edits": 0,
+        "first_edit_request": 7,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "program_change_family": "records",
+      "regime": "D1",
+      "slot": 29,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "2fe4f38aabd17dc92a5e8223375b7dec14a14adc3d35da47603dd08456efe147",
+      "id": "NEXTCAL-16",
+      "initial_revision": "6904221fe504acfbb447bb108662a334a8accd61deb19ffc787c739ddeb6831c",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 15860,
+        "actual_input": 22013,
+        "actual_output": 1012,
+        "actual_total": 23025,
+        "failed_edits": 0,
+        "first_edit_request": 6,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "program_change_family": "records",
+      "regime": "D2",
+      "slot": 30,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "e3e453db241c3ebe6cc45dd6d050b92d07c06d140a00941c22770a7074ea8eb4",
+      "id": "NEXTCAL-24",
+      "initial_revision": "13cfb82972e3effa2c467000ba49d48f1656d33f22e9338c02ae57975edf59bc",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 33726,
+        "actual_input": 41222,
+        "actual_output": 1656,
+        "actual_total": 42878,
+        "failed_edits": 0,
+        "first_edit_request": 13,
+        "generation_requests": 20,
+        "input_token_calls": 20,
+        "tool_calls": 20
+      },
+      "program_change_family": "records",
+      "regime": "D3",
+      "slot": 31,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    },
+    {
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            },
+            {
+              "id": "P3",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "fb066ac71c6e9219e2b8e8baf5a93cec8e72213c318c10cb216ba61c217f770a",
+      "id": "NEXTCAL-32",
+      "initial_revision": "65122ffac072380a1b18d5cc36ec7dded95d5f4aac8e0639381fc5f6449f8e0d",
+      "invalid": false,
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 31272,
+        "actual_input": 38719,
+        "actual_output": 1661,
+        "actual_total": 40380,
+        "failed_edits": 0,
+        "first_edit_request": 12,
+        "generation_requests": 19,
+        "input_token_calls": 19,
+        "tool_calls": 19
+      },
+      "program_change_family": "records",
+      "regime": "D4",
+      "slot": 32,
+      "stop": "MODEL_FINISHED",
+      "task_family": "MODULE_INTERFACE_EVOLUTION"
+    }
+  ],
+  "schema": "alva.next-01.baseline-calibration-results.v1",
+  "selected_difficulty_regime": null,
+  "selection_rule": "first predeclared D1..D4 regime satisfying all aggregate gates; no individual task selection"
+}

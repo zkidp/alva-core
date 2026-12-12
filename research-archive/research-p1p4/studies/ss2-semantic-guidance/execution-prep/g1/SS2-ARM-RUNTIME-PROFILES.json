@@ -1,0 +1,27 @@
+{
+  "schema_version": "ss2-g1-arm-runtime-profiles-v1",
+  "status": "FROZEN",
+  "same_canonical_diagnostic_object": true,
+  "profiles": {
+    "P": {
+      "diagnostic_projection": "ss2_g1_components.serialize_plain",
+      "repair_closure": false
+    },
+    "S": {
+      "diagnostic_projection": "ss2_g1_components.serialize_structured",
+      "repair_closure": false
+    },
+    "R": {
+      "diagnostic_projection": "ss2_g1_components.serialize_repair_payload",
+      "repair_closure": true
+    }
+  },
+  "common": {
+    "mutation_capabilities": ["transactional_text_patch"],
+    "automatic_mutation": false,
+    "transaction_lifecycle": ["begin", "stage_text_patch", "check", "commit_or_abort"],
+    "check_path": "COMMON_COMPILER_CHECK",
+    "verifier_path": "COMMON_TASK_VERIFIER",
+    "termination_rule": "COMMON_BUDGET_OR_VERIFIER_TERMINATION"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "A02",
+  "module": "a02",
+  "title": "effect declaration change (pure -> io)",
+  "affordance": "APPLICABLE (set_effect)",
+  "coordination": {
+    "fan_out": 1,
+    "affected_modules": 1,
+    "dependent_sites": 1,
+    "level": "low"
+  },
+  "functions": [
+    "a02.emit",
+    "a02.run1"
+  ],
+  "wrong_variants": {
+    "w1": "no change (emit stays pure)",
+    "w2": "declared io on run1 instead of emit"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "record": "E5_QUALIFICATION_MECHANICAL_INTEGRITY_AMENDMENT_03_FREEZE",
+  "version": 1,
+  "status": "FROZEN_PROSPECTIVE_OVERLAY",
+  "freeze_timestamp": "2026-08-31T18:40:18Z",
+  "implementation_commit": "fcb083ba00cb34b58c9a36a1faeac41de7a30c34",
+  "parent_commit": "822b8570815e082ce0cd294cf679bdeb0c200f1c",
+  "amendment_document": "QUALIFICATION-MECHANICAL-INTEGRITY-AMENDMENT-03.md",
+  "amendment_document_status": "DRAFT (closed by this freeze record; document bytes unchanged)",
+  "scope_audit": {
+    "parent_to_implementation": "SINGLE_COMMIT",
+    "files_changed": 6,
+    "files": [
+      "exp5-selective-semantic-leverage/E5-PRIOR-TASK-FRESHNESS-CORPUS-IDENTITY-BINDING-01.json",
+      "exp5-selective-semantic-leverage/QUALIFICATION-MECHANICAL-INTEGRITY-AMENDMENT-03.md",
+      "exp5-selective-semantic-leverage/simulation/e5_gate_checkers.py",
+      "exp5-selective-semantic-leverage/simulation/qualify_candidate.py",
+      "exp5-selective-semantic-leverage/simulation/run_mechanical_i1_i8.py",
+      "exp5-selective-semantic-leverage/simulation/test_qualify_candidate.py"
+    ],
+    "candidate_content_change": false,
+    "a_b_c_artifact_change": false,
+    "seed_selection_model_change": false
+  },
+  "i3_review": {
+    "verdict": "PASS_REVIEWED",
+    "derivation": "backtick-delimited structural tokens in the authoritative statement only; true/false literals and obligation-prose words excluded",
+    "normalization": "deterministic camelCase -> snake_case applied identically to statement and fixture tokens",
+    "forbidden": [
+      "synonym mapping",
+      "semantic alias",
+      "candidate-specific whitelist",
+      "reviewer/operator manual mapping"
+    ],
+    "interpretation_lock": "Amendment-03 I3 operationalizes 'named load-bearing identifier' as an explicitly backtick-delimited structural identifier in the authoritative statement. I3 remains purely structural; completeness of semantic/load-bearing obligations remains governed by G2/G7 and is not inferred from I3."
+  },
+  "i4_corpus_binding_review": {
+    "verdict": "PASS_REVIEWED",
+    "binding_artifact": "exp5-selective-semantic-leverage/E5-PRIOR-TASK-FRESHNESS-CORPUS-IDENTITY-BINDING-01.json",
+    "canonical_commit": "60ed2c3ef23b0ddd3eddf444ba4bf487df32855e",
+    "git_blob_object_id": "2cf9af8f615e9dd2f2f745c104a3839857e635fd",
+    "canonical_raw_sha256": "f728505458502f2de869713990a8fa5d5d7b124a9a686446b6d9efa8098207fe",
+    "historical_host_crlf_sha256": "e32ef6730ecfcd444e5fab0f0019644cad38ce48352ee1db2d081953cc4f3648",
+    "classification": "LINE_ENDING_ONLY",
+    "normative_i4_bytes": "EXACT_CANONICAL_GIT_BLOB_BYTES",
+    "corpus_blob_unchanged": "SAME blob 2cf9af8f615e9dd2f2f745c104a3839857e635fd at 60ed2c3 and fcb083b",
+    "fail_closed_checks": [
+      "canonical_commit:path blob identity",
+      "HEAD:path blob identity (no content drift since freeze)",
+      "git cat-file blob materialization",
+      "canonical_raw_sha256 recheck of materialized bytes",
+      "I4 raw-byte SHA verification before parsing"
+    ]
+  },
+  "amendment_02_relationship": {
+    "amendment_02_status": "CLOSED",
+    "incidental_i3_pass": "SUPERSEDED_AS_NON_REPRODUCIBLE_INCIDENTAL_VALIDATION_EVIDENCE",
+    "old_freeze_bytes_modified": false,
+    "loader_i5_i6_i7_i8_fixes": "STILL_EFFECTIVE"
+  },
+  "validation_evidence": {
+    "regression": {
+      "status": "PRE_FREEZE_REGRESSION_VALIDATION",
+      "tests": "146/146 PASS",
+      "exact_test_command": "cd exp5-selective-semantic-leverage/simulation && .venv/Scripts/python.exe -m unittest discover"
+    },
+    "mechanical_run_02": {
+      "status": "PRE_FREEZE_MECHANICAL_VALIDATION",
+      "qualification_effect": "NONE",
+      "gates": "I1-I8 ALL PASS",
+      "note": "I1-I8-MECHANICAL-RUN-02.json is pre-freeze implementation validation only and is NOT the final qualification-binding mechanical packet."
+    }
+  },
+  "chronology": {
+    "post_freeze_i1_i8": "REQUIRED",
+    "post_freeze_rerun_purpose": "final clean mechanical packet after Amendment 03 freeze; no further checker changes after this point",
+    "qualification": "NOT_AUTHORIZED_UNTIL_POST_FREEZE_I1_I8_ALL_PASS",
+    "normative_qualification_entry_point": "exp5-selective-semantic-leverage/simulation/qualify_candidate.py"
+  },
+  "scientific_semantics": "UNCHANGED",
+  "authorization_boundary": {
+    "amendment_03": "CLOSED_AFTER_THIS_FREEZE",
+    "post_freeze_i1_i8_full_rerun": "AUTHORIZED",
+    "c001_qualification": "NOT_AUTHORIZED_UNTIL_POST_FREEZE_I1_I8_ALL_PASS",
+    "c002_c216": "PAUSED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  },
+  "note": "Freeze record closes Amendment 03 as a prospective overlay. run02 (8/8 PASS) is pre-freeze mechanical validation with NO qualification effect; a fresh post-freeze I1-I8 full rerun is REQUIRED before any qualification decision."
+}

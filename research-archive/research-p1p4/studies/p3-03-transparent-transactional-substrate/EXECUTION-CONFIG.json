@@ -1,0 +1,40 @@
+{
+  "schema": "alva.p3-03.execution-config.v1",
+  "research_start": "ce92007c24be130860af8aed664b5739d527db29",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "responses_endpoint": "https://api.openai.com/v1/responses",
+  "input_token_counter": {
+    "endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "timeout_seconds": 30,
+    "estimate_bytes_per_token": 1
+  },
+  "limits": {
+    "max_generation_requests": 24,
+    "max_model_tool_calls": 80,
+    "total_provider_tokens": 240000,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "wall_seconds": 1800,
+    "request_timeout_seconds": 180,
+    "concurrency": 1
+  },
+  "schedule": [
+    {"ordinal": 1, "id": "P3T-API-03-S0", "task": "P3T-API-03", "arm": "S0"},
+    {"ordinal": 2, "id": "P3T-API-03-S1", "task": "P3T-API-03", "arm": "S1"},
+    {"ordinal": 3, "id": "P3T-API-04-S1", "task": "P3T-API-04", "arm": "S1"},
+    {"ordinal": 4, "id": "P3T-API-04-S0", "task": "P3T-API-04", "arm": "S0"},
+    {"ordinal": 5, "id": "P3T-STATE-03-S0", "task": "P3T-STATE-03", "arm": "S0"},
+    {"ordinal": 6, "id": "P3T-STATE-03-S1", "task": "P3T-STATE-03", "arm": "S1"},
+    {"ordinal": 7, "id": "P3T-STATE-04-S1", "task": "P3T-STATE-04", "arm": "S1"},
+    {"ordinal": 8, "id": "P3T-STATE-04-S0", "task": "P3T-STATE-04", "arm": "S0"},
+    {"ordinal": 9, "id": "P3T-CONFIG-03-S0", "task": "P3T-CONFIG-03", "arm": "S0"},
+    {"ordinal": 10, "id": "P3T-CONFIG-03-S1", "task": "P3T-CONFIG-03", "arm": "S1"},
+    {"ordinal": 11, "id": "P3T-CONFIG-04-S1", "task": "P3T-CONFIG-04", "arm": "S1"},
+    {"ordinal": 12, "id": "P3T-CONFIG-04-S0", "task": "P3T-CONFIG-04", "arm": "S0"}
+  ],
+  "retry": false,
+  "replacement": false,
+  "extra_run": false
+}

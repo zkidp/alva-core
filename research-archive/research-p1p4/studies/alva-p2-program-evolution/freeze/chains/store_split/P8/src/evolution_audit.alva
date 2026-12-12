@@ -1,0 +1,9 @@
+(module
+  (name "store.evolution_audit")
+  (version "0.1.0")
+  (dep "store.evolution_policy" "0.1.0")
+  (export audit_status)
+  (fn audit_status
+    (params (param status (prim i64))) (returns (prim string)) (pure)
+    (body (call concat (call store.evolution_policy.status_label (ref status) (bool false)) (call concat (string " retry=") (call to-string (call store.evolution_policy.retry_limit (ref status)))))))
+)

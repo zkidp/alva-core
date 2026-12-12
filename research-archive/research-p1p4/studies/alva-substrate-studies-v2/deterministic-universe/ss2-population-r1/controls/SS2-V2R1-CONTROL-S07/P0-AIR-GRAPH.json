@@ -1,0 +1,323 @@
+{
+  "format": "air",
+  "nodes": [
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "040d1477a4bc9465f86f97c420b4f47e9bcab57f51d6c07f6424cf5678f7f4b0",
+      "slots": {
+        "steps": [
+          "ef236d287128adc1a5cf223dc605f3d3773008791584bb737ca5baaaae5b2998"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "value": 0
+      },
+      "kind": "literal",
+      "revision": "113eaf4de5696c46dd4ff15c147494d15ea4a5061e93ff98efbdbc5fa1317d89",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "op": ">="
+      },
+      "kind": "binary",
+      "revision": "38ffcb93fd7d2327112187db0dcd0a26906b02ab421230a72d1233d6690bac94",
+      "slots": {
+        "left": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ],
+        "right": [
+          "b9271b1cbee775d66ea7e3f574103bee75cd7950c04e299101685b1e9240898b"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "i64",
+        "shape": "prim"
+      },
+      "kind": "type_expr",
+      "revision": "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4",
+      "slots": {}
+    },
+    {
+      "entity": "module:demo.logic/fn:dependent",
+      "fields": {
+        "eff": [],
+        "name": "dependent",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "40668d6ce57d6e64e4dedfa0e75b7cae6f7cfae8ee76ff9b5adf81d2ccbad43c",
+      "slots": {
+        "body": [
+          "7781b0fc3f6283219e40ad60ac977b8ef2679c5a447f2a37653c2dcb8cc4b16b"
+        ],
+        "inv": [],
+        "params": [
+          "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf"
+        ],
+        "post": [],
+        "pre": [],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "demo.logic.dependent"
+      },
+      "kind": "call",
+      "revision": "40ea368d091b70131aa20bdc4b21a2f0d703c3bc4f5721ca6b478b06229d8efc",
+      "slots": {
+        "args": [
+          "113eaf4de5696c46dd4ff15c147494d15ea4a5061e93ff98efbdbc5fa1317d89"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "kind": "pre"
+      },
+      "kind": "contract",
+      "revision": "4c0ffdfee8dc230e1a8d39dc390a3cbb9ffbd8a26bfb009e0686f93b67babb28",
+      "slots": {
+        "expr": [
+          "38ffcb93fd7d2327112187db0dcd0a26906b02ab421230a72d1233d6690bac94"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.app",
+      "fields": {
+        "caps": [],
+        "deps": [
+          "demo.logic@0.1.0"
+        ],
+        "exports": [
+          "run"
+        ],
+        "name": "demo.app",
+        "rust_deps": [],
+        "version": "0.1.0"
+      },
+      "kind": "module",
+      "revision": "5a38504ca029a711308da1f8415af81c5885662e34b79ac9d82d1004536c3b62",
+      "slots": {
+        "benches": [],
+        "externs": [],
+        "functions": [
+          "fcf5fbf24fffc4ed393c1a329ff13280f8a2753824ad630bbea80facc3eecb7e"
+        ],
+        "tests": [],
+        "types": []
+      }
+    },
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "64efa52cbab355c662c067293ae6dccccfc047698693798136f68131f84f7233",
+      "slots": {
+        "steps": [
+          "40ea368d091b70131aa20bdc4b21a2f0d703c3bc4f5721ca6b478b06229d8efc"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "7781b0fc3f6283219e40ad60ac977b8ef2679c5a447f2a37653c2dcb8cc4b16b",
+      "slots": {
+        "steps": [
+          "d6baf866ff0eadc6ad5293b2cbf348dec8331aa768ca7df8852082c26c58a7de"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.logic/fn:compute/param:x",
+      "fields": {
+        "name": "x"
+      },
+      "kind": "param",
+      "revision": "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf",
+      "slots": {
+        "type": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.logic",
+      "fields": {
+        "caps": [],
+        "deps": [],
+        "exports": [
+          "compute",
+          "dependent",
+          "dependent_secondary"
+        ],
+        "name": "demo.logic",
+        "rust_deps": [],
+        "version": "0.1.0"
+      },
+      "kind": "module",
+      "revision": "86624b8d3b2ff7bb4f04a136d7564f20070e505c5a8766dd0eb6589324466d2b",
+      "slots": {
+        "benches": [],
+        "externs": [],
+        "functions": [
+          "8759fc23fe466dd3f2615af3abad5038d08b9f026752f627caef0129ce2a9fca",
+          "40668d6ce57d6e64e4dedfa0e75b7cae6f7cfae8ee76ff9b5adf81d2ccbad43c",
+          "99832351f428a1dd3499af093884b9290178a516ebee328f9003aa1a0165586b"
+        ],
+        "tests": [],
+        "types": []
+      }
+    },
+    {
+      "entity": "module:demo.logic/fn:compute",
+      "fields": {
+        "eff": [],
+        "name": "compute",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "8759fc23fe466dd3f2615af3abad5038d08b9f026752f627caef0129ce2a9fca",
+      "slots": {
+        "body": [
+          "040d1477a4bc9465f86f97c420b4f47e9bcab57f51d6c07f6424cf5678f7f4b0"
+        ],
+        "inv": [],
+        "params": [
+          "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf"
+        ],
+        "post": [],
+        "pre": [
+          "4c0ffdfee8dc230e1a8d39dc390a3cbb9ffbd8a26bfb009e0686f93b67babb28"
+        ],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.logic/fn:dependent_secondary",
+      "fields": {
+        "eff": [],
+        "name": "dependent_secondary",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "99832351f428a1dd3499af093884b9290178a516ebee328f9003aa1a0165586b",
+      "slots": {
+        "body": [
+          "7781b0fc3f6283219e40ad60ac977b8ef2679c5a447f2a37653c2dcb8cc4b16b"
+        ],
+        "inv": [],
+        "params": [
+          "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf"
+        ],
+        "post": [],
+        "pre": [],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "x"
+      },
+      "kind": "ref",
+      "revision": "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "value": -1
+      },
+      "kind": "literal",
+      "revision": "b9271b1cbee775d66ea7e3f574103bee75cd7950c04e299101685b1e9240898b",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "value": 14
+      },
+      "kind": "literal",
+      "revision": "cda0ebaf7a83c3e7eab74955ab63d3bda8ab999a2f2d25178bbbd630eda28f87",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "compute"
+      },
+      "kind": "call",
+      "revision": "d6baf866ff0eadc6ad5293b2cbf348dec8331aa768ca7df8852082c26c58a7de",
+      "slots": {
+        "args": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "op": "+"
+      },
+      "kind": "binary",
+      "revision": "ef236d287128adc1a5cf223dc605f3d3773008791584bb737ca5baaaae5b2998",
+      "slots": {
+        "left": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ],
+        "right": [
+          "cda0ebaf7a83c3e7eab74955ab63d3bda8ab999a2f2d25178bbbd630eda28f87"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.app/fn:run",
+      "fields": {
+        "eff": [],
+        "name": "run",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "fcf5fbf24fffc4ed393c1a329ff13280f8a2753824ad630bbea80facc3eecb7e",
+      "slots": {
+        "body": [
+          "64efa52cbab355c662c067293ae6dccccfc047698693798136f68131f84f7233"
+        ],
+        "inv": [],
+        "params": [],
+        "post": [],
+        "pre": [],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    }
+  ],
+  "roots": [
+    "86624b8d3b2ff7bb4f04a136d7564f20070e505c5a8766dd0eb6589324466d2b",
+    "5a38504ca029a711308da1f8415af81c5885662e34b79ac9d82d1004536c3b62"
+  ],
+  "semantic_hash": "117bd620a090b7e0f0aa24a16e06216142be1b5072102c033561aed0d999c272"
+}

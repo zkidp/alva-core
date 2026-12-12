@@ -1,0 +1,69 @@
+{
+  "schema": "alva.cl-00.config.v1",
+  "status": "FROZEN_BEFORE_COUNTING",
+  "research_start_commit": "b58ce364abe39d215df6d759eecff3d3403b1fb5",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "python_baseline": "studies/wf-py-02-dehinted-calibration/fixture",
+  "model_for_input_counting": "gpt-5.6-luna",
+  "input_token_endpoint": "https://api.openai.com/v1/responses/input_tokens",
+  "generation_endpoint_calls_allowed": 0,
+  "normalized_payload": {
+    "version": "cl00-normalized-text-v1",
+    "encoding": "UTF-8",
+    "line_endings": "LF",
+    "ordering": "repository-relative path, Unicode code-point order",
+    "full_source_wrapper": "fixed FILE path/byte-count headers and END FILE delimiters",
+    "slice_wrapper": "fixed FILE/declaration/line-range headers and exact declaration bytes",
+    "responses_shape": "model + one user input_text + reasoning high + parallel_tool_calls false"
+  },
+  "source_sets": {
+    "ALVA": [
+      "alva.toml",
+      "src/engine.alva",
+      "src/fs.alva",
+      "src/main.alva",
+      "src/model.alva",
+      "src/store.alva"
+    ],
+    "Python": [
+      "pybuildsys",
+      "pybuild/__init__.py",
+      "pybuild/engine.py",
+      "pybuild/fs.py",
+      "pybuild/main.py",
+      "pybuild/model.py",
+      "pybuild/store.py"
+    ]
+  },
+  "reference_dependency_slice": {
+    "analysis_only_never_model_visible": true,
+    "ALVA": {
+      "src/main.alva": ["fn:main"],
+      "src/engine.alva": ["fn:load_manifests", "fn:run_build"],
+      "src/model.alva": ["type:Package", "fn:deps_from_string", "fn:find_package", "fn:has_cycle", "fn:topo_order"]
+    },
+    "Python": {
+      "pybuild/main.py": ["fn:main"],
+      "pybuild/engine.py": ["fn:load_packages", "fn:build"],
+      "pybuild/model.py": ["class:Package", "fn:topological_order"]
+    }
+  },
+  "archive_bindings": {
+    "DEV-02": {"file": "WF02-COMMON-DEV-02-EXECUTION.zip", "sha256": "8afca721e5811a26ddcebccbc9b04d18ef787c6e570e54fb8b6135ac51403a6b", "prefix": "WF02-COMMON-DEV-02-EVIDENCE/", "language": "ALVA", "cutoff": "termination"},
+    "DEV-03": {"file": "WF02-COMMON-DEV-03-EXECUTION.zip", "sha256": "9ef4d56ad91d4855e8d9aa4378da0bb51841df00e5a6acb2c36acee72cba69f5", "prefix": "WF02-COMMON-DEV-03-EVIDENCE/", "language": "ALVA", "cutoff": "termination"},
+    "DEV-04": {"file": "WF02-COMMON-DEV-04-EXECUTION.zip", "sha256": "5885f69507a40bfc0a7573aade27f70cbc4ab391f28a5f06963aae0ac59617b8", "prefix": "", "language": "ALVA", "cutoff": "termination"},
+    "PY-CAL-01": {"file": "PY-CAL-01-EXECUTION.zip", "sha256": "e72194ebdea1bddd9e3238985c1175fbc42b690fb411da00a9da6b65d677cb04", "prefix": "", "language": "Python", "cutoff": "first_accepted_edit"},
+    "PY-CAL-02": {"file": "PY-CAL-02-EXECUTION.zip", "sha256": "7e586986001de382f48b9b3d839d10bce1cbbbff426ddf249a4078eb23d01479", "prefix": "PY-CAL-02-EVIDENCE/", "language": "Python", "cutoff": "first_accepted_edit"}
+  },
+  "map_binding": {
+    "path": "studies/wf-02-common-dev-04/SEMANTIC-PROGRAM-MAP.json",
+    "sha256": "b1f0f18d8165768dc4fe16a5ba8f958cd9b35e894cae9b89b79a185d85b1ec16",
+    "utf8_bytes": 36040
+  },
+  "decision_rule": {
+    "A_REPRESENTATION_BURDEN_MATERIALLY_DIFFERENT": "full-source provider-token and byte ratios are both >=2.0 in one direction, and slice provider-token and byte ratios are both >=1.5 in the same direction",
+    "B_REPRESENTATION_BURDEN_ROUGHLY_COMPARABLE": "full and slice provider-token and byte ratios are all within [0.8,1.25]",
+    "otherwise": "C_INCONCLUSIVE_REPRESENTATION_AUDIT"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "alva.bcm.case-qualification.v1",
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.0",
+    "node": "24.11.1",
+    "npm": "11.6.2",
+    "go": "go1.26.5 windows/amd64"
+  },
+  "case_count": 7,
+  "results": [
+    {"id":"BCM-C03","command_dispatched":true,"expected":"upstream suite runnable","actual":"PASS","notes":"GOFLAGS=-mod=mod supplied missing go.sum dependencies"},
+    {"id":"BCM-C04","command_dispatched":true,"expected":"upstream suite runnable","actual":"PASS","notes":"full Go suite"},
+    {"id":"BCM-C05","command_dispatched":true,"expected":"upstream suite runnable","actual":"PASS","notes":"full Go suite including translations"},
+    {"id":"BCM-C06","command_dispatched":true,"expected":"upstream suite runnable","actual":"PASS","notes":"323 tests; default npm resolution first failed, then legacy-peer-deps matched the pinned legacy package"},
+    {"id":"BCM-C08","command_dispatched":true,"expected":"public reproduction remains behaviorally open","actual":"EXPECTED_FAIL","notes":"patch applied but output did not preserve requested line break"},
+    {"id":"BCM-C09","command_dispatched":true,"expected":"focused upstream suite runnable","actual":"PASS","notes":"taskfile and taskrc packages; Windows tar symlink limitation recorded"},
+    {"id":"BCM-C10","command_dispatched":true,"expected":"upstream suite runnable","actual":"PASS","notes":"full Go suite"}
+  ],
+  "summary": {
+    "expected_dispositions_obtained": 7,
+    "unexpected_infrastructure_failures": 0,
+    "reference_patches_read_or_used": 0,
+    "formal_effect_sample": false
+  }
+}

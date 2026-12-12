@@ -1,0 +1,88 @@
+{
+  "adjudication_note": "Canonical resolution: islamic.from_jd should return -1 for the Hijri year before year 1 (mirroring 1 BCE in the Gregorian calendar).; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "d045daf5b2495b7d0a37000b4b5cd5d85e4bdc9fb453d6c77a94a3caed4ca22a",
+  "authoritative_title_sha256": "4fe02318ae97828bad33beff32edcd396dbb0cf667256e166e332ccdd7f45c43",
+  "bundle_manifest_sha256": "e41f631a0969a1e0f94181d3606f3c960e7a8ef70951c53141ef3aa3f69acaf0",
+  "candidate_id": "B097",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Hijri year before year 1 is year -1 not 0.",
+          "source": "title"
+        },
+        {
+          "exact_text": "The output was: \r\n\r\nHijri Date: 0/12/25",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "islamic.from_jd currently returns year 0 for the Hijri year before year 1.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "While it should have been:\r\n\r\nHijri Date: -1/12/25",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "islamic.from_jd should return -1 for the Hijri year before year 1 (mirroring 1 BCE in the Gregorian calendar).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: 'it should have been' asserts a required target-state semantic proposition"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "date-time",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: the year before Hijri year 1 must be -1, not 0.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the year-before-1 case for Hijri conversion.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: converting a Julian day to a Hijri date falling before Hijri year 1."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 60,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "fitnr/convertdate",
+  "repository_id": 21275228,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B084"
+}

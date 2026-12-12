@@ -1,0 +1,36 @@
+{
+  "candidate_scientific_content": 0,
+  "evaluated_model_scientific_assistance_forbidden": true,
+  "model_calls": 0,
+  "reviewer_repair_forbidden": true,
+  "roles": {
+    "AUTHOR_A": {
+      "identity": "SS2-HUMAN-A-001",
+      "produces": [
+        "arm-neutral task statement",
+        "authoritative obligations"
+      ],
+      "starts_after": "HUMAN_BINDING_AND_ATTESTATION_FREEZE_PASS"
+    },
+    "AUTHOR_B": {
+      "identity": "SS2-HUMAN-B-001",
+      "produces": [
+        "real executable fixture",
+        "canonical reference state",
+        "Task Correctness Oracle",
+        "functional verifier",
+        "targeted wrong variants"
+      ],
+      "starts_after": "SAME_CANDIDATE_AUTHOR_A_BYTES_FREEZE"
+    },
+    "REVIEWER_C": {
+      "identity": "SS2-HUMAN-C-001",
+      "produces": [
+        "treatment-blind qualification decision"
+      ],
+      "starts_after": "SAME_CANDIDATE_A_B_MIO_AND_FIDELITY_FREEZE"
+    }
+  },
+  "schema_version": "ss2-g3-role-provisioning-v1",
+  "status": "FROZEN_MECHANICAL_ONLY"
+}

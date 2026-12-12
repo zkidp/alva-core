@@ -1,0 +1,69 @@
+{
+  "adjudication_note": "Frozen consensus synthesis based only on authoritative title/body; supporting material was not consulted.",
+  "authoritative_body_sha256": "ff0f2849e452348f69044d259072df52efbd8c3459740f9ac8ab46dff551cbe9",
+  "authoritative_title_sha256": "d508ec8374557d4e1a449dc2a9ae657d99b5e2e400f8ffc71f898c372513f43d",
+  "bundle_manifest_sha256": "d34d8f29f7a65edac906f626dca1e4fabccd5f697978ad2853e0a1dc4f1794dc",
+  "candidate_id": "C082",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "Alternative implementation details are not treated as independent obligations.",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "I propose adding some form of raw string literal syntax.",
+          "source": "body"
+        }
+      ],
+      "modality": "proposal with alternative syntaxes",
+      "obligation_id": "W069-O01",
+      "proposition": "Add a raw string literal syntax that avoids backslash escaping and HCL template interpolation without requiring a trailing newline.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "C_PRECEDENCE_ANY_DETERMINATE_YES_GATE",
+  "domain": "configuration",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W069-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The proposal requires a raw-string language interface, but title/body deliberately leave the operative syntax unresolved among materially different alternatives.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add a raw string literal syntax that avoids backslash escaping and HCL template interpolation without requiring a trailing newline.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add a raw string literal syntax that avoids backslash escaping and HCL template interpolation without requiring a trailing newline."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 788,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "hashicorp/hcl",
+  "repository_id": 22485114,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "C",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "“I propose adding some form of raw string literal syntax” is a valid proposal under Rules 4 and 6. Rules 3 and 4 preserve the listed syntaxes as alternatives rather than separate obligations, but the externally visible language form remains unselected among backticks, Rust-like delimiters, and a Python-like prefix. MISSING_API_CONTRACT is therefore DETERMINATE_YES and C precedence applies.",
+    "resolution_disposition": "THIRD_SYNTHESIS"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W069-O01"
+  ],
+  "workload_id": "W069"
+}

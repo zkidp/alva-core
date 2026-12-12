@@ -1,0 +1,323 @@
+{
+  "B046": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B046-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I'd like to hand this project to a new maintainer who actively writes Go and is willing to steward the library going forward."
+          }
+        ],
+        "proposition": "The project should be handed over to a new maintainer who actively writes Go.",
+        "modality": "PROPOSED",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule6: maintainership governance is not a correctness-relevant required or proposed target-state semantic proposition about the library"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B046-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Migrating to something like `stretchr/testify` and create chunks of a locally-defined struct would be a meaningful improvement."
+          }
+        ],
+        "proposition": "The test suite should be migrated to stretchr/testify with locally-defined structs.",
+        "modality": "OPINION",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: opinion/suggestion modality preserved; the author explicitly defers decisions to the future maintainer ('the decisions are yours')",
+          "rule6: no firm required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B046-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "If someone wanted to pursue it, I'd probably create an internal function with an argument \"operation mode\" (set/unset) that use the shared data traversal/parsing logic with different mode of operations"
+          }
+        ],
+        "proposition": "Unset support could be pursued via an internal operation-mode function sharing traversal/parsing logic.",
+        "modality": "CONDITIONAL",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: conditional/speculative design sketch preserved as non-obligatory",
+          "rule6: no asserted target-state proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Maintainership handoff and opinions/suggestions; the author explicitly delegates decisions, so no correctness-relevant obligation is asserted."
+  },
+  "B047": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B047-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "When parsing a file that contains two byte-order-marks at the start of the file, which are not followed by a valid non-comment statement, causes the parser to trip with an error"
+          }
+        ],
+        "proposition": "The parser currently errors when a file starts with two BOMs not followed by a valid non-comment statement.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B047-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "the parser should at least be clever enough to recognize them and warn the user that their file is technically broken."
+          },
+          {
+            "source": "body",
+            "exact_text": "I would hope that it could be tolerant enough to return the valid data it can parse, and possibly fix the error when editing a file directly."
+          }
+        ],
+        "proposition": "The parser should recognize double-BOM files and warn the user that the file is broken, ideally being tolerant enough to return parseable data and possibly fix the file on direct editing.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'at least'/'I would hope' provisional modalities preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The tolerant-parse and auto-fix behaviors are provisional extensions of the core recognize-and-warn expectation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B047-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B047-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing a file whose start contains two byte-order marks not followed by a valid non-comment statement."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: double-BOM files of this shape."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The required behavior's contract is underdetermined: warn only, tolerate-and-parse, or auto-fix on edit are distinct outcomes offered without a basis to choose."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Expected behavior is a proposed disjunction of handling modes with an underdetermined contract."
+  },
+  "B048": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B048-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "We use this library to parse our config for [please](https://github.com/thought-machine/please)"
+          },
+          {
+            "source": "body",
+            "exact_text": "One thing I'm trying to figure out is updating config automatically for our users."
+          }
+        ],
+        "proposition": "The library is used to parse config, and the user wants to update config automatically.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive use case does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B048-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I was thinking it wouldn't be too crazy if we maintain the original token stream. We can detect any changes/new non-zero entries in the struct, and append these to the first instance of the relevant section (i.e. `[java]`)."
+          },
+          {
+            "source": "title",
+            "exact_text": "Re-serialisation maintaining comments and whitespace"
+          }
+        ],
+        "proposition": "The library should support re-serialization that maintains comments and whitespace, e.g., by maintaining the original token stream and appending changed/new entries to the first instance of the relevant section.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tentative proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The token-stream approach is a sketch; the issue is an upstream-interest inquiry."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B048-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B048-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when serializing an updated config parsed from an existing file."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The behavior boundary is not determined: which changes are appended, where (first instance of relevant section), and how comments/whitespace are preserved is only sketched."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The re-serialization API/semantics (round-trip format, append rules, handling of new sections) are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Tentative feature proposal with only a sketch of the round-trip behavior."
+  },
+  "B049": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B049-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "function/stdlib: the Modulo function panics if the first argument is an infinity"
+          },
+          {
+            "source": "body",
+            "exact_text": "panic: runtime error: invalid memory address or nil pointer dereference"
+          }
+        ],
+        "proposition": "The Modulo function currently panics with a nil pointer dereference when the first argument is an infinity.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B049-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Need to decide whether this ought to succeed with another infinity or return an error, but either way it shouldn't generate a null pointer panic"
+          }
+        ],
+        "proposition": "Modulo with an infinity first argument must not generate a nil pointer panic; it should either succeed with another infinity or return an error.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the infinity-result and error branches form a single disjunctive obligation",
+          "rule6: required target-state proposition asserted ('it shouldn't generate a null pointer panic')"
+        ],
+        "alternative_solution_note": "Whether the outcome is another infinity or an error is left open within the single obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B049-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B049-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: calling the Modulo function with an infinity as the first argument."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the infinity-first-argument case for Modulo."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The outcome contract is underdetermined: succeeding with another infinity vs returning an error are distinct observable contracts with no basis to choose."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Required no-panic behavior with an underdetermined disjunctive outcome."
+  },
+  "B050": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B050-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Unmarshal loses type information"
+          },
+          {
+            "source": "body",
+            "exact_text": "When unmarshalling a YAML file to a `map[string]interface{}`, all integer values are converted to `float64` values instead, despite the fact that both YAML and Go support integer values."
+          }
+        ],
+        "proposition": "Unmarshal currently converts integer YAML values to float64 when unmarshalling to map[string]interface{}.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; the report describes the type loss but asserts no target-state proposition."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "wf-py-01-python-calibration-result-v1",
+  "run_id": "PY-CAL-01",
+  "task": "W02-1",
+  "language": "Python",
+  "condition": "RAW_SOURCE",
+  "classification": "FAMILIAR_LANGUAGE_DEVELOPMENT_ONLY",
+  "execution_commit": "2a22cd89b4fed01717a9db8ffae32d1323494ba0",
+  "core_reference_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "application_reference_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "decision": "FAMILIAR_LANGUAGE_ACTION_SIGNAL_PRESENT",
+  "interpretation": "At least one source edit was accepted. This is a developmental familiarity calibration and does not establish Python superiority.",
+  "qualification": {
+    "status": "PASS",
+    "generation_calls": 0,
+    "B1_B11": "PASS_TWICE",
+    "C1_C11": "PASS_TWICE",
+    "W02_1_baseline": "EXPECTED_FAIL_MISSING_DEPENDENCY_NOT_REJECTED",
+    "cross_layer_validation": "PASS"
+  },
+  "runner_disposition": "MODEL_FINISHED",
+  "generation_requests": 18,
+  "tool_calls": 18,
+  "tool_counts": {
+    "revision": 1,
+    "read": 13,
+    "search": 0,
+    "edit": 1,
+    "check": 1,
+    "test": 1,
+    "finish": 1
+  },
+  "edits": {
+    "attempted": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "first_edit_request_ordinal": 15,
+    "actual_total_tokens_before_first_edit_request": 45741,
+    "actual_total_tokens_before_first_edit_dispatch": 52539,
+    "source_payload_bytes_before_first_edit_dispatch": 8199,
+    "change": "topological_order now rejects every dependency absent from the current manifest package set before graph execution"
+  },
+  "invalid_calls": {
+    "count": 5,
+    "all_error": "INVALID_READ_RANGE",
+    "requested_line_counts": [300, 150, 150, 150, 200],
+    "legal_line_count": "1..100"
+  },
+  "host_adapter_errors": 0,
+  "material_host_defect": false,
+  "input_token_counter": {
+    "external_calls": 18,
+    "measured_successes": 18,
+    "fallbacks": 0,
+    "fallback_reasons": []
+  },
+  "actual_usage": {
+    "input_tokens": 72273,
+    "cached_input_tokens": 62854,
+    "output_tokens": 2455,
+    "total_tokens": 74728
+  },
+  "final_admission": {
+    "request_ordinal": 18,
+    "admitted": true,
+    "request_utf8_bytes": 44573,
+    "next_input_tokens_or_estimate": 7829,
+    "cumulative_actual_total_tokens_before_request": 66586,
+    "output_reserve_tokens": 8192,
+    "projected_token_budget_use": 82607,
+    "total_token_budget": 240000,
+    "max_request_bytes": 131072
+  },
+  "source": {
+    "qualification_fixture_files": 7,
+    "qualification_fixture_utf8_bytes": 7500,
+    "qualification_fixture_loc": 220,
+    "qualification_fixture_python_tokens": 1809,
+    "token_method": "PYTHON_STDLIB_TOKENIZE_EXCLUDING_ENCODING_AND_ENDMARKER",
+    "model_checkout_initial_utf8_bytes_including_TASK_md": 8199,
+    "model_checkout_initial_loc_including_TASK_md": 231,
+    "model_checkout_final_utf8_bytes_including_TASK_md": 8480,
+    "model_checkout_final_loc_including_TASK_md": 240,
+    "initial_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550",
+    "final_revision": "32bc239882f5e7272021ad3431292abce5726fcec1e4845e6caada8f21d0ec13"
+  },
+  "runtime": {
+    "implementation": "cpython",
+    "version": "3.14.4"
+  },
+  "final_verification": {
+    "check": "PASS",
+    "W02_1": "PASS",
+    "B1_B11": "PASS_11_OF_11",
+    "C1_C11": "PASS_11_OF_11"
+  },
+  "automatic_retries": 0,
+  "replacement_runs": 0,
+  "python_semantic_adapter_started": false,
+  "formal_cross_language_comparison_started": false
+}

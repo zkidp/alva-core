@@ -1,0 +1,432 @@
+{
+  "B016": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B016-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "about the only thing standing between me and using `Rc` for some of my app state internals is the fact they aren't `!Send`, and `HttpServer::new` requires its closure to be `Send + Sync`."
+          }
+        ],
+        "proposition": "HttpServer::new currently requires a Send + Sync closure, preventing Rc-based app state.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B016-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "A single-threaded local-only variant of `HttpServer::new` that uses only one worker and uses `tokio::task::spawn_local` to spawn whatever helpers it may need."
+          }
+        ],
+        "proposition": "A single-threaded local-only variant of HttpServer::new should be provided, using one worker and tokio::task::spawn_local for helpers.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: feature-request modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B016-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "An `Rc`-backed version of `web::Data` and `web::ThinData`."
+          },
+          {
+            "source": "body",
+            "exact_text": "I may have missed other `Send`-requiring types as well - those would also be included in this."
+          }
+        ],
+        "proposition": "Rc-backed versions of web::Data and web::ThinData should be provided, along with any other Send-requiring types that support local runtimes.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: feature-request modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B016-O2",
+      "B016-O3"
+    ],
+    "valid_obligation_count": 2,
+    "gate_traces": [
+      {
+        "obligation_id": "B016-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the variant is used for single-threaded local-only server execution."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of 'helpers' the variant must spawn with spawn_local is not enumerated or bounded ('whatever helpers it may need')."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The new variant's interface (name, signature, semantics relative to HttpServer::new) is not specified."
+        }
+      },
+      {
+        "obligation_id": "B016-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: Rc-backed state is used in single-threaded/local-runtime contexts."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of Send-requiring types to receive Rc-backed versions is not enumerated ('other Send-requiring types... would also be included')."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The interface of the Rc-backed web::Data/web::ThinData versions (construction, extractor behavior, trait bounds) is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature request with two valid proposed obligations; both have undetermined type/API boundaries."
+  },
+  "B017": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B017-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "A view name ending in \".\" causes Express to call require(\"\") in the View constructor, throwing an opaque error instead of resolving the view or reporting a clean lookup error."
+          },
+          {
+            "source": "body",
+            "exact_text": "Root cause: path.extname('index.') returns '.', which is truthy, so the \"no extension -> use default engine\" fallback in lib/view.js is skipped."
+          }
+        ],
+        "proposition": "Express currently throws an opaque TypeError for view names ending in '.', due to the extname fallback logic.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior and root cause does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B017-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Expected: a view name ending in \".\" should be handled like any unresolved view — the callback should receive a normal \"Failed to lookup view\" error, not an opaque require(\"\") TypeError, and app.render() must never throw past its callback."
+          }
+        ],
+        "proposition": "A view name ending in '.' should be handled like any unresolved view: the callback should receive a normal 'Failed to lookup view' error, and app.render() must never throw past its callback.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition without inventing an outcome"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B017-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B017-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when rendering a view name that ends in '.'."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: view names whose last character is '.' (where path.extname returns '.'), treated as unresolved views."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: the render callback receives a normal 'Failed to lookup view' error and app.render() must not throw synchronously past its callback."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with fully specified expected behavior; root-cause description excluded per rule 1."
+  },
+  "B018": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B018-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "We have the `disableRequestLogging` flag already but the user to replicate the same feature and change the log message should:"
+          }
+        ],
+        "proposition": "Replicating the disableRequestLogging feature with a custom message currently requires several manual steps.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current usage does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B018-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I think we need to find a new API to let a plugin to set the server's configuration in order to avoid such syntax"
+          }
+        ],
+        "proposition": "A new API should let a plugin set the server's configuration, avoiding the manual spread syntax.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B018-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "the `disableRequestLogging` flag should allow a dev from achieving the same result, so my general opinion about the proposed option is that it is too specific. If there are not real blockers I would work on them and I would keep the core slimmer"
+          }
+        ],
+        "proposition": "The disableRequestLogging option is too specific; the core should stay slimmer, and work would be conditional on there being no real blockers.",
+        "modality": "OPINION",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: conditional/provisional opinion is preserved as non-obligatory",
+          "rule6: no required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B018-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B018-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when a plugin needs to set server configuration during registration."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of server configuration aspects a plugin may set (logging, schemaCompiler, 'other server's config too') is open-ended and not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The new API's interface (name, signature, semantics for setting server configuration from a plugin) is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Proposed plugin-configuration API with unspecified interface and open-ended configuration domain; opinion excluded per rule 4."
+  },
+  "B019": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B019-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "if an HTTP header is a singleton, we should have stricter validations and disallow setting multiple fields."
+          }
+        ],
+        "proposition": "For singleton HTTP headers, validations should be stricter and setting multiple fields should be disallowed.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'we should have' asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B019-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B019-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: whenever a singleton HTTP header is set via the framework's header API."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of HTTP headers classified as singleton is not enumerated or otherwise bounded in title/body."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The validation/disallow behavior's interface is not specified: which header-setting operations are affected and how multiple fields are rejected (error type, mechanism) is undetermined."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature request with required modality but undetermined singleton-header set and enforcement API."
+  },
+  "B020": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B020-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Since jersey-mp-rest-client 3.1.11, headers returned by a registered InboundHeadersProvider can be copied automatically into an outbound request—even when no ClientHeadersFactory is registered."
+          },
+          {
+            "source": "body",
+            "exact_text": "The behavior is nondeterministic: different Rest Client instances in the same JVM can either propagate or omit the headers."
+          }
+        ],
+        "proposition": "jersey-mp-rest-client currently nondeterministically copies inbound provider headers into outbound requests without a ClientHeadersFactory.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B020-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Inbound headers should only be available as the first argument to an explicitly configured ClientHeadersFactory. Without such a factory, they should not be propagated."
+          }
+        ],
+        "proposition": "Inbound headers should only be available as the first argument to an explicitly configured ClientHeadersFactory; without such a factory they should not be propagated.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B020-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Headers added with `RestClientBuilder.header(...)` should remain separate from inbound headers."
+          }
+        ],
+        "proposition": "Headers added with RestClientBuilder.header(...) should remain separate from inbound headers.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B020-O2",
+      "B020-O3"
+    ],
+    "valid_obligation_count": 2,
+    "gate_traces": [
+      {
+        "obligation_id": "B020-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when an InboundHeadersProvider is registered without an explicitly configured ClientHeadersFactory, inbound headers must not be propagated outbound."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: all inbound-header propagation paths in jersey-mp-rest-client; the only permitted sink is the first argument of an explicitly configured factory."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is fully stated: no propagation without an explicitly configured ClientHeadersFactory; propagation only via the factory's first argument."
+        }
+      },
+      {
+        "obligation_id": "B020-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when headers are added via RestClientBuilder.header(...)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: builder-added headers versus inbound headers."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: builder headers remain separate from inbound headers."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with fully specified expected behavior covering propagation gating and header separation."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "dcb78a0ed603e79e93687ce06d2344d17fcbd584c4160c26a1e95ba5a6632108",
+  "authoritative_title_sha256": "43e8780028ca5dea85c1f3f58aca1c1f4dc76e2a700954f19c7f2fbe145e3846",
+  "bundle_manifest_sha256": "5bd10a8af29f1c0a3acbba88a77e89321f7cb432cd7d8120525ceac05b3c7503",
+  "candidate_id": "C086",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "If the RPC context has ended, compressor setup should return the matching context status: `codes.Canceled` or `codes.DeadlineExceeded`.",
+          "source": "body"
+        }
+      ],
+      "modality": "required expected behavior",
+      "obligation_id": "W072-O01",
+      "proposition": "When the RPC context has ended, compressor setup must return its matching Canceled or DeadlineExceeded status.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "If the context is still active, the compressor setup failure should remain `codes.Internal`.",
+          "source": "body"
+        }
+      ],
+      "modality": "required expected behavior",
+      "obligation_id": "W072-O02",
+      "proposition": "When the context remains active, compressor setup failure must remain Internal.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_OBLIGATIONS_ALL_GATES_DETERMINATE_NO_OR_NOT_APPLICABLE",
+  "domain": "API/error semantics",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W072-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: When the RPC context has ended, compressor setup must return its matching Canceled or DeadlineExceeded status.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: When the RPC context has ended, compressor setup must return its matching Canceled or DeadlineExceeded status.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: When the RPC context has ended, compressor setup must return its matching Canceled or DeadlineExceeded status."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W072-O02",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: When the context remains active, compressor setup failure must remain Internal.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: When the context remains active, compressor setup failure must remain Internal.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: When the context remains active, compressor setup failure must remain Internal."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 9313,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "grpc/grpc-go",
+  "repository_id": 27729907,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “When the RPC context has ended, compressor setup must return its matching Canceled or DeadlineExceeded status.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W072-O01",
+    "W072-O02"
+  ],
+  "workload_id": "W072"
+}

@@ -1,0 +1,71 @@
+{
+  "record": "E5_QUALIFICATION_CANDIDATE_PACKAGE_INTERFACE_AMENDMENT_02_FREEZE",
+  "version": 1,
+  "status": "FROZEN_PROSPECTIVE_OVERLAY",
+  "freeze_timestamp": "2026-09-01T02:10:00Z",
+  "authorization_source_commit": "238752482c8124453bbe6fb3009fad9497bbdc5a",
+  "revision_final_implementation_commit": "908ddd2eb1d5c3e7f0b2e6f5889d5f44bbe5c29a",
+  "amendment_document": "QUALIFICATION-CANDIDATE-PACKAGE-INTERFACE-AMENDMENT-02.md",
+  "amendment_document_status": "DRAFT (closed by this freeze record; document bytes unchanged)",
+  "validated_real_candidate_package": {
+    "candidate_id": "C001",
+    "artifact_commit": "e2253cb304161449b729f1b3b6345e2e70cedee0"
+  },
+  "full_dry_validation": {
+    "package_interface": "PASS",
+    "required_files": 20,
+    "authored_artifacts": 30,
+    "variants": 2,
+    "i6": {
+      "repeat_count": 3,
+      "identities": [
+        "076eb105a1c725d03ed5e9fe4de2e523b9e903b74edd54e9856cf875d2ea00d9",
+        "076eb105a1c725d03ed5e9fe4de2e523b9e903b74edd54e9856cf875d2ea00d9",
+        "076eb105a1c725d03ed5e9fe4de2e523b9e903b74edd54e9856cf875d2ea00d9"
+      ],
+      "all_identical": true,
+      "canonical_reference_rc": 0,
+      "note": "identical to B-003 committed determinism evidence (evidence/determinism-text-ref.txt)"
+    },
+    "i8": {
+      "wv_obl001": {
+        "tree_hash_match": true,
+        "VERIFY_CHECK": "ok",
+        "VERIFY_BUILD": "ok",
+        "failing_predicate": "p-obl1 request_pickup_sets_courier_requested",
+        "VERIFY_RESULT": "FAIL",
+        "rc": 1
+      },
+      "wv_obl002": {
+        "tree_hash_match": true,
+        "VERIFY_CHECK": "ok",
+        "VERIFY_BUILD": "ok",
+        "failing_predicate": "p-obl2 start_transit_unchanged",
+        "VERIFY_RESULT": "FAIL",
+        "rc": 1
+      }
+    }
+  },
+  "additional_mechanical_validation": {
+    "i3": "PASS",
+    "i5": "PASS (binary-safe byte scan incl TASK-STATEMENT.json)",
+    "i7": "PASS (manifest self-entry excluded; external binding)"
+  },
+  "regression": {
+    "tests": "129/129 PASS",
+    "exact_test_command": "cd exp5-selective-semantic-leverage/simulation && .venv/Scripts/python.exe -m unittest discover"
+  },
+  "c001_manifest_metadata_change": "NOT_REQUIRED",
+  "scientific_semantics": "UNCHANGED",
+  "authorization_boundary": {
+    "amendment_02": "CLOSED_AFTER_THIS_FREEZE",
+    "c001_author_b_stage_freeze": "AUTHORIZED",
+    "reviewer_c": "NOT_STARTED",
+    "c002_c216": "PAUSED",
+    "formal_qualification": "NOT_AUTHORIZED_YET",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  },
+  "note": "Freeze record closes the amendment as a prospective overlay; the amendment document retains its DRAFT status bytes. Full dry-validation I3/I5/I7 results were mechanical checks reported separately from the --full JSON output and are recorded here as evidence."
+}

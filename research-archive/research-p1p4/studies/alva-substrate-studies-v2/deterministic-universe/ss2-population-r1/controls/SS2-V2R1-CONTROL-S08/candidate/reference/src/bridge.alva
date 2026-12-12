@@ -1,0 +1,10 @@
+(module
+  (name "demo.bridge")
+  (version "0.1.0")
+  (dep "demo.logic" "0.1.0")
+  (cap io)
+  (export forward)
+  (fn forward (params (param x (prim i64))) (returns (prim i64))
+    (eff io)
+    (body (call demo.logic.evolve (ref x) (int 4))))
+)

@@ -1,0 +1,170 @@
+(module
+  (name "h09.importer")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Item Parsed Quote parse_request lookup_item calculate_quote
+          process_request main)
+
+  ;; H09 v1 base: 3-stage request processor with COARSE error semantics.
+  ;; All failures collapse to a generic E_H09_FAILED at the public boundary.
+  ;; Correct system; the task introduces error provenance/classification.
+
+  (type Item
+    (record
+      (field id (prim string))
+      (field price (prim i64))))
+
+  (type Parsed
+    (record
+      (field item_id (prim string))
+      (field qty (prim i64))))
+
+  (type Quote
+    (record
+      (field item_id (prim string))
+      (field total (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; primitive: parse "item:qty" (v1: coarse error)
+  (fn parse_request
+    (params (param text (prim string)))
+    (returns (result Parsed (prim string)))
+    (pure)
+    (body
+      (let parts (call split (ref text) (string ":"))
+        (if (== (call len (ref parts)) (int 2))
+          (let q (parse-int (call get (ref parts) (int 1)))
+            (if (call is-ok (ref q))
+              (ok (record Parsed
+                    (item_id (call get (ref parts) (int 0)))
+                    (qty (call unwrap (ref q)))))
+              (err (string "E_H09_FAILED"))))
+          (err (string "E_H09_FAILED"))))))
+
+  ;; domain helper: find item by id (v1: coarse error)
+  (fn lookup_item
+    (params (param catalog (vec Item)) (param item_id (prim string)))
+    (returns (result Item (prim string)))
+    (pure)
+    (body
+      (let found
+        (fold i (range (int 0) (call len (ref catalog)))
+          (acc out (result Item (prim nil)) (err (nil)))
+          (let it (call get (ref catalog) (ref i))
+            (if (== (field (ref it) "id") (ref item_id))
+              (ok (ref it))
+              (ref out))))
+        (if (call is-ok (ref found))
+          (ok (call unwrap (ref found)))
+          (err (string "E_H09_FAILED"))))))
+
+  ;; primitive: compute quote (v1: coarse error)
+  (fn calculate_quote
+    (params (param it Item) (param qty (prim i64)))
+    (returns (result Quote (prim string)))
+    (pure)
+    (body
+      (if (< (ref qty) (int 1))
+        (err (string "E_H09_FAILED"))
+        (ok (record Quote
+              (item_id (field (ref it) "id"))
+              (total (* (field (ref it) "price") (ref qty))))))))
+
+  ;; public boundary: coarse — any failure collapses to E_H09_FAILED
+  (fn process_request
+    (params (param catalog (vec Item)) (param text (prim string)))
+    (returns (result Quote (prim string)))
+    (pure)
+    (body
+      (let pr (call parse_request (ref text))
+        (if (call is-ok (ref pr))
+          (let it (call lookup_item (ref catalog)
+                    (field (call unwrap (ref pr)) "item_id"))
+            (if (call is-ok (ref it))
+              (let q (call calculate_quote (call unwrap (ref it))
+                        (field (call unwrap (ref pr)) "qty"))
+                (if (call is-ok (ref q))
+                  (ok (call unwrap (ref q)))
+                  (err (string "E_H09_FAILED"))))
+              (err (string "E_H09_FAILED"))))
+          (err (string "E_H09_FAILED"))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn catalog
+    (params)
+    (returns (vec Item))
+    (pure)
+    (body
+      (vec Item
+        (record Item (id (string "a")) (price (int 20)))
+        (record Item (id (string "b")) (price (int 10))))))
+
+  (fn print_quote
+    (params (param r (result Quote (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (call is-ok (ref r))
+        (block
+          (call io.print
+            (call concat (string "QUOTE=")
+              (call to-string (field (call unwrap (ref r)) "total"))))
+          (ok (nil)))
+        (block
+          (call io.print (err-value (ref r)))
+          (ok (nil))))))
+
+  (fn sc_success
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_quote (call process_request (call catalog) (string "a:3")))))
+
+  (fn sc_parse_fail
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_quote (call process_request (call catalog) (string "a")))))
+
+  (fn sc_not_found
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_quote (call process_request (call catalog) (string "zz:2")))))
+
+  (fn sc_quote_fail
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_quote (call process_request (call catalog) (string "a:0")))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H09_SCENARIO") (string "success"))
+        (if (== (ref scenario) (string "success"))
+          (call sc_success)
+          (if (== (ref scenario) (string "parse_fail"))
+            (call sc_parse_fail)
+            (if (== (ref scenario) (string "not_found"))
+              (call sc_not_found)
+              (if (== (ref scenario) (string "quote_fail"))
+                (call sc_quote_fail)
+                (err (call concat (string "E_H09_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

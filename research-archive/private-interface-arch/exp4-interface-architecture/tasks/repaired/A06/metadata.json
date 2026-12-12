@@ -1,0 +1,24 @@
+{
+  "task_id": "A06",
+  "module": "a06",
+  "title": "rename a function called from three sites",
+  "affordance": "APPLICABLE (rename_entity)",
+  "coordination": {
+    "fan_out": 3,
+    "affected_modules": 1,
+    "dependent_sites": 3,
+    "level": "mid"
+  },
+  "functions": [
+    "a06.save",
+    "a06.apply1",
+    "a06.apply2",
+    "a06.apply3"
+  ],
+  "repair": "TASK-CONCORDANCE-REPAIR-01",
+  "repair_note": "fixture realigned to the frozen statement: function is save (was run), so rename save -> persist applies.",
+  "wrong_variants": {
+    "w1": "old symbol residual (apply2 still calls save)",
+    "w2": "renamed a different function (persist missing)"
+  }
+}

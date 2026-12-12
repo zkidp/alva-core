@@ -1,0 +1,84 @@
+{
+  "adjudication_note": "Canonical resolution: Link definitions with angle-bracketed URLs should be converted with the correct href (without the '&gt;' suffix).; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "08048ad94a607df4e2e8296ba62ba7ec560d284e24c4efe131f1f83efbf70080",
+  "authoritative_title_sha256": "4ab10ac3543eaa0fb795702c94c870052a2b889355b63d8c24de927dbec399af",
+  "bundle_manifest_sha256": "0796baaf2cf4d9ab54f9821d88194cc8cf0e130ed7fe243a45f11c5abd9a795f",
+  "candidate_id": "B177",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "The following \"classic\" markdown [1]\r\n\r\n    my [link][id]\r\n    [id]: <http://example.com/>  \"Optional Title Here\"\r\n\r\nfails to be properly converted in Hugo which uses Blackfriday to convert markdown.\r\n\r\nIt results in\r\n\r\n    <p>my <a href=\"http://example.com/&gt;\" title=\"Optional Title Here\">link</a></p>",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Link definitions with angle-bracketed URLs currently produce an href that includes the trailing '&gt;'.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "<p>my <a href=\"http://example.com/\" title=\"Optional Title Here\">link</a></p>",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Link definitions with angle-bracketed URLs should be converted with the correct href (without the '&gt;' suffix).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: the expected conversion output asserts a required target-state proposition"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "serialization/parsing",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: href is http://example.com/ without the escaped trailing bracket.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: angle-bracketed link-definition destinations.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: parsing a link definition whose URL is wrapped in angle brackets."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 440,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "russross/blackfriday",
+  "repository_id": 1812190,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B152"
+}

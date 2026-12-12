@@ -1,0 +1,30 @@
+{
+  "schema_version": "alva-vnext03-harness-incident-v1",
+  "status": "REPAIR_FROZEN_BEFORE_ADDITIONAL_PROVIDER_REQUESTS",
+  "classification": "HARNESS_CORE_REPLAY_KEYSPACE_ERROR",
+  "first_execution_result_sha256": "26733ebc45a402b2ca776485c01106eaef147b5b5405cbd76206ce303aaf7f35",
+  "first_execution_validation": "HOLD",
+  "error": "KeyError: 'alva.toml'",
+  "cause": "The context builder attempted to replay model-visible compatibility edits through the core stage_text_patch API. Some legal model-visible paths temporarily edit alva.toml, while the core API intentionally accepts only manifest-declared module sources.",
+  "correction": "Create the stale writer transaction from P0, mechanically register its public assignment in NEW, seed the authoritative current revision from the other writer's already-sealed public proposal, and then cause the stale commit with a semantically inert unattached literal. Do not replay compatibility steps and do not read T1, T2, Tstar, I1, or I2 during context construction. Do not change any model output, task, schedule, budget, tool schema, obligation, interleaving, or evaluator.",
+  "repair_scope": {
+    "all_initial_agent_role_sessions_reused": 216,
+    "groups_with_valid_core_replay_reused": 101,
+    "old_groups_metadata_only_replay": 2,
+    "new_groups_requiring_context-aware recovery_replay": 5,
+    "new_provider_sessions": 0,
+    "additional_requests": "ONLY_WITHIN_THE_FIVE_EXISTING_NEW_STALE_WRITER_SESSIONS"
+  },
+  "affected_groups": [
+    ["SS3-V2R1-S07-C000", "W2_THEN_W1", "OLD"],
+    ["SS3-V2R1-S07-C002", "W2_THEN_W1", "NEW"],
+    ["SS3-V2R1-S07-C004", "CONCURRENT", "NEW"],
+    ["SS3-V2R1-S07-C005", "CONCURRENT", "NEW"],
+    ["SS3-V2R1-S07-C006", "W1_THEN_W2", "OLD"],
+    ["SS3-V2R1-S07-C007", "CONCURRENT", "NEW"],
+    ["SS3-V2R1-S07-C008", "CONCURRENT", "NEW"]
+  ],
+  "model_selection_or_replacement": false,
+  "batch_patch": "DEFERRED",
+  "confirmatory_claim": "NOT_AUTHORIZED"
+}

@@ -1,0 +1,14 @@
+--- a/core/store_split/src/xml.alva
++++ b/core/store_split/src/xml.alva
+@@ -4,3 +4,10 @@
+ fn parse_delimiter(query: string) -> string pure { if query == "" { "" } else { let parts = split(query, "&"); for i in range(0, len(parts)) with found: string = "" { let part = get(parts, i); let rest = strip_prefix(part, "delimiter="); if rest == part { found } else { url_decode(rest) } } } }
+-fn emit_common_prefix(xml: string, cp: string) -> string pure { if ends_with(xml, concat(cp, "</Prefix></CommonPrefixes>")) { xml } else { concat(xml, concat("<CommonPrefixes><Prefix>", concat(cp, "</Prefix></CommonPrefixes>"))) } }
++fn emit_common_prefix(xml: string, cp: string) -> string pure {
++  let fragment = concat("<CommonPrefixes><Prefix>", concat(cp, "</Prefix></CommonPrefixes>"));
++  if ends_with(xml, fragment) {
++    xml
++  } else {
++    concat(xml, fragment)
++  }
++}
+ fn emit_leaf(xml: string, fields: vec<string>) -> string pure { concat(xml, concat("<Contents><Key>", concat(get(fields, 1), concat("</Key><LastModified>", concat(get(fields, 4), concat("</LastModified><ETag>", concat(get(fields, 2), concat("</ETag><Size>", concat(get(fields, 3), "</Size><StorageClass>STANDARD</StorageClass></Contents>"))))))))) }

@@ -1,0 +1,178 @@
+(module
+  (name "t02.billing")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Invoice Report check_invoice process_all main)
+
+  ;; T02 base v1: invoice posting with FAIL-FAST policy.
+  ;; The first rejected invoice stops the run; later invoices are skipped.
+  ;; The task changes the policy to aggregate: every invoice is validated and
+  ;; reported, and the result line counts all rejections.
+
+  (type Invoice
+    (record
+      (field id (prim string))
+      (field amount (prim i64))
+      (field account (prim string))))
+
+  (type Report
+    (record
+      (field lines (vec (prim string)))
+      (field rejected (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn check_invoice
+    (params (param inv Invoice))
+    (returns (result Invoice (prim string)))
+    (pure)
+    (body
+      (if (< (field (ref inv) "amount") (int 1))
+        (err (string "E_T02_BAD_AMOUNT"))
+        (if (== (field (ref inv) "account") (string ""))
+          (err (string "E_T02_NO_ACCOUNT"))
+          (if (> (field (ref inv) "amount") (int 1000))
+            (err (string "E_T02_OVER_LIMIT"))
+            (ok (ref inv)))))))
+
+  ;; v1: fail-fast — once a rejection is recorded, later invoices are skipped.
+  (fn process_all
+    (params (param invoices (vec Invoice)))
+    (returns Report)
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref invoices)))
+        (acc rpt Report
+          (record Report (lines (vec (prim string))) (rejected (int 0))))
+        (if (> (field (ref rpt) "rejected") (int 0))
+          (ref rpt)
+          (let inv (call get (ref invoices) (ref i))
+            (let res (call check_invoice (ref inv))
+              (if (call is-ok (ref res))
+                (record Report
+                  (lines (call append (field (ref rpt) "lines")
+                    (call concat (string "POST ") (field (ref inv) "id"))))
+                  (rejected (field (ref rpt) "rejected")))
+                (record Report
+                  (lines (call append (field (ref rpt) "lines")
+                    (call concat (string "REJECT ")
+                      (call concat (field (ref inv) "id")
+                        (call concat (string ": ") (err-value (ref res)))))))
+                  (rejected (int 1))))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_invoice
+    (params (param id (prim string)) (param amount (prim i64))
+            (param account (prim string)))
+    (returns Invoice)
+    (pure)
+    (body
+      (record Invoice
+        (id (ref id))
+        (amount (ref amount))
+        (account (ref account)))))
+
+  (fn scenario_all_valid
+    (params)
+    (returns (vec Invoice))
+    (pure)
+    (body
+      (vec Invoice
+        (call mk_invoice (string "i1") (int 10) (string "a1"))
+        (call mk_invoice (string "i2") (int 20) (string "a2"))
+        (call mk_invoice (string "i3") (int 30) (string "a3")))))
+
+  (fn scenario_mixed
+    (params)
+    (returns (vec Invoice))
+    (pure)
+    (body
+      (vec Invoice
+        (call mk_invoice (string "i1") (int 10) (string "a1"))
+        (call mk_invoice (string "i2") (int 0) (string "a2"))
+        (call mk_invoice (string "i3") (int 50) (string "a3"))
+        (call mk_invoice (string "i4") (int 2000) (string "a4")))))
+
+  (fn scenario_multi_reason
+    (params)
+    (returns (vec Invoice))
+    (pure)
+    (body
+      (vec Invoice
+        (call mk_invoice (string "i1") (int 0) (string "a1"))
+        (call mk_invoice (string "i2") (int 100) (string ""))
+        (call mk_invoice (string "i3") (int 2000) (string "a3")))))
+
+  (fn scenario_empty
+    (params)
+    (returns (vec Invoice))
+    (pure)
+    (body
+      (vec Invoice)))
+
+  (fn print_lines
+    (params (param rpt Report))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (field (ref rpt) "lines")))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call get (field (ref rpt) "lines") (ref i)))
+          (ref out)))))
+
+  (fn print_result
+    (params (param rpt Report))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (> (field (ref rpt) "rejected") (int 0))
+        (block
+          (call io.print
+            (call concat (string "RESULT FAIL ")
+              (call to-string (field (ref rpt) "rejected"))))
+          (ok (nil)))
+        (block
+          (call io.print (string "RESULT OK"))
+          (ok (nil))))))
+
+  (fn print_all
+    (params (param invoices (vec Invoice)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (== (call len (ref invoices)) (int 0))
+        (block
+          (call io.print (string "EMPTY"))
+          (ok (nil)))
+        (let rpt (call process_all (ref invoices))
+          (block
+            (call print_lines (ref rpt))
+            (call print_result (ref rpt))
+            (ok (nil)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T02_SCENARIO") (string "all_valid"))
+        (if (== (ref scenario) (string "all_valid"))
+          (call print_all (call scenario_all_valid))
+          (if (== (ref scenario) (string "mixed"))
+            (call print_all (call scenario_mixed))
+            (if (== (ref scenario) (string "multi_reason"))
+              (call print_all (call scenario_multi_reason))
+              (if (== (ref scenario) (string "empty"))
+                (call print_all (call scenario_empty))
+                (err (call concat (string "E_T02_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

@@ -1,0 +1,77 @@
+{
+  "behavior_source": "demo.logic.evolve",
+  "behavior_sources": [
+    "demo.logic.evolve"
+  ],
+  "candidate_id": "SS2-V2R1-S05-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "531a8548b0a3164945e3f4bb8ce461367c01ceb31b053d5605723be7446f3d9d",
+  "dependent_entities": [
+    "demo.app.run",
+    "demo.bridge.forward"
+  ],
+  "entry_function": "demo.logic.evolve",
+  "expected_increment": 31,
+  "family": "rename_plus_dependent_change",
+  "family_contract": {
+    "cross_module": true,
+    "definition": "demo.logic.evolve",
+    "effect": "pure",
+    "implemented_operations": [
+      "rename_entity",
+      "update_dependents"
+    ],
+    "module_count": 3,
+    "operation_family": "rename_with_dependents",
+    "signature_arity": 1
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.evolve",
+    "edges": [
+      [
+        "demo.app.run",
+        "demo.bridge.forward"
+      ],
+      [
+        "demo.bridge.forward",
+        "demo.logic.evolve"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.logic.evolve",
+      "demo.app.run",
+      "demo.bridge.forward"
+    ],
+    "nodes": [
+      "demo.logic.evolve",
+      "demo.app.run",
+      "demo.bridge.forward"
+    ]
+  },
+  "index": 0,
+  "motif": "rename plus dependent semantic update",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "rename_entity",
+    "post_entity": "demo.logic.evolve",
+    "pre_entity": "demo.logic.compute"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 5,
+  "structural_required": {
+    "arity": 1,
+    "effect": "pure",
+    "function": "demo.logic.evolve",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 31,
+  "toy_permanently_excluded": true
+}

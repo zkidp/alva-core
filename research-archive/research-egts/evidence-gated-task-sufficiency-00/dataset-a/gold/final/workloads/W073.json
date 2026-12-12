@@ -1,0 +1,387 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "11d97a74ffeaa70b718cb0ca93af4e0431276f736642cecc0701eaf9bc595bda",
+  "authoritative_title_sha256": "b31f921ad57331612465a35b2b0e0581cf735b41010877b4ca49662bed21ea7e",
+  "bundle_manifest_sha256": "21be3298a7aaa0aeda4f80aab33c5b96e7227004414e57334237788137026f37",
+  "candidate_id": "C087",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold.",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O01",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5).",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O02",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13).",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O03",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 4,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12).",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O04",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 5,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13).",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O05",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 6,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `normalizePath`: considered and dropped - fiber deliberately routes on the raw `PathOriginal()` and has no consumer for it.",
+          "source": "body"
+        }
+      ],
+      "modality": "dropped/discussion-only",
+      "obligation_id": "W073-O06",
+      "proposition": "This is a dropped option or a discussion-only gap report, not a required target-state change.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "RULE_1_DESCRIPTIVE_CURRENT_BEHAVIOR_DOES_NOT_IMPLY_INVERSE",
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_NO_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 7,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers.",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O07",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 8,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed.",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O08",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 9,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases).",
+          "source": "body"
+        }
+      ],
+      "modality": "task item with frozen conditionality",
+      "obligation_id": "W073-O09",
+      "proposition": "Carry out the explicitly listed adopt/export/documentation task: Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 10,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] The header-value write filter passes NUL and other C0/DEL bytes and mutates silently instead of rejecting.",
+          "source": "body"
+        }
+      ],
+      "modality": "dropped/discussion-only",
+      "obligation_id": "W073-O10",
+      "proposition": "This is a dropped option or a discussion-only gap report, not a required target-state change.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "RULE_1_DESCRIPTIVE_CURRENT_BEHAVIOR_DOES_NOT_IMPLY_INVERSE",
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_NO_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 11,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `RequestCtx.Redirect` appends an attacker-supplied fragment raw into Location.",
+          "source": "body"
+        }
+      ],
+      "modality": "dropped/discussion-only",
+      "obligation_id": "W073-O11",
+      "proposition": "This is a dropped option or a discussion-only gap report, not a required target-state change.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "RULE_1_DESCRIPTIVE_CURRENT_BEHAVIOR_DOES_NOT_IMPLY_INVERSE",
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_NO_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 12,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] On Unix, `\\` is not a path separator in path normalization - a documented footgun for filesystem code above fasthttp.",
+          "source": "body"
+        }
+      ],
+      "modality": "dropped/discussion-only",
+      "obligation_id": "W073-O12",
+      "proposition": "This is a dropped option or a discussion-only gap report, not a required target-state change.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "RULE_1_DESCRIPTIVE_CURRENT_BEHAVIOR_DOES_NOT_IMPLY_INVERSE",
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_NO_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 13,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `HasAcceptEncoding` is a case-sensitive, boundary-checked substring probe on the first hit: no q-values, no `*`, and false for `gzip,br` without a space. fasthttp's own `CompressHandler` negotiates through it, which fiber's compress middleware delegates to.",
+          "source": "body"
+        }
+      ],
+      "modality": "dropped/discussion-only",
+      "obligation_id": "W073-O13",
+      "proposition": "This is a dropped option or a discussion-only gap report, not a required target-state change.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "RULE_1_DESCRIPTIVE_CURRENT_BEHAVIOR_DOES_NOT_IMPLY_INVERSE",
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_NO_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_OBLIGATIONS_ALL_GATES_DETERMINATE_NO_OR_NOT_APPLICABLE",
+  "domain": "API/error semantics",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O02",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5).",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5).",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O03",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13).",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13).",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O04",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12).",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12).",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O05",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13).",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13).",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O07",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O08",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W073-O09",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases).",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases).",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Carry out the explicitly listed adopt/export/documentation task: Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases)."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 4605,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "gofiber/fiber",
+  "repository_id": 234231371,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Carry out the explicitly listed adopt/export/documentation task: req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (conso...” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W073-O01",
+    "W073-O02",
+    "W073-O03",
+    "W073-O04",
+    "W073-O05",
+    "W073-O07",
+    "W073-O08",
+    "W073-O09"
+  ],
+  "workload_id": "W073"
+}

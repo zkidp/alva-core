@@ -1,0 +1,49 @@
+[
+ {
+  "url": "https://api.github.com/repos/spf13/afero/issues/comments/2907769140",
+  "html_url": "https://github.com/spf13/afero/issues/246#issuecomment-2907769140",
+  "issue_url": "https://api.github.com/repos/spf13/afero/issues/246",
+  "id": 2907769140,
+  "node_id": "IC_kwDOAYrJyc6tUQk0",
+  "user": {
+   "login": "ljluestc",
+   "id": 63439129,
+   "node_id": "MDQ6VXNlcjYzNDM5MTI5",
+   "avatar_url": "https://avatars.githubusercontent.com/u/63439129?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/ljluestc",
+   "html_url": "https://github.com/ljluestc",
+   "followers_url": "https://api.github.com/users/ljluestc/followers",
+   "following_url": "https://api.github.com/users/ljluestc/following{/other_user}",
+   "gists_url": "https://api.github.com/users/ljluestc/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/ljluestc/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/ljluestc/subscriptions",
+   "organizations_url": "https://api.github.com/users/ljluestc/orgs",
+   "repos_url": "https://api.github.com/users/ljluestc/repos",
+   "events_url": "https://api.github.com/users/ljluestc/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/ljluestc/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  },
+  "created_at": "2025-05-25T11:28:14Z",
+  "updated_at": "2025-05-25T11:28:14Z",
+  "body": "```\n\npackage main\n\nimport (\n\t\"bytes\"\n\t\"io\"\n\t\"log\"\n\t\"os\"\n\n\t\"github.com/alexmullins/zip\"\n\t\"github.com/spf13/afero\"\n)\n\nfunc main() {\n\t// Initialize Afero filesystem (MemFs for in-memory testing)\n\tfs := afero.NewMemFs()\n\n\t// Content to zip\n\tcontents := []byte(\"Hello, World! This is a test file.\")\n\tpassword := \"golang123\" // Password for encryption/decryption\n\n\t// Step 1: Create a password-protected ZIP file\n\terr := createPasswordProtectedZip(fs, \"/test.zip\", \"hello.txt\", contents, password)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create ZIP: %v\", err)\n\t}\n\tlog.Println(\"Created password-protected ZIP: /test.zip\")\n\n\t// Step 2: Read the password-protected ZIP file\n\terr = readPasswordProtectedZip(fs, \"/test.zip\", password)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to read ZIP: %v\", err)\n\t}\n\tlog.Println(\"Successfully read and decrypted ZIP\")\n}\n\n// createPasswordProtectedZip creates a ZIP file with an encrypted file using Afero.\nfunc createPasswordProtectedZip(fs afero.Fs, zipPath, fileName string, contents []byte, password string) error {\n\t// Create the ZIP file\n\tfzip, err := fs.Create(zipPath)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer fzip.Close()\n\n\t// Initialize ZIP writer\n\tzipw := zip.NewWriter(fzip)\n\tdefer zipw.Close()\n\n\t// Create an encrypted file entry\n\tw, err := zipw.Encrypt(fileName, password)\n\tif err != nil {\n\t\treturn err\n\t}\n\n\t// Write contents to the encrypted file\n\t_, err = io.Copy(w, bytes.NewReader(contents))\n\tif err != nil {\n\t\treturn err\n\t}\n\n\t// Flush and close the ZIP writer\n\treturn zipw.Close()\n}\n\n// readPasswordProtectedZip reads and decrypts a ZIP file using Afero.\nfunc readPasswordProtectedZip(fs afero.Fs, zipPath, password string) error {\n\t// Open the ZIP file\n\tfzip, err := fs.Open(zipPath)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer fzip.Close()\n\n\t// Get file size for NewReader\n\tinfo, err := fzip.Stat()\n\tif err != nil {\n\t\treturn err\n\t}\n\n\t// Create a buffer to hold ZIP contents\n\tbuf := new(bytes.Buffer)\n\t_, err = io.Copy(buf, fzip)\n\tif err != nil {\n\t\treturn err\n\t}\n\n\t// Initialize ZIP reader\n\tzipr, err := zip.NewReader(bytes.NewReader(buf.Bytes()), info.Size())\n\tif err != nil {\n\t\treturn err\n\t}\n\n\t// Iterate through files in the ZIP\n\tfor _, z := range zipr.File {\n\t\t// Set the password for decryption\n\t\tz.SetPassword(password)\n\n\t\t// Open the file\n\t\trr, err := z.Open()\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\n\t\t// Read and print contents\n\t\tcontent, err := io.ReadAll(rr)\n\t\tif err != nil {\n\t\t\trr.Close()\n\t\t\treturn err\n\t\t}\n\t\trr.Close()\n\n\t\tlog.Printf(\"Contents of %s: %s\", z.Name, string(content))\n\t}\n\n\treturn​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​​\n```",
+  "author_association": "NONE",
+  "pin": null,
+  "reactions": {
+   "url": "https://api.github.com/repos/spf13/afero/issues/comments/2907769140/reactions",
+   "total_count": 1,
+   "+1": 1,
+   "-1": 0,
+   "laugh": 0,
+   "hooray": 0,
+   "confused": 0,
+   "heart": 0,
+   "rocket": 0,
+   "eyes": 0
+  },
+  "performed_via_github_app": null,
+  "minimized": null
+ }
+]

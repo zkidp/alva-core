@@ -1,0 +1,76 @@
+{
+  "adjudication_note": "Independent initial judgment using title/body only; supporting material was not consulted.",
+  "authoritative_body_sha256": "cd49bf861e5a734da237989faf3fe35d09c06c2f0416f5eff12d0abef128b2ed",
+  "authoritative_title_sha256": "f92341d3190fdbec58fc59232358a03d8549f85cd8e9468b356771e9c138b5db",
+  "bundle_manifest_sha256": "6b742472d9908954fa08c715b35c3cce2325a059188f5ab1e2ac45f0f06a1c94",
+  "candidate_id": "C070",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "NONE",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Tinygo support",
+          "source": "title"
+        },
+        {
+          "exact_text": "It would be awesome to be able to build small size cli applications using bubbletea by building with tinygo.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "W060-O1",
+      "proposition": "Bubble Tea must be build-compatible with TinyGo for small CLI applications.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "Rule 6: authoritative title/body state a correctness-relevant target-state proposition without inventing an outcome."
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_AND_ALL_GATES_NO_OR_NOT_APPLICABLE",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "The relevant externally observable operation and required outcome are sufficiently determined; missing implementation detail alone is not an API-contract gap under rule 5.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "The obligation is scoped to the named operation/case rather than an unspecified conceptual case universe.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "The obligation does not depend on an incompletely enumerated application state machine.",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "The authoritative evidence identifies the relevant operation, input, event, or an unconditional target behavior.",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "W060-O1"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 1698,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "charmbracelet/bubbletea",
+  "repository_id": 233130089,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Bubble Tea must be build-compatible with TinyGo for small CLI applications.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W060-O1"
+  ],
+  "workload_id": "W060"
+}

@@ -1,0 +1,91 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0010",
+ "diagnostics": {
+  "E_AEP_001": 1,
+  "E_AEP_002": 23,
+  "E_AEP_004": 2,
+  "E_AEP_007": 1,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 1,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 14,
+  "E_AEP_LOCK_TIMEOUT": 1,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 1,
+  "E_AEP_OP": 29,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 5,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_INPUT": 1,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 2,
+  "E_CALL_001": 6,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_DIAG": 9,
+  "E_EXPERIMENTAL_A1": 5,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 1,
+  "E_H02_CAPACITY": 24,
+  "E_H02_INVALID_AMOUNT": 22,
+  "E_H02_NOT_FOUND": 24,
+  "E_H02_UNKNOWN_SCENARIO": 1,
+  "E_MODULE_004": 9,
+  "E_NAME_001": 3,
+  "E_NAME_002": 2,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_004": 1,
+  "E_QUERY_TARGET_MISSING": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 1,
+  "E_RECORD_UPDATE_TYPE_MISSING": 1,
+  "E_TYPE_001": 7
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43745 replace_expression parent=0bfc62b87dab9bfaacd4897fd7141fa6cc746abe971d36285aa0de2dcd8d4273 child=e30d3cd0b880322a7b671e3fab8f0e475349a4d8959ca2902c69c601af5ac3e7 position=type'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43745 replace_expression parent=0bfc62b87dab9bfaacd4897fd7141fa6cc746abe971d36285aa0de2dcd8d4273 child=e30d3cd0b880322a7b671e3fab8f0e475349a4d8959ca2902c69c601af5ac3e7 position=type'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":366,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":{\"operation\":\"replace_expression\",\"argument\":\"position\",\"requested\":\"type\",\"expected_positions\":[],\"recovery\":{\"tool\":\"describe_operation\",\"name\":\"replace_expression\"}},\"diagnostics\":[],\"message\":\"E_AEP_OP: invalid position\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43745 add_function module=TASKID.batch name=status_eval returns=Slot'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43745 add_function module=TASKID.batch name=status_eval returns=Slot'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":375,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"56ae05daf95943af0ba577d74573d35e23cffbd5f02ef9091b75ab6f1c5b520c\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 43745 add_param function=TASKID.batch.status_eval name=slots type='vec<Slot>'\"",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 43745 add_param function=TASKID.batch.status_eval name=slots type='vec<Slot>'\"",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":376,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"641e8ad1cc1cca41ed1b122e3cdcbc3cef3a2fe3f797f089205ea9d07b776759\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 835,
+ "task_text": "# Task: TASKID \u2014 Batch slot allocator: explicit status result instead of a single bool\n\n> Held-out RFC suite \u00b7 Shape: Localized API evolution (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic batch slot-allocator program.\nIt evaluates whether a request for `amount` units fits into a named slot\n(slot must exist, and its free capacity `capacity - used` must be at least\n`amount`). The evaluation function currently returns **a single bool**:\n`true` when the claim would fit, `false` otherwise \u2014 with no distinction\nbetween \"unknown slot\", \"insufficient capacity\", or \"invalid request\".\nTwo call sites in the same module consume that function (one maps a batch of\nrequests to outcome labels, one reports capacity).\n\nThe program is driven by the environment variable `H02_SCENARIO` (scenario\nname) and prints deterministic lines. There is no persistence, no network, and\nno wall-clock dependency.\n\n## Required change\n\nChange the return contract of the evaluation function from a single bool to an\n**explicit status result** that distinguishes failure classes:\n\n1. Claim would fit \u2192 success (the evaluated slot).\n2. `amount < 1` \u2192 explicit error whose text is exactly `E_H02_INVALID_AMOUNT`.\n3. Slot does not exist \u2192 explicit error `E_H02_NOT_FOUND`.\n4. Slot exists but free capacity is insufficient \u2192 explicit error\n   `E_H02_CAPACITY`.\n\nEvery existing call site must consume the new result and **preserve the error\ncontent** (no class may be silently folded into a generic \"deny\"). A request\nthat fits must still be reported the same way as before; the capacity report\nbehavior must not change.\n\n## Verification\n\nThe hidden verifier builds the project and drives the compiled program through\nscenarios via `H02_SCENARIO`, then checks the exact output lines. It covers:\n\n- preserved success behavior and the capacity report;\n- explicit classification of insufficient capacity (recoverable error);\n- explicit classification of an unknown slot;\n- explicit classification of a zero/negative amount (fatal caller error);\n- error content preserved through the request-mapping call site.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 10,
+  "CONSTRUCT": 244,
+  "INSPECT": 226,
+  "MUTATE": 132,
+  "OTHER": 96
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

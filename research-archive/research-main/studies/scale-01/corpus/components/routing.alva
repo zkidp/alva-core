@@ -1,0 +1,145 @@
+module transport.routing version "1";
+dep transport.logistics "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Stop, Lane, Network, Path, shortest, route, validate, reachable, smoke;
+type Stop = record { id: string, country: string, offset_minutes: i64, opens: i64, closes: i64, handling_minutes: i64 };
+type Lane = record { from_stop: string, to_stop: string, minutes: i64, price: i64, max_weight: i64, enabled: bool };
+type Network = record { stops: vec<Stop>, lanes: vec<Lane> };
+type Path = record { stops: vec<string>, minutes: i64, price: i64 };
+type Label = record { stop: string, distance: i64, price: i64, predecessor: string, visited: bool, reached: bool };
+fn stop_index(network: Network, id: string) -> i64 pure {
+  for i in range(0, len(network.stops)) with found: i64 = 0 - 1 { if get(network.stops, i).id == id { i } else { found } }
+}
+fn label_index(labels: vec<Label>, id: string) -> i64 pure {
+  for i in range(0, len(labels)) with found: i64 = 0 - 1 { if get(labels, i).stop == id { i } else { found } }
+}
+fn validate(network: Network) -> result<nil, string> pure {
+  let stops_valid = for i in range(0, len(network.stops)) with checked: result<nil, string> = ok(nil) {
+    checked?;
+    let stop = get(network.stops, i);
+    if stop.id == "" || stop.country == "" || stop.opens < 0 || stop.closes > 1440 || stop.closes <= stop.opens || stop.handling_minutes < 0 { err("invalid stop") } else {
+      let duplicate = for j in range(0, i) with found: bool = false { found || get(network.stops, j).id == stop.id };
+      if duplicate { err("duplicate stop") } else { ok(nil) }
+    }
+  };
+  stops_valid?;
+  for i in range(0, len(network.lanes)) with checked: result<nil, string> = ok(nil) {
+    checked?;
+    let lane = get(network.lanes, i);
+    if lane.from_stop == lane.to_stop || stop_index(network, lane.from_stop) < 0 || stop_index(network, lane.to_stop) < 0 || lane.minutes <= 0 || lane.price < 0 || lane.max_weight <= 0 { err("invalid lane") } else { ok(nil) }
+  }
+}
+fn replace_label(labels: vec<Label>, index: i64, label: Label) -> vec<Label> pure {
+  for i in range(0, len(labels)) with updated: vec<Label> = vec<Label>[] { append(updated, if i == index { label } else { get(labels, i) }) }
+}
+fn initialize(network: Network, start: string) -> vec<Label> pure {
+  for i in range(0, len(network.stops)) with labels: vec<Label> = vec<Label>[] {
+    let stop = get(network.stops, i);
+    append(labels, Label { stop: stop.id, distance: 0, price: 0, predecessor: "", visited: false, reached: stop.id == start })
+  }
+}
+fn cheapest_label(labels: vec<Label>, by_price: bool) -> i64 pure {
+  for i in range(0, len(labels)) with selected: i64 = 0 - 1 {
+    let label = get(labels, i);
+    if label.visited || !label.reached { selected } else {
+      if selected < 0 { i } else {
+        let previous = get(labels, selected);
+        let score = if by_price { label.price } else { label.distance };
+        let prior = if by_price { previous.price } else { previous.distance };
+        if score < prior || (score == prior && label.distance < previous.distance) { i } else { selected }
+      }
+    }
+  }
+}
+fn relax(network: Network, labels: vec<Label>, index: i64, weight: i64, by_price: bool) -> vec<Label> pure {
+  let current = get(labels, index);
+  let visited = replace_label(labels, index, Label { ..current, visited: true });
+  for i in range(0, len(network.lanes)) with updated: vec<Label> = visited {
+    let lane = get(network.lanes, i);
+    if !lane.enabled || lane.from_stop != current.stop || lane.max_weight < weight { updated } else {
+      let destination = label_index(updated, lane.to_stop);
+      let previous = get(updated, destination);
+      let handling = get(network.stops, stop_index(network, current.stop)).handling_minutes;
+      let distance = current.distance + lane.minutes + handling;
+      let price = current.price + lane.price;
+      let better = !previous.reached || if by_price { price < previous.price || (price == previous.price && distance < previous.distance) } else { distance < previous.distance || (distance == previous.distance && price < previous.price) };
+      if !previous.visited && better {
+        replace_label(updated, destination, Label { ..previous, distance: distance, price: price, predecessor: current.stop, reached: true })
+      } else { updated }
+    }
+  }
+}
+fn reverse_strings(values: vec<string>) -> vec<string> pure {
+  for i in range(0, len(values)) with output: vec<string> = vec<string>[] { append(output, get(values, len(values) - 1 - i)) }
+}
+fn reconstruct(labels: vec<Label>, start: string, destination: string) -> result<Path, string> pure {
+  let index = label_index(labels, destination);
+  if index < 0 || !get(labels, index).reached { err("destination unreachable") } else {
+    let target = get(labels, index);
+    let backwards = for i in range(0, len(labels)) with stops: vec<string> = vec<string>[destination] {
+      let last = get(stops, len(stops) - 1);
+      if last == start { stops } else {
+        let label = get(labels, label_index(labels, last));
+        if label.predecessor == "" { stops } else { append(stops, label.predecessor) }
+      }
+    };
+    if get(backwards, len(backwards) - 1) != start { err("broken route predecessor") } else {
+      ok(Path { stops: reverse_strings(backwards), minutes: target.distance, price: target.price })
+    }
+  }
+}
+fn shortest(network: Network, start: string, destination: string, weight: i64, by_price: bool) -> result<Path, string> pure {
+  validate(network)?;
+  if stop_index(network, start) < 0 || stop_index(network, destination) < 0 || weight <= 0 { err("invalid route request") } else {
+    let labels = for i in range(0, len(network.stops)) with labels: vec<Label> = initialize(network, start) {
+      let selected = cheapest_label(labels, by_price);
+      if selected < 0 { labels } else { relax(network, labels, selected, weight, by_price) }
+    };
+    reconstruct(labels, start, destination)
+  }
+}
+fn reachable(network: Network, start: string, destination: string, weight: i64) -> bool pure { is_ok(shortest(network, start, destination, weight, false)) }
+fn local_minute(utc_minute: i64, offset: i64) -> i64 pure {
+  let value = (utc_minute + offset) % 1440;
+  if value < 0 { value + 1440 } else { value }
+}
+fn wait_until_open(stop: Stop, utc_minute: i64) -> i64 pure {
+  let local = local_minute(utc_minute, stop.offset_minutes);
+  if local < stop.opens { stop.opens - local } else { if local >= stop.closes { 1440 - local + stop.opens } else { 0 } }
+}
+fn arrive_by(network: Network, path: Path, departure: i64) -> result<i64, string> pure {
+  if len(path.stops) == 0 { err("empty path") } else {
+    for i in range(0, len(path.stops) - 1) with at: result<i64, string> = ok(departure) {
+      let previous = at?;
+      let from_stop = get(path.stops, i);
+      let destination = get(path.stops, i + 1);
+      let stop = get(network.stops, stop_index(network, from_stop));
+      let lanes = for j in range(0, len(network.lanes)) with selected: vec<Lane> = vec<Lane>[] {
+        let lane = get(network.lanes, j);
+        if lane.enabled && lane.from_stop == from_stop && lane.to_stop == destination { append(selected, lane) } else { selected }
+      };
+      if len(lanes) != 1 { err("ambiguous path edge") } else { ok(previous + wait_until_open(stop, previous) + stop.handling_minutes + get(lanes, 0).minutes) }
+    }
+  }
+}
+fn route(network: Network, shipment: transport.logistics.Shipment, by_price: bool) -> result<Path, string> pure {
+  transport.logistics.validate(shipment)?;
+  let weight = for i in range(0, len(shipment.parcels)) with grams: i64 = 0 { grams + get(shipment.parcels, i).weight_grams };
+  shortest(network, shipment.route.origin, shipment.route.destination, weight, by_price)
+}
+fn package_destination(package: build.model.Package) -> string pure { concat(package.name, concat(":", build.model.state_label(package.state))) }
+fn response(path: Path) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(join(path.stops, ">"))) }
+fn fixture() -> Network pure {
+  Network { stops: vec<Stop>[Stop { id: "A", country: "AU", offset_minutes: 0, opens: 0, closes: 1440, handling_minutes: 0 }, Stop { id: "B", country: "AU", offset_minutes: 0, opens: 0, closes: 1440, handling_minutes: 0 }, Stop { id: "C", country: "AU", offset_minutes: 0, opens: 0, closes: 1440, handling_minutes: 0 }],
+    lanes: vec<Lane>[Lane { from_stop: "A", to_stop: "B", minutes: 10, price: 50, max_weight: 10000, enabled: true }, Lane { from_stop: "B", to_stop: "C", minutes: 10, price: 50, max_weight: 10000, enabled: true }, Lane { from_stop: "A", to_stop: "C", minutes: 15, price: 200, max_weight: 10000, enabled: true }] }
+}
+fn smoke() -> bool pure { unwrap(shortest(fixture(), "A", "C", 100, false)).minutes == 15 && unwrap(shortest(fixture(), "A", "C", 100, true)).price == 100 }
+test route_modes { smoke() }
+test capacity_rejection { !reachable(fixture(), "A", "C", 10001) }
+test no_reverse_lane { !reachable(fixture(), "C", "A", 1) }
+test same_origin { len(unwrap(shortest(fixture(), "A", "A", 1, false)).stops) == 1 }
+test path_reconstruction { join(unwrap(shortest(fixture(), "A", "C", 1, true)).stops, ",") == "A,B,C" }
+test scheduled_arrival { unwrap(arrive_by(fixture(), unwrap(shortest(fixture(), "A", "C", 1, true)), 100)) == 120 }
+test timezone_wrap { local_minute(0, 0 - 60) == 1380 }
+test opening_wait { wait_until_open(Stop { id: "X", country: "AU", offset_minutes: 0, opens: 540, closes: 1020, handling_minutes: 1 }, 500) == 40 }

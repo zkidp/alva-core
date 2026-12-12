@@ -1,0 +1,127 @@
+module operations.scheduler version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Job, Worker, Queue, enqueue, claim, complete, retry, expire, summary, response, smoke;
+type Job = record { id: string, package: build.model.Package, priority: i64, ready_at: i64, attempts: i64, max_attempts: i64, owner: string, lease_until: i64, completed: bool };
+type Worker = record { id: string, capacity: i64, enabled: bool };
+type Queue = record { jobs: vec<Job>, revision: i64 };
+fn position(queue: Queue, id: string) -> i64 pure {
+  for i in range(0, len(queue.jobs)) with index: i64 = 0 - 1 { if get(queue.jobs, i).id == id { i } else { index } }
+}
+fn replace(queue: Queue, index: i64, job: Job) -> Queue pure {
+  let jobs = for i in range(0, len(queue.jobs)) with values: vec<Job> = vec<Job>[] { append(values, if i == index { job } else { get(queue.jobs, i) }) };
+  Queue { jobs: jobs, revision: queue.revision + 1 }
+}
+fn running(queue: Queue, owner: string, now: i64) -> i64 pure {
+  for i in range(0, len(queue.jobs)) with count: i64 = 0 {
+    let job = get(queue.jobs, i);
+    count + if !job.completed && job.owner == owner && job.lease_until > now { 1 } else { 0 }
+  }
+}
+fn eligible(job: Job, now: i64) -> bool pure {
+  !job.completed && job.ready_at <= now && job.attempts < job.max_attempts && (job.owner == "" || job.lease_until <= now)
+}
+fn next_job(queue: Queue, now: i64) -> i64 pure {
+  for i in range(0, len(queue.jobs)) with selected: i64 = 0 - 1 {
+    let job = get(queue.jobs, i);
+    if eligible(job, now) {
+      if selected < 0 { i } else {
+        let previous = get(queue.jobs, selected);
+        if job.priority > previous.priority || (job.priority == previous.priority && job.ready_at < previous.ready_at) { i } else { selected }
+      }
+    } else { selected }
+  }
+}
+fn enqueue(queue: Queue, job: Job) -> result<Queue, string> pure {
+  if job.id == "" || job.max_attempts <= 0 || job.attempts != 0 || job.owner != "" || job.completed { err("invalid job") } else {
+    if position(queue, job.id) >= 0 { err("duplicate job") } else {
+      ok(Queue { jobs: append(queue.jobs, job), revision: queue.revision + 1 })
+    }
+  }
+}
+fn claim(queue: Queue, worker: Worker, now: i64, ttl: i64) -> result<Queue, string> pure {
+  if !worker.enabled || worker.id == "" || ttl <= 0 { err("worker unavailable") } else {
+    if running(queue, worker.id, now) >= worker.capacity { err("capacity exhausted") } else {
+      let index = next_job(queue, now);
+      if index < 0 { err("no ready work") } else {
+        let job = get(queue.jobs, index);
+        ok(replace(queue, index, Job { ..job, owner: worker.id, lease_until: now + ttl, attempts: job.attempts + 1 }))
+      }
+    }
+  }
+}
+fn complete(queue: Queue, id: string, owner: string, now: i64) -> result<Queue, string> pure {
+  let index = position(queue, id);
+  if index < 0 { err("unknown job") } else {
+    let job = get(queue.jobs, index);
+    if job.completed { ok(queue) } else {
+      if job.owner != owner || owner == "" || job.lease_until <= now { err("lease lost") } else {
+        ok(replace(queue, index, Job { ..job, completed: true, lease_until: 0 }))
+      }
+    }
+  }
+}
+fn retry(queue: Queue, id: string, owner: string, now: i64, delay: i64) -> result<Queue, string> pure {
+  let index = position(queue, id);
+  if index < 0 { err("unknown job") } else {
+    let job = get(queue.jobs, index);
+    if job.owner != owner || owner == "" || job.completed || job.lease_until <= now { err("lease lost") } else {
+      if delay < 0 { err("invalid delay") } else {
+        ok(replace(queue, index, Job { ..job, owner: "", lease_until: 0, ready_at: now + delay }))
+      }
+    }
+  }
+}
+fn heartbeat(queue: Queue, id: string, owner: string, now: i64, ttl: i64) -> result<Queue, string> pure {
+  let index = position(queue, id);
+  if index < 0 { err("unknown job") } else {
+    let job = get(queue.jobs, index);
+    if job.owner != owner || owner == "" || job.completed || job.lease_until <= now || ttl <= 0 { err("lease lost") } else {
+      ok(replace(queue, index, Job { ..job, lease_until: now + ttl }))
+    }
+  }
+}
+fn expire(queue: Queue, now: i64) -> Queue pure {
+  for i in range(0, len(queue.jobs)) with current: Queue = queue {
+    let job = get(current.jobs, i);
+    if !job.completed && job.owner != "" && job.lease_until <= now {
+      replace(current, i, Job { ..job, owner: "", lease_until: 0 })
+    } else { current }
+  }
+}
+fn cancel(queue: Queue, id: string) -> result<Queue, string> pure {
+  let index = position(queue, id);
+  if index < 0 { err("unknown job") } else {
+    let job = get(queue.jobs, index);
+    if job.owner != "" { err("active lease") } else { ok(replace(queue, index, Job { ..job, completed: true })) }
+  }
+}
+fn exhausted(queue: Queue) -> vec<string> pure {
+  for i in range(0, len(queue.jobs)) with ids: vec<string> = vec<string>[] {
+    let job = get(queue.jobs, i);
+    if !job.completed && job.attempts >= job.max_attempts && job.owner == "" { append(ids, job.id) } else { ids }
+  }
+}
+fn package_ready(package: build.model.Package) -> bool pure {
+  match build.model.BuildState package.state { pending => true, built => false, cached => false, failed => true }
+}
+fn summary(queue: Queue) -> string pure {
+  concat(to_string(len(queue.jobs)), concat(":", to_string(len(exhausted(queue)))))
+}
+fn response(queue: Queue) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(summary(queue))) }
+fn package() -> build.model.Package pure {
+  build.model.Package { name: "worker", source_hash: "s1", deps: vec<string>[], state: build.model.BuildState::pending, output_hash: "", prev_source_hash: "", dep_outputs: map<string, string>{} }
+}
+fn fixture() -> Queue pure {
+  Queue { jobs: vec<Job>[Job { id: "J1", package: package(), priority: 1, ready_at: 0, attempts: 0, max_attempts: 2, owner: "", lease_until: 0, completed: false }], revision: 0 }
+}
+fn worker() -> Worker pure { Worker { id: "W1", capacity: 1, enabled: true } }
+fn smoke() -> bool pure { is_ok(claim(fixture(), worker(), 0, 10)) && package_ready(package()) }
+test lease { smoke() }
+test completion { get(unwrap(complete(unwrap(claim(fixture(), worker(), 0, 10)), "J1", "W1", 1)).jobs, 0).completed }
+test wrong_owner { !is_ok(complete(unwrap(claim(fixture(), worker(), 0, 10)), "J1", "W2", 1)) }
+test lease_boundary { !is_ok(complete(unwrap(claim(fixture(), worker(), 0, 10)), "J1", "W1", 10)) }
+test heartbeat_renews { get(unwrap(heartbeat(unwrap(claim(fixture(), worker(), 0, 10)), "J1", "W1", 5, 20)).jobs, 0).lease_until == 25 }
+test future_retry { next_job(unwrap(retry(unwrap(claim(fixture(), worker(), 0, 10)), "J1", "W1", 1, 20)), 2) == 0 - 1 }
+test expired_reclaim { is_ok(claim(expire(unwrap(claim(fixture(), worker(), 0, 10)), 10), worker(), 10, 10)) }
+test cancellation { get(unwrap(cancel(fixture(), "J1")).jobs, 0).completed }

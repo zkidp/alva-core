@@ -1,0 +1,163 @@
+(module
+  (name "t09.fare")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Rider issue fare report run_all main)
+
+  ;; T09 base v1: transit fare with the tier rule in three places.
+  ;;   free <5, child 5-17, adult >=18 (fare 10)
+  ;; The task adds a senior tier (>=65, fare 5) consistently in all three.
+
+  (type Rider
+    (record
+      (field id (prim string))
+      (field age (prim i64))
+      (field zone (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; location 1: issue check (validation + tier)
+  (fn issue
+    (params (param r Rider))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (if (or (< (field (ref r) "age") (int 0))
+            (> (field (ref r) "age") (int 120)))
+        (err (string "age"))
+        (if (or (== (field (ref r) "zone") (string "north"))
+              (== (field (ref r) "zone") (string "south")))
+          (if (< (field (ref r) "age") (int 5))
+            (ok (string "free"))
+            (if (< (field (ref r) "age") (int 18))
+              (ok (string "child"))
+              (ok (string "adult"))))
+          (err (string "zone"))))))
+
+  ;; location 2: fare calculation
+  (fn fare
+    (params (param r Rider))
+    (returns (prim i64))
+    (pure)
+    (body
+      (if (< (field (ref r) "age") (int 5))
+        (int 0)
+        (if (< (field (ref r) "age") (int 18))
+          (int 5)
+          (int 10)))))
+
+  ;; location 3: ticket report (tier + amount)
+  (fn report
+    (params (param r Rider))
+    (returns (prim string))
+    (pure)
+    (body
+      (call concat (field (ref r) "id")
+        (call concat (string " ")
+          (call concat
+            (if (< (field (ref r) "age") (int 5))
+              (string "free")
+              (if (< (field (ref r) "age") (int 18))
+                (string "child")
+                (string "adult")))
+            (call concat (string " ")
+              (call to-string
+                (if (< (field (ref r) "age") (int 5))
+                  (int 0)
+                  (if (< (field (ref r) "age") (int 18))
+                    (int 5)
+                    (int 10))))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_rider
+    (params (param id (prim string)) (param age (prim i64))
+            (param zone (prim string)))
+    (returns Rider)
+    (pure)
+    (body
+      (record Rider
+        (id (ref id))
+        (age (ref age))
+        (zone (ref zone)))))
+
+  (fn scenario_standard
+    (params)
+    (returns (vec Rider))
+    (pure)
+    (body
+      (vec Rider
+        (call mk_rider (string "r1") (int 4) (string "north"))
+        (call mk_rider (string "r2") (int 5) (string "north"))
+        (call mk_rider (string "r3") (int 17) (string "south"))
+        (call mk_rider (string "r4") (int 18) (string "north"))
+        (call mk_rider (string "r5") (int 64) (string "south")))))
+
+  (fn scenario_senior
+    (params)
+    (returns (vec Rider))
+    (pure)
+    (body
+      (vec Rider
+        (call mk_rider (string "r6") (int 65) (string "north"))
+        (call mk_rider (string "r7") (int 64) (string "south")))))
+
+  (fn scenario_invalid
+    (params)
+    (returns (vec Rider))
+    (pure)
+    (body
+      (vec Rider
+        (call mk_rider (string "r8") (int -1) (string "north"))
+        (call mk_rider (string "r9") (int 30) (string "mars")))))
+
+  (fn run_all
+    (params (param riders (vec Rider)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref riders)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (let r (call get (ref riders) (ref i))
+          (let iss (call issue (ref r))
+            (if (call is-ok (ref iss))
+              (block
+                (call io.print
+                  (call concat (string "ISSUE ")
+                    (call concat (field (ref r) "id")
+                      (call concat (string " ") (call unwrap (ref iss))))))
+                (call io.print
+                  (call concat (string "FARE ")
+                    (call concat (field (ref r) "id")
+                      (call concat (string " ")
+                        (call to-string (call fare (ref r)))))))
+                (call io.print
+                  (call concat (string "REPORT ") (call report (ref r))))
+                (ref out))
+              (block
+                (call io.print
+                  (call concat (string "REJECT ") (field (ref r) "id")))
+                (ref out))))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T09_SCENARIO") (string "standard"))
+        (if (== (ref scenario) (string "standard"))
+          (call run_all (call scenario_standard))
+          (if (== (ref scenario) (string "senior"))
+            (call run_all (call scenario_senior))
+            (if (== (ref scenario) (string "invalid"))
+              (call run_all (call scenario_invalid))
+              (err (call concat (string "E_T09_UNKNOWN_SCENARIO: ") (ref scenario))))))))))

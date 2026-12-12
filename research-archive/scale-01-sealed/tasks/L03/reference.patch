@@ -1,0 +1,21 @@
+--- a/core/build_system/src/model.alva
++++ b/core/build_system/src/model.alva
+@@ -7,3 +7,17 @@
+ fn deps_to_string(deps: vec<string>) -> string pure { join(deps, ",") }
+-fn deps_from_string(s: string) -> vec<string> pure { let no_nl = before(s, "\n"); let line = before(no_nl, "\r"); if line == "" { vec<string>[] } else { split(line, ",") } }
++fn deps_from_string(s: string) -> vec<string> pure {
++  let line = before(before(s, "\n"), "\r");
++  let parts = split(line, ",");
++  for i in range(0, len(parts)) with deps: vec<string> = vec<string>[] {
++    let split_chars = split(get(parts, i), "");
++    let chars = slice(split_chars, 1, len(split_chars) - 1);
++    let first = loop with lo: i64 = 0 while do {
++      if lo < len(chars) { get(chars, lo) == " " || get(chars, lo) == "\t" } else { false }
++    } { lo + 1 };
++    let last = loop with hi: i64 = len(chars) while do {
++      if hi > first { get(chars, hi - 1) == " " || get(chars, hi - 1) == "\t" } else { false }
++    } { hi - 1 };
++    if first == last { deps } else { append(deps, join(slice(chars, first, last), "")) }
++  }
++}
+ fn dep_outputs_to_string(m: map<string, string>) -> string pure { let ks = sort(keys(m)); for i in range(0, len(ks)) with out: string = "" { let k = get(ks, i); let v = lookup(m, k); concat(out, concat(k, concat(":", concat(unwrap(v), ";")))) } }

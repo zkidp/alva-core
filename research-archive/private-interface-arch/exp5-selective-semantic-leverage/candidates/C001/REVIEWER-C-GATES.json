@@ -1,0 +1,152 @@
+{
+  "record": "E5_REVIEWER_C_G1_G8_GATES",
+  "version": 1,
+  "status": "FROZEN",
+  "candidate_id": "C001",
+  "stratum_id": "app-set_effect-single-low",
+  "domain_class": "state-machine",
+  "reviewer_execution_identity": "codex-thread:01a058da-0beb-7111-bcb2-e3e7bbf95a0d",
+  "reviewer_role": "REVIEWER_C",
+  "attestation": {
+    "path": "PRE-AUTHORING-ROLE-ATTESTATION-REVIEWER-C-SUPERSEDING-002.json",
+    "raw_content_sha256": "543f547dc225ee2eadd34b11e34057eb1b7abf1d4c68ec88bca166a5dca9f051",
+    "allowed_input_manifest_sha256": "b262758cb8354a13369c6a0301d61d14ec05a0870dcea3149113944683e3b307"
+  },
+  "supersession": {
+    "record": "REVIEWER-C-IDENTITY-SUPERSESSION-01.json",
+    "abandoned_identity": "codex-thread:01a05696-004a-7c53-a7cb-777af808e440",
+    "terminal": "ABANDONED_EXECUTION_CONTEXT_UNAVAILABLE"
+  },
+  "provisioning": {
+    "record": "REVIEWER-C-INPUT-PROVISIONING-01.json",
+    "status": "PROVISIONED_WITH_DOCUMENTED_MANIFEST_PIN_DISCREPANCY"
+  },
+  "checker_identity": {
+    "role": "REVIEWER_C",
+    "execution_identity": "codex-thread:01a058da-0beb-7111-bcb2-e3e7bbf95a0d",
+    "version": "E5 G1-G8 normative concordance gates (GATE-CHECKER-SPEC.md + E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md Section 7)",
+    "runtime": {
+      "pinned_binary": "$HOME/e5-pinned/alva",
+      "binary_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+      "binary_version": "alva 0.14.1-preview.2",
+      "host": "WSL2 Ubuntu-26.04",
+      "toolchain": "cargo 1.98.0 / rustc via $HOME/.cargo/bin (required for verifier build/run)"
+    }
+  },
+  "verdict_summary": "ALL_G1_G8_PASS",
+  "gates": [
+    {
+      "candidate_id": "C001",
+      "gate": "G1",
+      "name": "Authoritative statement",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "TASK-STATEMENT.json": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57",
+        "TASK-STATEMENT.json blob": "a6fe6b6828904ff8a94be742dfa2f67f4d43ea98",
+        "verifier-predicate-manifest.json": "661bdfe31232954e2319e44940db8e8cf0c034cb5c7197a178e3455eca50b194"
+      },
+      "evidence": "Exactly one natural-language authoritative_statement field in candidates/C001/TASK-STATEMENT.json (250 bytes). Statement identity matches the frozen AUTHOR_A_STAGE_HASH_FREEZE produced-artifact hash (27e363c3...) and git blob (a6fe6b68...); the same statement text is echoed byte-identically in verifier-predicate-manifest.json. Obligation set contains exactly OBL-001 and OBL-002, both with verbatim statement spans and load_bearing_designation=true."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G2",
+      "name": "Obligation map",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "verifier-predicate-manifest.json": "661bdfe31232954e2319e44940db8e8cf0c034cb5c7197a178e3455eca50b194",
+        "TASK-STATEMENT.json": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57",
+        "verifier/verify_workspace.py": "9854d6534985cd9239427305de2df826ceb741e9349cea06e885508f0db33b8f",
+        "CANDIDATE-ARTIFACT-MANIFEST.json": "cf94c63b37afcb47cca45ae90227b8aa808f9919b570ab85bdfb85869fb98d06"
+      },
+      "evidence": "Static predicate-level concordance audit of the verifier-predicate manifest against the frozen statement and verifier source. p-obl1 (request_pickup_sets_courier_requested) maps to OBL-001 with reference evidence (references/text tree dcc17471..., references/affordance tree 1618f16e..., AFFORDANCE-APPLICATION-RECORD.json 445b7b65...). p-obl2-a/b/c (start_transit_unchanged, complete_delivery_unchanged, new_order_state_entry_unchanged) map to OBL-002 with reference evidence. Every load-bearing obligation has reference evidence and predicate coverage; the verifier hidden module implements exactly these four predicates (no verifier-only obligation); VERIFY_CHECK/BUILD/RUN are declared integrity preconditions, not obligations."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G3",
+      "name": "Canonical reference PASS",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "verifier/verify_workspace.py": "9854d6534985cd9239427305de2df826ceb741e9349cea06e885508f0db33b8f",
+        "references/text tree": "dcc1747164950c6edcf8f55c08b942ad78039d0aed7f2da9401ef8310eb0fb36",
+        "references/text/src/parcel.alva": "22cb1296d726a886c3ca3265c7690b749b21aff038f05504a1bab6bce5b15a8f",
+        "evidence/text-ref-run-1.out": "69f6b2bd9163c345592729abfd753496d84632128e11488c4eabd4eba1064cda",
+        "pinned binary": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23"
+      },
+      "evidence": "Independent clean-workspace rerun: verifier executed against a fresh isolated copy of references/text on WSL2 Ubuntu-26.04 with the pinned binary (cargo on PATH). Result: VERIFY_CHECK ok, VERIFY_BUILD ok, all four predicates PASS, VERIFY_RESULT PASS, rc=0. Identical to frozen evidence (three recorded text-ref runs, all rc=0, stdout hash 69f6b2bd...)."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G4",
+      "name": "Targeted wrong variants FAIL",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "verifier/verify_workspace.py": "9854d6534985cd9239427305de2df826ceb741e9349cea06e885508f0db33b8f",
+        "wrong-variants/wv-obl001-omission tree": "f657e74372a2e01d11bd23d0d0b6e6bf0cfc859c570f5996e5d010f110107449",
+        "wrong-variants/wv-obl002-other-transition tree": "ce841751cc877029f0e5b412f4239b85bb6be5f73aacbe87d13179239278bf4c",
+        "evidence/wv1-run.txt": "1ae1605d5d02386cc88a97a9e427668b2da5972742b14660c3eda258d324283b",
+        "evidence/wv2-run.txt": "befb6d806c0ddd3000307fd008c3ae51a12c2d156399f84456019db687706625"
+      },
+      "evidence": "Independent clean-workspace reruns of both complete wrong-variant workspaces. wv-obl001-omission: builds successfully, p-obl1 request_pickup_sets_courier_requested FAIL, VERIFY_RESULT FAIL rc=1 (plausible omission: courier-request step removed, courierRequested stays false). wv-obl002-other-transition: builds successfully, p-obl2 start_transit_unchanged FAIL, VERIFY_RESULT FAIL rc=1 (plausible misinterpretation: correct request_pickup fix plus unauthorized change to start_transit). Both failures are semantic target-state failures, not syntax errors, and each targets a specific obligation."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G5",
+      "name": "TEXT/semantic convergence",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "references/text tree": "dcc1747164950c6edcf8f55c08b942ad78039d0aed7f2da9401ef8310eb0fb36",
+        "references/affordance tree": "1618f16ed19d124d4a07b19fc2c029e5224c688b76b0f4b6b083a4fabe64d328",
+        "references/affordance/alva-air/gen-1.air": "cf6f5b38ff438c032388c8c72a49fd0ddd3bb9427206c7da7102dfbdc83665e1",
+        "evidence/convergence.txt": "45351e58057b24bd07cdc33b163cbb5bbd74f7d7cbe07f5cc50c8dc86583d665"
+      },
+      "evidence": "Independent convergence audit with the pinned binary: freshly exported TEXT-reference AIR and the affordance-assisted reference AIR (gen-1.air) both verify to 49 nodes with identical semantic hash 123a73f658e83424bc7affae80ba97ba61dce576f73ab0e772dfa7a52afcd006; air diff between the two semantic target states reports NO CHANGES. Matches recorded convergence evidence (same semantic hash, air diff NO CHANGES) and the AUTHOR_B stage-freeze semantic_convergence record."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G6",
+      "name": "Independent applicability audit",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "TASK-STATEMENT.json": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57",
+        "references/affordance/AFFORDANCE-APPLICATION-RECORD.json": "445b7b653310c487413f959bf09efa0e6b801302dfecb7e159a5fc022b43956b",
+        "fixture tree": "990d5d2d88141273b77122b2ddaefa3c6a327d7dfeddf39386f224e01e90f383",
+        "E5_HYBRID_TOOL_SCHEMA": "aae3a3f123b1cae5755e6540688dd524ead4102e789e5e14f699d8d6da9350aa",
+        "pinned binary": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23"
+      },
+      "evidence": "Designated affordance family for stratum app-set_effect-single-low is set_effect, fixed by the frozen slot manifest before candidate content (not post hoc). Independent fixture baseline: alva project check on candidates/C001/fixture fails with E_EFFECT_001 (calling request_courier requires effect io not declared on request_pickup), establishing the load-bearing defect. AFFORDANCE-APPLICATION-RECORD.json documents the runtime-verified call set_effect(function=parcel.request_pickup, effect=io) against the pinned binary (check ok, commit revision 123a73f6...), matching the HYBRID tool schema signature (set_effect: function, effect pure|io). The affordance therefore satisfies load-bearing obligation OBL-001, and no family label is assigned post hoc."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G7",
+      "name": "Evidence sufficiency",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "TASK-STATEMENT.json": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57",
+        "verifier-predicate-manifest.json": "661bdfe31232954e2319e44940db8e8cf0c034cb5c7197a178e3455eca50b194"
+      },
+      "evidence": "OBL-001: statement names the transition (Packed -> AwaitingCourier on pickup request), the target field (courierRequested) and the target value (true) - sufficient evidence to construct and verify the target state. OBL-002: statement explicitly constrains all other transitions and state-entry behavior; the concrete other transitions/state entries (start_transit, complete_delivery, new_order) are defined in the fixture, and verifier predicates cover each. Both load-bearing target-state obligations carry sufficient statement-level evidence for de novo construction and verification."
+    },
+    {
+      "candidate_id": "C001",
+      "gate": "G8",
+      "name": "Lexical non-cueing",
+      "verdict": "PASS",
+      "artifact_hashes_used": {
+        "TASK-STATEMENT.json": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57",
+        "verifier-predicate-manifest.json": "661bdfe31232954e2319e44940db8e8cf0c034cb5c7197a178e3455eca50b194",
+        "TASK-STATEMENT-SCHEMA.json blob": "d41ca55b99a65a0c787e53d640dd9dfaccdfb4acd64222c897579b615d6a5a66"
+      },
+      "evidence": "Lexical scan of the authoritative statement: zero E5 tool/affordance identifiers (set_effect, rename_entity, migrate_signature, file/transaction/inspect/patch tool names), zero standalone tool-schema tokens (effect, pure, io, function, module, schema, tool, affordance, arm, TEXT, HYBRID), no unnatural tool-schema paraphrase, and no arm-specific routing. Backticked tokens are domain names (Packed, AwaitingCourier, courierRequested, true). Statement bytes are identical between TASK-STATEMENT.json and verifier-predicate-manifest.json, and identical for TEXT/HYBRID (single frozen statement; no arm-specific variant exists)."
+    }
+  ],
+  "evidence_basis": "Static audit of frozen statement, obligation map, fixture, references, verifier predicate manifest and verifier source; independent runtime reruns on WSL2 Ubuntu-26.04 with the pinned binary (eeb8d437) for G3/G4/G5 and the fixture baseline; recorded evidence files cross-checked for G3/G4/G5. Environment note: verifier build/run requires the Rust toolchain ($HOME/.cargo/bin) on PATH; with that path set, all independent reruns reproduce the frozen evidence exactly.",
+  "associated_discrepancy": "See REVIEWER-C-INPUT-PROVISIONING-01.json: the frozen allowed-input manifest records raw-content SHA-256 pins for its 8 pinned prospective-input files that do not match any committed bytes (7 never matched any blob in history; 1 matches only under CRLF). This does not affect the G1-G8 concordance verdicts, which are derived from the committed frozen bytes and stage-freeze identities; the discrepancy is reported for protocol-owner review.",
+  "gate_timestamp": "2026-09-01T03:45:00Z",
+  "authorization_boundary": {
+    "c001_reviewer_c_g1_g8_audit": "COMPLETE_ALL_PASS",
+    "formal_qualification": "NOT_AUTHORIZED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  }
+}

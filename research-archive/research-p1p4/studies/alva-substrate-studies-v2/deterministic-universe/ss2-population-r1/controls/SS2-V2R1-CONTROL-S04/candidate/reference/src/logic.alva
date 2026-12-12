@@ -1,0 +1,13 @@
+(module
+  (name "demo.logic")
+  (version "0.1.0")
+  (export contract_guard_v1 compute)
+  (fn contract_guard_v1 (params (param x (prim i64))) (returns (prim bool))
+    (pure)
+    (body (>= (ref x) (int 0))))
+  (fn compute (params (param x (prim i64))) (returns (prim i64))
+    (pure)
+    (pre (>= (ref x) (int 0)))
+    (pre (call contract_guard_v1 (ref x)))
+    (body (+ (ref x) (int 32))))
+)

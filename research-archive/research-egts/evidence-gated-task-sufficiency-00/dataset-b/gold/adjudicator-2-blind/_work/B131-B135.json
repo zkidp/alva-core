@@ -1,0 +1,325 @@
+{
+  "B131": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B131-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "http3: verify that server didn't accept 0-RTT with incompatible SETTINGS"
+          }
+        ],
+        "proposition": "The http3 implementation should verify that a server did not accept 0-RTT when SETTINGS are incompatible.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-task modality preserved",
+          "rule6: the imperative title asserts a proposed target-state proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B131-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B131-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The condition under which the verification must occur (which handshake/SETTINGS configurations) is not specified; the body is empty."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of incompatible SETTINGS cases to verify is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The verification mechanism/behavior is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Title-only tracking task with no specified verification conditions."
+  },
+  "B132": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B132-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Go 1.27 will land support for ML-DSA in crypto/mldsa, along with crypto/x509 to support ML-DSA certificates and PKIX encodings."
+          }
+        ],
+        "proposition": "Go 1.27 will add ML-DSA support in crypto/mldsa and crypto/x509.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive context does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B132-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "ML-DSA support for signer/verifier and certificates"
+          },
+          {
+            "source": "body",
+            "exact_text": "This issue tracks the changes to add ML-DSA support to sigstore/sigstore."
+          },
+          {
+            "source": "body",
+            "exact_text": "We'd like to introduce APIs to be used by other Sigstore services and Go SDKs."
+          }
+        ],
+        "proposition": "ML-DSA support should be added to sigstore/sigstore for signer/verifier and certificates, with APIs usable by other Sigstore services and Go SDKs.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The short-term filippo.io/mldsa duplication plan is an implementation strategy within the proposal."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B132-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B132-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: signing/verification and certificate handling with ML-DSA keys."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of ML-DSA parameter sets, certificate forms, and API surfaces is not enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The APIs to introduce are not specified beyond the general signer/verifier/certificate scope."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature-tracking proposal with unspecified API surface and parameter scope."
+  },
+  "B133": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B133-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "cannot upload our gpg signed entries anymore"
+          },
+          {
+            "source": "body",
+            "exact_text": "On Friday, our uploads of gpg signed content stopped with \"rekor server: 400 Bad Request (error processing entry: invalid PGP signature: EOF)"
+          }
+        ],
+        "proposition": "Uploads of GPG-signed entries currently fail with a 400 'invalid PGP signature: EOF' error.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Error report without an explicit expected-behavior statement or asserted obligation."
+  },
+  "B134": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B134-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Fulcio still imports the archived, deprecated `github.com/grpc-ecosystem/go-grpc-prometheus` for gRPC server metrics."
+          }
+        ],
+        "proposition": "Fulcio currently imports the deprecated go-grpc-prometheus package directly.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B134-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "We should migrate our direct usage over and drop the deprecated dependency."
+          },
+          {
+            "source": "body",
+            "exact_text": "Replace `grpc_prometheus.DefaultServerMetrics` / `Register` / `UnaryServerInterceptor` in both `cmd/app/grpc.go` and `cmd/app/serve.go` with the equivalents from `github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus`"
+          },
+          {
+            "source": "body",
+            "exact_text": "No direct import of `go-grpc-prometheus` remains; it is dropped from `go.mod`.\n- `grpc_server_*` metrics are exposed and increment in both two-listener and duplex modes, with an unchanged label set"
+          },
+          {
+            "source": "body",
+            "exact_text": "`go build ./...`, `go vet ./...`, `golangci-lint run ./...`, and `go test ./...`  all pass."
+          }
+        ],
+        "proposition": "Fulcio should migrate from go-grpc-prometheus to the go-grpc-middleware prometheus provider, drop the deprecated dependency, and keep grpc_server_* metrics and label sets unchanged.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'We should migrate' plus enumerated acceptance criteria assert required target-state propositions"
+        ],
+        "alternative_solution_note": "The label-set decision is explicitly deferred; the default is to preserve today's labels."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B134-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B134-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: building and running Fulcio's gRPC servers (two-listener and duplex modes)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the two files, the interceptor/collector usage, and the /metrics path."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The acceptance criteria specify the contract: no direct import, dependency dropped, metrics exposed with unchanged labels, and checks passing."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Well-scoped migration with explicit acceptance criteria."
+  },
+  "B135": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B135-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "It's currently extremely confusing for people who want to `docker pull` some image to use notation"
+          }
+        ],
+        "proposition": "The notation docs are currently confusing for users who want to pull and verify images.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B135-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The main page of notation should link to a guide for how *users* can use notation to download and verify some existing image."
+          },
+          {
+            "source": "body",
+            "exact_text": "The guide should show the output of the command when the verification was successful, so the user knows what \"good\" looks like."
+          },
+          {
+            "source": "body",
+            "exact_text": "And the guide should show the output of the command when the cryptographic verification of the image failed, so the user knows what \"ABORT: DO NOT CONTINUE\" looks like."
+          },
+          {
+            "source": "body",
+            "exact_text": "this guide should have a infobox that says something like \"Are you a developer looking to sign your published image? Click here\""
+          }
+        ],
+        "proposition": "The notation main page should link to a user-focused guide covering minimal download-and-verify commands, with success and failure outputs and an infobox pointing developers to the existing docs.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with concrete content requirements"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B135-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B135-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the notation main page's 'Get started' CTA and documentation structure."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The exact example image and commands for the guide are not pinned ('one very popular container' is suggested, not chosen)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The documentation content is specified: minimal commands, success output, failure/ABORT output, and the developer infobox link."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Documentation request with specified content but an unpinned example/scope."
+  }
+}

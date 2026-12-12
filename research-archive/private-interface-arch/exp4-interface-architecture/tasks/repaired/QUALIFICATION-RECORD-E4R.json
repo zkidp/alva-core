@@ -1,0 +1,106 @@
+{
+  "A03": {
+    "fixture_compiles": true,
+    "fixture_check": "",
+    "fixture_verifier_ok": false,
+    "reference_pass": true,
+    "wrong_w1_fails": true,
+    "wrong_w2_fails": true,
+    "candidates": {
+      "solutions/text": {
+        "ok": true,
+        "reason": "PASS",
+        "output": "VERIFIER PASS\n"
+      },
+      "wrong/w1": {
+        "ok": false,
+        "reason": "FAIL",
+        "output": "VERIFIER FAIL: body_call_exists: a03.run1 lacks call to inc\n"
+      },
+      "wrong/w2": {
+        "ok": false,
+        "reason": "FAIL",
+        "output": "VERIFIER FAIL: body_literal_values: a03.inc has [], expected [1]\n"
+      }
+    },
+    "gate_pass": true
+  },
+  "A06": {
+    "fixture_compiles": true,
+    "fixture_check": "",
+    "fixture_verifier_ok": false,
+    "reference_pass": true,
+    "wrong_w1_fails": true,
+    "wrong_w2_fails": true,
+    "candidates": {
+      "solutions/text": {
+        "ok": true,
+        "reason": "PASS",
+        "output": "VERIFIER PASS\n"
+      },
+      "wrong/w1": {
+        "ok": false,
+        "reason": "FINAL_STATE_NOT_READY",
+        "output": ""
+      },
+      "wrong/w2": {
+        "ok": false,
+        "reason": "FAIL",
+        "output": "VERIFIER FAIL: entity_absent: a06.save still present\n"
+      }
+    },
+    "gate_pass": true
+  },
+  "A08": {
+    "fixture_compiles": true,
+    "fixture_check": "",
+    "fixture_verifier_ok": false,
+    "reference_pass": true,
+    "wrong_w1_fails": true,
+    "wrong_w2_fails": true,
+    "candidates": {
+      "solutions/text": {
+        "ok": true,
+        "reason": "PASS",
+        "output": "VERIFIER PASS\n"
+      },
+      "wrong/w1": {
+        "ok": false,
+        "reason": "FINAL_STATE_NOT_READY",
+        "output": ""
+      },
+      "wrong/w2": {
+        "ok": false,
+        "reason": "FAIL",
+        "output": "VERIFIER FAIL: body_literal_values: a08.default_config has ['2'], expected [1]\n"
+      }
+    },
+    "gate_pass": true
+  },
+  "A11": {
+    "fixture_compiles": true,
+    "fixture_check": "",
+    "fixture_verifier_ok": false,
+    "reference_pass": true,
+    "wrong_w1_fails": true,
+    "wrong_w2_fails": true,
+    "candidates": {
+      "solutions/text": {
+        "ok": true,
+        "reason": "PASS",
+        "output": "VERIFIER PASS\n"
+      },
+      "wrong/w1": {
+        "ok": false,
+        "reason": "FAIL",
+        "output": "VERIFIER FAIL: body_call_count: svc.consume1 has 1 calls to len, expected 0\n"
+      },
+      "wrong/w2": {
+        "ok": false,
+        "reason": "FINAL_STATE_NOT_READY",
+        "output": ""
+      }
+    },
+    "gate_pass": true
+  }
+}

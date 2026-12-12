@@ -1,0 +1,30 @@
+{
+  "freeze_id": "language-evidence-01c-token-supplement",
+  "status": "SUPPLEMENTARY (post-freeze; not part of primary verdicts)",
+  "added_at": "2026-08-20",
+  "method": "source file full text tokenized with tiktoken o200k_base (GPT-4o/Codex-family encoder)",
+  "tokens": {
+    "resolver": { "alva": 6084, "rust": 2160, "go": 2235, "ts": 1737, "py": 1106 },
+    "policy": { "alva": 4286, "rust": 1157, "go": 1361, "ts": 934, "py": 629 },
+    "event": { "alva": 7052, "rust": 2636, "go": 2537, "ts": 2049, "py": 1404 }
+  },
+  "totals": {
+    "alva": 17422,
+    "rust": 5953,
+    "go": 6133,
+    "ts": 4720,
+    "py": 3139
+  },
+  "ratios_vs_alva": {
+    "rust": 0.34,
+    "go": 0.35,
+    "ts": 0.27,
+    "py": 0.18
+  },
+  "interpretation": [
+    "Alva source is ~2.8-3x Rust/Go, ~3.7x TS, ~5.5x Python in tokens for the same frozen workloads",
+    "drivers: s-expr density (every 6-slot Json transport record instantiated fully) and Alva implementing JSON serialization/equality itself where references use stdlib JSON",
+    "consistent with the 01C report's 'Alva gives up brevity' finding; token cost is the AI-native-relevant measure of that trade-off",
+    "not a verdict change: correctness, determinism, and the structural-metric conclusions are unchanged"
+  ]
+}

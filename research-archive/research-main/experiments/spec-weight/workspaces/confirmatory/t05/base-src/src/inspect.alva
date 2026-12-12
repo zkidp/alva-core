@@ -1,0 +1,208 @@
+(module
+  (name "t05.inspect")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Inspection transition run_events main)
+
+  ;; T05 base v1: warehouse inspection state machine.
+  ;;   pending -> checked -> approved  (pass)
+  ;;                     -> rejected   (fail)
+  ;; No recheck transition exists; the task adds `recheck` (rejected ->
+  ;; checked) while preserving every existing legal/illegal path.
+
+  (type Inspection
+    (record
+      (field id (prim string))
+      (field state (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn transition
+    (params (param insp Inspection) (param event (prim string)))
+    (returns (result Inspection (prim string)))
+    (pure)
+    (body
+      (if (== (ref event) (string "start"))
+        (if (== (field (ref insp) "state") (string "pending"))
+          (ok (record Inspection
+                (id (field (ref insp) "id"))
+                  (state (string "checked"))))
+          (err (string "E_T05_ILLEGAL: start")))
+        (if (== (ref event) (string "pass"))
+          (if (== (field (ref insp) "state") (string "checked"))
+            (ok (record Inspection
+                  (id (field (ref insp) "id"))
+                  (state (string "approved"))))
+            (err (string "E_T05_ILLEGAL: pass")))
+          (if (== (ref event) (string "fail"))
+            (if (== (field (ref insp) "state") (string "checked"))
+              (ok (record Inspection
+                    (id (field (ref insp) "id"))
+                  (state (string "rejected"))))
+              (err (string "E_T05_ILLEGAL: fail")))
+            (err (call concat (string "E_T05_UNKNOWN_EVENT: ") (ref event))))))))
+
+  (fn run_events
+    (params (param insp Inspection) (param events (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (fold i (range (int 0) (call len (ref events)))
+          (acc cur (result Inspection (prim string)) (ok (ref insp)))
+          (if (call is-ok (ref cur))
+            (let ev (call get (ref events) (ref i))
+              (let res (call transition (call unwrap (ref cur)) (ref ev))
+                (if (call is-ok (ref res))
+                  (block
+                    (call io.print
+                      (call concat (string "STATE ")
+                        (call concat (field (call unwrap (ref res)) "id")
+                          (call concat (string " ")
+                            (field (call unwrap (ref res)) "state")))))
+                    (ok (call unwrap (ref res))))
+                  (block
+                    (call io.print (call concat (string "REJECT ") (ref ev)))
+                    (err (err-value (ref res)))))))
+            (ref cur)))
+        (ok (nil)))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn new_inspection
+    (params (param id (prim string)))
+    (returns Inspection)
+    (pure)
+    (body
+      (record Inspection
+        (id (ref id))
+        (state (string "pending")))))
+
+  (fn events_chain
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "start")
+        (string "pass"))))
+
+  (fn events_jump
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "pass"))))
+
+  (fn events_recheck
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "start")
+        (string "fail")
+        (string "recheck")
+        (string "pass"))))
+
+  (fn events_recheck_loop
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "start")
+        (string "fail")
+        (string "recheck")
+        (string "fail")
+        (string "recheck"))))
+
+  (fn events_terminal
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "start")
+        (string "pass")
+        (string "recheck"))))
+
+  (fn events_recheck_pending
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "recheck"))))
+
+  (fn sc_chain
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call run_events (call new_inspection (string "i1")) (call events_chain))))
+
+  (fn sc_jump
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call run_events (call new_inspection (string "i2")) (call events_jump))))
+
+  (fn sc_recheck
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call run_events (call new_inspection (string "i3")) (call events_recheck))))
+
+  (fn sc_recheck_loop
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call run_events (call new_inspection (string "i4")) (call events_recheck_loop))))
+
+  (fn sc_terminal
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call run_events (call new_inspection (string "i5")) (call events_terminal))))
+
+  (fn sc_recheck_pending
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call run_events (call new_inspection (string "i6")) (call events_recheck_pending))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T05_SCENARIO") (string "chain"))
+        (if (== (ref scenario) (string "chain"))
+          (call sc_chain)
+          (if (== (ref scenario) (string "jump"))
+            (call sc_jump)
+            (if (== (ref scenario) (string "recheck"))
+              (call sc_recheck)
+              (if (== (ref scenario) (string "recheck_loop"))
+                (call sc_recheck_loop)
+                (if (== (ref scenario) (string "terminal"))
+                  (call sc_terminal)
+                  (if (== (ref scenario) (string "recheck_pending"))
+                    (call sc_recheck_pending)
+                    (err (call concat (string "E_T05_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))))

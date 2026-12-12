@@ -1,0 +1,519 @@
+{
+  "B051": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B051-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "BTW, there is a permanent (and maintained) fork at: https://github.com/kubernetes-sigs/yaml"
+          }
+        ],
+        "proposition": "A permanent maintained fork of the library exists at kubernetes-sigs/yaml.",
+        "modality": "INFORMATIONAL",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: informational observation does not create a required obligation",
+          "rule6: no required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Informational pointer to a maintained fork; no obligation asserted."
+  },
+  "B052": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B052-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "go-jsonnet windows version is not compatible with grafonnet"
+          },
+          {
+            "source": "body",
+            "exact_text": "Until v0.20.0, go-jsonnet windows x86-64 does not support blank line within |||."
+          }
+        ],
+        "proposition": "go-jsonnet on Windows x86-64 currently does not support blank lines within ||| text blocks, breaking compatibility with grafonnet.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; describes the platform limitation but asserts no target-state proposition."
+  },
+  "B053": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B053-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Currently commands are ordered alphabetically, which is a sane default especially when the `AddCommand` flow is used"
+          }
+        ],
+        "proposition": "Commands are currently ordered alphabetically in help text.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B053-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Ability to control ordering/grouping of commands in help text"
+          },
+          {
+            "source": "body",
+            "exact_text": "Some way to influence the ordering, or even better, having a way to group commands together (similar to option groups) would be nice."
+          }
+        ],
+        "proposition": "The library should provide a way to control the ordering of commands in help text, and ideally a way to group commands together.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'would be nice' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "Ordering control and grouping are two facets of the same proposed feature."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B053-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B053-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: help-text generation for CLI commands."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of commands/groups whose ordering can be influenced is not bounded; the grouping model is open ('similar to option groups')."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The interface for controlling order or defining groups is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature request with no interface specification for ordering/grouping."
+  },
+  "B054": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B054-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "This issue is to track feature implementation for v3. I'm mostly happy with the core functionality in v2, but there are a few rough edges. To that end, v3 will be mostly cleanup and streamlining."
+          }
+        ],
+        "proposition": "v3 will be a cleanup and streamlining release tracking a checklist of features.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive framing of a tracking issue does not create an obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B054-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Help \"sections\". This would be used to add sections to man pages, and to the plain text output."
+          }
+        ],
+        "proposition": "v3 should support help sections for man pages and plain text output.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B054-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Rethink the way `@` and `-` work. See #65."
+          }
+        ],
+        "proposition": "v3 should rethink how @ and - arguments work.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The desired behavior is explicitly deferred to #65."
+      },
+      {
+        "obligation_id": "B054-O4",
+        "evidence_order": 4,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Support a single environment variable that is parsed for flags. eg. `APP=\"-a -bfoo --something\"`"
+          }
+        ],
+        "proposition": "v3 should support a single environment variable whose contents are parsed as flags.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted with an example"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B054-O5",
+        "evidence_order": 5,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Allow recursive value expansion: eg. given flag `foo=${BAR}` and flag `bar=asdf`, `foo` will evaluate to `asdf`."
+          }
+        ],
+        "proposition": "v3 should allow recursive value expansion where flag values reference other flags.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted with an example"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B054-O6",
+        "evidence_order": 6,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Support [mutually exclusive groups](https://docs.python.org/3/library/argparse.html#mutual-exclusion)."
+          }
+        ],
+        "proposition": "v3 should support mutually exclusive flag groups.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B054-O7",
+        "evidence_order": 7,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Support for mixed mode boolean+value flags. eg. `--purge`, `--purge=24h`? Could use a nil value to indicate not provided? Not sure this is a good idea, plus it's hard to parse."
+          }
+        ],
+        "proposition": "v3 should support mixed-mode boolean+value flags (e.g., --purge and --purge=24h).",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: doubts and provisional mechanics preserved within the proposed feature",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The author's uncertainty about the design is preserved as provisional modality."
+      },
+      {
+        "obligation_id": "B054-O8",
+        "evidence_order": 8,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "\"Fix\" default values (see #115)."
+          }
+        ],
+        "proposition": "v3 should fix default-value handling.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The specific problem is deferred to #115."
+      },
+      {
+        "obligation_id": "B054-O9",
+        "evidence_order": 9,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Allow values to be configurable somehow (1)"
+          }
+        ],
+        "proposition": "v3 should allow values to be configurable somehow.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tracking-issue proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The mechanism is explicitly open ('somehow')."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B054-O2",
+      "B054-O3",
+      "B054-O4",
+      "B054-O5",
+      "B054-O6",
+      "B054-O7",
+      "B054-O8",
+      "B054-O9"
+    ],
+    "valid_obligation_count": 8,
+    "gate_traces": [
+      {
+        "obligation_id": "B054-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: help output generation (man pages and plain text)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: help sections in man pages and plain text output."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The API for defining help sections is not specified."
+        }
+      },
+      {
+        "obligation_id": "B054-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The behavior/outcome is stated only as 'rethink'; no condition or input semantics for @ and - are determined in this issue."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of @ and - behaviors to change is not bounded here (deferred to #65)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The resulting behavior/interface for @ and - is not specified."
+        }
+      },
+      {
+        "obligation_id": "B054-O4",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: a designated environment variable is parsed as flags."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "Which environment variable, its naming/setup, and interaction with existing env-var fallback mechanisms is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The configuration/interface for the single env var is not specified beyond an example."
+        }
+      },
+      {
+        "obligation_id": "B054-O5",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: a flag value referencing another flag via ${...} syntax."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The expansion semantics (cycle handling, ordering, which values expand) are not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The expansion interface and error semantics are not specified."
+        }
+      },
+      {
+        "obligation_id": "B054-O6",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: flags within a mutually exclusive group."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "How groups are declared and the boundary of mutual exclusion is not specified (argparse reference only)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The group declaration API and enforcement semantics are not specified."
+        }
+      },
+      {
+        "obligation_id": "B054-O7",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: a flag usable both as boolean and with a value (--purge / --purge=24h)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of such flags and the value semantics are not bounded; the author explicitly says the mechanics are undecided."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The flag interface/parsing contract for mixed mode is not specified."
+        }
+      },
+      {
+        "obligation_id": "B054-O8",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The condition under which default values misbehave is not specified in this issue (deferred to #115)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of default-value problems to fix is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The corrected default-value behavior is not specified."
+        }
+      },
+      {
+        "obligation_id": "B054-O9",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The condition/usage for configurability of values is not specified ('somehow')."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "Which values and which configuration dimensions is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The configurability API is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "v3 feature-tracking issue; unchecked checklist items are proposed obligations, most with underdetermined contracts. Checked items are completed/descriptive."
+  },
+  "B055": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B055-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "This works great but when I try to use a config I always only get the first value."
+          }
+        ],
+        "proposition": "Multi-value custom flags currently only receive the first value when loaded from a config file.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B055-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Is there a way I can get this to work when using a configuration file?"
+          }
+        ],
+        "proposition": "Multi-value flags should work when using a configuration file.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Descriptive report plus a question; no obligation asserted."
+  }
+}

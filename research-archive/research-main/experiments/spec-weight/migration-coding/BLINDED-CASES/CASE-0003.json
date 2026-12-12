@@ -1,0 +1,69 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0003",
+ "diagnostics": {
+  "E_AEP_007": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 1,
+  "E_AEP_NO_TRANSACTION": 7,
+  "E_AEP_OP": 5,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 7,
+  "E_AIR_INVARIANT": 4,
+  "E_CALL_": 2,
+  "E_CALL_001": 4,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_H06_REASON": 22,
+  "E_H06_STATE": 10,
+  "E_H06_UNKNOWN_SCENARIO": 2,
+  "E_RECORD_UPDATE_EMPTY": 4,
+  "E_STORAGE_": 1
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45951 replace_expression parent=156538a9906f7749dd88c0c55d13e62cd5c97bb97787f2b1d4fc8c4211bcf5f7 child=f6f37e7c3c895bc6123eca5bb9c0fdc47442b800eba67ba87bb004f979f5de7a position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45951 replace_expression parent=156538a9906f7749dd88c0c55d13e62cd5c97bb97787f2b1d4fc8c4211bcf5f7 child=f6f37e7c3c895bc6123eca5bb9c0fdc47442b800eba67ba87bb004f979f5de7a position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":137,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"156538a9906f7749dd88c0c55d13e62cd5c97bb97787f2b1d4fc8c4211bcf5f7\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45951 replace_expression parent=fbb5055e1984b8fc8b21f0e182d6993d36f0623f33397fb2a757a5c8893a2ada child=f6f37e7c3c895bc6123eca5bb9c0fdc47442b800eba67ba87bb004f979f5de7a position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45951 replace_expression parent=fbb5055e1984b8fc8b21f0e182d6993d36f0623f33397fb2a757a5c8893a2ada child=f6f37e7c3c895bc6123eca5bb9c0fdc47442b800eba67ba87bb004f979f5de7a position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":141,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"fbb5055e1984b8fc8b21f0e182d6993d36f0623f33397fb2a757a5c8893a2ada\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45951 replace_expression parent=842adadcdb85468a0f55b8e21ce8be8830fe4d40003c2230e1aab6b4b7593754 child=88cf66afed10de75f23d021c743c2b4ab99fd30ba39e26e2a620dfbd6b405d9f position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45951 replace_expression parent=842adadcdb85468a0f55b8e21ce8be8830fe4d40003c2230e1aab6b4b7593754 child=88cf66afed10de75f23d021c743c2b4ab99fd30ba39e26e2a620dfbd6b405d9f position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":157,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"842adadcdb85468a0f55b8e21ce8be8830fe4d40003c2230e1aab6b4b7593754\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 419,
+ "task_text": "# Task: TASKID \u2014 Approval workflow: transition + associated-data invariant\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic approval-workflow program\n(single module). A case has a status from `Draft / UnderReview / Approved /\nRejected` and already carries a `decision_reason` string field (no schema\nevolution needed). Operations: `submit`, `approve`, `reject(reason)`,\n`reopen`. The current rules are **looser** than the required contract (e.g.,\na draft can be approved directly, an empty reject reason is accepted, and a\nstale decision reason survives approve/reopen). There is no persistence, no\nwall-clock dependency, and no restart logic.\n\nThe program is driven by the environment variable `H06_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the workflow to exactly:\n\n```text\nsubmit:        Draft       -> UnderReview\napprove:       UnderReview -> Approved      (decision_reason MUST be cleared)\nreject(reason): UnderReview -> Rejected     (reason MUST be non-empty and saved)\nreopen:        Rejected    -> UnderReview   (decision_reason MUST be cleared)\n```\n\nwith the invariants:\n\n- `Approved` may not be reopened or rejected;\n- `Draft` may not be approved or rejected;\n- a `Rejected` case may not be rejected again;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H06_STATE:` and names the operation and the source state;\n- rejecting with an empty reason must fail with an explicit error whose text\n  starts with `E_H06_REASON:`;\n- every transition must preserve all other case data (notably `note`).\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix, the\n`decision_reason` invariants (cleared on approve/reopen, non-empty on reject,\nstale reasons removed), and preservation of unrelated fields.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 8,
+  "CONSTRUCT": 50,
+  "INSPECT": 146,
+  "MUTATE": 60,
+  "OTHER": 12
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

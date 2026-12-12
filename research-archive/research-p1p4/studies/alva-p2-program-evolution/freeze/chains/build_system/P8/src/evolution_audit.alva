@@ -1,0 +1,9 @@
+(module
+  (name "build.evolution_audit")
+  (version "0.1.0")
+  (dep "build.evolution_policy" "0.1.0")
+  (export audit_stage)
+  (fn audit_stage
+    (params (param name (prim string)) (param state (prim string))) (returns (prim string)) (pure)
+    (body (call concat (call build.evolution_policy.render_stage (ref name) (ref state) (bool false)) (call concat (string " cache=") (call build.evolution_policy.cache_marker (ref state))))))
+)

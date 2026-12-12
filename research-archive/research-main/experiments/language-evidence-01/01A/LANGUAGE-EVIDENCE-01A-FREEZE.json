@@ -1,0 +1,31 @@
+{
+  "freeze_id": "language-evidence-01a-jsv-l1",
+  "status": "FROZEN (baseline + manifest)",
+  "json_schema_test_suite": {
+    "repo": "json-schema-org/JSON-Schema-Test-Suite",
+    "commit": "6648e8194c69697b2e1a15fe76a06a480b183a51",
+    "draft": "draft2020-12"
+  },
+  "alva_core_baseline": {
+    "commit": "f54155f1fc65d4d52d6f4793d0cde1e8cba605a4",
+    "note": "current codex/rfc-0006-typed-construction HEAD; language semantics frozen for JSV-L1; compiler bugs allowed to be fixed + regression, no new language features"
+  },
+  "jsv_l1_manifest": {
+    "file": "JSV-L1-MANIFEST.json",
+    "included_tests": 250,
+    "included_groups": 59,
+    "files_with_included_groups": 15,
+    "l1_keywords": [
+      "type", "enum", "const", "minimum", "maximum", "exclusiveMinimum",
+      "exclusiveMaximum", "multipleOf", "minLength", "maxLength",
+      "minItems", "maxItems", "required"
+    ],
+    "tolerated_meta": ["$schema"],
+    "deferred": ["format", "boolean_schema (core, included)", "all non-L1 keywords"]
+  },
+  "loader_boundary": {
+    "allowed": "JSON text -> parse JSON -> lossless generic JSON tree -> transport to Alva (serialization only)",
+    "forbidden": "any schema-semantics preprocessing (no typed constraint construction, no $ref resolution, no JSON type judgment, no required/enum evaluation)"
+  },
+  "language_freeze": "Alva language semantics unchanged from baseline during JSV-L1; observed pressure is recorded, not fixed"
+}

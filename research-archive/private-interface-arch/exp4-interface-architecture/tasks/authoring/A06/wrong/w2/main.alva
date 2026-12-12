@@ -1,0 +1,28 @@
+(module
+  (name "a06")
+  (version "0.1.0")
+  (export run apply1x apply2 apply3)
+
+  (fn run
+    (params (param x (prim i64)))
+    (returns (prim i64))
+    (pure)
+    (body (ref x)))
+
+  (fn apply1x
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call run (int 1))))
+
+  (fn apply2
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call run (int 2))))
+
+  (fn apply3
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call run (int 3)))))

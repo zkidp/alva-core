@@ -1,0 +1,35 @@
+[
+ {
+  "family": "rename_entity",
+  "tool_exposure": "yes",
+  "model_attempt": "120/120 HYBRID sessions",
+  "executor_acceptance": "180 ok / 0 rejected",
+  "intended_semantic_transition": "yes (verified rename, 0 rejects)",
+  "obligation_coverage": "complete for mutation work; preservation obligation unchanged",
+  "covered_obligation_satisfaction": "high (ceiling PASS both arms)",
+  "end_to_end_correctness": "TEXT 120/120, HYBRID 120/120 (d=0)",
+  "interaction_efficiency": "HYBRID lower: median tokens -10,799 paired; -2 turns; -1 write"
+ },
+ {
+  "family": "set_effect",
+  "tool_exposure": "yes",
+  "model_attempt": "81/120 HYBRID sessions",
+  "executor_acceptance": "81 ok / 0 rejected",
+  "intended_semantic_transition": "yes when adopted",
+  "obligation_coverage": "partial: serves OBL-001 only (1/3 on mixed floor tasks)",
+  "covered_obligation_satisfaction": "high on covered obligation; OBL-002 bottleneck in both arms",
+  "end_to_end_correctness": "TEXT 47/120, HYBRID 47/120 (d=0)",
+  "interaction_efficiency": "no clear advantage (HYBRID median tokens 66.4k vs TEXT 62.9k)"
+ },
+ {
+  "family": "migrate_signature",
+  "tool_exposure": "yes",
+  "model_attempt": "120/120 HYBRID sessions",
+  "executor_acceptance": "6 ok / 329 rejected (canonical C0: 0/60)",
+  "intended_semantic_transition": "not delivered (SYSTEMATIC_EXECUTOR_DEFECT)",
+  "obligation_coverage": "intended but unrealized",
+  "covered_obligation_satisfaction": "not assessable via affordance",
+  "end_to_end_correctness": "family d=+0.0583, not attributable to affordance",
+  "interaction_efficiency": "HYBRID costlier (median tokens 87.5k vs 67.9k)"
+ }
+]

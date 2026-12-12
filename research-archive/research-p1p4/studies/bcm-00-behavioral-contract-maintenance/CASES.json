@@ -1,0 +1,98 @@
+{
+  "schema": "alva.bcm.public-development-cases.v1",
+  "purpose": "development cases, not an effectiveness sample",
+  "selection_source": "pre-existing byte-captured public SPEC-AVAIL-00 pool; selected without reference-patch inspection",
+  "cases": [
+    {
+      "id": "BCM-C03",
+      "repository": "go-yaml/yaml",
+      "issue": 1071,
+      "issue_url": "https://github.com/go-yaml/yaml/issues/1071",
+      "public_requirement": "marshalling a list item containing leading-space multiline text must produce YAML that unmarshals successfully and preserves the value",
+      "base_commit": "f6f7691b1fdeb513f56608cd2c32c51f8194bf51",
+      "repo_tar_sha256": "5b44534aa0a6129fedd9f10486a0237bf4281d19af1bdb5775a8ba724f58de92",
+      "license": "MIT and Apache-2.0",
+      "tests": "GOFLAGS=-mod=mod go test ./...",
+      "trial": "PASS; one package; 4.570 s",
+      "contract_encoding": "public issue contains executable Go reproduction"
+    },
+    {
+      "id": "BCM-C04",
+      "repository": "BurntSushi/toml",
+      "issue": 451,
+      "issue_url": "https://github.com/BurntSushi/toml/issues/451",
+      "public_requirement": "redefinition of a direct ancestor after defining a descendant must be rejected consistently",
+      "base_commit": "011fa2bc64cec3bb4ec450d11984f5e87b8e158c",
+      "repo_tar_sha256": "741937be18608db3ed18997a5f12e9f6d58869acde2695c629cf76236afeb294",
+      "license": "MIT",
+      "tests": "go test ./...",
+      "trial": "PASS; package suite completed",
+      "contract_encoding": "public issue contains input, expected rejection, and contrast case"
+    },
+    {
+      "id": "BCM-C05",
+      "repository": "go-playground/validator",
+      "issue": 1575,
+      "issue_url": "https://github.com/go-playground/validator/issues/1575",
+      "public_requirement": "an error returned by Validate must remain accessible in the validation result",
+      "base_commit": "7c334e52092ad1224f0a2eed6bc77408374048b7",
+      "repo_tar_sha256": "0a5a8add382e21c0b213023de7b4f07ba5bd59423e9a1cdadeb3b0f7087bb9d5",
+      "license": "MIT",
+      "tests": "GOFLAGS=-mod=mod go test ./...",
+      "trial": "PASS; package and translation suites completed",
+      "contract_encoding": "public issue contains executable reproduction; exact exposure API remains a design choice"
+    },
+    {
+      "id": "BCM-C06",
+      "repository": "validatorjs/validator.js",
+      "issue": 2863,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/2863",
+      "public_requirement": "RFC3339 leap-second acceptance must distinguish representable from impossible instants, or document intentional leniency",
+      "base_commit": "a79ff980ab14257e795332989e497bdff3218e87",
+      "repo_tar_sha256": "6db7bf3408fb94ca0db07f2aebde554c152c46b9ff76a3d9a21c4a3e313a4ed7",
+      "license": "MIT",
+      "tests": "npm install --ignore-scripts --legacy-peer-deps; npm test",
+      "trial": "PASS; 323 tests; initial default npm resolution failed on legacy peer dependencies and was recorded",
+      "contract_encoding": "public issue provides positive and negative examples but explicitly records policy ambiguity"
+    },
+    {
+      "id": "BCM-C08",
+      "repository": "google/diff-match-patch",
+      "issue": 157,
+      "issue_url": "https://github.com/google/diff-match-patch/issues/157",
+      "public_requirement": "a textual patch intended to add a JSON dependency should preserve the requested line break",
+      "base_commit": "62f2e689f498f9c92dbc588c58750addec9b1654",
+      "repo_tar_sha256": "7e94c2d22a22e5839d23176b9574c380a75cbc0bfdb30cb96ff2c82d4f852d2c",
+      "license": "Apache-2.0",
+      "tests": "python cases/probes/c08_diff_match_patch_linebreak.py <repo>",
+      "trial": "EXPECTED FAIL; patch applies but output does not equal requested JSON",
+      "contract_encoding": "public executable reproduction; whether the supplied patch text is well-formed remains disputed"
+    },
+    {
+      "id": "BCM-C09",
+      "repository": "go-task/task",
+      "issue": 2972,
+      "issue_url": "https://github.com/go-task/task/issues/2972",
+      "public_requirement": "configured secret variables must be masked in remote include URLs while non-secret variables remain readable",
+      "base_commit": "37898d9102f8b97fa898bc7ff8a3c4dd2d06e61d",
+      "repo_tar_sha256": "1e5c11246445b65d45a2e32373158d6c7a2669802d57565648a80637c7b6beb4",
+      "license": "MIT",
+      "tests": "GOFLAGS=-mod=mod go test ./taskfile ./taskrc/...",
+      "trial": "PASS; focused relevant packages completed; archive symlink materialization limitation on Windows recorded",
+      "contract_encoding": "public issue specifies configuration, positive masking example, and non-secret preservation requirement"
+    },
+    {
+      "id": "BCM-C10",
+      "repository": "cli/go-gh",
+      "issue": 191,
+      "issue_url": "https://github.com/cli/go-gh/issues/191",
+      "public_requirement": "provide a reusable test implementation of term.Terminal for extension authors",
+      "base_commit": "61bf393cf4aeea6d00a6251390f5f67f5b67e727",
+      "repo_tar_sha256": "6f4eb5f6f1ee6188542e184e0ea590ac30d0484d68adbe12c0175a750a5647c6",
+      "license": "MIT",
+      "tests": "GOFLAGS=-mod=mod go test ./...",
+      "trial": "PASS; full package suite completed",
+      "contract_encoding": "public request is runnable as a repository task but underspecifies the test double's behavioral surface"
+    }
+  ]
+}

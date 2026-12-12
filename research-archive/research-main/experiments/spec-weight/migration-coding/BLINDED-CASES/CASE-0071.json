@@ -1,0 +1,101 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0071",
+ "diagnostics": {
+  "E_AEP_001": 5,
+  "E_AEP_002": 17,
+  "E_AEP_004": 94,
+  "E_AEP_005": 1,
+  "E_AEP_007": 8,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 3,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 4,
+  "E_AEP_CONFLICT": 2,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 26,
+  "E_AEP_LOCK_TIMEOUT": 5,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 3,
+  "E_AEP_OP": 34,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 89,
+  "E_AIR_CYCLE": 7,
+  "E_AIR_DANGLING_CHILD": 3,
+  "E_AIR_INPUT": 7,
+  "E_AIR_INVARIANT": 13,
+  "E_AVAILABLE": 1,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 4,
+  "E_CALL_002": 1,
+  "E_DIAG": 12,
+  "E_EXPERIMENTAL_A1": 15,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 3,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H07_INVALID": 4,
+  "E_H07_UNKNOWN_SCENARIO": 2,
+  "E_MAP": 2,
+  "E_NAME_001": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 3,
+  "E_PARSE_004": 3,
+  "E_QUERY_TARGET_MISSING": 4,
+  "E_RECORD_SCHEMA_INCOMPLETE": 4,
+  "E_RECORD_UPDATE_EMPTY": 8,
+  "E_RECORD_UPDATE_TYPE_MISSING": 4,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TRIM_DOMAINS": 1,
+  "E_TYPE_001": 1,
+  "E_USED": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40309 add_field type=TASKID.store.TaskStatus name=skipped type_name=nil'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40309 add_field type=TASKID.store.TaskStatus name=skipped type_name=nil'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":100,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"81bfa85899d6e3567005716d98bb2678a9d356d81d0855de25bd313c7f6d3c1c\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40309 add_field type=TASKID.store.TaskStatus name=pending type_name=nil'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40309 add_field type=TASKID.store.TaskStatus name=pending type_name=nil'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":120,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"dba269328d0bf6573d313068b0d719a65966b0c64bab4cc1cd2463a6c0b8c056\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40309 add_field type=TASKID.store.TaskStatus name=skipped2 type_name=variant'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40309 add_field type=TASKID.store.TaskStatus name=skipped2 type_name=variant'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":132,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"b7a3c638a67fcfc25bf844674e17ddeb5d3916ad16dac717c049801318b57156\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 596,
+ "task_text": "# Task: TASKID \u2014 Persisted task status: add a variant with full backward compatibility\n\n> Held-out RFC suite \u00b7 Shape: Persistence/schema (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic persisted task-status module\n(`TASKID.store`). The status is an enum with two variants that map to a string\n**persistence encoding**:\n\n```text\nPending   -> \"P\"\nCompleted -> \"C\"\n```\n\nThe module provides `encode_status` (status -> encoding), `decode_status`\n(encoding -> status, failing explicitly on unknown encodings), and\n`render_status` (status -> display projection). The program is driven by the\nenvironment variable `H07_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nAdd a new variant `Skipped` to the status enum and extend the full persistence\ncontract for it:\n\n```text\nPending   -> \"P\"\nSkipped   -> \"S\"\nCompleted -> \"C\"\n```\n\nRequirements:\n\n- `encode_status(Skipped)` returns `\"S\"`;\n- `decode_status(\"S\")` returns `Skipped` (round-trips);\n- v1 encodings `\"P\"` / `\"C\"` still decode correctly (backward compatibility);\n- an unknown encoding still fails explicitly with an error whose text starts\n  with `E_H07_INVALID:`;\n- `render_status(Skipped)` returns a new projection; `render_status` for\n  Pending/Completed is unchanged;\n- no new record field; no missing-field default; no next-write schema\n  upgrade.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: new-variant encode/decode/round-trip, old-format\ncompatibility, invalid-encoding rejection, and projection preservation.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "ABORT": 2,
+  "CHECK": 12,
+  "CONSTRUCT": 12,
+  "INSPECT": 152,
+  "MUTATE": 16,
+  "OTHER": 56
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

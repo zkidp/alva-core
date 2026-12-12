@@ -1,0 +1,78 @@
+(module
+  (name "h04.main")
+  (version "0.1.0")
+  (dep "catalog.model" "0.1.0")
+  (dep "orders.build" "0.1.0")
+  (dep "invoice.render" "0.1.0")
+  (cap io unsafe-ffi)
+  (export main)
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn sc_order
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let it (call catalog.model.make_item (string "s1") (int 5) (int 100))
+        (let r (call orders.build.reserve (ref it) (int -2))
+          (block
+            (call io.print
+              (call concat (string "ORDER=")
+                (call concat (field (ref r) "id")
+                  (call concat (string " qty=")
+                    (call to-string (field (ref r) "qty"))))))
+            (ok (nil)))))))
+
+  (fn sc_invoice
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let it (call catalog.model.make_item (string "s1") (int 5) (int 100))
+        (let r (call invoice.render.price_line (ref it) (int 15))
+          (block
+            (call io.print
+              (call concat (string "INVOICE=")
+                (call concat (field (ref r) "id")
+                  (call concat (string " price=")
+                    (call to-string (field (ref r) "price"))))))
+            (ok (nil)))))))
+
+  (fn sc_combined
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let it (call catalog.model.make_item (string "s1") (int 5) (int 100))
+        (let r (call catalog.model.adjust (ref it) (int -2) (int 15))
+          (block
+            (call io.print
+              (call concat (string "COMBINED=")
+                (call concat (field (ref r) "id")
+                  (call concat (string " qty=")
+                    (call concat (call to-string (field (ref r) "qty"))
+                      (call concat (string " price=")
+                        (call to-string (field (ref r) "price"))))))))
+            (ok (nil)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H04_SCENARIO") (string "order"))
+        (if (== (ref scenario) (string "order"))
+          (call sc_order)
+          (if (== (ref scenario) (string "invoice"))
+            (call sc_invoice)
+            (if (== (ref scenario) (string "combined"))
+              (call sc_combined)
+              (err (call concat (string "E_H04_UNKNOWN_SCENARIO: ") (ref scenario))))))))))

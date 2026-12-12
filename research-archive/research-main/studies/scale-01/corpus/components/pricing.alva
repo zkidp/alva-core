@@ -1,0 +1,152 @@
+module commerce.pricing version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Price, Tier, Rate, Offer, Cart, resolve, evaluate, quote, explain, smoke;
+type Price = record { sku: string, currency: string, amount: i64, valid_from: i64, valid_until: i64 };
+type Tier = record { minimum: i64, maximum: i64, unit_amount: i64 };
+type Rate = record { from_currency: string, to_currency: string, numerator: i64, denominator: i64, expires: i64 };
+type Offer = record { code: string, required_sku: string, minimum_spend: i64, percent_bps: i64, fixed_amount: i64, maximum_discount: i64, valid_from: i64, valid_until: i64, stackable: bool };
+type Cart = record { skus: vec<string>, quantities: vec<i64>, currency: string, customer: string };
+type PricedCart = record { subtotal: i64, discount: i64, shipping: i64, total: i64, applied: vec<string> };
+fn valid_currency(currency: string) -> bool pure { currency == "AUD" || currency == "USD" || currency == "EUR" || currency == "GBP" || currency == "JPY" }
+fn active(start: i64, end: i64, now: i64) -> bool pure { start <= now && (end == 0 || now < end) }
+fn validate_price(price: Price) -> result<nil, string> pure {
+  if price.sku == "" || !valid_currency(price.currency) || price.amount < 0 { err("invalid price") } else {
+    if price.valid_until != 0 && price.valid_until <= price.valid_from { err("invalid validity interval") } else { ok(nil) }
+  }
+}
+fn resolve(prices: vec<Price>, sku: string, currency: string, now: i64) -> result<Price, string> pure {
+  let found = for i in range(0, len(prices)) with selected: i64 = 0 - 1 {
+    let price = get(prices, i);
+    if price.sku == sku && price.currency == currency && active(price.valid_from, price.valid_until, now) {
+      if selected < 0 { i } else { if price.valid_from > get(prices, selected).valid_from { i } else { selected } }
+    } else { selected }
+  };
+  if found < 0 { err("price unavailable") } else { validate_price(get(prices, found))?; ok(get(prices, found)) }
+}
+fn convert(amount: i64, rate: Rate, now: i64) -> result<i64, string> pure {
+  if amount < 0 || rate.numerator <= 0 || rate.denominator <= 0 || rate.expires <= now { err("invalid conversion") } else {
+    if !valid_currency(rate.from_currency) || !valid_currency(rate.to_currency) { err("unknown currency") } else {
+      if amount > 1000000000 || rate.numerator > 1000000 || rate.denominator > 1000000 { err("conversion limit") } else {
+        ok((amount * rate.numerator + rate.denominator / 2) / rate.denominator)
+      }
+    }
+  }
+}
+fn tier_price(tiers: vec<Tier>, quantity: i64) -> result<i64, string> pure {
+  if quantity <= 0 { err("invalid quantity") } else {
+    let matches = for i in range(0, len(tiers)) with indices: vec<i64> = vec<i64>[] {
+      let tier = get(tiers, i);
+      if quantity >= tier.minimum && (tier.maximum == 0 || quantity <= tier.maximum) { append(indices, i) } else { indices }
+    };
+    if len(matches) != 1 { err("ambiguous or absent tier") } else {
+      let tier = get(tiers, get(matches, 0));
+      if tier.unit_amount < 0 { err("negative tier price") } else { ok(tier.unit_amount * quantity) }
+    }
+  }
+}
+fn graduated_price(tiers: vec<Tier>, quantity: i64) -> result<i64, string> pure {
+  if quantity <= 0 { err("invalid quantity") } else {
+    for i in range(0, len(tiers)) with total: result<i64, string> = ok(0) {
+      let previous = total?;
+      let tier = get(tiers, i);
+      if tier.minimum < 1 || tier.unit_amount < 0 || (tier.maximum != 0 && tier.maximum < tier.minimum) { err("invalid tier") } else {
+        let end = if tier.maximum == 0 || tier.maximum > quantity { quantity } else { tier.maximum };
+        let count = if end < tier.minimum { 0 } else { end - tier.minimum + 1 };
+        ok(previous + count * tier.unit_amount)
+      }
+    }
+  }
+}
+fn validate_cart(cart: Cart) -> result<nil, string> pure {
+  if len(cart.skus) != len(cart.quantities) || !valid_currency(cart.currency) { err("invalid cart") } else {
+    for i in range(0, len(cart.skus)) with checked: result<nil, string> = ok(nil) {
+      checked?;
+      if get(cart.skus, i) == "" || get(cart.quantities, i) <= 0 || get(cart.quantities, i) > 1000000 { err("invalid cart line") } else { ok(nil) }
+    }
+  }
+}
+fn subtotal(cart: Cart, prices: vec<Price>, now: i64) -> result<i64, string> pure {
+  validate_cart(cart)?;
+  for i in range(0, len(cart.skus)) with amount: result<i64, string> = ok(0) {
+    let previous = amount?;
+    let price = resolve(prices, get(cart.skus, i), cart.currency, now)?;
+    ok(previous + price.amount * get(cart.quantities, i))
+  }
+}
+fn offer_available(offer: Offer, cart: Cart, amount: i64, now: i64) -> bool pure {
+  active(offer.valid_from, offer.valid_until, now) && amount >= offer.minimum_spend &&
+  (offer.required_sku == "" || any sku in cart.skus { sku == offer.required_sku })
+}
+fn evaluate(offer: Offer, amount: i64) -> result<i64, string> pure {
+  if offer.code == "" || offer.percent_bps < 0 || offer.percent_bps > 10000 || offer.fixed_amount < 0 || offer.maximum_discount < 0 || amount < 0 {
+    err("invalid offer")
+  } else {
+    let raw = amount * offer.percent_bps / 10000 + offer.fixed_amount;
+    let capped = if offer.maximum_discount > 0 && raw > offer.maximum_discount { offer.maximum_discount } else { raw };
+    ok(if capped > amount { amount } else { capped })
+  }
+}
+fn best_offer(offers: vec<Offer>, cart: Cart, amount: i64, now: i64) -> result<i64, string> pure {
+  for i in range(0, len(offers)) with best: result<i64, string> = ok(0) {
+    let previous = best?;
+    let offer = get(offers, i);
+    if offer_available(offer, cart, amount, now) {
+      let discount = evaluate(offer, amount)?;
+      ok(if discount > previous { discount } else { previous })
+    } else { ok(previous) }
+  }
+}
+fn quote(cart: Cart, prices: vec<Price>, offers: vec<Offer>, shipping: i64, now: i64) -> result<PricedCart, string> pure {
+  let amount = subtotal(cart, prices, now)?;
+  if shipping < 0 { err("negative shipping") } else {
+    let discount = best_offer(offers, cart, amount, now)?;
+    let applied = for i in range(0, len(offers)) with codes: vec<string> = vec<string>[] {
+      let offer = get(offers, i);
+      if offer_available(offer, cart, amount, now) {
+        let value = evaluate(offer, amount)?;
+        if value == discount && len(codes) == 0 && value > 0 { append(codes, offer.code) } else { codes }
+      } else { codes }
+    };
+    ok(PricedCart { subtotal: amount, discount: discount, shipping: shipping, total: amount - discount + shipping, applied: applied })
+  }
+}
+fn shipping_by_weight(grams: i64, base: i64, step: i64, per_step: i64) -> result<i64, string> pure {
+  if grams < 0 || base < 0 || step <= 0 || per_step < 0 { err("invalid shipping tariff") } else {
+    ok(base + ((grams + step - 1) / step) * per_step)
+  }
+}
+fn allocate_discount(amounts: vec<i64>, discount: i64) -> result<vec<i64>, string> pure {
+  let total = for i in range(0, len(amounts)) with sum: i64 = 0 { sum + get(amounts, i) };
+  if discount < 0 || discount > total || any amount in amounts { amount < 0 } { err("invalid allocation") } else {
+    if total == 0 { ok(amounts) } else {
+      let floors = for i in range(0, len(amounts)) with parts: vec<i64> = vec<i64>[] { append(parts, get(amounts, i) * discount / total) };
+      let used = for i in range(0, len(floors)) with sum: i64 = 0 { sum + get(floors, i) };
+      let remainder = discount - used;
+      ok(for i in range(0, len(floors)) with parts: vec<i64> = vec<i64>[] { append(parts, get(floors, i) + if i < remainder { 1 } else { 0 }) })
+    }
+  }
+}
+fn explain(priced: PricedCart) -> string pure {
+  concat(to_string(priced.subtotal), concat("-", concat(to_string(priced.discount), concat("+", concat(to_string(priced.shipping), concat("=", to_string(priced.total)))))))
+}
+fn package_price(package: build.model.Package, amount: i64) -> Price pure {
+  Price { sku: package.name, currency: "AUD", amount: amount, valid_from: 0, valid_until: 0 }
+}
+fn response(priced: PricedCart) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(explain(priced))) }
+fn fixture_cart() -> Cart pure { Cart { skus: vec<string>["part"], quantities: vec<i64>[2], currency: "AUD", customer: "C1" } }
+fn fixture_prices() -> vec<Price> pure { vec<Price>[Price { sku: "part", currency: "AUD", amount: 1000, valid_from: 0, valid_until: 0 }] }
+fn fixture_offer() -> Offer pure { Offer { code: "TEN", required_sku: "", minimum_spend: 1000, percent_bps: 1000, fixed_amount: 0, maximum_discount: 500, valid_from: 0, valid_until: 0, stackable: false } }
+fn smoke() -> bool pure { unwrap(quote(fixture_cart(), fixture_prices(), vec<Offer>[fixture_offer()], 100, 1)).total == 1900 }
+test quote_total { smoke() }
+test discount_limit { unwrap(evaluate(fixture_offer(), 10000)) == 500 }
+test fixed_plus_percent { unwrap(evaluate(Offer { ..fixture_offer(), fixed_amount: 100 }, 2000)) == 300 }
+test no_negative_total { unwrap(evaluate(Offer { ..fixture_offer(), fixed_amount: 100000 }, 100)) == 100 }
+test expired_price { !is_ok(resolve(vec<Price>[Price { sku: "x", currency: "AUD", amount: 1, valid_from: 0, valid_until: 10 }], "x", "AUD", 10)) }
+test latest_price { unwrap(resolve(vec<Price>[Price { sku: "x", currency: "AUD", amount: 10, valid_from: 0, valid_until: 0 }, Price { sku: "x", currency: "AUD", amount: 20, valid_from: 5, valid_until: 0 }], "x", "AUD", 5)).amount == 20 }
+test tier_boundary { unwrap(tier_price(vec<Tier>[Tier { minimum: 1, maximum: 9, unit_amount: 10 }, Tier { minimum: 10, maximum: 0, unit_amount: 8 }], 10)) == 80 }
+test overlapping_tiers { !is_ok(tier_price(vec<Tier>[Tier { minimum: 1, maximum: 10, unit_amount: 10 }, Tier { minimum: 10, maximum: 0, unit_amount: 8 }], 10)) }
+test graduated { unwrap(graduated_price(vec<Tier>[Tier { minimum: 1, maximum: 10, unit_amount: 10 }, Tier { minimum: 11, maximum: 0, unit_amount: 8 }], 12)) == 116 }
+test rounding_conversion { unwrap(convert(1, Rate { from_currency: "AUD", to_currency: "USD", numerator: 1, denominator: 2, expires: 10 }, 0)) == 1 }
+test shipping_step { unwrap(shipping_by_weight(1001, 100, 1000, 50)) == 200 }
+test allocation_conserves { let parts = unwrap(allocate_discount(vec<i64>[10, 10, 10], 10)); get(parts, 0) + get(parts, 1) + get(parts, 2) == 10 }

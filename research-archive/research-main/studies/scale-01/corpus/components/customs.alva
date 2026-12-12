@@ -1,0 +1,133 @@
+module transport.customs version "1";
+dep transport.logistics "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Goods, Tariff, Declaration, Assessment, validate, assess, classify, release, smoke;
+type Goods = record { sku: string, description: string, classification: string, origin: string, quantity: i64, unit_value: i64, weight_grams: i64, restricted: bool };
+type Tariff = record { classification: string, origin: string, destination: string, duty_bps: i64, tax_bps: i64, minimum_value: i64, exempt_below: i64, license_required: bool };
+type Declaration = record { id: string, shipment: string, exporter: string, importer: string, destination: string, currency: string, goods: vec<Goods>, freight: i64, insurance: i64, license: string, state: string };
+type Assessment = record { declaration: string, goods_value: i64, customs_value: i64, duty: i64, tax: i64, total: i64, requires_review: bool, reasons: vec<string> };
+type Payment = record { id: string, declaration: string, amount: i64, currency: string, confirmed: bool };
+fn classify(code: string) -> result<string, string> pure {
+  let parts = split(code, ".");
+  let flattened = join(parts, "");
+  if len(flattened) != 6 && len(flattened) != 8 { err("invalid classification length") } else {
+    let digits = to_bytes(flattened);
+    if (for i in range(0, len(digits)) with numeric: bool = true { let value = get(digits, i); numeric && value as i64 >= 48 && value as i64 <= 57 }) { ok(flattened) } else { err("classification must be numeric") }
+  }
+}
+fn validate_goods(goods: Goods) -> result<nil, string> pure {
+  classify(goods.classification)?;
+  if goods.sku == "" || goods.description == "" || len(goods.origin) != 2 || goods.quantity <= 0 || goods.unit_value < 0 || goods.weight_grams <= 0 { err("invalid goods") } else {
+    if goods.quantity > 1000000 || goods.unit_value > 100000000 { err("goods value limit") } else { ok(nil) }
+  }
+}
+fn validate(declaration: Declaration) -> result<nil, string> pure {
+  if declaration.id == "" || declaration.shipment == "" || declaration.exporter == "" || declaration.importer == "" || len(declaration.destination) != 2 || declaration.currency == "" || len(declaration.goods) == 0 || declaration.freight < 0 || declaration.insurance < 0 { err("incomplete declaration") } else {
+    for i in range(0, len(declaration.goods)) with checked: result<nil, string> = ok(nil) { checked?; validate_goods(get(declaration.goods, i)) }
+  }
+}
+fn tariff_matches(tariff: Tariff, goods: Goods, destination: string) -> bool pure {
+  tariff.classification == goods.classification && (tariff.origin == "*" || tariff.origin == goods.origin) && tariff.destination == destination
+}
+fn resolve_tariff(tariffs: vec<Tariff>, goods: Goods, destination: string) -> result<Tariff, string> pure {
+  let exact = for i in range(0, len(tariffs)) with matches: vec<Tariff> = vec<Tariff>[] {
+    let tariff = get(tariffs, i);
+    if tariff_matches(tariff, goods, destination) && tariff.origin == goods.origin { append(matches, tariff) } else { matches }
+  };
+  let wildcard = for i in range(0, len(tariffs)) with matches: vec<Tariff> = vec<Tariff>[] {
+    let tariff = get(tariffs, i);
+    if tariff_matches(tariff, goods, destination) && tariff.origin == "*" { append(matches, tariff) } else { matches }
+  };
+  let selected = if len(exact) > 0 { exact } else { wildcard };
+  if len(selected) != 1 { err("tariff missing or ambiguous") } else {
+    let tariff = get(selected, 0);
+    if tariff.duty_bps < 0 || tariff.duty_bps > 10000 || tariff.tax_bps < 0 || tariff.tax_bps > 10000 || tariff.minimum_value < 0 || tariff.exempt_below < 0 { err("invalid tariff") } else { ok(tariff) }
+  }
+}
+fn goods_value(declaration: Declaration) -> i64 pure {
+  for i in range(0, len(declaration.goods)) with total: i64 = 0 { let goods = get(declaration.goods, i); total + goods.quantity * goods.unit_value }
+}
+fn allocated_freight(declaration: Declaration, index: i64) -> i64 pure {
+  let total_weight = for i in range(0, len(declaration.goods)) with weight: i64 = 0 { let goods = get(declaration.goods, i); weight + goods.weight_grams * goods.quantity };
+  let goods = get(declaration.goods, index);
+  if total_weight == 0 { 0 } else { declaration.freight * goods.weight_grams * goods.quantity / total_weight }
+}
+fn line_duty(declaration: Declaration, index: i64, tariff: Tariff) -> i64 pure {
+  let goods = get(declaration.goods, index);
+  let value = goods.unit_value * goods.quantity + allocated_freight(declaration, index);
+  if value < tariff.exempt_below { 0 } else {
+    let taxable = if value < tariff.minimum_value { tariff.minimum_value } else { value };
+    (taxable * tariff.duty_bps + 9999) / 10000
+  }
+}
+fn assess(declaration: Declaration, tariffs: vec<Tariff>) -> result<Assessment, string> pure {
+  validate(declaration)?;
+  if declaration.state != "draft" && declaration.state != "submitted" { err("declaration locked") } else {
+    let duty = for i in range(0, len(declaration.goods)) with total: result<i64, string> = ok(0) {
+      let previous = total?;
+      let tariff = resolve_tariff(tariffs, get(declaration.goods, i), declaration.destination)?;
+      ok(previous + line_duty(declaration, i, tariff))
+    };
+    let duty_total = duty?;
+    let tax = for i in range(0, len(declaration.goods)) with total: result<i64, string> = ok(0) {
+      let previous = total?;
+      let goods = get(declaration.goods, i);
+      let tariff = resolve_tariff(tariffs, goods, declaration.destination)?;
+      let base = goods.unit_value * goods.quantity + allocated_freight(declaration, i) + line_duty(declaration, i, tariff);
+      ok(previous + (base * tariff.tax_bps + 9999) / 10000)
+    };
+    let reasons = for i in range(0, len(declaration.goods)) with flags: result<vec<string>, string> = ok(vec<string>[]) {
+      let previous = flags?;
+      let goods = get(declaration.goods, i);
+      let tariff = resolve_tariff(tariffs, goods, declaration.destination)?;
+      let restricted = if goods.restricted { append(previous, concat("restricted:", goods.sku)) } else { previous };
+      ok(if tariff.license_required && declaration.license == "" { append(restricted, concat("license:", goods.sku)) } else { restricted })
+    };
+    let flags = reasons?;
+    let amount = goods_value(declaration);
+    ok(Assessment { declaration: declaration.id, goods_value: amount, customs_value: amount + declaration.freight + declaration.insurance,
+      duty: duty_total, tax: tax?, total: duty_total + tax?, requires_review: len(flags) > 0, reasons: flags })
+  }
+}
+fn submit(declaration: Declaration) -> result<Declaration, string> pure {
+  validate(declaration)?;
+  if declaration.state != "draft" { err("declaration already submitted") } else { ok(Declaration { ..declaration, state: "submitted" }) }
+}
+fn release(declaration: Declaration, assessment: Assessment, payments: vec<Payment>, review_approved: bool) -> result<Declaration, string> pure {
+  if declaration.state != "submitted" || assessment.declaration != declaration.id { err("assessment mismatch") } else {
+    if assessment.requires_review && !review_approved { err("review pending") } else {
+      let paid = for i in range(0, len(payments)) with total: result<i64, string> = ok(0) {
+        let previous = total?;
+        let payment = get(payments, i);
+        let duplicate = for j in range(0, i) with found: bool = false { found || get(payments, j).id == payment.id };
+        if duplicate || payment.amount < 0 { err("invalid payment") } else {
+          ok(previous + if payment.confirmed && payment.declaration == declaration.id && payment.currency == declaration.currency { payment.amount } else { 0 })
+        }
+      };
+      if paid? < assessment.total { err("duty unpaid") } else { ok(Declaration { ..declaration, state: "released" }) }
+    }
+  }
+}
+fn shipment_matches(declaration: Declaration, shipment: transport.logistics.Shipment) -> bool pure {
+  declaration.shipment == shipment.id && declaration.destination == shipment.route.destination
+}
+fn package_goods(package: build.model.Package) -> Goods pure {
+  Goods { sku: package.name, description: build.model.state_label(package.state), classification: "490199", origin: "AU", quantity: 1, unit_value: 0, weight_grams: 1, restricted: false }
+}
+fn response(assessment: Assessment) -> store.model.RouteResult pure {
+  store.model.text_response(if assessment.requires_review { 202 } else { 200 }, to_bytes(to_string(assessment.total)))
+}
+fn fixture() -> Declaration pure {
+  Declaration { id: "D", shipment: "S", exporter: "E", importer: "I", destination: "AU", currency: "AUD", goods: vec<Goods>[Goods { sku: "part", description: "metal bolt", classification: "731815", origin: "NZ", quantity: 2, unit_value: 1000, weight_grams: 100, restricted: false }], freight: 200, insurance: 0, license: "", state: "draft" }
+}
+fn tariffs() -> vec<Tariff> pure { vec<Tariff>[Tariff { classification: "731815", origin: "*", destination: "AU", duty_bps: 500, tax_bps: 1000, minimum_value: 0, exempt_below: 0, license_required: false }] }
+fn smoke() -> bool pure { let value = unwrap(assess(fixture(), tariffs())); value.duty == 110 && value.tax == 231 && value.total == 341 }
+test duties { smoke() }
+test classification { unwrap(classify("7318.15")) == "731815" }
+test invalid_classification { !is_ok(classify("7318xx")) }
+test exact_over_wildcard { unwrap(resolve_tariff(append(tariffs(), Tariff { ..get(tariffs(), 0), origin: "NZ", duty_bps: 0 }), get(fixture().goods, 0), "AU")).duty_bps == 0 }
+test released { let d = unwrap(submit(fixture())); let a = unwrap(assess(d, tariffs())); unwrap(release(d, a, vec<Payment>[Payment { id: "P", declaration: "D", amount: 341, currency: "AUD", confirmed: true }], false)).state == "released" }
+test unpaid { let d = unwrap(submit(fixture())); !is_ok(release(d, unwrap(assess(d, tariffs())), vec<Payment>[], false)) }
+test restricted_review { unwrap(assess(Declaration { ..fixture(), goods: vec<Goods>[Goods { ..get(fixture().goods, 0), restricted: true }] }, tariffs())).requires_review }
+test locked { !is_ok(assess(Declaration { ..fixture(), state: "released" }, tariffs())) }

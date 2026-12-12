@@ -1,0 +1,77 @@
+{
+  "behavior_source": "demo.logic.evolve",
+  "behavior_sources": [
+    "demo.logic.evolve"
+  ],
+  "candidate_id": "SS2-V2R1-S03-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "a02d0632beb05393933dda16d3da46252b6715b125f68268ad46c142a677249e",
+  "dependent_entities": [
+    "demo.app.run",
+    "demo.bridge.forward"
+  ],
+  "entry_function": "demo.logic.evolve",
+  "expected_increment": 27,
+  "family": "cross_module_api_update",
+  "family_contract": {
+    "cross_module": true,
+    "definition": "demo.logic.evolve",
+    "effect": "pure",
+    "implemented_operations": [
+      "change_export",
+      "update_dependents"
+    ],
+    "module_count": 3,
+    "operation_family": "same_module_signature_coordination",
+    "signature_arity": 1
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.evolve",
+    "edges": [
+      [
+        "demo.app.run",
+        "demo.bridge.forward"
+      ],
+      [
+        "demo.bridge.forward",
+        "demo.logic.evolve"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.logic.evolve",
+      "demo.app.run",
+      "demo.bridge.forward"
+    ],
+    "nodes": [
+      "demo.logic.evolve",
+      "demo.app.run",
+      "demo.bridge.forward"
+    ]
+  },
+  "index": 0,
+  "motif": "exported API and cross-module clients",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "change_export",
+    "post_entity": "demo.logic.evolve",
+    "pre_entity": "demo.logic.compute"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 3,
+  "structural_required": {
+    "arity": 1,
+    "effect": "pure",
+    "function": "demo.logic.evolve",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 27,
+  "toy_permanently_excluded": true
+}

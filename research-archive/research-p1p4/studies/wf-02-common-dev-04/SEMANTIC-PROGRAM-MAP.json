@@ -1,0 +1,945 @@
+{
+  "generator": "wf02-delivered-semantic-map-v1",
+  "limits": {
+    "dependencies_per_module": 64,
+    "direct_calls_per_function": 128,
+    "exports_per_module": 128,
+    "fields_per_type": 128,
+    "functions_per_module": 256,
+    "modules": 32,
+    "traversed_nodes_per_function": 4096,
+    "types_per_module": 128
+  },
+  "modules": [
+    {
+      "dependencies": [
+        "build.fs@0.8.0-dev",
+        "build.model@0.8.0-dev",
+        "build.store@0.8.0-dev"
+      ],
+      "dependencies_omitted": 0,
+      "exports": [
+        "run_build"
+      ],
+      "exports_omitted": 0,
+      "functions": [
+        {
+          "direct_calls": [
+            "append",
+            "build.model.find_package",
+            "build.store.save_package",
+            "build_one",
+            "get",
+            "len",
+            "record_dep_outputs",
+            "unwrap"
+          ],
+          "direct_calls_truncated": false,
+          "name": "build_all",
+          "revision": "cc2568fe4e936d5c0371799f465bb7b946f75e86e7d100afc8f38ebc2e266cb0",
+          "semantic_identity": "module:build.engine/fn:build_all",
+          "signature": "fn build_all(root:(prim string), pkgs:(vec build.model.Package), order:(vec (prim string))) -> (result (vec build.model.Package) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.model.needs_build",
+            "build.store.output_matches",
+            "build.store.read_config_hash",
+            "compute_output",
+            "read_source_hash",
+            "stage_output"
+          ],
+          "direct_calls_truncated": false,
+          "name": "build_one",
+          "revision": "6efc1b3edc320a3c2232a5a2d36ea63668464720b949e0c4fe47ced4edc185f9",
+          "semantic_identity": "module:build.engine/fn:build_one",
+          "signature": "fn build_one(root:(prim string), p:build.model.Package, all:(vec build.model.Package)) -> (result build.model.Package (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.model.find_package",
+            "build.model.report_line",
+            "concat",
+            "get",
+            "len",
+            "unwrap"
+          ],
+          "direct_calls_truncated": false,
+          "name": "build_report",
+          "revision": "78562afbc7a7282de88412731f2957a717257e477f4b57582ee6cff5a6dd587b",
+          "semantic_identity": "module:build.engine/fn:build_report",
+          "signature": "fn build_report(order:(vec (prim string)), built:(vec build.model.Package)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.read_string",
+            "build.fs.sha256_hex",
+            "concat",
+            "dep_output_of",
+            "get",
+            "len",
+            "sort",
+            "to-bytes"
+          ],
+          "direct_calls_truncated": false,
+          "name": "compute_output",
+          "revision": "15e076b4d85b0b21bf2ea99e050ddb60570315e319d220f37b60386950235377",
+          "semantic_identity": "module:build.engine/fn:compute_output",
+          "signature": "fn compute_output(root:(prim string), p:build.model.Package, config_hash:(prim string), all:(vec build.model.Package)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.model.find_package",
+            "is-ok",
+            "unwrap"
+          ],
+          "direct_calls_truncated": false,
+          "name": "dep_output_of",
+          "revision": "3c2bf21bae1b29e24d8bdae3bfc80081f527158cadcfd88241aa63fc51ffdf75",
+          "semantic_identity": "module:build.engine/fn:dep_output_of",
+          "signature": "fn dep_output_of(all:(vec build.model.Package), name:(prim string)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "build.fs.list_dir",
+            "build.store.manifest_dir",
+            "get",
+            "len",
+            "split"
+          ],
+          "direct_calls_truncated": false,
+          "name": "list_manifest_names",
+          "revision": "24e32ff159faee84b89970f67180c5fcc30b9355f6ec89acf806013fc9f2e3dd",
+          "semantic_identity": "module:build.engine/fn:list_manifest_names",
+          "signature": "fn list_manifest_names(root:(prim string)) -> (result (vec (prim string)) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "build.fs.read_string",
+            "build.model.deps_from_string",
+            "build.store.manifest_dir",
+            "concat",
+            "get",
+            "len",
+            "list_manifest_names"
+          ],
+          "direct_calls_truncated": false,
+          "name": "load_manifests",
+          "revision": "5f0bcd39d7d828d84eee62eaae2ec9efe8a20d807bbdf8a112c2d818247ef2aa",
+          "semantic_identity": "module:build.engine/fn:load_manifests",
+          "signature": "fn load_manifests(root:(prim string)) -> (result (vec build.model.Package) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "build.model.find_package",
+            "build.store.list_package_names",
+            "build.store.load_package",
+            "get",
+            "is-ok",
+            "len"
+          ],
+          "direct_calls_truncated": false,
+          "name": "merge_state",
+          "revision": "cfb878268cf2a8cd875db2781904159fa6d734ff3bdcce112fb204cbc4cf3d3a",
+          "semantic_identity": "module:build.engine/fn:merge_state",
+          "signature": "fn merge_state(root:(prim string), pkgs:(vec build.model.Package)) -> (result (vec build.model.Package) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.read_string",
+            "build.fs.sha256_hex",
+            "concat",
+            "to-bytes"
+          ],
+          "direct_calls_truncated": false,
+          "name": "read_source_hash",
+          "revision": "830df05f6be6b70233a4bad2713367aaee8c1bbb0a212eeb4edd9c4ce9e8399b",
+          "semantic_identity": "module:build.engine/fn:read_source_hash",
+          "signature": "fn read_source_hash(root:(prim string), name:(prim string)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "dep_output_of",
+            "get",
+            "len",
+            "set"
+          ],
+          "direct_calls_truncated": false,
+          "name": "record_dep_outputs",
+          "revision": "f60f8b631cdd94d9a9fb67eab7a4bb7385b0716b3786ce486988dab780b5329c",
+          "semantic_identity": "module:build.engine/fn:record_dep_outputs",
+          "signature": "fn record_dep_outputs(p:build.model.Package, all:(vec build.model.Package)) -> build.model.Package [pure]"
+        },
+        {
+          "direct_calls": [
+            "build.model.has_cycle",
+            "build.model.topo_order",
+            "build.store.ensure_dirs",
+            "build_all",
+            "build_report",
+            "load_manifests",
+            "merge_state"
+          ],
+          "direct_calls_truncated": false,
+          "name": "run_build",
+          "revision": "8763d11da1c8bdfba96c03940c46760b7469bc8c217c0e6cf8733b8f171d1821",
+          "semantic_identity": "module:build.engine/fn:run_build",
+          "signature": "fn run_build(root:(prim string)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.create_temp",
+            "build.fs.failpoint",
+            "build.fs.fsync_dir",
+            "build.fs.fsync_file",
+            "build.fs.rename",
+            "build.fs.write_bytes",
+            "build.store.out_dir",
+            "build.store.tmp_dir",
+            "concat",
+            "to-bytes"
+          ],
+          "direct_calls_truncated": false,
+          "name": "stage_output",
+          "revision": "47e9df50d6b6a1d73f4c4d24d1945ed7b99684c1426eb902219e755b8753ba56",
+          "semantic_identity": "module:build.engine/fn:stage_output",
+          "signature": "fn stage_output(root:(prim string), p:build.model.Package, output_hash:(prim string)) -> (result (prim nil) (prim string)) [io]"
+        }
+      ],
+      "functions_omitted": 0,
+      "name": "build.engine",
+      "revision": "d10510eb4a9d111d4330828882be8c06fa8c65cb9f0955e0fb345f39e9a8a8ec",
+      "semantic_identity": "module:build.engine",
+      "types": [],
+      "types_omitted": 0
+    },
+    {
+      "dependencies": [],
+      "dependencies_omitted": 0,
+      "exports": [
+        "create_temp",
+        "env_string",
+        "exists",
+        "failpoint",
+        "fsync_dir",
+        "fsync_file",
+        "list_dir",
+        "mkdir_p",
+        "read_string",
+        "remove",
+        "rename",
+        "sha256_hex",
+        "write_bytes"
+      ],
+      "exports_omitted": 0,
+      "functions": [
+        {
+          "direct_calls": [
+            "fs.create_temp"
+          ],
+          "direct_calls_truncated": false,
+          "name": "create_temp",
+          "revision": "8708daaf7e6e464c17524c4baeb9f967e0126e30f38e25abbbafea0b8d0923d3",
+          "semantic_identity": "module:build.fs/fn:create_temp",
+          "signature": "fn create_temp(dir:(prim string), prefix:(prim string)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.env_string"
+          ],
+          "direct_calls_truncated": false,
+          "name": "env_string",
+          "revision": "a2b74d9d203e8c7f2550f6f4c1a994d7b310cf3a029ebd1f1ef104346ac1d76f",
+          "semantic_identity": "module:build.fs/fn:env_string",
+          "signature": "fn env_string(name:(prim string), default:(prim string)) -> (prim string) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.exists"
+          ],
+          "direct_calls_truncated": false,
+          "name": "exists",
+          "revision": "f5dc8d5f98777bac43caffb2d1b6ae76e280a642d2937ec9fc561fd987046c44",
+          "semantic_identity": "module:build.fs/fn:exists",
+          "signature": "fn exists(path:(prim string)) -> (prim bool) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.failpoint"
+          ],
+          "direct_calls_truncated": false,
+          "name": "failpoint",
+          "revision": "f8fd1b5b3b6732d5a75687aecf4dd14014455b50feed6f34a51a4f895a541435",
+          "semantic_identity": "module:build.fs/fn:failpoint",
+          "signature": "fn failpoint(name:(prim string)) -> (prim i64) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.fsync_dir"
+          ],
+          "direct_calls_truncated": false,
+          "name": "fsync_dir",
+          "revision": "81d7f666d28a0180fc21b1533cce965c07d7327b3ec916a7c199d8c61dab00ea",
+          "semantic_identity": "module:build.fs/fn:fsync_dir",
+          "signature": "fn fsync_dir(path:(prim string)) -> (result (prim i64) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.fsync_file"
+          ],
+          "direct_calls_truncated": false,
+          "name": "fsync_file",
+          "revision": "fb0312abe8ff5520481b35b2cee61e40af223a6e10824ce23e81b955f34a5e76",
+          "semantic_identity": "module:build.fs/fn:fsync_file",
+          "signature": "fn fsync_file(path:(prim string)) -> (result (prim i64) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.list_dir"
+          ],
+          "direct_calls_truncated": false,
+          "name": "list_dir",
+          "revision": "5f432b2ab17db49217cba59d962bec9646f18d5e946a72352ccb4d26659bebd3",
+          "semantic_identity": "module:build.fs/fn:list_dir",
+          "signature": "fn list_dir(path:(prim string)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.mkdir_p"
+          ],
+          "direct_calls_truncated": false,
+          "name": "mkdir_p",
+          "revision": "7b47a345f9000685909ac6182106ea6a3feccd60728a4c0bfa5d7bd1bebb1096",
+          "semantic_identity": "module:build.fs/fn:mkdir_p",
+          "signature": "fn mkdir_p(path:(prim string)) -> (result (prim i64) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.read_string"
+          ],
+          "direct_calls_truncated": false,
+          "name": "read_string",
+          "revision": "7c3f0c03d370d45f288ad9572a8e0ff0945fd6d3ea439c83b8aa73cb2d2e79bd",
+          "semantic_identity": "module:build.fs/fn:read_string",
+          "signature": "fn read_string(path:(prim string)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.remove"
+          ],
+          "direct_calls_truncated": false,
+          "name": "remove",
+          "revision": "79d4ff9175547d017e855d7911246cfa6b34ae14a015bbff383c1a7fcf6c6e53",
+          "semantic_identity": "module:build.fs/fn:remove",
+          "signature": "fn remove(path:(prim string)) -> (result (prim i64) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.rename"
+          ],
+          "direct_calls_truncated": false,
+          "name": "rename",
+          "revision": "a387c8b7e56a403a3c91e78f7648e4fc2763861b4e2956e12062e545217bfc9b",
+          "semantic_identity": "module:build.fs/fn:rename",
+          "signature": "fn rename(src:(prim string), dst:(prim string)) -> (result (prim i64) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "fs.sha256_hex"
+          ],
+          "direct_calls_truncated": false,
+          "name": "sha256_hex",
+          "revision": "d7d19481e28fcbc96e50406f21fc0b8ffd84a0751ed8d44cf658670bf5df1dcb",
+          "semantic_identity": "module:build.fs/fn:sha256_hex",
+          "signature": "fn sha256_hex(data:(prim bytes)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "fs.write_bytes"
+          ],
+          "direct_calls_truncated": false,
+          "name": "write_bytes",
+          "revision": "674ee449c81671f662eba165ca3ff634b429f43a38a6e3188cb3d0dc1c84772a",
+          "semantic_identity": "module:build.fs/fn:write_bytes",
+          "signature": "fn write_bytes(path:(prim string), data:(prim bytes)) -> (result (prim i64) (prim string)) [io]"
+        }
+      ],
+      "functions_omitted": 0,
+      "name": "build.fs",
+      "revision": "1e102b623aa7bf82d13cb429bb208b3a54302ab9e9388606749efbea0d571ea5",
+      "semantic_identity": "module:build.fs",
+      "types": [],
+      "types_omitted": 0
+    },
+    {
+      "dependencies": [
+        "build.engine@0.8.0-dev",
+        "build.fs@0.8.0-dev"
+      ],
+      "dependencies_omitted": 0,
+      "exports": [
+        "main"
+      ],
+      "exports_omitted": 0,
+      "functions": [
+        {
+          "direct_calls": [
+            "build.engine.run_build",
+            "build.fs.env_string",
+            "io.print"
+          ],
+          "direct_calls_truncated": false,
+          "name": "main",
+          "revision": "fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b",
+          "semantic_identity": "module:build.main/fn:main",
+          "signature": "fn main() -> (result (prim nil) (prim string)) [io]"
+        }
+      ],
+      "functions_omitted": 0,
+      "name": "build.main",
+      "revision": "9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9",
+      "semantic_identity": "module:build.main",
+      "types": [],
+      "types_omitted": 0
+    },
+    {
+      "dependencies": [],
+      "dependencies_omitted": 0,
+      "exports": [
+        "BuildState",
+        "Package",
+        "dep_output_changed",
+        "dep_outputs_from_string",
+        "dep_outputs_to_string",
+        "deps_from_string",
+        "deps_to_string",
+        "find_package",
+        "has_cycle",
+        "needs_build",
+        "parse_package",
+        "report_line",
+        "reverse_dependents",
+        "serialize_package",
+        "state_from_label",
+        "state_label",
+        "topo_order",
+        "vec_contains"
+      ],
+      "exports_omitted": 0,
+      "functions": [
+        {
+          "direct_calls": [
+            "get",
+            "len",
+            "vec_contains"
+          ],
+          "direct_calls_truncated": false,
+          "name": "all_deps_in",
+          "revision": "eb831865f05861271b0a844e6465ac02ece3d5f381b67a50f16f0b456f128bbb",
+          "semantic_identity": "module:build.model/fn:all_deps_in",
+          "signature": "fn all_deps_in(p:Package, state:(vec (prim string))) -> (prim bool) [pure]"
+        },
+        {
+          "direct_calls": [
+            "contains",
+            "cycle_from",
+            "find_package",
+            "get",
+            "is-ok",
+            "len",
+            "set",
+            "unwrap"
+          ],
+          "direct_calls_truncated": false,
+          "name": "cycle_from",
+          "revision": "d7f914bf4bc7439d7d05bc836c8cc82d5249c129a02bfe3281fbb48e48c92e86",
+          "semantic_identity": "module:build.model/fn:cycle_from",
+          "signature": "fn cycle_from(name:(prim string), pkgs:(vec Package), visiting:(map (prim string) (prim bool))) -> (prim bool) [pure]"
+        },
+        {
+          "direct_calls": [
+            "find_package",
+            "get",
+            "is-ok",
+            "len",
+            "lookup",
+            "unwrap"
+          ],
+          "direct_calls_truncated": false,
+          "name": "dep_output_changed",
+          "revision": "7e0f958d4a2b7de30d1581589767498af23626625f763e276902291359909149",
+          "semantic_identity": "module:build.model/fn:dep_output_changed",
+          "signature": "fn dep_output_changed(p:Package, pkgs:(vec Package)) -> (prim bool) [pure]"
+        },
+        {
+          "direct_calls": [
+            "before",
+            "concat",
+            "get",
+            "len",
+            "set",
+            "split",
+            "strip-prefix"
+          ],
+          "direct_calls_truncated": false,
+          "name": "dep_outputs_from_string",
+          "revision": "6692422096cd080c6bd5455a2bae7ef8da86b1501f220a25492fc09e283249c7",
+          "semantic_identity": "module:build.model/fn:dep_outputs_from_string",
+          "signature": "fn dep_outputs_from_string(s:(prim string)) -> (map (prim string) (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "concat",
+            "get",
+            "keys",
+            "len",
+            "lookup",
+            "sort",
+            "unwrap"
+          ],
+          "direct_calls_truncated": false,
+          "name": "dep_outputs_to_string",
+          "revision": "93e56c397914404d5dc96c50041418d1d203f4c28b7f987ff90c9b3730e2cd62",
+          "semantic_identity": "module:build.model/fn:dep_outputs_to_string",
+          "signature": "fn dep_outputs_to_string(m:(map (prim string) (prim string))) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "before",
+            "split"
+          ],
+          "direct_calls_truncated": false,
+          "name": "deps_from_string",
+          "revision": "b8b9e6efafa90c8b7087472ac1c6220655ed16503fbcccb59a5a81ccc7da81e8",
+          "semantic_identity": "module:build.model/fn:deps_from_string",
+          "signature": "fn deps_from_string(s:(prim string)) -> (vec (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "join"
+          ],
+          "direct_calls_truncated": false,
+          "name": "deps_to_string",
+          "revision": "542242d4e009589518942b16d135ff1c2ab45a82a6db3467549c741eedf635df",
+          "semantic_identity": "module:build.model/fn:deps_to_string",
+          "signature": "fn deps_to_string(deps:(vec (prim string))) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "get",
+            "len",
+            "strip-prefix"
+          ],
+          "direct_calls_truncated": false,
+          "name": "extract_field",
+          "revision": "d7646eb4dbbb6f7aedbf7db537c81db4b33732061612cb66b3428f9494d6f0a3",
+          "semantic_identity": "module:build.model/fn:extract_field",
+          "signature": "fn extract_field(parts:(vec (prim string)), prefix:(prim string), default:(prim string)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "get",
+            "len"
+          ],
+          "direct_calls_truncated": false,
+          "name": "find_package",
+          "revision": "3bc11e4c0802cdfbb0022964371c551c69618a5738595cbf8f0cf5ab9eb7f244",
+          "semantic_identity": "module:build.model/fn:find_package",
+          "signature": "fn find_package(pkgs:(vec Package), name:(prim string)) -> (result Package (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "cycle_from",
+            "get",
+            "len"
+          ],
+          "direct_calls_truncated": false,
+          "name": "has_cycle",
+          "revision": "37ebf6ca2cf2029130bbccf5caac6e72c8f44a12bb98e3b07cfc753e35dc4f51",
+          "semantic_identity": "module:build.model/fn:has_cycle",
+          "signature": "fn has_cycle(pkgs:(vec Package)) -> (prim bool) [pure]"
+        },
+        {
+          "direct_calls": [
+            "dep_output_changed",
+            "keys",
+            "len",
+            "state_label"
+          ],
+          "direct_calls_truncated": false,
+          "name": "needs_build",
+          "revision": "921195c801d8a756a21bc65b8b94dc507506aa42c968883c025abe1c9619c82f",
+          "semantic_identity": "module:build.model/fn:needs_build",
+          "signature": "fn needs_build(p:Package, current_source_hash:(prim string), current_config_hash:(prim string), pkgs:(vec Package)) -> (prim bool) [pure]"
+        },
+        {
+          "direct_calls": [
+            "dep_outputs_from_string",
+            "deps_from_string",
+            "extract_field",
+            "split",
+            "state_from_label"
+          ],
+          "direct_calls_truncated": false,
+          "name": "parse_package",
+          "revision": "c4cfbf54424a72fbb6dbb0b731ad8b4bef90d0141f6944ecb0a0ba8e6cb98059",
+          "semantic_identity": "module:build.model/fn:parse_package",
+          "signature": "fn parse_package(text:(prim string)) -> (result Package (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "all_deps_in",
+            "append",
+            "get",
+            "len",
+            "vec_contains"
+          ],
+          "direct_calls_truncated": false,
+          "name": "ready_names",
+          "revision": "e26ac632b2f449b073b6e51dcb3d5549de3da7bea7ee5563b07d2034d656df43",
+          "semantic_identity": "module:build.model/fn:ready_names",
+          "signature": "fn ready_names(pkgs:(vec Package), state:(vec (prim string))) -> (vec (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "concat",
+            "state_label"
+          ],
+          "direct_calls_truncated": false,
+          "name": "report_line",
+          "revision": "cb28a88f990b7ce9a1a5894fed460c662fa3b6059d73b8a6f4252f3a05f0157c",
+          "semantic_identity": "module:build.model/fn:report_line",
+          "signature": "fn report_line(p:Package) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "get",
+            "len"
+          ],
+          "direct_calls_truncated": false,
+          "name": "reverse_dependents",
+          "revision": "13f83317826c0bc0a15a6d95319abf4e2171bd99ed9cf170e3a00faf25dccfae",
+          "semantic_identity": "module:build.model/fn:reverse_dependents",
+          "signature": "fn reverse_dependents(pkgs:(vec Package), target:(prim string)) -> (vec (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "concat",
+            "dep_outputs_to_string",
+            "deps_to_string",
+            "state_label"
+          ],
+          "direct_calls_truncated": false,
+          "name": "serialize_package",
+          "revision": "c8ea7e7a8d66412dc516f9e61d588a8f1c7c6c447409892bc75c9a973828e726",
+          "semantic_identity": "module:build.model/fn:serialize_package",
+          "signature": "fn serialize_package(p:Package) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [],
+          "direct_calls_truncated": false,
+          "name": "state_from_label",
+          "revision": "4520894ef49d77173d2ca8920b706b44fb256a279b108470b7ec264803cb5463",
+          "semantic_identity": "module:build.model/fn:state_from_label",
+          "signature": "fn state_from_label(s:(prim string)) -> BuildState [pure]"
+        },
+        {
+          "direct_calls": [],
+          "direct_calls_truncated": false,
+          "name": "state_label",
+          "revision": "d61a8166119106585e1018000224ca2c00aee5e8492f529a76eb9a0d645ef049",
+          "semantic_identity": "module:build.model/fn:state_label",
+          "signature": "fn state_label(s:BuildState) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "get",
+            "len",
+            "ready_names",
+            "sort"
+          ],
+          "direct_calls_truncated": false,
+          "name": "topo_order",
+          "revision": "9c6801854af5045ef39dc886b2798b8e20508adfa816f30fda0db2b5abfd4a53",
+          "semantic_identity": "module:build.model/fn:topo_order",
+          "signature": "fn topo_order(pkgs:(vec Package)) -> (result (vec (prim string)) (prim string)) [pure]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "get",
+            "len",
+            "vec_contains"
+          ],
+          "direct_calls_truncated": false,
+          "name": "unprocessed",
+          "revision": "61e2aad647367b8f7cf138d2226fc66e19e798bc4e6627b8f7c62c904bee6ca9",
+          "semantic_identity": "module:build.model/fn:unprocessed",
+          "signature": "fn unprocessed(pkgs:(vec Package), state:(vec (prim string))) -> (vec Package) [pure]"
+        },
+        {
+          "direct_calls": [
+            "get",
+            "len"
+          ],
+          "direct_calls_truncated": false,
+          "name": "vec_contains",
+          "revision": "045e22c5e438ce4763ce60866579714d88fd955444e37d3c350a63bd69f1ed30",
+          "semantic_identity": "module:build.model/fn:vec_contains",
+          "signature": "fn vec_contains(v:(vec (prim string)), x:(prim string)) -> (prim bool) [pure]"
+        }
+      ],
+      "functions_omitted": 0,
+      "name": "build.model",
+      "revision": "c86aa6013a45ee174e12856e4662be89431cbc28bd0bba31042d1227cf5dc00e",
+      "semantic_identity": "module:build.model",
+      "types": [
+        {
+          "fields": [],
+          "fields_omitted": 0,
+          "kind": "type",
+          "name": "BuildState",
+          "revision": "56d3f75cd78cad2ef3a01489ba7aed446a383ed8aebd463505d2de97691e820c",
+          "semantic_identity": "module:build.model/type:BuildState"
+        },
+        {
+          "fields": [
+            {
+              "name": "config_hash",
+              "semantic_identity": "module:build.model/type:Package/field:config_hash",
+              "type_identity": "10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73"
+            },
+            {
+              "name": "dep_outputs",
+              "semantic_identity": "module:build.model/type:Package/field:dep_outputs",
+              "type_identity": "b7f863a7e7ee86b0b64d924378186e297cd178bbf8c92699bd74c49debc81c57"
+            },
+            {
+              "name": "deps",
+              "semantic_identity": "module:build.model/type:Package/field:deps",
+              "type_identity": "02c7f8a3c234d609e7d21fe923db5bfcd7579ee5fcade5e5e882136ae969af86"
+            },
+            {
+              "name": "name",
+              "semantic_identity": "module:build.model/type:Package/field:name",
+              "type_identity": "10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73"
+            },
+            {
+              "name": "output_hash",
+              "semantic_identity": "module:build.model/type:Package/field:output_hash",
+              "type_identity": "10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73"
+            },
+            {
+              "name": "prev_source_hash",
+              "semantic_identity": "module:build.model/type:Package/field:prev_source_hash",
+              "type_identity": "10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73"
+            },
+            {
+              "name": "source_hash",
+              "semantic_identity": "module:build.model/type:Package/field:source_hash",
+              "type_identity": "10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73"
+            },
+            {
+              "name": "state",
+              "semantic_identity": "module:build.model/type:Package/field:state",
+              "type_identity": "3c38f68b681bfe9db5e795b865784f86976faf992665c46e7e87528d03d8777e"
+            }
+          ],
+          "fields_omitted": 0,
+          "kind": "type",
+          "name": "Package",
+          "revision": "f9ae17ef368321f79adc879c64b74b83384fa3ddb36b8b5a49edf41c2be1dccf",
+          "semantic_identity": "module:build.model/type:Package"
+        }
+      ],
+      "types_omitted": 0
+    },
+    {
+      "dependencies": [
+        "build.fs@0.8.0-dev",
+        "build.model@0.8.0-dev"
+      ],
+      "dependencies_omitted": 0,
+      "exports": [
+        "atomic_write",
+        "ensure_dirs",
+        "list_package_names",
+        "load_package",
+        "manifest_dir",
+        "out_dir",
+        "output_matches",
+        "read_config_hash",
+        "save_package",
+        "state_dir",
+        "tmp_dir"
+      ],
+      "exports_omitted": 0,
+      "functions": [
+        {
+          "direct_calls": [
+            "build.fs.create_temp",
+            "build.fs.fsync_dir",
+            "build.fs.fsync_file",
+            "build.fs.rename",
+            "build.fs.write_bytes",
+            "state_dir",
+            "tmp_dir",
+            "to-bytes"
+          ],
+          "direct_calls_truncated": false,
+          "name": "atomic_write",
+          "revision": "163fe32baf0ceeb1295bcdb52d3a2b7364c92cd33d1c62d6e33e1ad6dbead999",
+          "semantic_identity": "module:build.store/fn:atomic_write",
+          "signature": "fn atomic_write(root:(prim string), path:(prim string), text:(prim string)) -> (result (prim nil) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.mkdir_p",
+            "manifest_dir",
+            "out_dir",
+            "state_dir",
+            "tmp_dir"
+          ],
+          "direct_calls_truncated": false,
+          "name": "ensure_dirs",
+          "revision": "0e852b5d7b19ea0137f0558b2f389e6367c6694f04198248241a43212e941f48",
+          "semantic_identity": "module:build.store/fn:ensure_dirs",
+          "signature": "fn ensure_dirs(root:(prim string)) -> (result (prim nil) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "append",
+            "build.fs.exists",
+            "build.fs.list_dir",
+            "get",
+            "len",
+            "split",
+            "state_dir"
+          ],
+          "direct_calls_truncated": false,
+          "name": "list_package_names",
+          "revision": "82d7f3fe5b98e7c699be7e3370ddc4de68f16b91f28703ebc20a0532f12fd344",
+          "semantic_identity": "module:build.store/fn:list_package_names",
+          "signature": "fn list_package_names(root:(prim string)) -> (result (vec (prim string)) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.read_string",
+            "build.model.parse_package",
+            "state_path"
+          ],
+          "direct_calls_truncated": false,
+          "name": "load_package",
+          "revision": "e06f240a5c394c6fb5e53b0ff89f027020b5462fbbbf5716695d68edc82f55d5",
+          "semantic_identity": "module:build.store/fn:load_package",
+          "signature": "fn load_package(root:(prim string), name:(prim string)) -> (result build.model.Package (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "concat"
+          ],
+          "direct_calls_truncated": false,
+          "name": "manifest_dir",
+          "revision": "f990c3bfe696b1bf277979c92a55b5fe6b36c96d806ec36d931dbb90c307b2cb",
+          "semantic_identity": "module:build.store/fn:manifest_dir",
+          "signature": "fn manifest_dir(root:(prim string)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "concat"
+          ],
+          "direct_calls_truncated": false,
+          "name": "out_dir",
+          "revision": "8fdc35e80c6a0c290f19269a73650bb79b3fbad924463c716cbfdf54336ec7ce",
+          "semantic_identity": "module:build.store/fn:out_dir",
+          "signature": "fn out_dir(root:(prim string)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.exists",
+            "build.fs.read_string",
+            "concat",
+            "out_dir"
+          ],
+          "direct_calls_truncated": false,
+          "name": "output_matches",
+          "revision": "193fa51c1465ca2bc8a4045970d5f6847f2b2a56ccd13817f13d39e436b1569c",
+          "semantic_identity": "module:build.store/fn:output_matches",
+          "signature": "fn output_matches(root:(prim string), p:build.model.Package) -> (result (prim bool) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "build.fs.exists",
+            "build.fs.read_string",
+            "build.fs.sha256_hex",
+            "concat",
+            "to-bytes"
+          ],
+          "direct_calls_truncated": false,
+          "name": "read_config_hash",
+          "revision": "d024e99f64532efc843646ce4131a63f75e97877e45721762717a95302c4e338",
+          "semantic_identity": "module:build.store/fn:read_config_hash",
+          "signature": "fn read_config_hash(root:(prim string), name:(prim string)) -> (result (prim string) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "atomic_write",
+            "build.model.serialize_package",
+            "state_path"
+          ],
+          "direct_calls_truncated": false,
+          "name": "save_package",
+          "revision": "c16afd4349551a0e0b677cd5decfe3a3aed7e08cfe417eb87d4571a7e9b3ac63",
+          "semantic_identity": "module:build.store/fn:save_package",
+          "signature": "fn save_package(root:(prim string), p:build.model.Package) -> (result (prim nil) (prim string)) [io]"
+        },
+        {
+          "direct_calls": [
+            "concat"
+          ],
+          "direct_calls_truncated": false,
+          "name": "state_dir",
+          "revision": "f1d5c5ced03b09826c61335a05a9f59daeebb44bc0a0faed2bb417b4e7b06ffd",
+          "semantic_identity": "module:build.store/fn:state_dir",
+          "signature": "fn state_dir(root:(prim string)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "concat",
+            "state_dir"
+          ],
+          "direct_calls_truncated": false,
+          "name": "state_path",
+          "revision": "7febe43f4d49668653e59cb3990689e4d5ec03f426e6b091da453a2d91953d71",
+          "semantic_identity": "module:build.store/fn:state_path",
+          "signature": "fn state_path(root:(prim string), name:(prim string)) -> (prim string) [pure]"
+        },
+        {
+          "direct_calls": [
+            "concat"
+          ],
+          "direct_calls_truncated": false,
+          "name": "tmp_dir",
+          "revision": "26fba1a0add9239e239e553affbb4317801d03b01e500c88a23de49ef49da4d4",
+          "semantic_identity": "module:build.store/fn:tmp_dir",
+          "signature": "fn tmp_dir(root:(prim string)) -> (prim string) [pure]"
+        }
+      ],
+      "functions_omitted": 0,
+      "name": "build.store",
+      "revision": "1000e792563cbbf90ddaf722c4ab5e2ae452a714d52231334f78b9737d781573",
+      "semantic_identity": "module:build.store",
+      "types": [],
+      "types_omitted": 0
+    }
+  ],
+  "omitted": {},
+  "schema": "wf02-bounded-semantic-program-map-v1",
+  "semantic_project_revision": "dd1ce71ee1b588b913421aa2ee0f7cfb43c6a60eef4f578e66964110f576f228",
+  "source_revision": "24877a742e767772abbb4143c9ab067bf47045fe7db9658d2a958afc032df8df"
+}

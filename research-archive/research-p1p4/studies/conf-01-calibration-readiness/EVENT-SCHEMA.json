@@ -1,0 +1,46 @@
+{
+  "chain_of_thought": "FORBIDDEN_AND_NOT_RECORDED",
+  "classifications": [
+    "CONSTRUCTION_OPEN",
+    "BEHAVIORAL_OPEN",
+    "OTHER_OPEN",
+    "END_TO_END_CORRECT"
+  ],
+  "events": [
+    "provider_request ordinal and cumulative request/token budget",
+    "accepted_mutation with before/after source revisions",
+    "PUBLIC_CHECK_PASS/FAIL and diagnostic availability",
+    "PUBLIC_BEHAVIORAL_VERIFIER_PASS/FAIL and evidence availability",
+    "CONST and BEHAV first eligibility ordinal",
+    "remaining request/token headroom and their minimum",
+    "support generated/delivered with payload bytes/hash",
+    "termination and infrastructure validity",
+    "post-terminal hidden acceptance and regression scoring"
+  ],
+  "implementation_sha256": "a32de10bfa509f5b7ebba2fc75660412ff0f1e0ecc90cd87b681df587a558947",
+  "schema": "alva.conf.event-schema.v1",
+  "status": "FROZEN_PASS",
+  "zero_model_validation": {
+    "checks": {
+      "chain_of_thought_rejected": true,
+      "cumulative_tokens_recorded": true,
+      "diagnostic_availability_recorded": true,
+      "eligibility_ordinal_recorded": true,
+      "four_states_exact": true,
+      "headroom_minimum_exact": true,
+      "infrastructure_validity_default": true,
+      "post_terminal_hidden_only": true,
+      "request_ordinal_recorded": true,
+      "revision_transition_recorded": true,
+      "termination_recorded": true
+    },
+    "classified": {
+      "BEHAVIORAL_OPEN": "BEHAVIORAL_OPEN",
+      "CONSTRUCTION_OPEN": "CONSTRUCTION_OPEN",
+      "END_TO_END_CORRECT": "END_TO_END_CORRECT",
+      "OTHER_OPEN": "OTHER_OPEN"
+    },
+    "schema": "alva.conf.event-instrumentation-validation.v1",
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "adjudication_note": "Canonical resolution: actix-web should provide a single-threaded local-only variant of HttpServer::new using spawn_local (+2 more); class C; disposition ADOPT_ADJUDICATOR_1. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-1 on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "aa08b0efc36ad907f022b8d25acca9d1f5dd565b463439e216c5553d534099f7",
+  "authoritative_title_sha256": "6178c571958140e7c7554f02741dfcafa7f6f4f9b9d834701bfc41046d876666",
+  "bundle_manifest_sha256": "68bc9d9cf38f5bd9dad9f62aa82dce69782e287efc6dbfd1ace02b499d5eb850",
+  "candidate_id": "B017",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "A single-threaded local-only variant of `HttpServer::new` that uses only one worker and uses `tokio::task::spawn_local` to spawn whatever helpers it may need.",
+          "source": "body"
+        }
+      ],
+      "modality": "required",
+      "obligation_id": "O1",
+      "proposition": "actix-web should provide a single-threaded local-only variant of HttpServer::new using spawn_local",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "6"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "An `Rc`-backed version of `web::Data` and `web::ThinData`.",
+          "source": "body"
+        }
+      ],
+      "modality": "required",
+      "obligation_id": "O2",
+      "proposition": "web::Data and web::ThinData should have Rc-backed versions",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "6"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "I may have missed other `Send`-requiring types as well - those would also be included in this.",
+          "source": "body"
+        }
+      ],
+      "modality": "proposed",
+      "obligation_id": "O3",
+      "proposition": "other Send-requiring types should also get Rc-backed variants",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "6"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "4",
+  "domain": "API/error semantics",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "variant semantics stated (one worker, spawn_local)",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "scope is the server variant",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "no state dependence",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "user opts into the variant",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "O1"
+    },
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "Rc-backed Data/ThinData specified",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "two named types",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "no state dependence",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "when Rc-backed Data is requested",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "O2"
+    },
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "Rc-backed variant behavior stated",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "complete set of Send-requiring types explicitly left open ('I may have missed other...')",
+        "state": "DETERMINATE_YES"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "no state dependence",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "for Send-requiring types",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "O3"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 4188,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "actix/actix-web",
+  "repository_id": 105379569,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "C",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-1 on every disagreement dimension (candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_1 per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 3,
+  "valid_obligation_ids": [
+    "O1",
+    "O2",
+    "O3"
+  ],
+  "workload_id": "B016"
+}

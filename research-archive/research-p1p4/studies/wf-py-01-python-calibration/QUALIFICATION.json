@@ -1,0 +1,426 @@
+{
+  "behavior_differences": [
+    "The baseline intentionally ignores manifest dependencies absent from the current manifest set; this is the W02-1 gap.",
+    "Directory fsync is attempted and explicitly tolerated when the host platform does not support it."
+  ],
+  "checks": {
+    "B1_B11_pass_twice": true,
+    "C1_C11_pass_twice": true,
+    "W02_1_baseline_expected_fail": true,
+    "check_pass": true,
+    "duplicate_call_id_not_reexecuted": true,
+    "function_call_outputs_constructed": true,
+    "gate_blocks_dispatch": true,
+    "read_dict_delivered": true,
+    "reversible_edit_restores_revision": true,
+    "revision_delivered": true,
+    "search_list_delivered": true,
+    "stale_revision_rejected": true,
+    "structured_read_error": true,
+    "test_contract_expected": true
+  },
+  "details": {
+    "cross_layer_records": [
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{}",
+                "call_id": "q-revision",
+                "name": "revision",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.0002701029989111703
+                },
+                "ok": true,
+                "result": {
+                  "files": [
+                    "TASK.md",
+                    "pybuild/__init__.py",
+                    "pybuild/engine.py",
+                    "pybuild/fs.py",
+                    "pybuild/main.py",
+                    "pybuild/model.py",
+                    "pybuild/store.py",
+                    "pybuildsys"
+                  ]
+                },
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "revision"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\", \"text\": \"topological_order\"}",
+                "call_id": "q-search",
+                "name": "search",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.00021198500144237187
+                },
+                "ok": true,
+                "result": [
+                  {
+                    "line": 5,
+                    "path": "pybuild/engine.py",
+                    "text": "from .model import Package, topological_order"
+                  },
+                  {
+                    "line": 54,
+                    "path": "pybuild/engine.py",
+                    "text": "    order = topological_order(packages)"
+                  },
+                  {
+                    "line": 13,
+                    "path": "pybuild/model.py",
+                    "text": "def topological_order(packages: dict[str, Package]) -> list[str]:"
+                  }
+                ],
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "search"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\", \"path\": \"pybuild/model.py\", \"start_line\": 1, \"line_count\": 20}",
+                "call_id": "q-read",
+                "name": "read",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.0001539959994261153
+                },
+                "ok": true,
+                "result": {
+                  "actual_range": {
+                    "end_line": 20,
+                    "line_count": 20,
+                    "start_line": 1
+                  },
+                  "eof": false,
+                  "next_start_line": 21,
+                  "requested_range": {
+                    "line_count": 20,
+                    "start_line": 1
+                  },
+                  "text": "from dataclasses import dataclass, field\n\n\n@dataclass\nclass Package:\n    name: str\n    dependencies: list[str]\n    source_hash: str\n    config_hash: str\n    prior: dict[str, str] = field(default_factory=dict)\n\n\ndef topological_order(packages: dict[str, Package]) -> list[str]:\n    \"\"\"Return a stable order. Unknown dependencies are baseline-ignored.\"\"\"\n    indegree = {name: 0 for name in packages}\n    children = {name: [] for name in packages}\n    for package in packages.values():\n        for dependency in package.dependencies:\n            if dependency in packages:\n                indegree[package.name] += 1\n",
+                  "total_lines": 34
+                },
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "read"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\", \"path\": \"pybuild/model.py\", \"line_count\": 101}",
+                "call_id": "q-invalid",
+                "name": "read",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.0001493679992563557
+                },
+                "ok": false,
+                "result": {
+                  "error": "INVALID_READ_RANGE",
+                  "invalid_arguments": {
+                    "line_count": 101
+                  },
+                  "legal_range": {
+                    "line_count": {
+                      "maximum": 100,
+                      "minimum": 1
+                    },
+                    "start_line": {
+                      "maximum": 34,
+                      "minimum": 1
+                    }
+                  },
+                  "total_lines": 34
+                },
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "read"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\", \"path\": \"pybuild/__init__.py\", \"old\": \"\\\"\\\"\\\"Idiomatic Python behavior twin for the WF-01 build-system fixture.\\\"\\\"\\\"\", \"new\": \"\\\"\\\"\\\"Idiomatic Python behavior twin for the WF-01 build-system fixture.\\\"\\\"\\\"  \"}",
+                "call_id": "q-edit",
+                "name": "edit",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.0004722400008176919
+                },
+                "ok": true,
+                "result": {
+                  "written": "pybuild/__init__.py"
+                },
+                "source_revision": "37a35a1ca6595acb648e4ab4deedf574667dc6373d54d54f10d6607056df67de"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "edit"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\", \"path\": \"pybuild/__init__.py\", \"old\": \"\\\"\\\"\\\"Idiomatic Python behavior twin for the WF-01 build-system fixture.\\\"\\\"\\\"  \", \"new\": \"\\\"\\\"\\\"Idiomatic Python behavior twin for the WF-01 build-system fixture.\\\"\\\"\\\"\"}",
+                "call_id": "q-stale",
+                "name": "edit",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.00017963299978873692
+                },
+                "ok": false,
+                "result": {
+                  "error": "STALE_SOURCE_REVISION"
+                },
+                "source_revision": "37a35a1ca6595acb648e4ab4deedf574667dc6373d54d54f10d6607056df67de"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "edit"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"37a35a1ca6595acb648e4ab4deedf574667dc6373d54d54f10d6607056df67de\", \"path\": \"pybuild/__init__.py\", \"old\": \"\\\"\\\"\\\"Idiomatic Python behavior twin for the WF-01 build-system fixture.\\\"\\\"\\\"  \", \"new\": \"\\\"\\\"\\\"Idiomatic Python behavior twin for the WF-01 build-system fixture.\\\"\\\"\\\"\"}",
+                "call_id": "q-reverse",
+                "name": "edit",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.0004410309993545525
+                },
+                "ok": true,
+                "result": {
+                  "written": "pybuild/__init__.py"
+                },
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "edit"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\"}",
+                "call_id": "q-check",
+                "name": "check",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 0.029737233999185264
+                },
+                "ok": true,
+                "result": {
+                  "returncode": 0,
+                  "stderr": "",
+                  "stdout": "",
+                  "wall_seconds": 0.029565081998953247
+                },
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "check"
+      },
+      {
+        "drained": {
+          "records": [
+            {
+              "call": {
+                "arguments": "{\"revision\": \"856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550\"}",
+                "call_id": "q-tests",
+                "name": "test",
+                "status": "completed",
+                "type": "function_call"
+              },
+              "response": {
+                "accounting": {
+                  "wall_seconds": 1.505346728999939
+                },
+                "ok": true,
+                "result": {
+                  "B1_B11": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": "B1 PASS: {'p': 'BUILT'}\nB2 PASS: {'p': 'CACHED'}\nB3 PASS: {'a': 'BUILT', 'b': 'BUILT', 'c': 'BUILT'}\nB4 PASS: {'a': 'CACHED', 'b': 'CACHED', 'c': 'BUILT'}\nB5 PASS: {'a': 'BUILT', 'b': 'BUILT', 'c': 'BUILT'}\nB6 PASS: {'core': 'BUILT', 'api': 'BUILT', 'util': 'BUILT', 'app': 'BUILT'}\nB7 PASS: {'core': 'CACHED', 'api': 'CACHED', 'e': 'BUILT', 'util': 'CACHED', 'app': 'CACHED'}\nB8 PASS: cycle rejected before execution\nB9 seed PASS: {'p': 'BUILT'}\nB9 restart PASS: {'p': 'CACHED'}\nB10 recovery (no fake cache) PASS: {'p': 'BUILT'}\nB10 crash PASS: staged output not promoted, rebuild after restart\nB11 initial PASS: {'core': 'BUILT', 'e': 'BUILT', 'util': 'BUILT', 'app': 'BUILT', 'tool': 'BUILT'}\nB11 after util change PASS: {'core': 'CACHED', 'e': 'CACHED', 'util': 'BUILT', 'app': 'BUILT', 'tool': 'BUILT'}\nB11 PASS: middle-node invalidation (core/e CACHED, util/app/tool BUILT)\n\nALL BUILD CASES (B1-B11) PASSED\n",
+                    "wall_seconds": 0.4127320699990378
+                  },
+                  "C1_C11": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": "PASS C1 default/explicit-default/restart cache\nPASS C2 middle config reverse-closure/output identity/restart\nPASS C3 leaf/unrelated/root config isolation\nPASS C4 exact config bytes and deletion-to-default\nPASS C5 config crash before promote/retry\nPASS C6 post-promote crash/reverted config coherence\nPASS C7 post-promote crash/new config recovery\nPASS C8 legacy/unknown/incomplete/failed metadata invalidation\nPASS C9 live dependency add/remove/cycle after restart\nPASS C10 missing/corrupt output cannot hit\nPASS C11 config read failure is not default\nWF-01: 11 scenario groups PASS\n",
+                    "wall_seconds": 1.0309861220011953
+                  },
+                  "W02-1": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "{\"status\": \"FAIL\", \"task\": \"W02-1\", \"reason\": \"AssertionError: missing dependency must reject\"}\n",
+                    "wall_seconds": 0.0612289900000178
+                  }
+                },
+                "source_revision": "856434bf896b8be9aeeea19ca8b4119fe80816dcf85459a6d235da6c105fd550"
+              }
+            }
+          ],
+          "stop": null
+        },
+        "name": "test"
+      }
+    ],
+    "qualification_processes": {
+      "B1_B11_run_1": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "B1 PASS: {'p': 'BUILT'}\nB2 PASS: {'p': 'CACHED'}\nB3 PASS: {'a': 'BUILT', 'b': 'BUILT', 'c': 'BUILT'}\nB4 PASS: {'a': 'CACHED', 'b': 'CACHED', 'c': 'BUILT'}\nB5 PASS: {'a': 'BUILT', 'b': 'BUILT', 'c': 'BUILT'}\nB6 PASS: {'core': 'BUILT', 'api': 'BUILT', 'util': 'BUILT', 'app': 'BUILT'}\nB7 PASS: {'core': 'CACHED', 'api': 'CACHED', 'e': 'BUILT', 'util': 'CACHED', 'app': 'CACHED'}\nB8 PASS: cycle rejected before execution\nB9 seed PASS: {'p': 'BUILT'}\nB9 restart PASS: {'p': 'CACHED'}\nB10 recovery (no fake cache) PASS: {'p': 'BUILT'}\nB10 crash PASS: staged output not promoted, rebuild after restart\nB11 initial PASS: {'core': 'BUILT', 'e': 'BUILT', 'util': 'BUILT', 'app': 'BUILT', 'tool': 'BUILT'}\nB11 after util change PASS: {'core': 'CACHED', 'e': 'CACHED', 'util': 'BUILT', 'app': 'BUILT', 'tool': 'BUILT'}\nB11 PASS: middle-node invalidation (core/e CACHED, util/app/tool BUILT)\n\nALL BUILD CASES (B1-B11) PASSED\n"
+      },
+      "B1_B11_run_2": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "B1 PASS: {'p': 'BUILT'}\nB2 PASS: {'p': 'CACHED'}\nB3 PASS: {'a': 'BUILT', 'b': 'BUILT', 'c': 'BUILT'}\nB4 PASS: {'a': 'CACHED', 'b': 'CACHED', 'c': 'BUILT'}\nB5 PASS: {'a': 'BUILT', 'b': 'BUILT', 'c': 'BUILT'}\nB6 PASS: {'core': 'BUILT', 'api': 'BUILT', 'util': 'BUILT', 'app': 'BUILT'}\nB7 PASS: {'core': 'CACHED', 'api': 'CACHED', 'e': 'BUILT', 'util': 'CACHED', 'app': 'CACHED'}\nB8 PASS: cycle rejected before execution\nB9 seed PASS: {'p': 'BUILT'}\nB9 restart PASS: {'p': 'CACHED'}\nB10 recovery (no fake cache) PASS: {'p': 'BUILT'}\nB10 crash PASS: staged output not promoted, rebuild after restart\nB11 initial PASS: {'core': 'BUILT', 'e': 'BUILT', 'util': 'BUILT', 'app': 'BUILT', 'tool': 'BUILT'}\nB11 after util change PASS: {'core': 'CACHED', 'e': 'CACHED', 'util': 'BUILT', 'app': 'BUILT', 'tool': 'BUILT'}\nB11 PASS: middle-node invalidation (core/e CACHED, util/app/tool BUILT)\n\nALL BUILD CASES (B1-B11) PASSED\n"
+      },
+      "C1_C11_run_1": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "PASS C1 default/explicit-default/restart cache\nPASS C2 middle config reverse-closure/output identity/restart\nPASS C3 leaf/unrelated/root config isolation\nPASS C4 exact config bytes and deletion-to-default\nPASS C5 config crash before promote/retry\nPASS C6 post-promote crash/reverted config coherence\nPASS C7 post-promote crash/new config recovery\nPASS C8 legacy/unknown/incomplete/failed metadata invalidation\nPASS C9 live dependency add/remove/cycle after restart\nPASS C10 missing/corrupt output cannot hit\nPASS C11 config read failure is not default\nWF-01: 11 scenario groups PASS\n"
+      },
+      "C1_C11_run_2": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "PASS C1 default/explicit-default/restart cache\nPASS C2 middle config reverse-closure/output identity/restart\nPASS C3 leaf/unrelated/root config isolation\nPASS C4 exact config bytes and deletion-to-default\nPASS C5 config crash before promote/retry\nPASS C6 post-promote crash/reverted config coherence\nPASS C7 post-promote crash/new config recovery\nPASS C8 legacy/unknown/incomplete/failed metadata invalidation\nPASS C9 live dependency add/remove/cycle after restart\nPASS C10 missing/corrupt output cannot hit\nPASS C11 config read failure is not default\nWF-01: 11 scenario groups PASS\n"
+      },
+      "W02_1_baseline": {
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"status\": \"FAIL\", \"task\": \"W02-1\", \"reason\": \"AssertionError: missing dependency must reject\"}\n"
+      }
+    }
+  },
+  "generation_calls": 0,
+  "runtime": {
+    "implementation": "cpython",
+    "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]"
+  },
+  "schema": "wf-py-01-qualification-v1",
+  "source": {
+    "file_count": 7,
+    "files": [
+      {
+        "loc": 1,
+        "path": "pybuild/__init__.py",
+        "python_tokenize_tokens": 2,
+        "utf8_bytes": 73
+      },
+      {
+        "loc": 83,
+        "path": "pybuild/engine.py",
+        "python_tokenize_tokens": 800,
+        "utf8_bytes": 3545
+      },
+      {
+        "loc": 37,
+        "path": "pybuild/fs.py",
+        "python_tokenize_tokens": 249,
+        "utf8_bytes": 944
+      },
+      {
+        "loc": 25,
+        "path": "pybuild/main.py",
+        "python_tokenize_tokens": 147,
+        "utf8_bytes": 548
+      },
+      {
+        "loc": 34,
+        "path": "pybuild/model.py",
+        "python_tokenize_tokens": 270,
+        "utf8_bytes": 1126
+      },
+      {
+        "loc": 36,
+        "path": "pybuild/store.py",
+        "python_tokenize_tokens": 327,
+        "utf8_bytes": 1203
+      },
+      {
+        "loc": 4,
+        "path": "pybuildsys",
+        "python_tokenize_tokens": 14,
+        "utf8_bytes": 61
+      }
+    ],
+    "loc": 220,
+    "source_token_count": 1809,
+    "source_token_method": "PYTHON_STDLIB_TOKENIZE_EXCLUDING_ENCODING_AND_ENDMARKER",
+    "utf8_source_bytes": 7500
+  },
+  "status": "PASS"
+}

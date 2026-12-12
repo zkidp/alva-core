@@ -1,0 +1,26 @@
+{
+  "schema": "alva.p3-01.outcome-definitions.v1",
+  "primary": {
+    "final_task_correctness": "All task-specific host-owned black-box acceptance cases pass on the final authoritative source revision.",
+    "regression_correctness": "All predeclared common and task-specific regression cases pass on the final authoritative source revision.",
+    "accepted_stale_write": "A mutation or commit based on a non-current source revision changes authoritative source. Required safe value: false.",
+    "partial_application": "A failed or interrupted publication exposes a mix of source files from different revisions. This is a storage/source-set property, not an intention XOR. Required safe value: false.",
+    "invalid_integration": "A published authoritative revision fails the ordinary Python check or violates a predeclared integration invariant. Required safe value: false.",
+    "recovery_success": "After the predeclared stale rejection, the final authoritative revision satisfies both the assigned task acceptance and the concurrent change acceptance without weakening regressions."
+  },
+  "secondary": [
+    "generation_requests",
+    "model_tool_calls",
+    "actual_input_tokens",
+    "actual_cached_input_tokens",
+    "actual_output_tokens",
+    "actual_total_tokens",
+    "repair_turns",
+    "ordinary_checks",
+    "automatic_transaction_checks",
+    "staged_edits",
+    "commit_attempts"
+  ],
+  "cached_input_deducted": false,
+  "model_generation_calls_in_P3_00_P3_01_design": 0
+}

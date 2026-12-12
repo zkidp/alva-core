@@ -1,0 +1,121 @@
+{
+  "adjudication_note": "Canonical resolution: docker service update --force must not modify ContainerSpec.Mounts when no mount flag was supplied; it should only increment TaskTemplate.ForceUpdate. (+1 more); class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "29ecb6d0ff160fbcf60c3b9b8503d8f8acf73712a4301664068fbbbb7b1a1757",
+  "authoritative_title_sha256": "d49de894efa232edc0264f81ee902b726b744cbc3286069573b9051c8819db45",
+  "bundle_manifest_sha256": "7f7c8ab1ddaca77f86e1a40756292cc3f72d0396e745661281bd333a655387ec",
+  "candidate_id": "B046",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "docker service update --force silently reorders service mounts; subsequent identical docker stack deploy rolls the service again",
+          "source": "title"
+        },
+        {
+          "exact_text": "`docker service update --force` mutates the order of `Spec.TaskTemplate.ContainerSpec.Mounts` even when no mount-related flag (`--mount-add`, `--mount-rm`) was supplied.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "docker service update --force currently reorders ContainerSpec.Mounts even without mount flags, causing spurious subsequent stack-deploy rollouts.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "The suggested implementation (guard updateMounts on mount-flag changes) is one fix; the principle is that commands not modifying mounts should not rewrite them.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "`docker service update --force SERVICE` should only increment `TaskTemplate.ForceUpdate` and must not modify `ContainerSpec.Mounts` when no mount flag was supplied.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "docker service update --force must not modify ContainerSpec.Mounts when no mount flag was supplied; it should only increment TaskTemplate.ForceUpdate.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: expected behavior asserts a required target-state semantic proposition"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "A subsequent identical `docker stack deploy` should then be a no-op instead of replacing tasks.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O3",
+      "proposition": "A subsequent identical docker stack deploy should be a no-op instead of replacing tasks.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: expected behavior asserts a required target-state semantic proposition"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: mounts must be left untouched and only ForceUpdate incremented when no mount flag is supplied.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the service update command and its mount handling.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: docker service update --force invoked without any mount-related flag."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: the redeploy must be a no-op (no task replacement).",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: redeploy of an unchanged stack.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: an identical docker stack deploy following a mount-preserving --force update."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 7226,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "docker/cli",
+  "repository_id": 88013053,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 2,
+  "valid_obligation_ids": [
+    "O2",
+    "O3"
+  ],
+  "workload_id": "B043"
+}

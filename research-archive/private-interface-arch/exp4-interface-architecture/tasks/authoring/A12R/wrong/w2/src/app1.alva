@@ -1,0 +1,7 @@
+(module
+  (name "app1")
+  (version "0.1.0")
+(dep "core" "0.1.0")
+  (export guard1 guard2)
+  (fn guard1 (params (param x (prim i64))) (returns (prim bool)) (pure) (body (>= (ref x) (int 0))))
+  (fn guard2 (params (param x (prim i64))) (returns (prim bool)) (pure) (body (>= (ref x) (int 0)))))

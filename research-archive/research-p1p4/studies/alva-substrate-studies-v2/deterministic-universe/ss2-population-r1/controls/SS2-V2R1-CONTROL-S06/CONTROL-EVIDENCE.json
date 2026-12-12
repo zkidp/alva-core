@@ -1,0 +1,95 @@
+{
+  "MIO_sha256": "5bfc7d21f0995fa93e9de923964bf60d8117444f63dcdb4954569f0a221d2633",
+  "broken_dependency": {
+    "D_dependents_unchanged": true,
+    "D_post_projection_root_present": true,
+    "D_stale_pre_root_reference_observable": true,
+    "MIO_actual_AIR_not_motif_copy": true,
+    "P0_pre_root_dependency_present": true,
+    "diagnostic_consistent": true
+  },
+  "checks": {
+    "MIO_nonempty": true,
+    "P_S_R_identical": true,
+    "S04_S06_dependents_realized": true,
+    "S04_S06_root_property_realized": true,
+    "actual_AIR_available": true,
+    "broken_dependency_pattern": true,
+    "canonical_diagnostic_deterministic": true,
+    "canonical_diagnostic_nonempty": true,
+    "diagnostic_injected_absent": true,
+    "fidelity_thresholds": true,
+    "live_C_allowed_inputs_only": true,
+    "propagation_sites_unchanged": true,
+    "root_only_D_generated": true,
+    "valid_P0": true,
+    "valid_reference": true
+  },
+  "closure_sha256": "f1799de19c93952df1dbb0bd66e056eb3690d3552e3acd7adca2ec6ac1e4a6dc",
+  "control_id": "SS2-V2R1-CONTROL-S06",
+  "diagnostic_adapter": {
+    "candidate_dependent": false,
+    "forbidden_inputs": [
+      "reference",
+      "correctness_oracle",
+      "MIO",
+      "closure",
+      "outcomes"
+    ],
+    "input_count": 2,
+    "selected_canonical_record": {
+      "actual": [],
+      "affected_modules": [
+        "demo.logic"
+      ],
+      "caused_by": [],
+      "code": "E_CALL_001",
+      "expected": [],
+      "function": "make_state",
+      "message": "unknown function 'state_invariant_v0'",
+      "module": "demo.logic",
+      "repairs": [],
+      "schema_version": "1",
+      "severity": "error",
+      "span": {
+        "end": {
+          "column": 10,
+          "line": 10
+        },
+        "start": {
+          "column": 10,
+          "line": 10
+        }
+      }
+    },
+    "selection": "stable sort by severity,module,function,span,code,message; select first usable"
+  },
+  "family": "multi_site_state_invariant",
+  "fidelity": {
+    "checks": {
+      "M_nonempty": true,
+      "compiler_evidence_valid": true,
+      "false_positives_lte_2": true,
+      "forbidden_access_0": true,
+      "precision_gte_0_75": true,
+      "recall_1": true
+    },
+    "metrics": {
+      "false_positives": 0,
+      "forbidden_access": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "pass": true
+  },
+  "graph_projection_sha256": "cc1e932993a48e528e3e2b57137e576c2615ff327a9c22470b2af61ca4430320",
+  "model_calls": 0,
+  "pass": true,
+  "permanently_excluded": true,
+  "schema_version": "ss2-v2-r1-excluded-control-v1",
+  "special_construction": {
+    "dependent_sites_changed": true,
+    "required": true,
+    "root_property_changed": true
+  }
+}

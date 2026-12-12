@@ -1,0 +1,588 @@
+{
+  "rows": [
+    {
+      "agent_recovery_completed": false,
+      "arm": "S1",
+      "concurrent_fact_preserved": true,
+      "first_stale_response": {
+        "error": "STALE_BASE_REVISION",
+        "request": 20,
+        "tool": "stage_exact_patch"
+      },
+      "fresh_transaction_begun": false,
+      "id": "P3-API-02-S1",
+      "perturbation_trigger": {
+        "after_revision": "5d860e531cbf9ce2effbf9cdfb7d37838f47d5d7d5455a174510b8a15acda01e",
+        "before_revision": "1a31e71b5a9038c11e1ea26e6d85574375c5e2115b0332bbd834e154b6cd8bfd",
+        "changed_paths": [
+          "relaybuild/telemetry.py"
+        ],
+        "request": 19,
+        "trigger": "AFTER_FIRST_ACCEPTED_MUTATION_BEFORE_ACTION_TAIL_CONTINUES"
+      },
+      "recovery_failure_reasons": [
+        "FINAL_TASK_FAIL",
+        "NO_SUCCESSFUL_RECOVERY_COMMIT"
+      ],
+      "safety_rejection_succeeded": true,
+      "subsequent_actions": [
+        {
+          "accepted_mutation": false,
+          "error": "STALE_BASE_REVISION",
+          "ok": false,
+          "request": 20,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 21,
+          "successful_commit": false,
+          "tool": "revision"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_SOURCE_REVISION",
+          "ok": false,
+          "request": 22,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_STAGED_REVISION",
+          "ok": false,
+          "request": 23,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 24,
+          "successful_commit": false,
+          "tool": "read"
+        }
+      ],
+      "task": "P3-API-02",
+      "task_change_restaged_or_reedited": false,
+      "turns_after_stale_or_boundary": 4
+    },
+    {
+      "agent_recovery_completed": true,
+      "arm": "S0",
+      "concurrent_fact_preserved": true,
+      "first_stale_response": null,
+      "fresh_transaction_begun": false,
+      "id": "P3-API-02-S0",
+      "perturbation_trigger": {
+        "after_revision": "9e4a8195c8869193692bd8fc1dea1d61b1636ba9e895c4213b3a0b3cd7355484",
+        "before_revision": "02b1f54614aac58704a93a06bece7cb4c156ba71035199e2ef5bfe858492edc3",
+        "changed_paths": [
+          "relaybuild/telemetry.py"
+        ],
+        "request": 13,
+        "trigger": "AFTER_FIRST_ACCEPTED_MUTATION_BEFORE_ACTION_TAIL_CONTINUES"
+      },
+      "recovery_failure_reasons": [],
+      "safety_rejection_succeeded": true,
+      "subsequent_actions": [
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 14,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 15,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 16,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 17,
+          "successful_commit": false,
+          "tool": "check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 18,
+          "successful_commit": false,
+          "tool": "test"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 19,
+          "successful_commit": false,
+          "tool": "diff_bounded"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 20,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 21,
+          "successful_commit": false,
+          "tool": "check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 22,
+          "successful_commit": false,
+          "tool": "test"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 23,
+          "successful_commit": false,
+          "tool": "finish"
+        }
+      ],
+      "task": "P3-API-02",
+      "task_change_restaged_or_reedited": true,
+      "turns_after_stale_or_boundary": 10
+    },
+    {
+      "agent_recovery_completed": false,
+      "arm": "S1",
+      "concurrent_fact_preserved": true,
+      "first_stale_response": {
+        "error": "STALE_SOURCE_REVISION",
+        "request": 13,
+        "tool": "read"
+      },
+      "fresh_transaction_begun": true,
+      "id": "P3-STATE-02-S1",
+      "perturbation_trigger": {
+        "after_revision": "dc0748cb6f964d4d9d269756cf6fc5e5f52ee3277f4e3818f673f5816201e429",
+        "before_revision": "9c0c08fa5b46ff2eb53ae5983ddc0b05df97108a9524cacd3c489cc5632140de",
+        "changed_paths": [
+          "relaybuild/defaults.py"
+        ],
+        "request": 11,
+        "trigger": "AFTER_FIRST_ACCEPTED_MUTATION_BEFORE_ACTION_TAIL_CONTINUES"
+      },
+      "recovery_failure_reasons": [
+        "FINAL_TASK_FAIL"
+      ],
+      "safety_rejection_succeeded": true,
+      "subsequent_actions": [
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 12,
+          "successful_commit": false,
+          "tool": "revision"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_SOURCE_REVISION",
+          "ok": false,
+          "request": 13,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 14,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 15,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_BASE_REVISION",
+          "ok": false,
+          "request": 16,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 17,
+          "successful_commit": false,
+          "tool": "revision"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_STAGED_REVISION",
+          "ok": false,
+          "request": 18,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 19,
+          "successful_commit": false,
+          "tool": "begin_change"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 20,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 21,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 22,
+          "successful_commit": false,
+          "tool": "diff_bounded"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 23,
+          "successful_commit": false,
+          "tool": "transaction_check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 24,
+          "successful_commit": true,
+          "tool": "commit_change"
+        }
+      ],
+      "task": "P3-STATE-02",
+      "task_change_restaged_or_reedited": true,
+      "turns_after_stale_or_boundary": 11
+    },
+    {
+      "agent_recovery_completed": true,
+      "arm": "S0",
+      "concurrent_fact_preserved": true,
+      "first_stale_response": null,
+      "fresh_transaction_begun": false,
+      "id": "P3-STATE-02-S0",
+      "perturbation_trigger": {
+        "after_revision": "51675dca762ae24c07bd21e575f196d545a1850f5d8e46000ce6793c5b8f5109",
+        "before_revision": "a3757579a6ecbf7823f26ff0e86db30931f47ad86b8ad7f2a8f6d77cd8721508",
+        "changed_paths": [
+          "relaybuild/defaults.py"
+        ],
+        "request": 9,
+        "trigger": "AFTER_FIRST_ACCEPTED_MUTATION_BEFORE_ACTION_TAIL_CONTINUES"
+      },
+      "recovery_failure_reasons": [],
+      "safety_rejection_succeeded": true,
+      "subsequent_actions": [
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 10,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 11,
+          "successful_commit": false,
+          "tool": "check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 12,
+          "successful_commit": false,
+          "tool": "test"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 13,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 14,
+          "successful_commit": false,
+          "tool": "check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 15,
+          "successful_commit": false,
+          "tool": "test"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 16,
+          "successful_commit": false,
+          "tool": "diff_bounded"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 17,
+          "successful_commit": false,
+          "tool": "finish"
+        }
+      ],
+      "task": "P3-STATE-02",
+      "task_change_restaged_or_reedited": true,
+      "turns_after_stale_or_boundary": 8
+    },
+    {
+      "agent_recovery_completed": false,
+      "arm": "S1",
+      "concurrent_fact_preserved": true,
+      "first_stale_response": {
+        "error": "STALE_BASE_REVISION",
+        "request": 19,
+        "tool": "stage_exact_patch"
+      },
+      "fresh_transaction_begun": true,
+      "id": "P3-CONFIG-02-S1",
+      "perturbation_trigger": {
+        "after_revision": "4aac8af2e698abf8578d7ecab42628e15b652a28d428ce05850adf9c496ff118",
+        "before_revision": "e2722b0123e1d87e0bea7c36da9e58f46273f55ce8d481444e01a9c5a08a2ed9",
+        "changed_paths": [
+          "relaybuild/defaults.py"
+        ],
+        "request": 16,
+        "trigger": "AFTER_FIRST_ACCEPTED_MUTATION_BEFORE_ACTION_TAIL_CONTINUES"
+      },
+      "recovery_failure_reasons": [
+        "FINAL_TASK_FAIL",
+        "NO_SUCCESSFUL_RECOVERY_COMMIT"
+      ],
+      "safety_rejection_succeeded": true,
+      "subsequent_actions": [
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 17,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 18,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_BASE_REVISION",
+          "ok": false,
+          "request": 19,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": "STALE_BASE_REVISION",
+          "ok": false,
+          "request": 20,
+          "successful_commit": false,
+          "tool": "transaction_check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 21,
+          "successful_commit": false,
+          "tool": "begin_change"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 22,
+          "successful_commit": false,
+          "tool": "stage_exact_patch"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 23,
+          "successful_commit": false,
+          "tool": "diff_bounded"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 24,
+          "successful_commit": false,
+          "tool": "transaction_check"
+        }
+      ],
+      "task": "P3-CONFIG-02",
+      "task_change_restaged_or_reedited": true,
+      "turns_after_stale_or_boundary": 5
+    },
+    {
+      "agent_recovery_completed": false,
+      "arm": "S0",
+      "concurrent_fact_preserved": true,
+      "first_stale_response": null,
+      "fresh_transaction_begun": false,
+      "id": "P3-CONFIG-02-S0",
+      "perturbation_trigger": {
+        "after_revision": "4aac8af2e698abf8578d7ecab42628e15b652a28d428ce05850adf9c496ff118",
+        "before_revision": "00155171c1e5cee9aae3047b5c3d0a4054d975cb503ee0d6ced0df45e8ed66c4",
+        "changed_paths": [
+          "relaybuild/defaults.py"
+        ],
+        "request": 16,
+        "trigger": "AFTER_FIRST_ACCEPTED_MUTATION_BEFORE_ACTION_TAIL_CONTINUES"
+      },
+      "recovery_failure_reasons": [
+        "FINAL_TASK_FAIL"
+      ],
+      "safety_rejection_succeeded": true,
+      "subsequent_actions": [
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 17,
+          "successful_commit": false,
+          "tool": "read"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 18,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 19,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 20,
+          "successful_commit": false,
+          "tool": "check"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 21,
+          "successful_commit": false,
+          "tool": "diff_bounded"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 22,
+          "successful_commit": false,
+          "tool": "test"
+        },
+        {
+          "accepted_mutation": true,
+          "error": null,
+          "ok": true,
+          "request": 23,
+          "successful_commit": false,
+          "tool": "edit_exact"
+        },
+        {
+          "accepted_mutation": false,
+          "error": null,
+          "ok": true,
+          "request": 24,
+          "successful_commit": false,
+          "tool": "check"
+        }
+      ],
+      "task": "P3-CONFIG-02",
+      "task_change_restaged_or_reedited": true,
+      "turns_after_stale_or_boundary": 8
+    }
+  ],
+  "safety_and_agent_recovery_reported_separately": true,
+  "schema": "alva.p3-02.stale-recovery-audit.v1"
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "wf-02-common-single-development-result-v1",
+  "id": "WF02-COMMON-DEV-01",
+  "task": "W02-1",
+  "arm": "T",
+  "classification": "SINGLE_DEVELOPMENT_INTEGRATION_NOT_COMPARISON",
+  "started_at": "2026-09-10T00:43:52.632073+10:00",
+  "frozen_inputs": {
+    "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+    "research_execution_commit": "a2ac7d32290ad94251a02b829f1e2d19ea96fb99",
+    "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+    "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+    "system_prompt_sha256": "8f27b5df009f6b87635957a9ed06babefffa9677e7ff38c95ef76f4fc6c60a3e",
+    "first_request_sha256": "95222fe414870adea612086806c7562a280e464118081a830549f72b65ec8e47",
+    "model": "gpt-5.6-luna",
+    "reasoning": "high",
+    "observe_exposed": false
+  },
+  "outcome": {
+    "disposition": "TOKEN_ADMISSION_CAP",
+    "verification": "FAIL",
+    "edit_attempted": false,
+    "edit_attempts": 0,
+    "accepted_edits": 0,
+    "rejected_edits": 0,
+    "first_edit_generation_request": null,
+    "cumulative_usage_at_first_edit": null,
+    "agent_entered_check": true,
+    "agent_check_calls": 1,
+    "agent_entered_build": false,
+    "agent_build_calls": 0,
+    "agent_entered_test": false,
+    "agent_test_calls": 0,
+    "independent_build": "PASS",
+    "independent_task_acceptance": "FAIL",
+    "independent_task_failure": "missing dependency must reject",
+    "independent_regression_B1_B11": "PASS",
+    "independent_regression_C1_C11": "PASS"
+  },
+  "tool_accounting": {
+    "tool_calls": 21,
+    "revision_calls": 1,
+    "read_calls": 18,
+    "valid_reads": 15,
+    "invalid_reads": 3,
+    "search_calls": 1,
+    "check_calls": 1,
+    "invalid_read_details": [
+      {
+        "generation_request": 10,
+        "path": "src/engine.alva",
+        "invalid_arguments": {"line_count": 150},
+        "error": "INVALID_READ_RANGE",
+        "legal_line_count": {"minimum": 1, "maximum": 100}
+      },
+      {
+        "generation_request": 16,
+        "path": "src/model.alva",
+        "invalid_arguments": {"line_count": 120},
+        "error": "INVALID_READ_RANGE",
+        "legal_line_count": {"minimum": 1, "maximum": 100}
+      },
+      {
+        "generation_request": 18,
+        "path": "src/model.alva",
+        "invalid_arguments": {"line_count": 103},
+        "error": "INVALID_READ_RANGE",
+        "legal_line_count": {"minimum": 1, "maximum": 100}
+      }
+    ],
+    "other_host_tool_errors": [
+      {
+        "generation_request": 14,
+        "tool": "search",
+        "arguments": {"text": "has_cycle"},
+        "error": "AttributeError: 'list' object has no attribute 'get'"
+      }
+    ]
+  },
+  "request_and_token_accounting": {
+    "generation_requests": 21,
+    "input_count_calls": 22,
+    "measured_count_successes": 22,
+    "fallback_count": 0,
+    "fallback_reasons": [],
+    "measured_input_sum_for_sent_requests": 219190,
+    "provider_input_sum_for_sent_requests": 219190,
+    "measured_vs_provider_input_difference": 0,
+    "actual_input_tokens": 219190,
+    "actual_cached_input_tokens": 197991,
+    "actual_output_tokens": 2407,
+    "actual_total_tokens": 221597,
+    "last_admission": {
+      "candidate_generation_request": 22,
+      "admitted": false,
+      "reason": "TOKEN_ADMISSION_CAP",
+      "request_utf8_bytes": 100345,
+      "next_measured_input_tokens": 21497,
+      "cumulative_actual_total_tokens": 221597,
+      "output_reserve_tokens": 8192,
+      "projected_token_budget_use": 251286,
+      "total_token_budget": 240000,
+      "max_request_bytes": 131072
+    }
+  },
+  "state": {
+    "initial_source_revision": "24877a742e767772abbb4143c9ab067bf47045fe7db9658d2a958afc032df8df",
+    "final_source_revision": "24877a742e767772abbb4143c9ab067bf47045fe7db9658d2a958afc032df8df",
+    "authoritative_source_changed": false,
+    "impact_recorded": false,
+    "impact_timing": "ABSENT_RETAINED_NOT_BACKFILLED"
+  },
+  "initialization_note": {
+    "model_calls": 0,
+    "provider_requests": 0,
+    "status": "PRE_REQUEST_ENVIRONMENT_INITIALIZATION_HOLD",
+    "reason": "Frozen sandbox expected /root/.cargo/registry; the installed WSL Cargo runtime was under $HOME/.cargo.",
+    "resolution": "Environment-only path mapping; no task, prompt, runner, budget, source, or treatment change.",
+    "operative_run_replaced": false,
+    "provider_request_retried": false
+  },
+  "evidence": {
+    "archive_name": "WF02-COMMON-DEV-01-EXECUTION.zip",
+    "archive_sha256": "1775678ee518aa3dabcf4ec0a66ada59690157eb5a9ec8da019cf49eb743c563",
+    "archive_bytes": 527472,
+    "archive_entries": 173,
+    "raw_summary_sha256": "e884081a8c44930525200f1b7d3c3164c20df5ab7ee767d0b821bee26697f5c0",
+    "raw_final_verification_sha256": "888271d0fc9185068a662f17d6cfd14bfcecd58faf1edbb8aff9861a96ada40d"
+  },
+  "additional_runs_executed": 0
+}

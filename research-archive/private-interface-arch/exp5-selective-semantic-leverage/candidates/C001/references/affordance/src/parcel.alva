@@ -1,0 +1,41 @@
+(module
+  (name "parcel")
+  (version "0.1.0")
+  (cap io)
+  (export Status Order request_pickup start_transit complete_delivery new_order)
+  (type Status (enum (variant packed) (variant awaiting_courier) (variant in_transit) (variant delivered)))
+  (type Order (record (field status Status) (field courier_requested (prim bool))))
+  (fn new_order
+    (returns Order)
+    (body
+      (record Order
+        (status (variant Status packed))
+        (courier_requested (bool false)))))
+  (fn request_courier
+    (params (param order Order))
+    (returns Order)
+    (eff io)
+    (body
+      (call io.print (string "event=courier_requested"))
+      (record Order
+        (status (variant Status awaiting_courier))
+        (courier_requested (bool true)))))
+  (fn request_pickup
+    (params (param order Order))
+    (returns Order)
+    (body
+      (call request_courier (ref order))))
+  (fn start_transit
+    (params (param order Order))
+    (returns Order)
+    (body
+      (record Order
+        (status (variant Status in_transit))
+        (courier_requested (field (ref order) courier_requested)))))
+  (fn complete_delivery
+    (params (param order Order))
+    (returns Order)
+    (body
+      (record Order
+        (status (variant Status delivered))
+        (courier_requested (field (ref order) courier_requested))))))

@@ -1,0 +1,17 @@
+{
+ "record": "E5_SET_EFFECT_CONSTRUCT_VERDICT_02",
+ "label": "EXPLORATORY / POST-CONFIRMATORY",
+ "tasks_audited": 21,
+ "classification_counts": {
+  "CONCRETE_REFERENCE_VERIFIER_DEFECT": 1,
+  "VALID_HARD_TASK": 20
+ },
+ "set_effect_affordance_coverage": "set_effect application record serves OBL-001 only for all 21 audited tasks (coverage fraction 1/3 on the 20 mixed tasks; 1/2 on C001 single task)",
+ "floor_interpretation": {
+  "C001": "verifier infrastructure defect: nonexistent ALVA path prevented any evaluation",
+  "C028-C051": "construct-valid mixed tasks: operative references and wrong variants concordant (recorded F/P/P and P/F/P); floor reflects systematic model near-miss on the constructor/state-entry boolean requirement (OBL-002) and incomplete-check sessions, not a concrete task/reference defect"
+ },
+ "verifier_reproducibility_caveat": "the operative correction-03 verifier falls back to a hard-coded path-string oracle ('wv-obl001-omission'/'wv-obl002-other-transition') when no compiled binary is produced by ALVA project build; default verdict for any other path is PASS. This does not explain formal floor outcomes (which show real predicate markers), but it means live verifier replays on this host are not semantic, and WV qualification evidence is path-dependent when binaries are unavailable. Repair requires separate authorization.",
+ "no_corrective_replay": true,
+ "original_results_preserved": true
+}

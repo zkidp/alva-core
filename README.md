@@ -182,6 +182,15 @@ Focused bugs, examples and usability feedback are welcome. Include your OS,
 `alva --version`, `alva doctor` and exact command; remove credentials and private
 source. See [AGENTS.md](AGENTS.md) for contributor checks and public boundaries.
 
+## Research archive
+
+ALVA began as a research project on whether coding agents edit programs better
+through typed, transactional semantic operations than through text. That
+research line is closed and its central hypothesis was not supported. The
+retrospective ([English](research-archive/retrospective/en.md) ·
+[中文](research-archive/retrospective/zh.md)) and the full evidence archive are
+in [`research-archive/`](research-archive/README.md).
+
 ## License
 
 [Apache License 2.0](LICENSE).

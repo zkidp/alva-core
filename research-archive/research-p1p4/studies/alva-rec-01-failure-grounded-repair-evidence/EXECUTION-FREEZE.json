@@ -1,0 +1,696 @@
+{
+  "branch": "codex/alva-rec-01-failure-grounded-repair-evidence",
+  "model_execution": "NOT_STARTED",
+  "private_snapshot_freeze_sha256": "adebfbae2e89089f7730fff1e5f6b4e2b31e0c87282ca2c67ed9019d912e7cb6",
+  "research_start": "c43470346922bda7165b548823c06b99f128902d",
+  "runtime_bindings": {
+    "EXECUTION-SPEC.json": {
+      "path": "studies/alva-rec-01-failure-grounded-repair-evidence/EXECUTION-SPEC.json",
+      "sha256": "ed103683d12f77e5b8314b3e01efdf4dbc026bcab64c1ee99480c904eae3fcf9"
+    },
+    "SYSTEM-PROMPT.txt": {
+      "path": "studies/alva-rec-01-failure-grounded-repair-evidence/SYSTEM-PROMPT.txt",
+      "sha256": "9c5ad4308b1498fa9acb61c48938ccf48a31ae5f2180247c04d465393100cb8a"
+    },
+    "action_drain.py": {
+      "path": "studies/cl-pilot-01-host-repair-01/host_repair.py",
+      "sha256": "c801b4c414a624f28122edc2c1cd54e91877d903b679545e519dbe92b27799b3"
+    },
+    "budget.py": {
+      "path": "studies/wf-02-common-workflow-repair/budget.py",
+      "sha256": "9e84d4491f42f1efda81b1fc661b3566bd7bd53365d45613349bc4a4d17f03a0"
+    },
+    "host.py": {
+      "path": "studies/alva-rec-01-failure-grounded-repair-evidence/host.py",
+      "sha256": "93f9411b8e835c5e815d52c1e0b56da8e8aa446aa4f9831c77bd4ba649f85ed3"
+    },
+    "mechanism.py": {
+      "path": "studies/alva-rec-01-failure-grounded-repair-evidence/mechanism.py",
+      "sha256": "dbc0366ed340a3bde4816669bbb3c3988528a65c8984a864063651e7aad2037e"
+    },
+    "run_slot.py": {
+      "path": "studies/alva-rec-01-failure-grounded-repair-evidence/run_slot.py",
+      "sha256": "5f5114d1f867152255663d72503eb5f7830e137e445438e5dc2ab7610e87ca56"
+    },
+    "task_catalog.py": {
+      "path": "studies/alva-rec-01-failure-grounded-repair-evidence/task_catalog.py",
+      "sha256": "46ef691774ed592d076fbc581cfadd96bcd278405d8b2c99c929659921ca3cf3"
+    }
+  },
+  "schedule": [
+    {
+      "arm": "BASELINE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-01-BASELINE",
+      "ordinal": 1,
+      "snapshot_id": "REC-CONTRACT-01",
+      "stage": 1,
+      "task_family": "invoice"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-01-FACTS_TEXT",
+      "ordinal": 2,
+      "snapshot_id": "REC-CONTRACT-01",
+      "stage": 1,
+      "task_family": "invoice"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-01-STRUCTURED_SLICE",
+      "ordinal": 3,
+      "snapshot_id": "REC-CONTRACT-01",
+      "stage": 1,
+      "task_family": "invoice"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-02-FACTS_TEXT",
+      "ordinal": 4,
+      "snapshot_id": "REC-CONTRACT-02",
+      "stage": 1,
+      "task_family": "labels"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-02-STRUCTURED_SLICE",
+      "ordinal": 5,
+      "snapshot_id": "REC-CONTRACT-02",
+      "stage": 1,
+      "task_family": "labels"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-02-BASELINE",
+      "ordinal": 6,
+      "snapshot_id": "REC-CONTRACT-02",
+      "stage": 1,
+      "task_family": "labels"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-03-STRUCTURED_SLICE",
+      "ordinal": 7,
+      "snapshot_id": "REC-CONTRACT-03",
+      "stage": 1,
+      "task_family": "routing"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-03-BASELINE",
+      "ordinal": 8,
+      "snapshot_id": "REC-CONTRACT-03",
+      "stage": 1,
+      "task_family": "routing"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-03-FACTS_TEXT",
+      "ordinal": 9,
+      "snapshot_id": "REC-CONTRACT-03",
+      "stage": 1,
+      "task_family": "routing"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-04-BASELINE",
+      "ordinal": 10,
+      "snapshot_id": "REC-CONTRACT-04",
+      "stage": 1,
+      "task_family": "metrics"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-04-FACTS_TEXT",
+      "ordinal": 11,
+      "snapshot_id": "REC-CONTRACT-04",
+      "stage": 1,
+      "task_family": "metrics"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-04-STRUCTURED_SLICE",
+      "ordinal": 12,
+      "snapshot_id": "REC-CONTRACT-04",
+      "stage": 1,
+      "task_family": "metrics"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-05-FACTS_TEXT",
+      "ordinal": 13,
+      "snapshot_id": "REC-CONTRACT-05",
+      "stage": 2,
+      "task_family": "alerts"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-05-STRUCTURED_SLICE",
+      "ordinal": 14,
+      "snapshot_id": "REC-CONTRACT-05",
+      "stage": 2,
+      "task_family": "alerts"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-05-BASELINE",
+      "ordinal": 15,
+      "snapshot_id": "REC-CONTRACT-05",
+      "stage": 2,
+      "task_family": "alerts"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-06-STRUCTURED_SLICE",
+      "ordinal": 16,
+      "snapshot_id": "REC-CONTRACT-06",
+      "stage": 2,
+      "task_family": "links"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-06-BASELINE",
+      "ordinal": 17,
+      "snapshot_id": "REC-CONTRACT-06",
+      "stage": 2,
+      "task_family": "links"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "CROSS_MODULE_CONTRACT_MISMATCH",
+      "id": "REC01-REC-CONTRACT-06-FACTS_TEXT",
+      "ordinal": 18,
+      "snapshot_id": "REC-CONTRACT-06",
+      "stage": 2,
+      "task_family": "links"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-01-BASELINE",
+      "ordinal": 19,
+      "snapshot_id": "REC-PROP-01",
+      "stage": 2,
+      "task_family": "reports"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-01-FACTS_TEXT",
+      "ordinal": 20,
+      "snapshot_id": "REC-PROP-01",
+      "stage": 2,
+      "task_family": "reports"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-01-STRUCTURED_SLICE",
+      "ordinal": 21,
+      "snapshot_id": "REC-PROP-01",
+      "stage": 2,
+      "task_family": "reports"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-02-FACTS_TEXT",
+      "ordinal": 22,
+      "snapshot_id": "REC-PROP-02",
+      "stage": 2,
+      "task_family": "messages"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-02-STRUCTURED_SLICE",
+      "ordinal": 23,
+      "snapshot_id": "REC-PROP-02",
+      "stage": 2,
+      "task_family": "messages"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-02-BASELINE",
+      "ordinal": 24,
+      "snapshot_id": "REC-PROP-02",
+      "stage": 2,
+      "task_family": "messages"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-03-STRUCTURED_SLICE",
+      "ordinal": 25,
+      "snapshot_id": "REC-PROP-03",
+      "stage": 2,
+      "task_family": "exports"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-03-BASELINE",
+      "ordinal": 26,
+      "snapshot_id": "REC-PROP-03",
+      "stage": 2,
+      "task_family": "exports"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-03-FACTS_TEXT",
+      "ordinal": 27,
+      "snapshot_id": "REC-PROP-03",
+      "stage": 2,
+      "task_family": "exports"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-04-BASELINE",
+      "ordinal": 28,
+      "snapshot_id": "REC-PROP-04",
+      "stage": 2,
+      "task_family": "queries"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-04-FACTS_TEXT",
+      "ordinal": 29,
+      "snapshot_id": "REC-PROP-04",
+      "stage": 2,
+      "task_family": "queries"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-04-STRUCTURED_SLICE",
+      "ordinal": 30,
+      "snapshot_id": "REC-PROP-04",
+      "stage": 2,
+      "task_family": "queries"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-05-FACTS_TEXT",
+      "ordinal": 31,
+      "snapshot_id": "REC-PROP-05",
+      "stage": 2,
+      "task_family": "paths"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-05-STRUCTURED_SLICE",
+      "ordinal": 32,
+      "snapshot_id": "REC-PROP-05",
+      "stage": 2,
+      "task_family": "paths"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-05-BASELINE",
+      "ordinal": 33,
+      "snapshot_id": "REC-PROP-05",
+      "stage": 2,
+      "task_family": "paths"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-06-STRUCTURED_SLICE",
+      "ordinal": 34,
+      "snapshot_id": "REC-PROP-06",
+      "stage": 2,
+      "task_family": "records"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-06-BASELINE",
+      "ordinal": 35,
+      "snapshot_id": "REC-PROP-06",
+      "stage": 2,
+      "task_family": "records"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "MISSING_CALLER_PROPAGATION",
+      "id": "REC01-REC-PROP-06-FACTS_TEXT",
+      "ordinal": 36,
+      "snapshot_id": "REC-PROP-06",
+      "stage": 2,
+      "task_family": "records"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-01-BASELINE",
+      "ordinal": 37,
+      "snapshot_id": "REC-ORDER-01",
+      "stage": 2,
+      "task_family": "balances"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-01-FACTS_TEXT",
+      "ordinal": 38,
+      "snapshot_id": "REC-ORDER-01",
+      "stage": 2,
+      "task_family": "balances"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-01-STRUCTURED_SLICE",
+      "ordinal": 39,
+      "snapshot_id": "REC-ORDER-01",
+      "stage": 2,
+      "task_family": "balances"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-02-FACTS_TEXT",
+      "ordinal": 40,
+      "snapshot_id": "REC-ORDER-02",
+      "stage": 2,
+      "task_family": "queues"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-02-STRUCTURED_SLICE",
+      "ordinal": 41,
+      "snapshot_id": "REC-ORDER-02",
+      "stage": 2,
+      "task_family": "queues"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-02-BASELINE",
+      "ordinal": 42,
+      "snapshot_id": "REC-ORDER-02",
+      "stage": 2,
+      "task_family": "queues"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-03-STRUCTURED_SLICE",
+      "ordinal": 43,
+      "snapshot_id": "REC-ORDER-03",
+      "stage": 2,
+      "task_family": "flags"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-03-BASELINE",
+      "ordinal": 44,
+      "snapshot_id": "REC-ORDER-03",
+      "stage": 2,
+      "task_family": "flags"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-03-FACTS_TEXT",
+      "ordinal": 45,
+      "snapshot_id": "REC-ORDER-03",
+      "stage": 2,
+      "task_family": "flags"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-04-BASELINE",
+      "ordinal": 46,
+      "snapshot_id": "REC-ORDER-04",
+      "stage": 2,
+      "task_family": "inventory"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-04-FACTS_TEXT",
+      "ordinal": 47,
+      "snapshot_id": "REC-ORDER-04",
+      "stage": 2,
+      "task_family": "inventory"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-04-STRUCTURED_SLICE",
+      "ordinal": 48,
+      "snapshot_id": "REC-ORDER-04",
+      "stage": 2,
+      "task_family": "inventory"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-05-FACTS_TEXT",
+      "ordinal": 49,
+      "snapshot_id": "REC-ORDER-05",
+      "stage": 2,
+      "task_family": "versions"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-05-STRUCTURED_SLICE",
+      "ordinal": 50,
+      "snapshot_id": "REC-ORDER-05",
+      "stage": 2,
+      "task_family": "versions"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-05-BASELINE",
+      "ordinal": 51,
+      "snapshot_id": "REC-ORDER-05",
+      "stage": 2,
+      "task_family": "versions"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-06-STRUCTURED_SLICE",
+      "ordinal": 52,
+      "snapshot_id": "REC-ORDER-06",
+      "stage": 2,
+      "task_family": "sessions"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-06-BASELINE",
+      "ordinal": 53,
+      "snapshot_id": "REC-ORDER-06",
+      "stage": 2,
+      "task_family": "sessions"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "STATE_UPDATE_ORDERING",
+      "id": "REC01-REC-ORDER-06-FACTS_TEXT",
+      "ordinal": 54,
+      "snapshot_id": "REC-ORDER-06",
+      "stage": 2,
+      "task_family": "sessions"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-01-BASELINE",
+      "ordinal": 55,
+      "snapshot_id": "REC-BEHAV-01",
+      "stage": 2,
+      "task_family": "thresholds"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-01-FACTS_TEXT",
+      "ordinal": 56,
+      "snapshot_id": "REC-BEHAV-01",
+      "stage": 2,
+      "task_family": "thresholds"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-01-STRUCTURED_SLICE",
+      "ordinal": 57,
+      "snapshot_id": "REC-BEHAV-01",
+      "stage": 2,
+      "task_family": "thresholds"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-02-FACTS_TEXT",
+      "ordinal": 58,
+      "snapshot_id": "REC-BEHAV-02",
+      "stage": 2,
+      "task_family": "windows"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-02-STRUCTURED_SLICE",
+      "ordinal": 59,
+      "snapshot_id": "REC-BEHAV-02",
+      "stage": 2,
+      "task_family": "windows"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-02-BASELINE",
+      "ordinal": 60,
+      "snapshot_id": "REC-BEHAV-02",
+      "stage": 2,
+      "task_family": "windows"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-03-STRUCTURED_SLICE",
+      "ordinal": 61,
+      "snapshot_id": "REC-BEHAV-03",
+      "stage": 2,
+      "task_family": "discounts"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-03-BASELINE",
+      "ordinal": 62,
+      "snapshot_id": "REC-BEHAV-03",
+      "stage": 2,
+      "task_family": "discounts"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-03-FACTS_TEXT",
+      "ordinal": 63,
+      "snapshot_id": "REC-BEHAV-03",
+      "stage": 2,
+      "task_family": "discounts"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-04-BASELINE",
+      "ordinal": 64,
+      "snapshot_id": "REC-BEHAV-04",
+      "stage": 2,
+      "task_family": "pagination"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-04-FACTS_TEXT",
+      "ordinal": 65,
+      "snapshot_id": "REC-BEHAV-04",
+      "stage": 2,
+      "task_family": "pagination"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-04-STRUCTURED_SLICE",
+      "ordinal": 66,
+      "snapshot_id": "REC-BEHAV-04",
+      "stage": 2,
+      "task_family": "pagination"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-05-FACTS_TEXT",
+      "ordinal": 67,
+      "snapshot_id": "REC-BEHAV-05",
+      "stage": 2,
+      "task_family": "normalization"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-05-STRUCTURED_SLICE",
+      "ordinal": 68,
+      "snapshot_id": "REC-BEHAV-05",
+      "stage": 2,
+      "task_family": "normalization"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-05-BASELINE",
+      "ordinal": 69,
+      "snapshot_id": "REC-BEHAV-05",
+      "stage": 2,
+      "task_family": "normalization"
+    },
+    {
+      "arm": "STRUCTURED_SLICE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-06-STRUCTURED_SLICE",
+      "ordinal": 70,
+      "snapshot_id": "REC-BEHAV-06",
+      "stage": 2,
+      "task_family": "retention"
+    },
+    {
+      "arm": "BASELINE",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-06-BASELINE",
+      "ordinal": 71,
+      "snapshot_id": "REC-BEHAV-06",
+      "stage": 2,
+      "task_family": "retention"
+    },
+    {
+      "arm": "FACTS_TEXT",
+      "failure_family": "PUBLIC_BEHAVIORAL_MISMATCH",
+      "id": "REC01-REC-BEHAV-06-FACTS_TEXT",
+      "ordinal": 72,
+      "snapshot_id": "REC-BEHAV-06",
+      "stage": 2,
+      "task_family": "retention"
+    }
+  ],
+  "schema": "alva.rec-01.execution-freeze.v1",
+  "snapshot_manifest_sha256": "adebfbae2e89089f7730fff1e5f6b4e2b31e0c87282ca2c67ed9019d912e7cb6",
+  "stage1_runs": 12,
+  "stage2_runs": 60,
+  "total_runs": 72,
+  "zero_model_validation_sha256": "787af0ba0af97de3ef92e50e568bef6a2aff632f1f5619e798e15a9c49871d0b"
+}

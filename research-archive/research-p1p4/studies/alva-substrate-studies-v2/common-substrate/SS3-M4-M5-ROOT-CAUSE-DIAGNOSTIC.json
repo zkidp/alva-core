@@ -1,0 +1,23 @@
+{
+  "schema_version": "alva-substrate-v2-ss3-m4-m5-root-cause-diagnostic-v1",
+  "status": "DIAGNOSTIC_ONLY_DOES_NOT_SUPERSEDE_RUN_02",
+  "executed_at_utc": "2026-09-06T00:00:17Z",
+  "host": "zip",
+  "kernel": "Linux 5.15.0-186-generic x86_64",
+  "binary_sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+  "source_test": "tests/air/strict_stale_and_crash_test.py",
+  "frozen_runner_behavior": "M4 and M5 both inherit the return code of one combined strict_stale_and_crash_test.py execution",
+  "isolated_strict_stale_replay": {
+    "status": "PASS",
+    "stdout": "M4_ISOLATED_STRICT_STALE=PASS"
+  },
+  "crash_atomicity_replay": {
+    "status": "FAIL",
+    "first_failpoint": "after_generation_fsync",
+    "observed": "alva agent did not exit within the frozen 10-second bound",
+    "expected_exit_code": 86,
+    "exception": "subprocess.TimeoutExpired"
+  },
+  "interpretation": "The substantive blocker is M5 crash-failpoint instrumentation/behavior in the canonical binary. Run-02 remains byte-for-byte authoritative and continues to report both M4 and M5 failed under the frozen combined runner.",
+  "model_calls": 0
+}

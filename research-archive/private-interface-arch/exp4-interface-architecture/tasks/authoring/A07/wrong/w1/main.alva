@@ -1,0 +1,23 @@
+(module
+  (name "a07")
+  (version "0.1.0")
+  (cap io)
+  (export emit run1 run2)
+
+  (fn emit
+    (params)
+    (returns (prim i64))
+    (eff io)
+    (body (int 1)))
+
+  (fn run1
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call emit)))
+
+  (fn run2
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call emit))))

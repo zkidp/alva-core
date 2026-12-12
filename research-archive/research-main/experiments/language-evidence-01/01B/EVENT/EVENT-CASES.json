@@ -1,0 +1,152 @@
+[
+  {
+    "id": "E01",
+    "description": "filter + map + group(count,sum) + sort desc",
+    "input": {
+      "events": [
+        { "ts": 3, "type": "click", "payload": { "page": "home", "amount": 2 } },
+        { "ts": 1, "type": "view", "payload": { "page": "docs" } },
+        { "ts": 2, "type": "click", "payload": { "page": "home", "amount": 5 } },
+        { "ts": 4, "type": "click", "payload": { "page": "docs", "amount": 1 } }
+      ],
+      "pipeline": [
+        { "stage": "filter", "field": "type", "op": "eq", "value": "click" },
+        { "stage": "map", "target": "page" },
+        { "stage": "group", "key": "page", "aggs": [ { "op": "count" }, { "op": "sum", "field": "amount" } ] },
+        { "stage": "sort", "by": "count", "dir": "desc" }
+      ]
+    },
+    "expected": [
+      { "key": "home", "count": 2, "sum": 7 },
+      { "key": "docs", "count": 1, "sum": 1 }
+    ]
+  },
+  {
+    "id": "E02",
+    "description": "empty events -> empty output",
+    "input": {
+      "events": [],
+      "pipeline": [ { "stage": "filter", "field": "type", "op": "eq", "value": "x" } ]
+    },
+    "expected": []
+  },
+  {
+    "id": "E03",
+    "description": "empty pipeline -> passthrough verbatim",
+    "input": {
+      "events": [ { "ts": 1, "type": "a", "payload": {} } ],
+      "pipeline": []
+    },
+    "expected": [ { "ts": 1, "type": "a", "payload": {} } ]
+  },
+  {
+    "id": "E04",
+    "description": "duplicates preserved, out-of-order timestamps passthrough",
+    "input": {
+      "events": [
+        { "ts": 5, "type": "x", "payload": { "k": 1 } },
+        { "ts": 1, "type": "x", "payload": { "k": 1 } },
+        { "ts": 3, "type": "x", "payload": { "k": 1 } }
+      ],
+      "pipeline": [ { "stage": "group", "key": "k", "aggs": [ { "op": "count" } ] } ]
+    },
+    "expected": [ { "key": 1, "count": 3 } ]
+  },
+  {
+    "id": "E05",
+    "description": "sum ignores non-numeric and missing values",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "a", "payload": { "k": "g", "v": 3 } },
+        { "ts": 2, "type": "a", "payload": { "k": "g", "v": "na" } },
+        { "ts": 3, "type": "a", "payload": { "k": "g" } },
+        { "ts": 4, "type": "a", "payload": { "k": "g", "v": 0 } }
+      ],
+      "pipeline": [ { "stage": "group", "key": "k", "aggs": [ { "op": "sum", "field": "v" } ] } ]
+    },
+    "expected": [ { "key": "g", "sum": 3 } ]
+  },
+  {
+    "id": "E06",
+    "description": "min and max with mixed numeric values",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "a", "payload": { "k": "x", "v": 9 } },
+        { "ts": 2, "type": "a", "payload": { "k": "x", "v": -2 } },
+        { "ts": 3, "type": "a", "payload": { "k": "x", "v": 4 } }
+      ],
+      "pipeline": [ { "stage": "group", "key": "k", "aggs": [ { "op": "min", "field": "v" }, { "op": "max", "field": "v" } ] } ]
+    },
+    "expected": [ { "key": "x", "min": -2, "max": 9 } ]
+  },
+  {
+    "id": "E07",
+    "description": "sort desc stable on ties",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "a", "payload": { "k": "g1", "n": 1 } },
+        { "ts": 2, "type": "a", "payload": { "k": "g2", "n": 2 } },
+        { "ts": 3, "type": "a", "payload": { "k": "g3", "n": 1 } }
+      ],
+      "pipeline": [ { "stage": "map", "target": "k" }, { "stage": "sort", "by": "n", "dir": "desc" } ]
+    },
+    "expected": [ { "k": "g2" }, { "k": "g1" }, { "k": "g3" } ]
+  },
+  {
+    "id": "E08",
+    "description": "filter ne and in",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "click", "payload": { "p": "a" } },
+        { "ts": 2, "type": "view", "payload": { "p": "b" } },
+        { "ts": 3, "type": "hover", "payload": { "p": "c" } }
+      ],
+      "pipeline": [
+        { "stage": "filter", "field": "type", "op": "in", "value": ["click", "view"] },
+        { "stage": "filter", "field": "type", "op": "ne", "value": "view" },
+        { "stage": "map", "target": "p" }
+      ]
+    },
+    "expected": [ { "p": "a" } ]
+  },
+  {
+    "id": "E09",
+    "description": "group first-appearance order",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "a", "payload": { "k": "b" } },
+        { "ts": 2, "type": "a", "payload": { "k": "a" } },
+        { "ts": 3, "type": "a", "payload": { "k": "b" } }
+      ],
+      "pipeline": [ { "stage": "group", "key": "k", "aggs": [ { "op": "count" } ] } ]
+    },
+    "expected": [ { "key": "b", "count": 2 }, { "key": "a", "count": 1 } ]
+  },
+  {
+    "id": "E10",
+    "description": "missing filter field -> event dropped",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "a", "payload": { "v": 1 } },
+        { "ts": 2, "type": "a", "payload": { } }
+      ],
+      "pipeline": [ { "stage": "filter", "field": "v", "op": "gt", "value": 0 } ]
+    },
+    "expected": [ { "ts": 1, "type": "a", "payload": { "v": 1 } } ]
+  },
+  {
+    "id": "E11",
+    "description": "single group after map",
+    "input": {
+      "events": [
+        { "ts": 1, "type": "a", "payload": { "page": "home", "amount": 3 } },
+        { "ts": 2, "type": "a", "payload": { "page": "home", "amount": 4 } }
+      ],
+      "pipeline": [
+        { "stage": "map", "target": "page" },
+        { "stage": "group", "key": "page", "aggs": [ { "op": "count" } ] }
+      ]
+    },
+    "expected": [ { "key": "home", "count": 2 } ]
+  }
+]

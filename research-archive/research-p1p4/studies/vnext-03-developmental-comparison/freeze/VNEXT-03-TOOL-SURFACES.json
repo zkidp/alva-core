@@ -1,0 +1,170 @@
+{
+  "NEW": [
+    {
+      "description": "Read all public ALVA source files and run the project check.",
+      "name": "inspect_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Transactionally replace one complete public source file; an invalid result is rolled back.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Run the compiler/project check on the current visible state.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Seal the writer's proposed state. Integration may report a stale conflict later.",
+      "name": "commit",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Finish this writer session.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Inspect the bounded context created after this writer's stale commit.",
+      "name": "inspect_recovery_context",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Rebind recovery to the current authoritative revision without claiming verification.",
+      "name": "begin_recovery",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    }
+  ],
+  "OLD": [
+    {
+      "description": "Read all public ALVA source files and run the project check.",
+      "name": "inspect_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Transactionally replace one complete public source file; an invalid result is rolled back.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Run the compiler/project check on the current visible state.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Seal the writer's proposed state. Integration may report a stale conflict later.",
+      "name": "commit",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Finish this writer session.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    }
+  ]
+}

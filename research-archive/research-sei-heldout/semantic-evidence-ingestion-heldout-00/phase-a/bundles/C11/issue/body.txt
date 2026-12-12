@@ -1,0 +1,4 @@
+otelhttp Will injet  `traceparent` header before call  roundtrip() function, but in resty client debug log the request header is featched before the   `traceparent`   injected. 
+So the right way to get full http rrequest header is featch them from `resp.Request.Header()`
+
+I will create d PR to fix this problem

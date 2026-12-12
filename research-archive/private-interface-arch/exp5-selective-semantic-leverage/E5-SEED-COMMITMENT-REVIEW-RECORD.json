@@ -1,0 +1,44 @@
+{
+  "record": "E5_SEED_COMMITMENT_REVIEW_RECORD",
+  "version": 1,
+  "status": "ACCEPTED",
+  "date": "2026-08-31",
+  "branch": "codex/e4-interface-architecture-luna",
+  "commitment_commit_sha": "ba49dfad732ade33972ce90c31c7c112488a2a31",
+  "commitment_artifact_path": "exp5-selective-semantic-leverage/E5-FORMAL-SELECTION-SEED-COMMITMENT.json",
+  "commitment_artifact_sha256": "5ee44794e9ed501acef2804d494768d2595102a3ffe30a03be22df39fa2cb0fa",
+  "commitment": {
+    "seed_commitment": "194cee705afe6d15f7f08d021ab38f250dd9e1f1196b8bf8e921b74e79589e12",
+    "commitment_timestamp": "2026-08-30T21:58:00.078841+00:00",
+    "protocol_owner_identity": "zkidp",
+    "bound_governance_packet_sha256": "f43a8d9bd23e62984f276b1ec98a9d7487fe0abd370e69ace8fd57efd4a6e8f8",
+    "bound_task_slot_manifest_sha256": "3cb3dad7f265f168b6eeb5e1729eb0de4378246eb0778253e0c4e20b0224aeec",
+    "bound_candidate_id_manifest_sha256": "f40df092d6cb24b61a0573cc454e2b8efbd22912e6df2cd9136cc1de1910b5a7",
+    "bound_domain_catalog_sha256": "8846df58e753c15c1321ec50be1824722902e1579ec8c2d88f85d14bdef0b9f6",
+    "bound_domain_pool_manifest_sha256": "3b1c431430363b7bdbe70b1f5a08b2bdd7cdbad9bee6c8927b68bb8038440487",
+    "bound_seed_tool_sha256": "110384778103f25a8cc0513eec353a0aeaece1dce7ee8d51d7cea38a2a5154b9",
+    "bound_governance_freeze_record_sha256": "0879f2ce3d1366315d6f792c354d5546dabdf8a68d4cba21e0f008696e9d975f"
+  },
+  "review_findings": {
+    "commit_added_only_commitment_artifact": true,
+    "frozen_governance_source_paths_changed_since_freeze_record": false,
+    "raw_seed_present_in_commitment_artifact": false,
+    "seed_observed_by_reviewer": false,
+    "custody_file_accessed_by_reviewer": false,
+    "seed_to_commitment_match_verified": false,
+    "seed_to_commitment_verification_deferred_until_reveal": true
+  },
+  "chronology": {
+    "governance_freeze_commit": "60ed2c3ef23b0ddd3eddf444ba4bf487df32855e",
+    "seed_generator_review_commit": "748b0b9c8131a2e489a7839126062a529dbdf012",
+    "seed_commitment_commit": "ba49dfad732ade33972ce90c31c7c112488a2a31"
+  },
+  "authorization_boundaries": {
+    "pre_authoring_role_attestation_creation": "AUTHORIZED",
+    "pre_authoring_role_attestation_freeze": "AUTHORIZED",
+    "candidate_authoring": "NOT_AUTHORIZED_UNTIL_REQUIRED_PRE_AUTHORING_ROLE_ATTESTATIONS_ARE_FROZEN_AND_REVIEWED",
+    "formal_admission": "NOT_AUTHORIZED",
+    "model_calls": "NOT_AUTHORIZED"
+  },
+  "next_required_step": "Create and freeze the required Author A, Author B, and Reviewer C PRE_AUTHORING_ROLE_ATTESTATION records without exposing the secret seed."
+}

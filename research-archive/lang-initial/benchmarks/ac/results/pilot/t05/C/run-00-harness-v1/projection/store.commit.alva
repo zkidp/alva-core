@@ -1,0 +1,27 @@
+(module
+  (name "store.commit")
+  (version "0.1.0")
+  (export put_object)
+  (fn step
+    (params
+      (param name (prim string))
+    )
+    (returns (prim string))
+    (pure)
+    (body (ref name))
+  )
+
+  (fn put_object
+    (params
+      (param data_root (prim string))
+      (param key (prim string))
+    )
+    (returns (prim string))
+    (pure)
+    (body (call step (string "create_temp_blob")) (call step (string "write_blob")) (call step (string "fsync_blob")) (call step (string "rename_blob")) (call step (string "fsync_meta_dir")) (call step (string "write_meta")) (call step (string "rename_meta")) (call concat (ref key) (string ":committed")))
+  )
+
+  (test put_commits
+    (body (call ends-with (call put_object (string "/data") (string "k1")) (string ":committed"))))
+
+)

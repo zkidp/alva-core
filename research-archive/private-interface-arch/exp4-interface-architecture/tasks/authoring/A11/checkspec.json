@@ -1,0 +1,63 @@
+{
+  "build_test": false,
+  "allowed_touched": [
+    "core.new_request",
+    "svc.consume1",
+    "svc.consume2",
+    "svc.consume3",
+    "svc.consume4"
+  ],
+  "structural": [
+    {
+      "kind": "body_literal_values",
+      "function": "core.new_request",
+      "values": [
+        1
+      ]
+    },
+    {
+      "kind": "body_call_count",
+      "function": "svc.consume1",
+      "call_name": "len",
+      "count": 0
+    },
+    {
+      "kind": "body_contains_kind",
+      "function": "svc.consume1",
+      "node_kind": "field"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "svc.consume2",
+      "call_name": "len",
+      "count": 0
+    },
+    {
+      "kind": "body_contains_kind",
+      "function": "svc.consume2",
+      "node_kind": "field"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "svc.consume3",
+      "call_name": "len",
+      "count": 0
+    },
+    {
+      "kind": "body_contains_kind",
+      "function": "svc.consume3",
+      "node_kind": "field"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "svc.consume4",
+      "call_name": "len",
+      "count": 0
+    },
+    {
+      "kind": "body_contains_kind",
+      "function": "svc.consume4",
+      "node_kind": "field"
+    }
+  ]
+}

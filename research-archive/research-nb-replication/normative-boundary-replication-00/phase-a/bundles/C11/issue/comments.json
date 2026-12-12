@@ -1,0 +1,49 @@
+[
+ {
+  "url": "https://api.github.com/repos/prometheus/client_golang/issues/comments/3446692880",
+  "html_url": "https://github.com/prometheus/client_golang/issues/1824#issuecomment-3446692880",
+  "issue_url": "https://api.github.com/repos/prometheus/client_golang/issues/1824",
+  "id": 3446692880,
+  "node_id": "IC_kwDOAHdiNs7NcFwQ",
+  "user": {
+   "login": "karthikkondapally",
+   "id": 8391050,
+   "node_id": "MDQ6VXNlcjgzOTEwNTA=",
+   "avatar_url": "https://avatars.githubusercontent.com/u/8391050?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/karthikkondapally",
+   "html_url": "https://github.com/karthikkondapally",
+   "followers_url": "https://api.github.com/users/karthikkondapally/followers",
+   "following_url": "https://api.github.com/users/karthikkondapally/following{/other_user}",
+   "gists_url": "https://api.github.com/users/karthikkondapally/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/karthikkondapally/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/karthikkondapally/subscriptions",
+   "organizations_url": "https://api.github.com/users/karthikkondapally/orgs",
+   "repos_url": "https://api.github.com/users/karthikkondapally/repos",
+   "events_url": "https://api.github.com/users/karthikkondapally/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/karthikkondapally/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  },
+  "created_at": "2025-10-25T13:16:02Z",
+  "updated_at": "2025-10-25T13:16:02Z",
+  "body": "@kakkoyun I would like to take a stab at this and add below functionalties for testing a native histogram in testutil. Not sure about last one's implementation though i.e (how to check that it has expected number of observations in an interval)\n\n```go\n//check that a native histogram was gathered in the provided Gatherer.\nfunc AssertNativeHistogramExists(g prometheus.Gatherer, nativeHistogramName string) error\n\n// check the count\nfunc AssertNativeHistogramCount(g prometheus.Gatherer, nativeHistogramName string, expected uint64) error\n\n//check total sum of observations, within the given tolerance.\nfunc AssertNativeHistogramSum(g prometheus.Gatherer, nativeHistogramName string, expected, tolerance float64) error\n\n// AssertNativeHistogramIntervalCount estimates the number of observations  ??\nfunc AssertNativeHistogramIntervalCount(\n\tg prometheus.Gatherer,\n\tmetricName string,\n\tmin, max float64,\n\texpectedCount uint64,\n) error\n\n```",
+  "author_association": "CONTRIBUTOR",
+  "pin": null,
+  "reactions": {
+   "url": "https://api.github.com/repos/prometheus/client_golang/issues/comments/3446692880/reactions",
+   "total_count": 0,
+   "+1": 0,
+   "-1": 0,
+   "laugh": 0,
+   "hooray": 0,
+   "confused": 0,
+   "heart": 0,
+   "rocket": 0,
+   "eyes": 0
+  },
+  "performed_via_github_app": null,
+  "minimized": null
+ }
+]

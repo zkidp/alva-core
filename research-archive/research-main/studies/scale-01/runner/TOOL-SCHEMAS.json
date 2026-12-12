@@ -1,0 +1,683 @@
+{
+  "T0": [
+    {
+      "type": "function",
+      "function": {
+        "name": "open_project",
+        "description": "Open a project view. Returns view_id for atomic proposals; no code.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_language",
+        "description": "Read the same compact language reference in every arm.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "continue_reply",
+        "description": "Continue a previous bounded reply at its next byte offset.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reply_id": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "reply_id",
+            "offset"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "publish_change",
+        "description": "Publish a passing proposal and verify fresh authority.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "proposal_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposal_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_files",
+        "description": "List project source paths.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_lines",
+        "description": "Read source verbatim; start is one-based, count is at most 120.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "count"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_text",
+        "description": "Regex search across all source files with a hard worker deadline.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "pattern"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "prepare_change",
+        "description": "Atomically replace exact unique text fragments, then check, test and guard. Returns proposal_id only on success.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "view_id": {
+              "type": "string"
+            },
+            "replacements": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "old": {
+                    "type": "string"
+                  },
+                  "new": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "old",
+                  "new"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "view_id",
+            "replacements"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "T1": [
+    {
+      "type": "function",
+      "function": {
+        "name": "open_project",
+        "description": "Open a project view. Returns view_id for atomic proposals; no code.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_language",
+        "description": "Read the same compact language reference in every arm.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "continue_reply",
+        "description": "Continue a previous bounded reply at its next byte offset.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reply_id": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "reply_id",
+            "offset"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "publish_change",
+        "description": "Publish a passing proposal and verify fresh authority.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "proposal_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposal_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "list_files",
+        "description": "List project source paths.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_lines",
+        "description": "Read source verbatim; start is one-based, count is at most 120.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "path",
+            "start",
+            "count"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_text",
+        "description": "Regex search across all source files with a hard worker deadline.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "pattern"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "prepare_change",
+        "description": "Atomically replace exact unique text fragments, then check, test and guard. Returns proposal_id only on success.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "view_id": {
+              "type": "string"
+            },
+            "replacements": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "old": {
+                    "type": "string"
+                  },
+                  "new": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "old",
+                  "new"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "view_id",
+            "replacements"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "definitions",
+        "description": "Find exact qualified symbol definitions using compiler AST locations.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "symbol"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "references",
+        "description": "Find whole-project compiler AST references.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "function",
+                "type"
+              ]
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "symbol",
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "outline",
+        "description": "List declarations in one module.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "module": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "module"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "N": [
+    {
+      "type": "function",
+      "function": {
+        "name": "open_project",
+        "description": "Open a project view. Returns view_id for atomic proposals; no code.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_language",
+        "description": "Read the same compact language reference in every arm.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "continue_reply",
+        "description": "Continue a previous bounded reply at its next byte offset.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reply_id": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "reply_id",
+            "offset"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "publish_change",
+        "description": "Publish a passing proposal and verify fresh authority.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "proposal_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposal_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_target",
+        "description": "Read a function declaration and body as plain compact source.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "function": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "function"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_type",
+        "description": "Read a named type declaration.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_functions",
+        "description": "Bounded whole-project search: name/text match AIR identifiers or text values; callers/type_users return signatures and locations, no bodies. offset is the native result offset, shown as native_next.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "name",
+                "text",
+                "callers",
+                "type_users"
+              ]
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "query",
+            "mode"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "prepare_change",
+        "description": "Stage atomic compact declaration edits, then check, test and guard. Returns proposal_id only on success.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "view_id": {
+              "type": "string"
+            },
+            "edits": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "body",
+                      "function",
+                      "type",
+                      "add_function",
+                      "add_type",
+                      "delete_function",
+                      "delete_type",
+                      "exports",
+                      "module"
+                    ]
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "target",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "view_id",
+            "edits"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

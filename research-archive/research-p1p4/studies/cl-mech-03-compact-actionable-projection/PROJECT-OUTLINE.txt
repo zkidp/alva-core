@@ -1,0 +1,86 @@
+ALVA COMPACT PROJECT OUTLINE
+files: alva.toml, src/engine.alva, src/fs.alva, src/main.alva, src/model.alva, src/store.alva
+
+module build.engine
+deps: build.fs@0.8.0-dev, build.model@0.8.0-dev, build.store@0.8.0-dev
+exports: run_build
+types: -
+fn: fn build_all(root:(prim string), pkgs:(vec build.model.Package), order:(vec (prim string))) -> (result (vec build.model.Package) (prim string)) [io]
+fn: fn build_one(root:(prim string), p:build.model.Package, all:(vec build.model.Package)) -> (result build.model.Package (prim string)) [io]
+fn: fn build_report(order:(vec (prim string)), built:(vec build.model.Package)) -> (prim string) [pure]
+fn: fn compute_output(root:(prim string), p:build.model.Package, config_hash:(prim string), all:(vec build.model.Package)) -> (result (prim string) (prim string)) [io]
+fn: fn dep_output_of(all:(vec build.model.Package), name:(prim string)) -> (prim string) [pure]
+fn: fn list_manifest_names(root:(prim string)) -> (result (vec (prim string)) (prim string)) [io]
+fn: fn load_manifests(root:(prim string)) -> (result (vec build.model.Package) (prim string)) [io]
+fn: fn merge_state(root:(prim string), pkgs:(vec build.model.Package)) -> (result (vec build.model.Package) (prim string)) [io]
+fn: fn read_source_hash(root:(prim string), name:(prim string)) -> (result (prim string) (prim string)) [io]
+fn: fn record_dep_outputs(p:build.model.Package, all:(vec build.model.Package)) -> build.model.Package [pure]
+fn: fn run_build(root:(prim string)) -> (result (prim string) (prim string)) [io]
+fn: fn stage_output(root:(prim string), p:build.model.Package, output_hash:(prim string)) -> (result (prim nil) (prim string)) [io]
+
+module build.fs
+deps: -
+exports: create_temp, env_string, exists, failpoint, fsync_dir, fsync_file, list_dir, mkdir_p, read_string, remove, rename, sha256_hex, write_bytes
+types: -
+fn: fn create_temp(dir:(prim string), prefix:(prim string)) -> (result (prim string) (prim string)) [io]
+fn: fn env_string(name:(prim string), default:(prim string)) -> (prim string) [io]
+fn: fn exists(path:(prim string)) -> (prim bool) [io]
+fn: fn failpoint(name:(prim string)) -> (prim i64) [io]
+fn: fn fsync_dir(path:(prim string)) -> (result (prim i64) (prim string)) [io]
+fn: fn fsync_file(path:(prim string)) -> (result (prim i64) (prim string)) [io]
+fn: fn list_dir(path:(prim string)) -> (result (prim string) (prim string)) [io]
+fn: fn mkdir_p(path:(prim string)) -> (result (prim i64) (prim string)) [io]
+fn: fn read_string(path:(prim string)) -> (result (prim string) (prim string)) [io]
+fn: fn remove(path:(prim string)) -> (result (prim i64) (prim string)) [io]
+fn: fn rename(src:(prim string), dst:(prim string)) -> (result (prim i64) (prim string)) [io]
+fn: fn sha256_hex(data:(prim bytes)) -> (prim string) [pure]
+fn: fn write_bytes(path:(prim string), data:(prim bytes)) -> (result (prim i64) (prim string)) [io]
+
+module build.main
+deps: build.engine@0.8.0-dev, build.fs@0.8.0-dev
+exports: main
+types: -
+fn: fn main() -> (result (prim nil) (prim string)) [io]
+
+module build.model
+deps: -
+exports: BuildState, Package, dep_output_changed, dep_outputs_from_string, dep_outputs_to_string, deps_from_string, deps_to_string, find_package, has_cycle, needs_build, parse_package, report_line, reverse_dependents, serialize_package, state_from_label, state_label, topo_order, vec_contains
+types: BuildState, Package
+fn: fn all_deps_in(p:Package, state:(vec (prim string))) -> (prim bool) [pure]
+fn: fn cycle_from(name:(prim string), pkgs:(vec Package), visiting:(map (prim string) (prim bool))) -> (prim bool) [pure]
+fn: fn dep_output_changed(p:Package, pkgs:(vec Package)) -> (prim bool) [pure]
+fn: fn dep_outputs_from_string(s:(prim string)) -> (map (prim string) (prim string)) [pure]
+fn: fn dep_outputs_to_string(m:(map (prim string) (prim string))) -> (prim string) [pure]
+fn: fn deps_from_string(s:(prim string)) -> (vec (prim string)) [pure]
+fn: fn deps_to_string(deps:(vec (prim string))) -> (prim string) [pure]
+fn: fn extract_field(parts:(vec (prim string)), prefix:(prim string), default:(prim string)) -> (prim string) [pure]
+fn: fn find_package(pkgs:(vec Package), name:(prim string)) -> (result Package (prim string)) [pure]
+fn: fn has_cycle(pkgs:(vec Package)) -> (prim bool) [pure]
+fn: fn needs_build(p:Package, current_source_hash:(prim string), current_config_hash:(prim string), pkgs:(vec Package)) -> (prim bool) [pure]
+fn: fn parse_package(text:(prim string)) -> (result Package (prim string)) [pure]
+fn: fn ready_names(pkgs:(vec Package), state:(vec (prim string))) -> (vec (prim string)) [pure]
+fn: fn report_line(p:Package) -> (prim string) [pure]
+fn: fn reverse_dependents(pkgs:(vec Package), target:(prim string)) -> (vec (prim string)) [pure]
+fn: fn serialize_package(p:Package) -> (prim string) [pure]
+fn: fn state_from_label(s:(prim string)) -> BuildState [pure]
+fn: fn state_label(s:BuildState) -> (prim string) [pure]
+fn: fn topo_order(pkgs:(vec Package)) -> (result (vec (prim string)) (prim string)) [pure]
+fn: fn unprocessed(pkgs:(vec Package), state:(vec (prim string))) -> (vec Package) [pure]
+fn: fn vec_contains(v:(vec (prim string)), x:(prim string)) -> (prim bool) [pure]
+
+module build.store
+deps: build.fs@0.8.0-dev, build.model@0.8.0-dev
+exports: atomic_write, ensure_dirs, list_package_names, load_package, manifest_dir, out_dir, output_matches, read_config_hash, save_package, state_dir, tmp_dir
+types: -
+fn: fn atomic_write(root:(prim string), path:(prim string), text:(prim string)) -> (result (prim nil) (prim string)) [io]
+fn: fn ensure_dirs(root:(prim string)) -> (result (prim nil) (prim string)) [io]
+fn: fn list_package_names(root:(prim string)) -> (result (vec (prim string)) (prim string)) [io]
+fn: fn load_package(root:(prim string), name:(prim string)) -> (result build.model.Package (prim string)) [io]
+fn: fn manifest_dir(root:(prim string)) -> (prim string) [pure]
+fn: fn out_dir(root:(prim string)) -> (prim string) [pure]
+fn: fn output_matches(root:(prim string), p:build.model.Package) -> (result (prim bool) (prim string)) [io]
+fn: fn read_config_hash(root:(prim string), name:(prim string)) -> (result (prim string) (prim string)) [io]
+fn: fn save_package(root:(prim string), p:build.model.Package) -> (result (prim nil) (prim string)) [io]
+fn: fn state_dir(root:(prim string)) -> (prim string) [pure]
+fn: fn state_path(root:(prim string), name:(prim string)) -> (prim string) [pure]
+fn: fn tmp_dir(root:(prim string)) -> (prim string) [pure]

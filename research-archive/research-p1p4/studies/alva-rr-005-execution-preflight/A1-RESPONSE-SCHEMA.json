@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alva.rr01.a1-recovery-response.v1",
+  "title": "A1 intent-aligned recovery result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["outcome", "state_changed", "witness_status", "base_revision", "current_revision", "resulting_revision", "reason"],
+  "properties": {
+    "outcome": {"enum": ["RECOVERY_APPLIED", "RECOVERY_ALREADY_SATISFIED", "RECOVERY_UNRESOLVED", "RECOVERY_REJECTED", "INFRA_ERROR"]},
+    "state_changed": {"type": "boolean"},
+    "witness_status": {"enum": ["SATISFIED", "NOT_SATISFIED", "INTENT_NOT_MACHINE_CHECKABLE", "INVALID_OPERATION"]},
+    "base_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "current_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "resulting_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reason": {
+      "enum": [
+        "REQUEST_DERIVED_RENAME_WITNESS_TRUE",
+        "REQUEST_DERIVED_RENAME_WITNESS_FALSE",
+        "REQUEST_DERIVED_SIGNATURE_WITNESS_TRUE",
+        "REQUEST_DERIVED_SIGNATURE_WITNESS_FALSE",
+        "REQUEST_DERIVED_EFFECT_WITNESS_TRUE",
+        "REQUEST_DERIVED_EFFECT_WITNESS_FALSE",
+        "OPERATION_NOT_LEGAL_AT_CURRENT_REVISION",
+        "INTENT_NOT_MACHINE_CHECKABLE",
+        "INVALID_OPERATION",
+        "REVISION_OR_INFRASTRUCTURE_ERROR"
+      ]
+    }
+  }
+}

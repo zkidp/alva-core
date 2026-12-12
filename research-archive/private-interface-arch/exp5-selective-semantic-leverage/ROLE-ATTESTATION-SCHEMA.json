@@ -1,0 +1,52 @@
+{
+  "$schema": "E5 role attestation records (two-stage)",
+  "version": 2,
+  "stages": [
+    {
+      "stage": "PRE_AUTHORING_ROLE_ATTESTATION",
+      "required_fields": [
+        "role",
+        "candidate_slot_range",
+        "execution_identity",
+        "allowed_input_manifest_sha256",
+        "forbidden_input_attestation",
+        "isolation_kind"
+      ],
+      "field_semantics": {
+        "role": "one of AUTHOR_A | AUTHOR_B | REVIEWER_C",
+        "candidate_slot_range": "first and last candidate_id assigned to this role",
+        "execution_identity": "agent/thread/session/workspace identity or human identity actually performing the role",
+        "allowed_input_manifest_sha256": "SHA-256 of the frozen allowed-input manifest for this role",
+        "forbidden_input_attestation": "explicit statement that E4 trajectories, failed-run traces, agent mistakes, and task-specific repair patterns were not and will not be used",
+        "isolation_kind": "INDEPENDENT_ROLE or PROCEDURAL_ISOLATION (must not claim independent blind review when only procedural isolation holds)"
+      },
+      "constraints": {
+        "recorded_before_first_candidate_content": true,
+        "no_self_hash_field": true
+      }
+    },
+    {
+      "stage": "AUTHORING_STAGE_HASH_FREEZE",
+      "required_fields": [
+        "producing_role_identity",
+        "produced_artifact_hashes",
+        "predecessor_attestation_sha256",
+        "authoring_stage_freeze_timestamp"
+      ],
+      "field_semantics": {
+        "producing_role_identity": "identity of the role that produced the artifacts",
+        "produced_artifact_hashes": "map of artifact path -> SHA-256 for everything produced in this stage",
+        "predecessor_attestation_sha256": "SHA-256 of the PRE_AUTHORING_ROLE_ATTESTATION record bytes",
+        "authoring_stage_freeze_timestamp": "ISO-8601 UTC timestamp of the hash freeze"
+      },
+      "constraints": {
+        "created_after_pre_authoring_attestation": true,
+        "created_before_qualification": true
+      }
+    }
+  ],
+  "external_sha_rule": "attestation files do not self-hash; the outer governance freeze manifest records each attestation file's SHA-256",
+  "constraints": {
+    "no_role_holder_may_hold_two_roles_for_same_task": true
+  }
+}

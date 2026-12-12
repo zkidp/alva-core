@@ -1,0 +1,9 @@
+(module
+  (name "build.evolution_report")
+  (version "0.1.0")
+  (dep "build.evolution_policy" "0.1.0")
+  (export report_status)
+  (fn report_status
+    (params (param name (prim string)) (param state (prim string))) (returns (prim string)) (pure)
+    (body (call build.evolution_policy.render_stage (ref name) (ref state) (bool true))))
+)

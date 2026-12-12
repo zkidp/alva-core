@@ -1,0 +1,73 @@
+{
+  "label": "A11 concordance-corrected sensitivity (REPAIR-02)",
+  "results": {
+    "A11-FULL_ALVA-r1": {
+      "detail": "MAX_TOOL_STEPS",
+      "ok": false,
+      "reason": "FINAL_STATE_NOT_READY (no committed state)"
+    },
+    "A11-FULL_ALVA-r2": {
+      "detail": "MAX_TOOL_STEPS",
+      "ok": false,
+      "reason": "FINAL_STATE_NOT_READY (no committed state)"
+    },
+    "A11-HYBRID-r1": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    },
+    "A11-HYBRID-r2": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    },
+    "A11-TEXT-r1": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    },
+    "A11-TEXT-r2": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    },
+    "A11-TEXT_VERIFY-r1": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    },
+    "A11-TEXT_VERIFY-r2": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    }
+  },
+  "sanity": {
+    "reference": {
+      "detail": "",
+      "ok": true,
+      "reason": "PASS"
+    },
+    "wrong_w1": {
+      "detail": "svc.consume1 does not read field timeout; svc.consume1 still calls len; svc.consume2 does not read field timeout; svc.consume2 still calls len",
+      "ok": false,
+      "reason": "TEXT_CHECK_FAIL"
+    },
+    "wrong_w2": {
+      "detail": "15:11: error: E_NAME_003: missing field 'timeout' in record 'Request'\n",
+      "ok": false,
+      "reason": "PROJECT_CHECK_FAIL"
+    }
+  },
+  "sanity_expected": {
+    "reference": true,
+    "wrong_w1": false,
+    "wrong_w2": false
+  },
+  "summary": {
+    "full_family_pass": 0,
+    "full_family_total": 2,
+    "text_family_pass": 6,
+    "text_family_total": 6
+  }
+}

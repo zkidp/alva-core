@@ -1,0 +1,18 @@
+{
+  "candidate_id": "C001",
+  "stratum_id": "app-set_effect-single-low",
+  "domain_class": "state-machine",
+  "authoritative_statement": "The parcel-dispatch state machine moves an order from `Packed` to `AwaitingCourier` when pickup is requested. Update that transition so that after it completes, `courierRequested` is `true`. Do not change any other transition or state-entry behavior.",
+  "obligation_set": [
+    {
+      "obligation_id": "OBL-001",
+      "statement_span": "after it completes, `courierRequested` is `true`",
+      "load_bearing_designation": true
+    },
+    {
+      "obligation_id": "OBL-002",
+      "statement_span": "Do not change any other transition or state-entry behavior.",
+      "load_bearing_designation": true
+    }
+  ]
+}

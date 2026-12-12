@@ -1,0 +1,91 @@
+{
+  "adjudication_note": "Canonical resolution: Ping must not report success on an empty-hosts client: either Ping should check the host count and fail, or New should fail on empty hosts.; class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "ad96780947239a55d591d36449de4e2cddc901ca6a40c4a09df1d82fbfb7f58a",
+  "authoritative_title_sha256": "65bba374b8d964430c6ecc84b06308b38a805415f0bb0f95a2808a50d529318c",
+  "bundle_manifest_sha256": "7d0400dfbd83581f90cec24525068ef5a7616f4fdf99621cbd274135bb41b0b6",
+  "candidate_id": "B136",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Ping reports successful on empty hosts",
+          "source": "title"
+        },
+        {
+          "exact_text": "I noticed the following code works fine:\r\n```go\r\nc := *memcache.New()\r\nerr := c.Ping()",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Ping currently reports success even when the client has no hosts.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "Both fix options are acceptable within the single obligation.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "I suppose there are 2 ways to fix that - either change `Ping()` to check the hosts size, or change `New()` to do that and return an error",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Ping must not report success on an empty-hosts client: either Ping should check the host count and fail, or New should fail on empty hosts.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the two fixes form a single disjunctive obligation",
+        "rule6: required target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "other",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The outcome contract is underdetermined: Ping returning an error vs New returning an error are distinct API contracts with no basis to choose.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the empty-hosts client case.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: Ping (or New) on a client with an empty host list."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 179,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "bradfitz/gomemcache",
+  "repository_id": 1968362,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B115"
+}

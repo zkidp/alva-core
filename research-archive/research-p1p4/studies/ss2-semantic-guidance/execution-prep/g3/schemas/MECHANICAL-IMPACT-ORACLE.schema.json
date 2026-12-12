@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "access_log_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "compiler_binding_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "independent_of_correctness_artifacts": {
+      "const": true
+    },
+    "program_state_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ss2-mechanical-impact-oracle-v1"
+    },
+    "sites": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "compiler_evidence_sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "evidence_edge": {
+            "type": "object"
+          },
+          "graph_rule": {
+            "enum": [
+              "caller",
+              "signature_dependent",
+              "effect_propagation",
+              "contract_dependent",
+              "dependent_module",
+              "type_dependent",
+              "dependency_edge"
+            ]
+          },
+          "location": {
+            "type": "string"
+          },
+          "source_entity": {
+            "type": "string"
+          },
+          "target_entity": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity",
+          "location",
+          "graph_rule",
+          "source_entity",
+          "target_entity",
+          "evidence_edge",
+          "compiler_evidence_sha256"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "compiler_binding_sha256",
+    "program_state_sha256",
+    "sites",
+    "access_log_sha256",
+    "independent_of_correctness_artifacts"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,13 @@
+--- a/core/build_system/src/model.alva
++++ b/core/build_system/src/model.alva
+@@ -23,3 +23,9 @@
+ fn dep_output_changed(p: Package, pkgs: vec<Package>) -> bool pure { let deps = p.deps; for i in range(0, len(deps)) with changed: bool = false { if changed { changed } else { let dep_name = get(deps, i); let dep = find_package(pkgs, dep_name); let recorded = lookup(p.dep_outputs, dep_name); if is_ok(dep) { if is_ok(recorded) { !(unwrap(recorded) == unwrap(dep).output_hash) } else { true } } else { true } } } }
+-fn needs_build(p: Package, current_source_hash: string, pkgs: vec<Package>) -> bool pure { !(current_source_hash == p.prev_source_hash) || dep_output_changed(p, pkgs) }
++fn needs_build(p: Package, current_source_hash: string, pkgs: vec<Package>) -> bool pure {
++  if p.state == BuildState::failed && len(p.deps) == 0 {
++    true
++  } else {
++    !(current_source_hash == p.prev_source_hash) || dep_output_changed(p, pkgs)
++  }
++}
+ fn report_line(p: Package) -> string pure { concat(p.name, concat(" ", state_label(p.state))) }

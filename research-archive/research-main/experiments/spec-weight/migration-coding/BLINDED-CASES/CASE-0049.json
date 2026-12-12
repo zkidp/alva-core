@@ -1,0 +1,76 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0049",
+ "diagnostics": {
+  "E_AEP_002": 2,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 13,
+  "E_AEP_NO_TRANSACTION": 5,
+  "E_AEP_OP": 7,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 3,
+  "E_CALL_002": 3,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_MODULE_004": 3,
+  "E_NAME_001": 1,
+  "E_QUERY_TARGET_MISSING": 1,
+  "E_RECORD_UPDATE_EMPTY": 1,
+  "E_RECORD_UPDATE_TYPE_MISSING": 1,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_T06_UNKNOWN_SCENARIO": 3,
+  "E_TYPE_001": 6,
+  "E_VALUE": 3
+ },
+ "final_evidence": {
+  "last_check_output": "5\nfaea4c09ab2bf7ba5649614a2a121d7d9931672d3e79899cbaa1d00b70ff9cbf\n\nok: 1 modules checked (project TASKID)\n29:    { let mut __acc1: Vec<Session> = Vec::new(); for __i0 in 0i64..(items.clone().len() as i64) { __acc1 = { let s = items.clone()[(__i0.clone()) as usize].clone(); if (fill(s.clone()) >= min_fill.clone()) { { let mut __v = __acc1.clone(); __v.push(s.clone()); __v } } else { __acc1.clone() } }; } __acc1 }\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33445 add_function module=TASKID.sessions name=zz_ge_test returns='(prim bool)'\"",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 33445 add_function module=TASKID.sessions name=zz_ge_test returns='(prim bool)'\"",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":155,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"5ca3948faed978b69ee8f449562df0fc57d3c6106f3928b671a9e2c518db6273\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33445 add_function module=TASKID.sessions name=zz_ge_test returns=bool'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33445 add_function module=TASKID.sessions name=zz_ge_test returns=bool'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":165,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"fc653017acf6260e9556f436ff8dbd12a6958ae43fa4ae6e74134e52232ddacb\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33445 delete_entity entity=zz_ge_test'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33445 delete_entity entity=zz_ge_test'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":182,\"ok\":false,\"error_code\":\"E_AEP_UNKNOWN_TOOL\",\"result\":{\"requested\":\"delete_entity\",\"candidates\":[]},\"diagnostics\":[],\"message\":\"E_AEP_UNKNOWN_TOOL: unknown operation\"}\n"
+   }
+  ]
+ },
+ "n_items": 517,
+ "task_text": "# Task: TASKID \u2014 Session prioritization: select and order by fill ratio\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: collection transformation.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic session-prioritization\nmodule (`TASKID.sessions`). Sessions have an `id`, a `track`, a `seats` count\n(always at least 1), and a `booked` count. `fill` is the percentage\n`booked * 100 / seats` (integer division). The current `select` keeps every\nsession with at least one booking, orders them by `booked` descending\n(equal bookings keep input order), and the driver prints one line per\nselected session (`SESSION <id> <fill> <booked>`), then `TOTAL <n>` and\n`BOOKED <sum>`; an empty selection prints `EMPTY`.\n\nThe program is driven by the environment variable `T06_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nChange the selection and ordering semantics from the raw booking count to\nthe **fill ratio**:\n\n1. `select` takes a required `min_fill` parameter and keeps only sessions\n   whose `fill` is at least `min_fill`;\n2. the selected sessions are ordered by `fill` **descending**; equal fills\n   keep their original input order (stable);\n3. duplicate sessions (same id) are **all** kept \u2014 multiplicity is\n   preserved, nothing is deduplicated;\n4. the output format (`SESSION <id> <fill> <booked>`, `TOTAL <n>`,\n   `BOOKED <sum>`, and `EMPTY`) must not change.\n\nThe `fill` formula and the summary lines must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T06_SCENARIO` and checks exact output lines: an all-selected simple set,\nempty selection, a mixed set with filtered-out and duplicate sessions, a\nthreshold-boundary set, and a single-element set.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 58,
+  "INSPECT": 176,
+  "MUTATE": 66,
+  "OTHER": 44
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

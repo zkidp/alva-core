@@ -1,0 +1,428 @@
+{
+  "checks": {
+    "C0_has_no_navigate": true,
+    "C1_has_navigate": true,
+    "binary_exact": true,
+    "core_exact": true,
+    "exact_revision_binding": true,
+    "first_request_counts_measured": true,
+    "immediate_check_helper_unchanged": true,
+    "navigation_structure_task_independent": true,
+    "no_function_body_leakage": true,
+    "research_start_exact": true,
+    "seed_only_modules_and_availability": true,
+    "seed_provider_tokens_bounded": true,
+    "seed_task_identical": true,
+    "stale_rejected": true,
+    "static_projection_not_referenced": true,
+    "successful_response_byte_bounds": true,
+    "successful_response_token_bounds": true,
+    "three_views_succeed_for_three_tasks": true,
+    "too_broad_structured": true
+  },
+  "input_token_counter_calls": 12,
+  "model_generation_calls": 0,
+  "queries": {
+    "W02-1": {
+      "queries": {
+        "function": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 94,
+            "navigation_response_utf8_bytes": 277,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 419,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.38286001999949804,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 94,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 419
+            },
+            "wall_seconds": 0.4297226250018866
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.main.main",
+            "direct_relations": [],
+            "kind": "function",
+            "module": "build.main",
+            "signature_returns_effects": "fn main -> (result (prim nil) (prim string)) [io]\n  revision fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b"
+          },
+          "source_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1"
+        },
+        "module": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 144,
+            "navigation_response_utf8_bytes": 364,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 505,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.4178186039971479,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 144,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 505
+            },
+            "wall_seconds": 0.4571338720015774
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.main",
+            "kind": "module",
+            "module": "build.main",
+            "top_level_structure": "module build.main (9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9): deps=2 caps=io,unsafe-ffi exports=main\n  fn main() -> (result (prim nil) (prim string)) [io] (fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b)\n"
+          },
+          "source_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1"
+        },
+        "resolve": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 28,
+            "navigation_response_utf8_bytes": 93,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 228,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.4421657460006827,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 28,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 228
+            },
+            "wall_seconds": 0.47402764100115746
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.model",
+            "kind": "module",
+            "module": "build.model"
+          },
+          "source_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1"
+        }
+      },
+      "source_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1",
+      "stale": {
+        "ok": false,
+        "result": {
+          "error": "STALE_SOURCE_REVISION",
+          "requested_revision": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "source_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1"
+      },
+      "structure_only": {
+        "function": {
+          "body_included": false,
+          "canonical_name": "build.main.main",
+          "direct_relations": [],
+          "kind": "function",
+          "module": "build.main",
+          "signature_returns_effects": "fn main -> (result (prim nil) (prim string)) [io]\n  revision fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b"
+        },
+        "module": {
+          "body_included": false,
+          "canonical_name": "build.main",
+          "kind": "module",
+          "module": "build.main",
+          "top_level_structure": "module build.main (9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9): deps=2 caps=io,unsafe-ffi exports=main\n  fn main() -> (result (prim nil) (prim string)) [io] (fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b)\n"
+        },
+        "resolve": {
+          "body_included": false,
+          "canonical_name": "build.model",
+          "kind": "module",
+          "module": "build.model"
+        }
+      },
+      "too_broad": {
+        "ok": false,
+        "result": {
+          "candidate_utf8_bytes": 3845,
+          "error": "TOO_BROAD",
+          "max_utf8_bytes": 2048
+        },
+        "source_revision": "07263c784c25788ea745bb174d89f116ff12ca4327b4d2712b08229fcb8b74a1"
+      }
+    },
+    "W02-2": {
+      "queries": {
+        "function": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 94,
+            "navigation_response_utf8_bytes": 277,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 419,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.38796993600044516,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 94,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 419
+            },
+            "wall_seconds": 0.4329468919968349
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.main.main",
+            "direct_relations": [],
+            "kind": "function",
+            "module": "build.main",
+            "signature_returns_effects": "fn main -> (result (prim nil) (prim string)) [io]\n  revision fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b"
+          },
+          "source_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117"
+        },
+        "module": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 144,
+            "navigation_response_utf8_bytes": 364,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 505,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.7122016889989027,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 144,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 505
+            },
+            "wall_seconds": 0.7530929050008126
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.main",
+            "kind": "module",
+            "module": "build.main",
+            "top_level_structure": "module build.main (9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9): deps=2 caps=io,unsafe-ffi exports=main\n  fn main() -> (result (prim nil) (prim string)) [io] (fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b)\n"
+          },
+          "source_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117"
+        },
+        "resolve": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 28,
+            "navigation_response_utf8_bytes": 93,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 228,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.3869643729995005,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 28,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 228
+            },
+            "wall_seconds": 0.42275044599955436
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.model",
+            "kind": "module",
+            "module": "build.model"
+          },
+          "source_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117"
+        }
+      },
+      "source_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117",
+      "stale": {
+        "ok": false,
+        "result": {
+          "error": "STALE_SOURCE_REVISION",
+          "requested_revision": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "source_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117"
+      },
+      "structure_only": {
+        "function": {
+          "body_included": false,
+          "canonical_name": "build.main.main",
+          "direct_relations": [],
+          "kind": "function",
+          "module": "build.main",
+          "signature_returns_effects": "fn main -> (result (prim nil) (prim string)) [io]\n  revision fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b"
+        },
+        "module": {
+          "body_included": false,
+          "canonical_name": "build.main",
+          "kind": "module",
+          "module": "build.main",
+          "top_level_structure": "module build.main (9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9): deps=2 caps=io,unsafe-ffi exports=main\n  fn main() -> (result (prim nil) (prim string)) [io] (fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b)\n"
+        },
+        "resolve": {
+          "body_included": false,
+          "canonical_name": "build.model",
+          "kind": "module",
+          "module": "build.model"
+        }
+      },
+      "too_broad": {
+        "ok": false,
+        "result": {
+          "candidate_utf8_bytes": 3845,
+          "error": "TOO_BROAD",
+          "max_utf8_bytes": 2048
+        },
+        "source_revision": "6bad3b8805549fb4235ea902a465dc38ede9f383fd956b79e327fe201747c117"
+      }
+    },
+    "W02-3": {
+      "queries": {
+        "function": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 94,
+            "navigation_response_utf8_bytes": 277,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 419,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.7229920749996381,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 94,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 419
+            },
+            "wall_seconds": 0.7652970459967037
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.main.main",
+            "direct_relations": [],
+            "kind": "function",
+            "module": "build.main",
+            "signature_returns_effects": "fn main -> (result (prim nil) (prim string)) [io]\n  revision fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b"
+          },
+          "source_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93"
+        },
+        "module": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 144,
+            "navigation_response_utf8_bytes": 364,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 505,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.7889349729994137,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 144,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 505
+            },
+            "wall_seconds": 0.8334038330031035
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.main",
+            "kind": "module",
+            "module": "build.main",
+            "top_level_structure": "module build.main (9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9): deps=2 caps=io,unsafe-ffi exports=main\n  fn main() -> (result (prim nil) (prim string)) [io] (fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b)\n"
+          },
+          "source_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93"
+        },
+        "resolve": {
+          "accounting": {
+            "navigation_response_provider_counted_tokens": 28,
+            "navigation_response_utf8_bytes": 93,
+            "navigation_token_count": {
+              "count_request_utf8_bytes": 228,
+              "external_call_attempted": true,
+              "external_call_seconds": 0.39052050200189115,
+              "external_call_succeeded": true,
+              "external_counter_endpoint_configured": true,
+              "input_tokens": 28,
+              "kind": "MEASURED_API_COUNT",
+              "limitations": null,
+              "method": "POST /v1/responses/input_tokens",
+              "responses_request_utf8_bytes": 228
+            },
+            "wall_seconds": 0.4202639139984967
+          },
+          "ok": true,
+          "result": {
+            "body_included": false,
+            "canonical_name": "build.model",
+            "kind": "module",
+            "module": "build.model"
+          },
+          "source_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93"
+        }
+      },
+      "source_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93",
+      "stale": {
+        "ok": false,
+        "result": {
+          "error": "STALE_SOURCE_REVISION",
+          "requested_revision": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "source_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93"
+      },
+      "structure_only": {
+        "function": {
+          "body_included": false,
+          "canonical_name": "build.main.main",
+          "direct_relations": [],
+          "kind": "function",
+          "module": "build.main",
+          "signature_returns_effects": "fn main -> (result (prim nil) (prim string)) [io]\n  revision fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b"
+        },
+        "module": {
+          "body_included": false,
+          "canonical_name": "build.main",
+          "kind": "module",
+          "module": "build.main",
+          "top_level_structure": "module build.main (9befc5e09f4e6acd934291a67a7be9274bae9352264ec8f8898178923907f6f9): deps=2 caps=io,unsafe-ffi exports=main\n  fn main() -> (result (prim nil) (prim string)) [io] (fba22045e434b7b0059469349ad4b1fbf158716d48a6320d897ecb345360b89b)\n"
+        },
+        "resolve": {
+          "body_included": false,
+          "canonical_name": "build.model",
+          "kind": "module",
+          "module": "build.model"
+        }
+      },
+      "too_broad": {
+        "ok": false,
+        "result": {
+          "candidate_utf8_bytes": 3845,
+          "error": "TOO_BROAD",
+          "max_utf8_bytes": 2048
+        },
+        "source_revision": "8435bef87af7b1dd8338115c6d6f65f0a09d369ea7457df3e8da633d43e8fe93"
+      }
+    }
+  },
+  "schema": "alva.cl-mech-05.zero-model-validation.v1",
+  "seed_count": {
+    "count_request_utf8_bytes": 277,
+    "external_call_attempted": true,
+    "external_call_seconds": 0.40769818800254143,
+    "external_call_succeeded": true,
+    "external_counter_endpoint_configured": true,
+    "input_tokens": 38,
+    "kind": "MEASURED_API_COUNT",
+    "limitations": null,
+    "method": "POST /v1/responses/input_tokens",
+    "responses_request_utf8_bytes": 277
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,273 @@
+{
+  "B156": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B156-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "When I query an XML to get a specific node attribute with namespace (for instance `//@xlink:href`), the returned `xmlquery.Node` is missing the prefix and namespace URI."
+          }
+        ],
+        "proposition": "Attribute nodes queried via namespaced paths currently lack prefix and namespace URI.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B156-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "NamespaceURI: http://www.w3.org/1999/xlink\r\nPrefix: xlink\r\nData: href"
+          }
+        ],
+        "proposition": "Attribute nodes returned for namespaced attributes should carry the correct NamespaceURI, Prefix, and Data.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the explicitly stated expected result asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": "The solution proposal is a suggested remedy."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B156-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B156-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: querying a namespaced attribute (e.g., //@xlink:href)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: attribute nodes with namespace prefixes."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: NamespaceURI, Prefix, and Data fields carry the expected values."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected attribute-node fields."
+  },
+  "B157": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B157-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Example code on pkg.go.dev site fails in playground"
+          },
+          {
+            "source": "body",
+            "exact_text": "I tried to run the example code snippet on the Go documentation website, but it failed in the playground with this error"
+          }
+        ],
+        "proposition": "The pkg.go.dev example code currently fails to run in the Go playground.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Report of a failing example without an explicit expected-behavior statement or asserted obligation."
+  },
+  "B158": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B158-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "This is NOT an issue and just to let you know that a new \"absent operator\" has been implemented on Ruby's regexp lib named Onigmo."
+          },
+          {
+            "source": "body",
+            "exact_text": "Note that I don't mean I need the operator right now.\r\n> I just wrote that for the case you'd have any interests in the new operator."
+          }
+        ],
+        "proposition": "The library should consider supporting the Ruby 'absent operator'.",
+        "modality": "INFORMATIONAL",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: non-committal informational note preserved; the author explicitly does not request the feature",
+          "rule6: no required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Explicitly non-issue informational note; no obligation asserted."
+  },
+  "B159": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B159-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "It seems that there is an issue with tilde constraints. Version \"0.1.0\" matches \"~0.0.0\" although it should not."
+          }
+        ],
+        "proposition": "The tilde constraint ~0.0.0 currently matches 0.1.0.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B159-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Version \"0.1.0\" matches \"~0.0.0\" although it should not."
+          }
+        ],
+        "proposition": "The tilde constraint ~0.0.0 must not match version 0.1.0.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'it should not [match]' asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B159-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B159-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: evaluating the tilde constraint ~0.0.0 against version 0.1.0."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: this tilde-constraint evaluation case."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: 0.1.0 must not satisfy ~0.0.0."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected constraint result."
+  },
+  "B160": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B160-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Versions, such as the following\r\n\r\n```\r\n1.2.-3\r\n1.2.03\r\n1.2\r\n1.2.3.4.5.6\r\n1.2.3.alpha\r\n1.2.3-preview.01\r\n1.2.3-preview..1\r\n1.2.3-preview!\r\n1.2.3+one+two\r\n1.2.3+one.2!\r\n```\r\n\r\nare treated as \"valid\"."
+          }
+        ],
+        "proposition": "go-version currently treats several invalid semver forms as valid.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B160-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The Readme of `go-version` explicitly says\r\n\r\n> Versions used with go-version must follow [SemVer](http://semver.org/).\r\n\r\nTherefore I would treat this as a bug."
+          }
+        ],
+        "proposition": "go-version must treat versions that do not follow SemVer as invalid.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the README's stated requirement plus the bug framing assert a required target-state proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B160-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B160-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing/validating version strings against SemVer."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: versions must follow SemVer; the enumerated invalid forms illustrate the boundary."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: non-SemVer versions must not be treated as valid."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report backed by an explicit README requirement; expected behavior is determinate."
+  }
+}

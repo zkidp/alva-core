@@ -1,0 +1,68 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0016",
+ "diagnostics": {
+  "E_AEP_002": 4,
+  "E_AEP_004": 2,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 13,
+  "E_AEP_NO_TRANSACTION": 5,
+  "E_AEP_OP": 12,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 71,
+  "E_CALL_002": 1,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_MODULE_004": 4,
+  "E_NAME_001": 2,
+  "E_T14_UNKNOWN_SCENARIO": 6,
+  "E_TYPE_001": 8
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\ncheck_exit=0\n17:pub fn total(e: Entry) -> i64 {\n30:    { let mut __acc1: Result<(), String> = Ok(()); for __i0 in 0i64..(entries.clone().len() as i64) { __acc1 = { let e = entries.clone()[(__i0.clone()) as usize].clone(); { { println!(\"{}\", format!(\"{}{}\", \"TOTAL \".to_string(), format!(\"{}{}\", e.clone().id.clone(), format!(\"{}{}\", \" \".to_string(), format!(\"{}\", total(e.clone())))))); }; __acc1.clone() } }; } __acc1 }\n33:pub fn main() -> Result<(), String> {\n34:    { let scenario = __ext_fs_env_string(\"T14_SCENARIO\".to_string(), \"old\".to_string()); if (scenario.clone() == \"old\".to_string()) { print_total(scenario_old()) } else { if (scenario.clone() == \"extended\".to_string()) { { let zz_p1: () = println!(\"{}\", format!(\"{}{}\", \"EXTENDED \".to_string(), format!(\"{}{}\", \"e1\".to_string(), format!(\"{}{}\", \" \".to_string(), format!(\"{}\", extended_total(mk_entry(\"e1\".to_string(), 3i64, 10i64), 2i64)))))); { let zz_p2: () = println!(\"{}\", format!(\"{}{}\", \"EXTENDED \".to_string(), format!(\"{}{}\", \"e2\".to_string(), format!(\"{}{}\", \" \".to_string(), format!(\"{}\", extended_total(mk_entry(\"e2\".to_string(), 5i64, 8i64), 2i64)))))); Ok(()) } } } else { Err(format!(\"{}{}\", \"E_T14_UNKNOWN_SCENARIO: \".to_string(), scenario.clone())) } } }\n37:fn extended_total(e: Entry, extra_hours: i64) -> i64 {\n54:    pub fn start_server(port: i64) -> u64 {\n60:    pub fn accept_connection(handle: u64) -> u64 {\n68:    pub fn read_request(stream: u64) -> HttpRequest {\n133:    pub fn write_response(stream: u64, status: i64, content_type: String, body: Vec<u8>) -> i64 {\n156:    pub fn write_head_response(stream: u64, status: i64, content_length: i64) -> i64 {\n173:    pub fn close_stream(stream: u64) -> i64 {\n182:    pub fn url_decode(s: String) -> String {\n203:    pub fn ct_eq(a: String, b: String) -> bool {\n245:    pub fn fs_create_temp(dir: String, prefix: String) -> Result<String, String> {\n255:    pub fn fs_write_bytes(path: String, data: Vec<u8>) -> Result<i64, String> {\n266:    pub fn fs_read_bytes(path: String) -> Result<Vec<u8>, String> {\n270:    pub fn fs_read_string(path: String) -> Result<String, String> {\n275:    pub fn fs_file_size(path: String) -> Result<i64, String> {\n281:    pub fn fs_fsync_file(path: String) -> Result<i64, String> {\n291:    pub fn fs_rename(src: String, dst: String) -> Result<i64, String> {\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 46349 replace_expression parent=b699cb5dc31d7b7daab79eb82e577824062f44a4c436e7b9f1407c8b1604e847 child=765ed11e090ecc3cee09e9f95f330228fcb0ceed41399b5042ceb4fbaa280551 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 46349 replace_expression parent=b699cb5dc31d7b7daab79eb82e577824062f44a4c436e7b9f1407c8b1604e847 child=765ed11e090ecc3cee09e9f95f330228fcb0ceed41399b5042ceb4fbaa280551 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":236,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"b699cb5dc31d7b7daab79eb82e577824062f44a4c436e7b9f1407c8b1604e847\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 46349 replace_expression parent=a74a4da03d1d8842dc071dc672dd1c5b7dd3ce5d03538e9d8795bbdf1d0fcbef child=b699cb5dc31d7b7daab79eb82e577824062f44a4c436e7b9f1407c8b1604e847 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 46349 replace_expression parent=a74a4da03d1d8842dc071dc672dd1c5b7dd3ce5d03538e9d8795bbdf1d0fcbef child=b699cb5dc31d7b7daab79eb82e577824062f44a4c436e7b9f1407c8b1604e847 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":238,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"a74a4da03d1d8842dc071dc672dd1c5b7dd3ce5d03538e9d8795bbdf1d0fcbef\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 46349 replace_expression parent=62acfbab4c2b9fb7b5273d0405aefc0bf8a1b5079be5ccac72d8d26a290f092a child=b897047a0724da3f9fb5c760158c9097418be3f63af903044ee9ec7728fa6944 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 46349 replace_expression parent=62acfbab4c2b9fb7b5273d0405aefc0bf8a1b5079be5ccac72d8d26a290f092a child=b897047a0724da3f9fb5c760158c9097418be3f63af903044ee9ec7728fa6944 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":241,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"62acfbab4c2b9fb7b5273d0405aefc0bf8a1b5079be5ccac72d8d26a290f092a\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 544,
+ "task_text": "# Task: TASKID \u2014 Parking fees: extend the total API without breaking old callers\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: backward-compatible API\n> extension.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic parking-fee module\n(`TASKID.park`). Parking entries have an `id`, `hours`, and an hourly `rate`.\nThe public API `total(entry)` returns `hours * rate`. The driver prints\n`TOTAL <id> <amount>`. It is driven by `T14_SCENARIO`.\n\n## Required change\n\nAdd a **new, backward-compatible entry point** `extended_total(entry,\nextra_hours)` that returns the original total plus the extra hours at the\nsame rate:\n\n```text\nextended_total(entry, extra_hours) = hours*rate + extra_hours*rate\n```\n\nThe driver prints `EXTENDED <id> <amount>` for it. The existing `total` API\nand its `TOTAL <id> <amount>` output must stay **exactly unchanged** \u2014 no\nbehavior of existing callers may be altered.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T14_SCENARIO` and checks exact output lines: preserved old `total` behavior\nand correct `extended_total` results.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 158,
+  "INSPECT": 150,
+  "MUTATE": 48,
+  "OTHER": 48
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

@@ -1,0 +1,17 @@
+(module
+  (name "store.evolution_policy")
+  (version "0.1.0")
+
+  (export status_label response_label)
+  (fn status_label
+    (params (param status (prim i64))) (returns (prim string)) (pure)
+    (body (if (== (ref status) (int 201)) (string "CREATED") (if (== (ref status) (int 204)) (string "DELETED") (string "OK")))))
+
+  (fn response_label
+    (params (param status (prim i64))) (returns (prim string)) (pure)
+    (body (call status_label (ref status))))
+
+  (test created_example (body (== (call status_label (int 201)) (string "CREATED"))))
+
+  (test deleted_example (body (== (call status_label (int 204)) (string "DELETED"))))
+)

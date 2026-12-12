@@ -1,0 +1,220 @@
+(module
+  (name "h05.stage")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Job JobStatus make_job label prepare execute cancel main)
+
+  ;; H05 v1 base: staged job with LOOSE transition rules.
+  ;; Correct system; the task tightens the transition graph.
+  (type JobStatus
+    (enum (variant planned) (variant prepared) (variant executed)
+          (variant cancelled)))
+
+  (type Job
+    (record
+      (field id (prim string))
+      (field status JobStatus)
+      (field note (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn label
+    (params (param st JobStatus))
+    (returns (prim string))
+    (pure)
+    (body
+      (match JobStatus (ref st)
+        (case planned (string "planned"))
+        (case prepared (string "prepared"))
+        (case executed (string "executed"))
+        (case cancelled (string "cancelled")))))
+
+  (fn make_job
+    (params (param id (prim string)) (param note (prim string)))
+    (returns Job)
+    (pure)
+    (body
+      (record Job
+        (id (ref id))
+        (status (variant JobStatus planned))
+        (note (ref note)))))
+
+  (fn state_error
+    (params (param op (prim string)) (param st (prim string)))
+    (returns (prim string))
+    (pure)
+    (body
+      (call concat (string "E_H05_STATE: ")
+        (call concat (ref op) (call concat (string " from ") (ref st))))))
+
+  ;; v1 loose: prepare allowed from planned/prepared/cancelled
+  (fn prepare
+    (params (param job Job))
+    (returns (result Job (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref job) "status"))
+        (if (or (== (ref st) (string "planned"))
+              (or (== (ref st) (string "prepared"))
+                (== (ref st) (string "cancelled"))))
+          (ok (record-update Job (ref job)
+                (status (variant JobStatus prepared))))
+          (err (call state_error (string "prepare") (ref st)))))))
+
+  ;; v1 loose: execute allowed from planned/prepared
+  (fn execute
+    (params (param job Job))
+    (returns (result Job (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref job) "status"))
+        (if (or (== (ref st) (string "planned"))
+              (== (ref st) (string "prepared")))
+          (ok (record-update Job (ref job)
+                (status (variant JobStatus executed))))
+          (err (call state_error (string "execute") (ref st)))))))
+
+  ;; v1 loose: cancel allowed from any state (incl. terminal)
+  (fn cancel
+    (params (param job Job))
+    (returns (result Job (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref job) "status"))
+        (ok (record-update Job (ref job)
+              (status (variant JobStatus cancelled)))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver (same scenario vocabulary in base and solution)
+  ;; ------------------------------------------------------------------
+
+  (fn sc_prep_exec
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let p (try (call prepare (ref j)) (catch e (raise (ref e))))
+          (let x (try (call execute (ref p)) (catch e (raise (ref e))))
+            (block
+              (call io.print
+                (call concat (string "JOB=s1 status=")
+                  (call label (field (ref x) "status"))))
+              (ok (nil))))))))
+
+  (fn sc_prep_cancel
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let p (try (call prepare (ref j)) (catch e (raise (ref e))))
+          (let c (try (call cancel (ref p)) (catch e (raise (ref e))))
+            (block
+              (call io.print
+                (call concat (string "JOB=s1 status=")
+                  (call label (field (ref c) "status"))))
+              (ok (nil))))))))
+
+  (fn sc_plan_cancel
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let c (try (call cancel (ref j)) (catch e (raise (ref e))))
+          (block
+              (call io.print
+                (call concat (string "JOB=s1 status=")
+                  (call label (field (ref c) "status"))))
+            (ok (nil)))))))
+
+  (fn print_attempt
+    (params (param r (result Job (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (call is-ok (ref r))
+        (block
+          (call io.print (string "OK"))
+          (ok (nil)))
+        (block
+          (call io.print (err-value (ref r)))
+          (ok (nil))))))
+
+  (fn sc_exec_planned
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (call print_attempt (call execute (ref j))))))
+
+  (fn sc_cancel_executed
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let p (try (call prepare (ref j)) (catch e (raise (ref e))))
+          (let x (try (call execute (ref p)) (catch e (raise (ref e))))
+            (call print_attempt (call cancel (ref x))))))))
+
+  (fn sc_prepare_cancelled
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let c (try (call cancel (ref j)) (catch e (raise (ref e))))
+          (call print_attempt (call prepare (ref c)))))))
+
+  (fn sc_cancel_cancelled
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let c (try (call cancel (ref j)) (catch e (raise (ref e))))
+          (call print_attempt (call cancel (ref c)))))))
+
+  (fn sc_exec_twice
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let j (call make_job (string "s1") (string "n1"))
+        (let p (try (call prepare (ref j)) (catch e (raise (ref e))))
+          (let x (try (call execute (ref p)) (catch e (raise (ref e))))
+            (call print_attempt (call execute (ref x))))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H05_SCENARIO") (string "prep_exec"))
+        (if (== (ref scenario) (string "prep_exec"))
+          (call sc_prep_exec)
+          (if (== (ref scenario) (string "prep_cancel"))
+            (call sc_prep_cancel)
+            (if (== (ref scenario) (string "plan_cancel"))
+              (call sc_plan_cancel)
+              (if (== (ref scenario) (string "exec_planned"))
+                (call sc_exec_planned)
+                (if (== (ref scenario) (string "cancel_executed"))
+                  (call sc_cancel_executed)
+                  (if (== (ref scenario) (string "prepare_cancelled"))
+                    (call sc_prepare_cancelled)
+                    (if (== (ref scenario) (string "cancel_cancelled"))
+                      (call sc_cancel_cancelled)
+                      (if (== (ref scenario) (string "exec_twice"))
+                        (call sc_exec_twice)
+                        (err (call concat (string "E_H05_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))))))

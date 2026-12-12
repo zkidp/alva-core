@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "failure": {"type": "object"},
+    "flow": {"items": {"type": "object"}, "type": "array"},
+    "localization": {"type": "object"},
+    "preserved_constraints": {"items": {"type": "string"}, "type": "array"},
+    "revision": {"type": "string"},
+    "unknowns": {"items": {"type": "string"}, "type": "array"}
+  },
+  "required": ["revision", "failure", "localization", "flow", "preserved_constraints", "unknowns"],
+  "title": "FAILURE_GROUNDED_REPAIR_SLICE",
+  "type": "object"
+}

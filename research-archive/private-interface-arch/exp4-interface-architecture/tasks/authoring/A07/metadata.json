@@ -1,0 +1,21 @@
+{
+  "task_id": "A07",
+  "module": "a07",
+  "title": "propagate an effect to two callers",
+  "affordance": "APPLICABLE (set_effect)",
+  "coordination": {
+    "fan_out": 2,
+    "affected_modules": 1,
+    "dependent_sites": 3,
+    "level": "mid"
+  },
+  "functions": [
+    "a07.emit",
+    "a07.run1",
+    "a07.run2"
+  ],
+  "wrong_variants": {
+    "w1": "callee only (callers not propagated)",
+    "w2": "wrong function (run1 io, emit stays pure)"
+  }
+}

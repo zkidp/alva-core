@@ -1,0 +1,135 @@
+{
+  "experiment": "A",
+  "status": "frozen",
+  "fixed_across_arms": {
+    "task_statement": "identical",
+    "fixture": "src/*.alva text projection + alva.toml (same bytes in all arms)",
+    "model": "OpenAI gpt-5.6-luna, Responses API, reasoning=high",
+    "container": "same E3 image/digest or an equivalent frozen image",
+    "verifier": "host-side hidden verifier, arm-blind",
+    "coordination_metric": "frozen at task authoring"
+  },
+  "arms": {
+    "TEXT": {
+      "label": "raw text editing",
+      "editing_path": "read/write/patch src/*.alva source text",
+      "tools": [
+        "read_file",
+        "list_files",
+        "write_file",
+        "apply_patch",
+        "check_project"
+      ],
+      "note": "fair baseline: normal source editing + normal compiler feedback. check_project returns ORDINARY compiler/type/effect diagnostics only (no semantic impact, no entity resolution, no transaction/rollback). Harness re-imports text and runs the hidden verifier after termination."
+    },
+    "TEXT_VERIFY": {
+      "label": "text editing under an ALVA semantic control plane",
+      "editing_path": "read/write/patch text (default)",
+      "tools": [
+        "read_file",
+        "list_files",
+        "write_file",
+        "apply_patch",
+        "resolve_entity",
+        "inspect_project",
+        "inspect_module",
+        "inspect_function",
+        "inspect_entity",
+        "inspect_body",
+        "inspect_test",
+        "inspect_change_impact",
+        "inspect_schema_gaps",
+        "preview_semantic_diff",
+        "begin_patch_session",
+        "check_project",
+        "commit_patch",
+        "discard_patch"
+      ],
+      "note": "control plane only: semantic inspection, impact analysis, type/effect check, transactional patch lifecycle; NO structured mutation operations"
+    },
+    "HYBRID": {
+      "label": "text default + optional semantic affordances",
+      "editing_path": "text by default; agent may choose high-level semantic operations",
+      "tools": [
+        "read_file",
+        "list_files",
+        "write_file",
+        "apply_patch",
+        "resolve_entity",
+        "inspect_project",
+        "inspect_module",
+        "inspect_function",
+        "inspect_entity",
+        "inspect_body",
+        "inspect_test",
+        "inspect_change_impact",
+        "inspect_schema_gaps",
+        "preview_semantic_diff",
+        "begin_patch_session",
+        "check_project",
+        "commit_patch",
+        "discard_patch",
+        "applicable_operations",
+        "describe_operation",
+        "migrate_signature",
+        "rename_entity",
+        "set_effect"
+      ],
+      "note": "semantic affordances are optional and agent-selected; adoption is a measured outcome. Affordance vocabulary covers the AFFORDANCE-APPLICABLE task set: migrate_signature (A05/A10), rename_entity (A06/A09), set_effect (A02/A07). HYBRID benefit is judged primarily on AFFORDANCE-APPLICABLE tasks; AFFORDANCE-NEUTRAL tasks are the negative control."
+    },
+    "FULL_ALVA": {
+      "label": "current structured transactional mutation interface",
+      "editing_path": "typed transactional operations on the authoritative graph",
+      "tools": "TOOLS-HIGH.json (42 tools: the E3 HIGH surface)",
+      "note": "same E3 agent-facing 42-tool architecture/surface, with CANONICALIZATION-FIX-01 (shared canonical function-node constructor) applied uniformly for Experiment A; NOT the E3 binary 512e4e13 - Experiment A binary eeb8d437 (alva-core a2aff35)"
+    }
+  },
+  "binary_identity": {
+    "alva_core_commit": "a2aff35ace5b853b4ba8a7190ffc708833c5faeb",
+    "linux_binary_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+    "oci_manifest_digest": "ghcr.io/zkidp/alva-e3@sha256:d0417b290ffa25694bcdf57cbf18bb3bc74b616b158427b70e4c6e004a3be79f",
+    "canonicalization_fix": "CANONICALIZATION-FIX-01 (CANO-01/02/03 pass)"
+  },
+  "development_firewall": {
+    "harness_development_model": "DeepSeek V4-Flash",
+    "evaluated_model": "OpenAI gpt-5.6-luna",
+    "rule": "DeepSeek may receive only the authorized E4 protocol and runner/core source subset for harness development. It must not produce evaluated trajectories, gold labels, task solutions, freeze evidence, or scientific outcomes. Luna is not called until the scripted 12x4 rehearsal and execution freeze pass."
+  },
+  "new_text_tool_schemas": {
+    "read_file": {"path": "string"},
+    "list_files": {"path": "string"},
+    "write_file": {"path": "string", "content": "string"},
+    "apply_patch": {"diff": "string (unified diff)"},
+    "check_project": {},
+    "begin_patch_session": {},
+    "commit_patch": {},
+    "discard_patch": {}
+  },
+  "outcome_metrics_priority": [
+    "correctness",
+    "total_prompt_tokens",
+    "completion_tokens",
+    "wall_seconds",
+    "api_turns",
+    "failure_repair_burden",
+    "first_change_latency",
+    "semantic_adoption",
+    "raw_tool_call_count (descriptive only)"
+  ],
+  "interface_tax_metrics": [
+    "static_tool_schema_tokens",
+    "dynamic_conversation_tokens",
+    "tool_selection_failures",
+    "argument_binding_failures",
+    "edit_payload_bytes",
+    "patch_lines"
+  ],
+  "text_tool_path_allowlist": {
+    "rule": "text tools may only read/write the pre-registered source files (src/*.alva); alva.toml, verifier files, runner metadata, and other workspace content are not writable and not listed",
+    "enforced": "harness-level, before any model run"
+  },
+  "round_trip_gate": {
+    "rule": "per task, before runs: untouched text import hash == frozen baseline graph; canonical TEXT solution and canonical FULL-ALVA solution converge to the same semantic state S; verifier result and diagnostics identical",
+    "required_for_all_tasks": true
+  }
+}

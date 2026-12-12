@@ -1,0 +1,59 @@
+{
+  "adjudication_note": "Canonical resolution: no valid obligations; class A; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "bae6ac2fce6e1962c02d30b83d0782f163ad5f401e9e35964a0cb31964c4a8ee",
+  "authoritative_title_sha256": "a3f5dac7aa2410e7e7dcefa5b90c44a2c8caf051b79225ccc8bf1f3121f86b03",
+  "bundle_manifest_sha256": "908c172492f921c25f39de4b8c5bce6cb85fa562ac676c52b454abd057a49d11",
+  "candidate_id": "B102",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "tests fail in March",
+          "source": "title"
+        },
+        {
+          "exact_text": "AssertionError: 0.0666666666667 is not less than 0.05",
+          "source": "body"
+        },
+        {
+          "exact_text": "I suspect this is because February only has 28 days, not the 30 days assumed by the test.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "A test currently fails in March because February has 28 days rather than the 30 assumed.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of a test failure and suspicion does not create a required obligation"
+      ]
+    }
+  ],
+  "class": "A",
+  "class_name": "NO_VALID_SEMANTIC_OBLIGATION",
+  "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+  "domain": "date-time",
+  "gate_traces": [],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 215,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "bear/parsedatetime",
+  "repository_id": 5775977,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "A",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 0,
+  "valid_obligation_ids": [],
+  "workload_id": "B088"
+}

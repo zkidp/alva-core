@@ -1,0 +1,17 @@
+{
+  "schema_version": "alva-v2-statistical-requalification-erratum-v1",
+  "status": "PROSPECTIVE_BEFORE_RUN_02",
+  "run_01_raw_sha256": "88314e565172d1dd21bda3d32705d8dddc33447128a2142172feb58a037594cb",
+  "run_01_status": "HOLD",
+  "run_01_findings": {
+    "all_null_boundary_size_checks": "PASS",
+    "SS1_correctness_power": 0.836,
+    "SS1_token_power": 0.79164,
+    "SS2_power": 0.95606,
+    "SS3_power": 1.0
+  },
+  "implementation_defect": "Run-01 introduced token log SD 0.50 instead of the frozen SS1 planning-model value 0.45.",
+  "correction": "Use TOKEN_LOG_SD=0.45 exactly as frozen in SS1-POWER-SIMULATION.py; rerun the complete statistical qualification.",
+  "unchanged": ["sample sizes", "replicates", "alpha", "SESOI", "design alternatives", "power threshold", "size caps"],
+  "model_calls": 0
+}

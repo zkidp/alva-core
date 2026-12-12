@@ -1,0 +1,456 @@
+{
+  "B096": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B096-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "spacetime('2023-03-12T01:39:00-08:00').goto('America/Los_Angeles').time()\r\n```\r\n\r\nProduces `3:39am` instead of the expected `1:39am`."
+          }
+        ],
+        "proposition": "Converting an ISO-offset datetime to a matching IANA timezone currently shifts the time across the DST transition.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B096-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Produces `3:39am` instead of the expected `1:39am`."
+          }
+        ],
+        "proposition": "Converting a datetime with an ISO offset to its matching IANA timezone should preserve the wall-clock time (1:39am in the example).",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the explicitly stated expected output asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B096-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B096-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: converting an ISO-offset datetime via goto to a timezone already set to that offset."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: ISO-offset to matching-IANA-zone conversions, including DST-adjacent times."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: the converted time must be 1:39am (wall-clock preserved)."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected output."
+  },
+  "B097": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B097-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I found a few `chrono` panic paths that look worth either hardening or documenting more directly."
+          }
+        ],
+        "proposition": "Several chrono conversion/arithmetic paths can panic on extreme inputs.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B097-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Either document the panic on out-of-range `SystemTime`, or expose/point users to a fallible conversion path so callers can handle values outside Chrono's representable range without unwinding."
+          }
+        ],
+        "proposition": "DateTime<Utc>::from(SystemTime) should either document the panic on out-of-range SystemTime or expose a fallible conversion path.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the document-vs-fallible-path alternatives form one disjunctive obligation",
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B097-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`checked_sub` should return `None` for this overflow case, or its docs should say it can panic on internal `i64` arithmetic overflow."
+          }
+        ],
+        "proposition": "TimeDelta::checked_sub should return None on overflow, or its docs should state it can panic on internal i64 overflow.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two outcomes form a single disjunctive obligation",
+          "rule6: required target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B097-O4",
+        "evidence_order": 4,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Malformed TZif data should be rejected with an error/fallback path instead of panicking during section-size arithmetic."
+          }
+        ],
+        "proposition": "Malformed TZif data should be rejected with an error or fallback path instead of panicking during section-size arithmetic.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B097-O5",
+        "evidence_order": 5,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Expected: return a parse error such as `OUT_OF_RANGE` / `IMPOSSIBLE`, or document that manually inconsistent `Parsed` values can panic."
+          }
+        ],
+        "proposition": "Parsed::to_naive_date should return a parse error on week-date overflow, or document that manually inconsistent Parsed values can panic.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two outcomes form one disjunctive obligation",
+          "rule4: secondary-item proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B097-O6",
+        "evidence_order": 6,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Expected: return `RoundingError` for out-of-range rounded results, or document the remaining panic path."
+          }
+        ],
+        "proposition": "duration_trunc/duration_round_up should return RoundingError for out-of-range rounded results, or document the remaining panic path.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two outcomes form one disjunctive obligation",
+          "rule4: secondary-item proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B097-O2",
+      "B097-O3",
+      "B097-O4",
+      "B097-O5",
+      "B097-O6"
+    ],
+    "valid_obligation_count": 5,
+    "gate_traces": [
+      {
+        "obligation_id": "B097-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: converting extreme but representable SystemTime values to DateTime<Utc>."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: SystemTime values outside Chrono's representable range."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The outcome contract is underdetermined: documenting the panic vs exposing a fallible conversion are distinct contracts with no basis to choose."
+        }
+      },
+      {
+        "obligation_id": "B097-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: TimeDelta::checked_sub with overflow-inducing extreme operands."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: checked_sub overflow cases."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The contract is underdetermined: returning None vs documenting the panic are distinct outcomes with no basis to choose."
+        }
+      },
+      {
+        "obligation_id": "B097-O4",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing TZif data with malformed/overflowing header counts."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: TZif parser section-size arithmetic."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: malformed TZif data must be rejected with an error/fallback rather than panic."
+        }
+      },
+      {
+        "obligation_id": "B097-O5",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: to_naive_date with manually constructed extreme week values."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: week-date resolution overflow."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The contract is underdetermined: returning a parse error vs documenting the panic are distinct outcomes."
+        }
+      },
+      {
+        "obligation_id": "B097-O6",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: duration rounding near timestamp limits."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: duration_trunc/duration_round_up overflow cases."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The contract is underdetermined: returning RoundingError vs documenting the panic are distinct outcomes."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Panic-audit issue with several disjunctive hardening obligations; the TZif requirement is determinate while the others leave the outcome contract open."
+  },
+  "B098": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B098-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I thought you might be interested in this faster algorithm for computing the day-of-week, which I have outlined here:\nhttps://www.benjoffe.com/fast-day-of-week"
+          },
+          {
+            "source": "body",
+            "exact_text": "Of course, feel free to close this if you are uninterested."
+          }
+        ],
+        "proposition": "The library should consider adopting a faster day-of-week algorithm.",
+        "modality": "INFORMATIONAL",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: non-committal informational suggestion preserved; the author explicitly defers to maintainers",
+          "rule6: no required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Informational micro-optimization suggestion with explicit non-commitment; no obligation asserted."
+  },
+  "B099": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B099-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "2026a"
+          },
+          {
+            "source": "body",
+            "exact_text": "A new time zone database was released. I'd appreciate if we could get a new release with the latest version."
+          }
+        ],
+        "proposition": "chrono-tz should release a new version containing the latest time zone database release (2026a).",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: polite request preserved as a proposal",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B099-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B099-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: a new IANA time zone database release (2026a) has been published."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: updating the tz database to 2026a and releasing."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable deliverable is stated: a new release with the latest (2026a) time zone database."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Simple tz-data update request with a specified target version."
+  },
+  "B100": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B100-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Doctrine has two types, which handle time-zones: `DateTimeTzImmutableType` and `DateTimeTzType`."
+          }
+        ],
+        "proposition": "Doctrine provides timezone-aware types DateTimeTzImmutableType and DateTimeTzType.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive context does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B100-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Carbon support for time-zone-aware doctrine types"
+          },
+          {
+            "source": "body",
+            "exact_text": "I would like to propose introduction of two doctrine types to handle time zones:\r\n- carbontz\r\n- carbontz_immutable"
+          }
+        ],
+        "proposition": "Two timezone-aware Doctrine types, carbontz and carbontz_immutable, should be introduced.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B100-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B100-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: Doctrine type registration for timezone-aware Carbon values."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the two named types (carbontz, carbontz_immutable)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The types' behavior, mapping semantics, class names, and integration are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature proposal naming two types but leaving their contract unspecified."
+  }
+}

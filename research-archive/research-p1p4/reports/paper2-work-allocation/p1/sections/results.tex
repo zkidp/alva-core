@@ -1,0 +1,66 @@
+\section{Results}
+Figure~\ref{fig:pairs} displays the all-pair process data. Table~\ref{tab:results} gives the frozen arm summaries and Table~\ref{tab:transitions} the paired outcomes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/figure2-all-pairs.pdf}
+\caption{All 24 task pairs. Points show per-run values; lines join the same task. Every run reached stable mechanical closure; no null value was imputed. ``Post-closure'' is observed $R_i-C_i$, not unused budget.}
+\label{fig:pairs}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Frozen study results (S0 control, S1 offload).}
+\label{tab:results}
+\centering\scriptsize
+\begin{tabular}{lrr}
+\toprule
+Measure & S0 & S1 \\
+\midrule
+Mechanical-edit requests, median & 5.5 & 1 \\
+Stable closure request, median & 18 & 12 \\
+Observed requests after closure, median & 5 & 10.5 \\
+Semantic closures & 4/24 & 6/24 \\
+Final correctness & 4/24 & 6/24 \\
+Provider requests, total & 547 & 540 \\
+Requests/task, median & 24 & 24 \\
+Provider tokens, total & 1,878,748 & 1,790,488 \\
+Operator adoption & -- & 22/24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Paired final-correctness transitions.}
+\label{tab:transitions}
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Outcome & Tasks \\
+\midrule
+Both pass & 4 \\
+S0 fail / S1 pass & 2 \\
+S0 pass / S1 fail & 0 \\
+Both fail & 18 \\
+\midrule
+Frozen utility gate & \textbf{FAIL} \\
+Qualifying safety regression & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ1: Mechanical Work and Closure}
+The median number of requests containing mechanical edits fell from 5.5 in S0 to 1 in S1. Stable mechanical closure moved from request 18 to request 12. Together with 22/24 operator adoption, these observations support the in-scope mechanism claim: the live adapter changed how signature/call propagation was performed and when it stabilized. They do not establish that the model performed less total reasoning, nor that every operator call replaced the same amount of work.
+
+The all-pair view adds two cautions. Some source-only trajectories already closed with few mechanical edit requests, and treatment sessions could still perform manual fallback edits. S1 mechanical closure was earlier in 19 pairs, later in 3, and tied in 2. Mechanical-edit request counts were lower in 22 pairs and tied in 2. The medians therefore summarize a broad but non-universal process change rather than a deterministic speedup.
+
+\subsection{RQ2: Interaction After Closure and Cost}
+The median observed generation requests after mechanical closure increased from 5 to 10.5. This quantity reflects actual completed trajectories: $R_i-C_i$. It does not mean S1 had 10.5 requests of guaranteed unused capacity. Both arms reached the 24-request median. Total provider requests were 547 (S0) and 540 (S1); total provider tokens were 1,878,748 and 1,790,488. These cost totals are descriptive and directionally favorable to S1 in this population, but they neither identify a causal cost mechanism nor establish general cost reduction.
+
+The combination of earlier closure and unchanged median total requests is the central RQ2 pattern. Treatment runs continued interacting after mechanical closure; the increased post-closure request count does not by itself establish effective semantic work or usable budget headroom. Post-closure counts were higher in S1 for 19 pairs, lower for 2, and tied for 3.
+
+\subsection{RQ3: Semantic Completion, Correctness, and Safety}
+Final correctness was 4/24 in S0 and 6/24 in S1. Pairwise, four tasks passed in both arms, two changed from S0 failure to S1 success, none changed in the opposite direction, and 18 failed in both. The frozen utility gate failed because two rescues did not meet its minimum count and diversity requirements. Thus, the observed direction is compatible with benefit but insufficient for a reliable task-utility claim.
+
+No qualifying safety regression occurred. The six frozen counters---accepted stale write, partial application, dangling-reference publication, invalid-integration publication, unresolved-hole publication, and regression damage---were zero in both arms. This supports only the tested safety boundary in these 48 serial-host sessions. It does not establish crash safety, concurrent multi-file atomicity, or universal safety.
+
+Public semantic closure occurred in four S0 and six S1 runs, matching final-correct counts here, while hidden acceptance remained a terminal safeguard rather than a model-visible guide. All final-correct runs passed regressions. The two treatment rescues were real paired transitions, but too sparse for the frozen minimum-count and diversity criteria.

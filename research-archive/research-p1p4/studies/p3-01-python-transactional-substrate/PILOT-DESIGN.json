@@ -1,0 +1,26 @@
+{
+  "schema": "alva.p3-01.pilot-design.v1",
+  "status": "DESIGNED_NOT_AUTHORIZED_NOT_STARTED",
+  "classification": "FRESH_HELD_OUT_TRANSACTIONAL_SUBSTRATE_DEVELOPMENTAL_PILOT",
+  "paired_unit": "TASK",
+  "arms": {
+    "S0": {
+      "name": "STRONG_CONVENTIONAL_PYTHON_SOURCE_WORKFLOW",
+      "source_authority": "PYTHON_SOURCE",
+      "tools": ["revision", "read", "search", "edit_exact", "diff_bounded", "check", "test", "finish"],
+      "completed_response_action_drain": true
+    },
+    "S1": {
+      "name": "PYTHON_SOURCE_PLUS_TRANSACTIONAL_CHECKED_CHANGE_SUBSTRATE",
+      "source_authority": "PYTHON_SOURCE",
+      "tools": ["revision", "read", "search", "begin_change", "stage_exact_patch", "diff_bounded", "transaction_check", "commit_change", "test", "finish"],
+      "mechanisms": ["BASE_SOURCE_REVISION", "MULTIPLE_STAGED_EXACT_PATCHES", "BOUNDED_DIFF", "IMMEDIATE_TRANSACTION_CHECK", "REPAIRABLE_INVALID_INTERMEDIATE_STATE", "STALE_BASE_REJECTION", "ATOMIC_COMMIT", "COMMIT_TIME_RECHECK"],
+      "completed_response_action_drain": true
+    }
+  },
+  "held_out_task_ids": ["P3-API-01", "P3-API-02", "P3-STATE-01", "P3-STATE-02", "P3-CONFIG-01", "P3-CONFIG-02"],
+  "stale_perturbation_task_ids": ["P3-API-02", "P3-STATE-02", "P3-CONFIG-02"],
+  "same_between_arms": ["initial_source_bytes", "public_task_bytes", "model", "reasoning", "budgets", "host_owned_acceptance", "non_transactional_safety_gates", "response_delivery_policy"],
+  "prohibited": ["PYTHON_AIR", "SEMANTIC_NAVIGATION", "AST_MUTATION", "OBLIGATION_LEDGER", "RECOVERY_CONTEXT", "TASK_HINTS", "ALVA_GRAMMAR_CHANGE"],
+  "model_execution": "NOT_AUTHORIZED_NOT_STARTED"
+}

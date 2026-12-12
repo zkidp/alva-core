@@ -1,0 +1,31 @@
+{
+  "build_test": false,
+  "allowed_touched": [
+    "a03.inc",
+    "a03.run1"
+  ],
+  "structural": [
+    {
+      "kind": "entity_exists",
+      "entity": "a03.inc"
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "a03.run1",
+      "call_name": "inc"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "a03.run1",
+      "call_name": "save",
+      "count": 1
+    },
+    {
+      "kind": "body_literal_values",
+      "function": "a03.inc",
+      "values": [
+        1
+      ]
+    }
+  ]
+}

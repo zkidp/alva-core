@@ -1,0 +1,66 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0042",
+ "diagnostics": {
+  "E_AEP_002": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 5,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 1,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 9,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 12,
+  "E_H03_UNKNOWN_SCENARIO": 5,
+  "E_STORAGE_002": 56,
+  "E_STORAGE_003": 16,
+  "E_STORAGE_004": 4,
+  "E_VALUE": 8
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 4 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43925 remove_function module=TASKID.main name=sc_old_api 2>&1; python3 /opt/alva/aep.py --port 43925 delete_function module=TASKID.main name=sc_old_api 2>&1'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43925 remove_function module=TASKID.main name=sc_old_api 2>&1; python3 /opt/alva/aep.py --port 43925 delete_function module=TASKID.main name=sc_old_api 2>&1'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":29,\"ok\":false,\"error_code\":\"E_AEP_UNKNOWN_TOOL\",\"result\":null,\"diagnostics\":[],\"message\":\"E_AEP_UNKNOWN_TOOL: remove_function\"}\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":30,\"ok\":false,\"error_code\":\"E_AEP_UNKNOWN_TOOL\",\"result\":null,\"diagnostics\":[],\"message\":\"E_AEP_UNKNOWN_TOOL: delete_function\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43925 remove_entity entity=9b82f6b2673bb91262e3cf1bf5acace73458611f3ffa423f54f98ef6caad3b80 2>&1; python3 /opt/alva/aep.py --port 43925 drop_function function=TASKID.main.sc_old_api 2>&1'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43925 remove_entity entity=9b82f6b2673bb91262e3cf1bf5acace73458611f3ffa423f54f98ef6caad3b80 2>&1; python3 /opt/alva/aep.py --port 43925 drop_function function=TASKID.main.sc_old_api 2>&1'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":31,\"ok\":false,\"error_code\":\"E_AEP_UNKNOWN_TOOL\",\"result\":null,\"diagnostics\":[],\"message\":\"E_AEP_UNKNOWN_TOOL: remove_entity\"}\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":32,\"ok\":false,\"error_code\":\"E_AEP_UNKNOWN_TOOL\",\"result\":null,\"diagnostics\":[],\"message\":\"E_AEP_UNKNOWN_TOOL: drop_function\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43925 rename_entity entity=pricing.rules.adjust_price new_name=apply_adjustment'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43925 rename_entity entity=pricing.rules.adjust_price new_name=apply_adjustment'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":34,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"renamed\":true},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 166,
+ "task_text": "# Task: TASKID \u2014 Cross-module public-function rename\n\n> Held-out RFC suite \u00b7 Shape: Cross-module refactor (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic pricing program with three\nmodules:\n\n- `pricing.rules` \u2014 exports the public price-adjustment function\n  `adjust_price(base, pct)` returning the adjusted price;\n- `checkout.quote` \u2014 calls that function to compute a quote;\n- `reports.preview` \u2014 calls that function to render a preview line.\n\nThe program is driven by the environment variable `H03_SCENARIO` and prints\ndeterministic lines. There is no persistence, no wall-clock dependency, and no\nstate machine.\n\n## Required change\n\nRename the public function in `pricing.rules` from `adjust_price` to\n`apply_adjustment`:\n\n1. `apply_adjustment` becomes the **official public export** of\n   `pricing.rules`;\n2. every cross-module qualified caller (`checkout.quote`, `reports.preview`)\n   must call the new name;\n3. the old public name `adjust_price` is **no longer a valid public API** of\n   the module;\n4. behavior must remain **exactly identical** (same outputs for the same\n   inputs);\n5. no parameter changes, no return-type changes, no schema/persistence\n   changes, no state-machine changes.\n\n## Verification\n\nThe hidden verifier rebuilds the project, drives the compiled program through\nscenarios, and additionally checks **external integration consumers**:\n\n- a consumer that calls the new `apply_adjustment` API must compile and run;\n- a consumer that still calls the old `adjust_price` API must fail to compile\n  against the new public surface;\n- quote / preview behavior must be unchanged.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "INSPECT": 64,
+  "MUTATE": 6,
+  "OTHER": 4
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

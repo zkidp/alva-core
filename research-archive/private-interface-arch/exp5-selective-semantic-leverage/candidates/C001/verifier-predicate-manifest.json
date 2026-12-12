@@ -1,0 +1,124 @@
+{
+  "manifest": "E5_AUTHOR_B_VERIFIER_PREDICATE_MANIFEST",
+  "version": 1,
+  "candidate_id": "C001",
+  "stratum_id": "app-set_effect-single-low",
+  "domain_class": "state-machine",
+  "authoritative_statement": "The parcel-dispatch state machine moves an order from `Packed` to `AwaitingCourier` when pickup is requested. Update that transition so that after it completes, `courierRequested` is `true`. Do not change any other transition or state-entry behavior.",
+  "statement_identity": {
+    "frozen_stage_record": "AUTHOR-A-STAGE-FREEZE.json",
+    "recorded_sha256": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57",
+    "git_blob_object_id": "a6fe6b6828904ff8a94be742dfa2f67f4d43ea98",
+    "working_tree_note": "Working-tree copies of the Author-A files differ from the frozen git blobs only by CRLF line-ending translation on Windows checkout; frozen bytes are the git blobs listed here."
+  },
+  "obligation_map": [
+    {
+      "obligation_id": "OBL-001",
+      "statement_span": "after it completes, `courierRequested` is `true`",
+      "load_bearing_designation": true,
+      "reference_evidence": [
+        {
+          "kind": "canonical TEXT reference workspace",
+          "path": "references/text",
+          "tree_sha256": "dcc1747164950c6edcf8f55c08b942ad78039d0aed7f2da9401ef8310eb0fb36"
+        },
+        {
+          "kind": "affordance-assisted reference workspace",
+          "path": "references/affordance",
+          "tree_sha256": "1618f16ed19d124d4a07b19fc2c029e5224c688b76b0f4b6b083a4fabe64d328"
+        },
+        {
+          "kind": "affordance application record",
+          "path": "references/affordance/AFFORDANCE-APPLICATION-RECORD.json",
+          "sha256": "445b7b653310c487413f959bf09efa0e6b801302dfecb7e159a5fc022b43956b"
+        }
+      ],
+      "verifier_predicates": [
+        {
+          "predicate_id": "p-obl1",
+          "label": "request_pickup_sets_courier_requested",
+          "implementation": "verifier/verify_workspace.py (hidden harness function check_pickup)",
+          "semantics": "Run parcel.request_pickup on an order in state packed with courier_requested=false; require the returned order to be in state awaiting_courier with courier_requested=true.",
+          "authorization": "OBL-001 statement span. The awaiting_courier assertion reflects the transition named in the first sentence of the statement (Packed -> AwaitingCourier); it checks the updated transition itself, not other behavior, and is therefore within the authorized obligation surface.",
+          "verdict_evidence": [
+            "evidence/text-ref-run-1.out",
+            "evidence/text-ref-run-2.out",
+            "evidence/text-ref-run-3.out",
+            "evidence/affordance-ref-run.txt"
+          ],
+          "wrong_variant_target": "wrong-variants/wv-obl001-omission"
+        }
+      ]
+    },
+    {
+      "obligation_id": "OBL-002",
+      "statement_span": "Do not change any other transition or state-entry behavior.",
+      "load_bearing_designation": true,
+      "reference_evidence": [
+        {
+          "kind": "canonical TEXT reference workspace",
+          "path": "references/text",
+          "tree_sha256": "dcc1747164950c6edcf8f55c08b942ad78039d0aed7f2da9401ef8310eb0fb36"
+        },
+        {
+          "kind": "affordance-assisted reference workspace",
+          "path": "references/affordance",
+          "tree_sha256": "1618f16ed19d124d4a07b19fc2c029e5224c688b76b0f4b6b083a4fabe64d328"
+        }
+      ],
+      "verifier_predicates": [
+        {
+          "predicate_id": "p-obl2-a",
+          "label": "start_transit_unchanged",
+          "implementation": "verifier/verify_workspace.py (hidden harness function check_start_transit)",
+          "semantics": "Run parcel.start_transit on an order in state awaiting_courier with courier_requested=true; require the returned order to be in state in_transit with courier_requested still true.",
+          "authorization": "OBL-002 statement span (another transition unchanged).",
+          "verdict_evidence": [
+            "evidence/text-ref-run-1.out",
+            "evidence/text-ref-run-2.out",
+            "evidence/text-ref-run-3.out",
+            "evidence/affordance-ref-run.txt"
+          ],
+          "wrong_variant_target": "wrong-variants/wv-obl002-other-transition"
+        },
+        {
+          "predicate_id": "p-obl2-b",
+          "label": "complete_delivery_unchanged",
+          "implementation": "verifier/verify_workspace.py (hidden harness function check_complete_delivery)",
+          "semantics": "Run parcel.complete_delivery on an order in state in_transit with courier_requested=true; require the returned order to be in state delivered with courier_requested still true.",
+          "authorization": "OBL-002 statement span (another transition unchanged).",
+          "verdict_evidence": [
+            "evidence/text-ref-run-1.out",
+            "evidence/text-ref-run-2.out",
+            "evidence/text-ref-run-3.out",
+            "evidence/affordance-ref-run.txt"
+          ]
+        },
+        {
+          "predicate_id": "p-obl2-c",
+          "label": "new_order_state_entry_unchanged",
+          "implementation": "verifier/verify_workspace.py (hidden harness function check_new_order)",
+          "semantics": "Run parcel.new_order (state-entry constructor); require the returned order to be in state packed with courier_requested=false.",
+          "authorization": "OBL-002 statement span (state-entry behavior unchanged).",
+          "verdict_evidence": [
+            "evidence/text-ref-run-1.out",
+            "evidence/text-ref-run-2.out",
+            "evidence/text-ref-run-3.out",
+            "evidence/affordance-ref-run.txt"
+          ]
+        }
+      ]
+    }
+  ],
+  "execution_preconditions": {
+    "VERIFY_CHECK": "The workspace must pass `alva project check` under the pinned runtime before hidden checks run. This is an integrity precondition (the workspace must be a valid project), not a statement obligation predicate.",
+    "VERIFY_BUILD": "The workspace must compile via `alva project build` under the pinned runtime. Integrity precondition only.",
+    "VERIFY_RUN": "The built binary must execute and emit the hidden marker lines. Integrity precondition only."
+  },
+  "constraints": {
+    "no_verifier_only_obligation": true,
+    "every_load_bearing_obligation_has_reference_evidence_and_predicate_coverage": true,
+    "no_predicate_introduces_an_obligation_not_authorized_by_the_frozen_statement": true
+  },
+  "design_note": "The designated affordance family for stratum app-set_effect-single-low is set_effect. In the fixture, parcel.request_pickup calls the io-annotated helper parcel.request_courier (which emits the courier-request event and returns the order with courier_requested=true) but is itself pure, so `alva project check` fails with E_EFFECT_001 and the transition cannot complete. The load-bearing fix is exactly one set_effect(function=parcel.request_pickup, effect=io) call; the affordance-assisted reference applies it through the agent/AEP surface and commits the authoritative AIR store. The canonical TEXT reference performs the equivalent one-line source edit ((eff io)). Both references converge to the same semantic target (identical AIR semantic hash 123a73f658e83424bc7affae80ba97ba61dce576f73ab0e772dfa7a52afcd006)."
+}

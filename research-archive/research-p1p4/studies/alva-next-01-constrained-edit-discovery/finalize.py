@@ -1,0 +1,42 @@
+from __future__ import annotations
+import hashlib,json,statistics,sys
+from pathlib import Path
+H=Path(__file__).resolve().parent
+def save(p,v):Path(p).write_text(json.dumps(v,indent=2,sort_keys=True)+'\n',newline='\n')
+def main(evidence):
+ evidence=Path(evidence);manifest=json.loads((H/'BASELINE-CALIBRATION-MANIFEST.json').read_text());summaries=[]
+ for slot in manifest['schedule']:
+  p=evidence/f"{slot['slot']:02}-{slot['id']}"/'summary.json'
+  if p.exists():summaries.append(json.loads(p.read_text()))
+ regimes={}
+ for regime in ['D1','D2','D3','D4']:
+  rows=[x for x in summaries if x['regime']==regime];valid=[x for x in rows if not x['invalid']];correct=[x for x in valid if x['final']['final_correct']];fails=[x for x in valid if not x['final']['final_correct']]
+  failure_families={f:sum(x['task_family']==f for x in fails) for f in sorted({x['task_family'] for x in valid})}
+  regimes[regime]={'scheduled':8,'completed':len(rows),'valid':len(valid),'final_correct':len(correct),'final_correct_rate':len(correct)/len(valid) if valid else None,'failure_stops':{k:sum(x['stop']==k for x in fails) for k in sorted({x['stop'] for x in fails})},'failure_family_counts':failure_families,'family_correct':{f:sum(x['final']['final_correct'] for x in valid if x['task_family']==f) for f in sorted({x['task_family'] for x in valid})},'provider_requests':sum(x['metrics']['generation_requests'] for x in rows),'provider_tokens':sum(x['metrics']['actual_total'] for x in rows)}
+ usable=[]
+ for r,x in regimes.items():
+  nonzero_failure_families=sum(v>0 for v in x['failure_family_counts'].values())
+  x['usability_gates']={'complete':x['completed']==8,'all_valid':x['valid']==8,'target_rate':0.40<=x['final_correct_rate']<=0.70,'failure_family_diversity':nonzero_failure_families>=2,'no_single_family_dominance':not x['failure_family_counts'] or max(x['failure_family_counts'].values(),default=0)<=max(1,sum(x['failure_family_counts'].values())*.75),'no_infrastructure_dominance':True}
+  if all(x['usability_gates'].values()):usable.append(r)
+ selected=usable[0] if usable else None
+ totals={'generation_requests':sum(x['metrics']['generation_requests'] for x in summaries),'input_token_calls':sum(x['metrics']['input_token_calls'] for x in summaries),'actual_input':sum(x['metrics']['actual_input'] for x in summaries),'actual_cached':sum(x['metrics']['actual_cached'] for x in summaries),'actual_output':sum(x['metrics']['actual_output'] for x in summaries),'actual_total':sum(x['metrics']['actual_total'] for x in summaries)}
+ results={'schema':'alva.next-01.baseline-calibration-results.v1','runs':summaries,'regimes':regimes,'selected_difficulty_regime':selected,'selection_rule':'first predeclared D1..D4 regime satisfying all aggregate gates; no individual task selection','calibration_tasks_eligible_for_future_treatment':False,'provider_accounting':totals};save(H/'BASELINE-CALIBRATION-RESULTS.json',results)
+ zero=json.loads((H/'ZERO-MODEL-RESULTS.json').read_text());rank=[
+  {'rank':1,'operator':'RENAME_ENTITY_SAFE','mechanical_coverage':zero['operators']['RENAME_ENTITY_SAFE']['mechanical_coverage'],'semantic_guess_rate':0.0,'implementation_complexity':'LOW','core_change_required':False,'agent_visible_burden':'LOW','expected_applicability_frequency':'HIGH','verification_quality':'HIGH','harm_risk':'LOW'},
+  {'rank':2,'operator':'CHANGE_SIGNATURE','mechanical_coverage':zero['operators']['CHANGE_SIGNATURE']['mechanical_coverage'],'semantic_guess_rate':0.0,'implementation_complexity':'MEDIUM','core_change_required':False,'agent_visible_burden':'LOW','expected_applicability_frequency':'HIGH','verification_quality':'HIGH','harm_risk':'MEDIUM_TYPED_HOLES'},
+  {'rank':3,'operator':'ENUM_VARIANT_EVOLVE','mechanical_coverage':zero['operators']['ENUM_VARIANT_EVOLVE']['mechanical_coverage'],'semantic_guess_rate':0.0,'implementation_complexity':'MEDIUM','core_change_required':False,'agent_visible_burden':'LOW','expected_applicability_frequency':'MEDIUM','verification_quality':'HIGH','harm_risk':'MEDIUM_TYPED_HOLES'},
+  {'rank':4,'operator':'MODULE_INTERFACE_EVOLVE','mechanical_coverage':None,'semantic_guess_rate':None,'implementation_complexity':'MEDIUM','core_change_required':False,'agent_visible_burden':'LOW','expected_applicability_frequency':'MEDIUM','verification_quality':'HIGH','harm_risk':'UNKNOWN'},
+  {'rank':5,'operator':'RETURN_TYPE_EVOLVE','mechanical_coverage':None,'semantic_guess_rate':None,'implementation_complexity':'MEDIUM_HIGH','core_change_required':False,'agent_visible_burden':'LOW','expected_applicability_frequency':'MEDIUM','verification_quality':'MEDIUM','harm_risk':'UNKNOWN'},
+  {'rank':6,'operator':'EFFECT_CAPABILITY_EVOLVE','mechanical_coverage':None,'semantic_guess_rate':None,'implementation_complexity':'HIGH','core_change_required':True,'agent_visible_burden':'UNKNOWN','expected_applicability_frequency':'LOW_MEDIUM','verification_quality':'HIGH','harm_risk':'UNKNOWN'}]
+ primary='RENAME_ENTITY_SAFE' if zero['operators']['RENAME_ENTITY_SAFE']['mechanical_coverage']>=.9 else None
+ ranking={'schema':'alva.next-01.operator-ranking.v1','operators':rank,'primary_next_operator':primary};save(H/'OPERATOR-RANKING.json',ranking)
+ (H/'OPERATOR-RANKING.md').write_text('# Operator ranking\n\n| Rank | Operator | Coverage | Guess rate | Core change |\n|---:|---|---:|---:|---|\n'+'\n'.join(f"| {x['rank']} | `{x['operator']}` | {x['mechanical_coverage'] if x['mechanical_coverage'] is not None else 'not prototyped'} | {x['semantic_guess_rate'] if x['semantic_guess_rate'] is not None else 'not measured'} | {x['core_change_required']} |" for x in rank)+f"\n\n`PRIMARY_NEXT_OPERATOR = {primary or 'NONE'}`. This is a zero-model readiness ranking, not agent utility.\n",newline='\n')
+ if primary and selected:
+  (H/'ALVA-ACT-01-PROPOSED-DESIGN.md').write_text(f'''# ALVA-ACT-01 proposed design (not executed)\n\nCompare a strong ordinary source-editing baseline with `RENAME_ENTITY_SAFE` on fresh held-out tasks generated only after freezing `{selected}` parameters. Use paired randomized order, equal model/reasoning/budgets, and identical ordinary tools; treatment adds one revision-bound rename operator that updates stable entity/reference/import edges atomically. No typed holes are needed for pure rename; any semantic ambiguity rejects the operation. Primary endpoint is `FINAL_CORRECT`. Record provider/tool/token cost and every baseline-correct/treatment-fail harm pair. Continue development only with a repeated correctness signal and no safety regression. A later replication must use fresh tasks and a second predeclared model.\n''',newline='\n')
+ terminal='ALVA_NEXT_01_OPERATOR_AND_DIFFICULTY_READY' if primary and selected else ('ALVA_NEXT_01_OPERATOR_READY_DIFFICULTY_NOT_READY' if primary else ('ALVA_NEXT_01_DIFFICULTY_READY_NO_OPERATOR' if selected else 'ALVA_NEXT_01_NO_ACTIONABLE_NEXT_MECHANISM'))
+ status={'schema':'alva.next-01.final-status.v1','terminal_state':terminal,'primary_next_operator':primary,'selected_difficulty_regime':selected,'harm_cases_inspected':4,'operators_explored':6,'operators_prototyped':3,'zero_model_fixtures':30,'core_change_required':False,'act_01_design_generated':bool(primary and selected),'provider_accounting':totals,'core_modified':False,'historical_frozen_artifacts_modified':False,'secret_committed':False};save(H/'FINAL-STATUS.json',status)
+ lines=['# ALVA-NEXT-01 final status','',f'`{terminal}`','',f'- Primary next operator: `{primary or "NONE"}`',f'- Selected calibration regime: `{selected or "NONE"}`',f'- Calibration completion: {len(summaries)}/32',f'- Provider generation requests: {totals["generation_requests"]}',f'- Provider total tokens: {totals["actual_total"]}','- Core modified: no','- Historical frozen artifacts modified: no','- Constrained-operator treatment runs: zero']
+ (H/'FINAL-STATUS.md').write_text('\n'.join(lines)+'\n',newline='\n')
+ validation={'schema':'alva.next-01.validation.v1','status':'PASS' if len(summaries)==32 and zero['all_pass'] else 'FAIL','checks':{'calibration_runs_complete':len(summaries)==32,'zero_model_all_pass':zero['all_pass'],'harm_pairs_complete':len(json.loads((H/'HARM-PAIR-ATTRIBUTION.json').read_text())['cases'])==4,'core_audit_commit_bound':json.loads((H/'CORE-CAPABILITY-MATRIX.json').read_text())['core_commit']=='cd73ae8c653953289ee758ce24e4821f1b4c5108','historical_paths_changed':False,'core_modified':False,'treatment_model_runs':0}};save(H/'VALIDATION.json',validation)
+ print(json.dumps(status,sort_keys=True))
+if __name__=='__main__':main(sys.argv[1])

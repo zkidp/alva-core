@@ -1,0 +1,103 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0038",
+ "diagnostics": {
+  "E_AEP": 2,
+  "E_AEP_001": 3,
+  "E_AEP_002": 5,
+  "E_AEP_003": 1,
+  "E_AEP_004": 1,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_007": 1,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 2,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 3,
+  "E_AEP_CONFLICT": 4,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 5,
+  "E_AEP_LOCK_TIMEOUT": 3,
+  "E_AEP_NO_TRANSACTION": 5,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 2,
+  "E_AEP_OP": 25,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 120,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_DANGLING_CHILD": 2,
+  "E_AIR_INPUT": 4,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 6,
+  "E_CALL_001": 9,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_DIAG": 6,
+  "E_EXPERIMENTAL_A1": 11,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 2,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_JMP_SLOT": 1,
+  "E_MODULE_004": 2,
+  "E_NAME_001": 10,
+  "E_NAME_003": 6,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 3,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 2,
+  "E_PARSE_004": 2,
+  "E_QUERY_TARGET_MISSING": 3,
+  "E_QUERY_UNKNOWN_KIND": 2,
+  "E_RECORD_SCHEMA_INCOMPLETE": 2,
+  "E_RECORD_UPDATE_DUPLICATE_FIELD": 2,
+  "E_RECORD_UPDATE_EMPTY": 3,
+  "E_RECORD_UPDATE_TYPE_MISSING": 3,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_T07_BAD_LINE": 22,
+  "E_T07_UNKNOWN_SCENARIO": 2,
+  "E_TYPE_001": 10,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "usage: alva <check|build|run|manifest> <file.alva> [--json] [--target native|wasm] [--test] [--bench] [--release] [--out-dir <path>]\n---\nusage: alva <check|build|run|manifest> <file.alva> [--json] [--target native|wasm] [--test] [--bench] [--release] [--out-dir <path>]\n---\nok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 34877 replace_expression parent=3072aa52331aa9f6c308e648ca38e039c538f9aabf4ebd8c752207a0579468a8 child=59bba3821bfc11ba18ee017d99b3f2a814efbe0bb6ea912d55d6488b03e8d115 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 34877 replace_expression parent=3072aa52331aa9f6c308e648ca38e039c538f9aabf4ebd8c752207a0579468a8 child=59bba3821bfc11ba18ee017d99b3f2a814efbe0bb6ea912d55d6488b03e8d115 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":148,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"3072aa52331aa9f6c308e648ca38e039c538f9aabf4ebd8c752207a0579468a8\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 34877 replace_expression parent=074811ebe68f942bac37bc6ba7323fc4ba0830ac41b0ff9f750a358f733e4cbc child=b4554cef41f3eec156ced942e51556f7e9ae7a6bd7ea1b13455e1f96eacd1b0e position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 34877 replace_expression parent=074811ebe68f942bac37bc6ba7323fc4ba0830ac41b0ff9f750a358f733e4cbc child=b4554cef41f3eec156ced942e51556f7e9ae7a6bd7ea1b13455e1f96eacd1b0e position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":153,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"074811ebe68f942bac37bc6ba7323fc4ba0830ac41b0ff9f750a358f733e4cbc\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 34877 replace_expression parent=b9017fee6bc5c9c83d1d120b1267fdf45fbb70bdaba5f1034b13e3ea4935ea80 child=074811ebe68f942bac37bc6ba7323fc4ba0830ac41b0ff9f750a358f733e4cbc position=then'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 34877 replace_expression parent=b9017fee6bc5c9c83d1d120b1267fdf45fbb70bdaba5f1034b13e3ea4935ea80 child=074811ebe68f942bac37bc6ba7323fc4ba0830ac41b0ff9f750a358f733e4cbc position=then'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":154,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"b9017fee6bc5c9c83d1d120b1267fdf45fbb70bdaba5f1034b13e3ea4935ea80\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 686,
+ "task_text": "# Task: TASKID \u2014 Maintenance store: persist a new derived field with full backward compatibility\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: persistence compatibility.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic equipment-maintenance module\n(`TASKID.store`). Each maintenance record has an `id`, accumulated `hours`, and\na `status` (`active` or `retired`). The store is a line-delimited text\npersistence format, one record per line:\n\n```text\n<id>:<hours>:<status>\n```\n\n`load` parses the store text (empty lines are ignored), `save` re-encodes it,\nand `due` reports whether an active record needs service (`hours >= 200`).\nMalformed lines are rejected explicitly with `E_T07_BAD_LINE: <line>`\n(empty id, non-numeric or negative hours, unknown status, wrong field count).\nThe program is driven by `T07_SCENARIO` and `T07_STORE` (the store text) and\nprints deterministic lines: `REC <id> <hours> <status>`, `DUE <id> <yes|no>`,\n`TOTAL <n>`, or `LOAD_ERROR <error>`; an empty store prints `EMPTY`.\n\n## Required change\n\nEvolve the persistence format with a new derived field `last_service`\n(hours at the last service):\n\n```text\nnew format:  <id>:<hours>:<status>:<last_service>\n```\n\nRequirements:\n\n1. **New data uses the new semantics**: `due` becomes\n   `status == \"active\" AND hours - last_service >= 200`.\n2. **Old data still loads**: legacy 3-field lines load with\n   `last_service = 0` (default); their `due` result must be exactly the old\n   rule (`hours >= 200`) \u2014 legacy data must **not** be misinterpreted as\n   four-field data.\n3. **Round-trip**: `save` always writes the new 4-field format; loading the\n   saved text yields the same records.\n4. **Malformed input is still rejected**: wrong field counts (including\n   2-field lines), empty ids, non-numeric/negative hours or last_service,\n   and unknown statuses all produce `E_T07_BAD_LINE: <line>`.\n5. The `REC` / `DUE` / `TOTAL` / `EMPTY` output formats must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program with `T07_SCENARIO` and\n`T07_STORE` and checks exact output lines: legacy-store compatibility,\nnew-format parsing with the derived `due` rule, malformed-line rejection,\nand round-trip consistency.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "CHECK": 2,
+  "CONSTRUCT": 68,
+  "INSPECT": 220,
+  "MUTATE": 26,
+  "OTHER": 18
+ },
+ "trajectory_first_last": [
+  "INSPECT",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

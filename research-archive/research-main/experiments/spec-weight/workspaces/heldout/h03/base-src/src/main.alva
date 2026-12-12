@@ -1,0 +1,61 @@
+(module
+  (name "h03.main")
+  (version "0.1.0")
+  (dep "checkout.quote" "0.1.0")
+  (dep "reports.preview" "0.1.0")
+  (dep "pricing.rules" "0.1.0")
+  (cap io unsafe-ffi)
+  (export main)
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn sc_quote
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call io.print
+        (call concat (string "QUOTE=")
+          (call to-string (call checkout.quote.compute_quote (int 100) (int 10)))))
+      (ok (nil))))
+
+  (fn sc_preview
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call io.print
+        (call concat (string "PREVIEW=")
+          (call reports.preview.preview_line (int 100) (int 10))))
+      (ok (nil))))
+
+  (fn sc_old_api
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call io.print
+        (call concat (string "OLD=")
+          (call to-string (call pricing.rules.adjust_price (int 100) (int 10)))))
+      (ok (nil))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H03_SCENARIO") (string "quote"))
+        (if (== (ref scenario) (string "quote"))
+          (call sc_quote)
+          (if (== (ref scenario) (string "preview"))
+            (call sc_preview)
+            (if (== (ref scenario) (string "old_api"))
+              (call sc_old_api)
+              (err (call concat (string "E_H03_UNKNOWN_SCENARIO: ") (ref scenario))))))))))

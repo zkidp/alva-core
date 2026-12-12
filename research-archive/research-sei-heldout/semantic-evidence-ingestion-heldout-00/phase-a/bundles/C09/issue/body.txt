@@ -1,0 +1,60 @@
+### Preflight Checklist
+
+- [x] I have searched the [issue tracker](https://www.github.com/spf13/viper/issues) for an issue that matches the one I want to file, without success.
+- [x] I am not looking for support or already pursued the available [support channels](https://github.com/spf13/viper/issues/new/choose) without success.
+- [x] I have checked the [troubleshooting guide](https://github.com/spf13/viper/blob/master/TROUBLESHOOTING.md) for my problem, without success.
+
+### Viper Version
+
+1.21
+
+### Go Version
+
+1.25
+
+### Config Source
+
+Files
+
+### Format
+
+JSON
+
+### Repl.it link
+
+_No response_
+
+### Code reproducing the issue
+
+```go
+
+```
+
+### Expected Behavior
+
+If WatchConfig() encounters an error during setup of some kind that is non-recoverable, it should panic in a way that the caller can recover from if desired and output in the manner they choose instead of calling slog and os.Exit.
+
+### Actual Behavior
+
+located [here](https://github.com/spf13/viper/blob/528f7416c4b56a4948673984b190bf8713f0c3c4/viper.go#L286-L290)
+```go
+	watcher, err := fsnotify.NewWatcher()
+	if err != nil {
+		v.logger.Error(fmt.Sprintf("failed to create watcher: %s", err))
+		os.Exit(1)
+	}
+```
+
+Depending on configuration of slog, nothing gets output, causing confusion as to why the program just silently failed.
+
+### Steps To Reproduce
+
+_No response_
+
+### Additional Information
+
+This bug has caused me literal hours of frustration as my configs would not load in docker ~50% of the time in my CI pipeline, meaning the program would fail 50% of the time in my pipeline. (half a dozen yesterday alone trying to tackle why my programs just randomly failed, let alone the dozens of hours of CI retry-time and having to babysit the jobs).
+
+I believe the full solution would be to move the initialization that happens in the first WatchConfig goroutine out of being a goroutine. 
+
+At this point, the initWG wait group is having no effect other than to unnecessarily increase the complexity of the system.

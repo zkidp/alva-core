@@ -1,0 +1,39 @@
+{
+  "$schema": "E5 authoritative task statement",
+  "version": 1,
+  "required_fields": [
+    "candidate_id",
+    "stratum_id",
+    "domain_class",
+    "authoritative_statement",
+    "obligation_set"
+  ],
+  "obligation_fields": [
+    "obligation_id",
+    "statement_span",
+    "load_bearing_designation"
+  ],
+  "constraints": {
+    "statement_must_be_natural_language": true,
+    "no_e5_tool_or_affordance_names_in_statement": true,
+    "no_unnatural_tool_schema_paraphrase": true,
+    "no_arm_specific_routing": true,
+    "same_statement_bytes_for_TEXT_and_HYBRID": true,
+    "candidate_id_must_not_encode_quality": true,
+    "obligation_set_must_cover_all_load_bearing_target_state_obligations": true,
+    "no_verifier_only_obligation": true
+  },
+  "example_structure": {
+    "candidate_id": "C001",
+    "stratum_id": "app-set_effect-single-low",
+    "domain_class": "state-machine",
+    "authoritative_statement": "<natural language task statement>",
+    "obligation_set": [
+      {
+        "obligation_id": "OBL-001",
+        "statement_span": "<span in statement>",
+        "load_bearing_designation": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "anonymous_execution_id": {
+      "const": "SS2-HUMAN-A-001"
+    },
+    "arm_neutral_task_statement": {
+      "minLength": 40,
+      "type": "string"
+    },
+    "authoritative_obligations": {
+      "items": {
+        "minLength": 10,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "candidate_id": {
+      "pattern": "^SS2-(EFP|SIG|API|CON|RND|MSI|CCC|MIX)-(00[1-9]|01[0-8])$",
+      "type": "string"
+    },
+    "freshness_attestation": {
+      "const": true
+    },
+    "output_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "role": {
+      "const": "AUTHOR_A"
+    },
+    "schema_version": {
+      "const": "ss2-g3-human-author-a-candidate-v1"
+    },
+    "slot_registry_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "role",
+    "anonymous_execution_id",
+    "candidate_id",
+    "slot_registry_sha256",
+    "arm_neutral_task_statement",
+    "authoritative_obligations",
+    "freshness_attestation",
+    "output_sha256"
+  ],
+  "type": "object"
+}

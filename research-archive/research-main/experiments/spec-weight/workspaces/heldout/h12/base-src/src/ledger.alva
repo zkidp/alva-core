@@ -1,0 +1,186 @@
+(module
+  (name "h12.ledger")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Entry report main)
+
+  ;; H12 v1 base: ledger with a simple per-category total.
+  ;; Valid entries are summed per category in first-seen order; no count,
+  ;; no sorted projection, no dedup. Correct system; the task introduces
+  ;; grouped aggregation + deterministic projection.
+
+  (type Entry
+    (record
+      (field category (prim string))
+      (field amount (prim i64))
+      (field valid (prim bool))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn cat_seen
+    (params (param cats (vec (prim string))) (param c (prim string)))
+    (returns (prim bool))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref cats)))
+        (acc seen (prim bool) (bool false))
+        (or (ref seen) (== (call get (ref cats) (ref i)) (ref c))))))
+
+  ;; distinct categories in first-seen order
+  (fn categories_in_order
+    (params (param entries (vec Entry)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref entries)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let e (call get (ref entries) (ref i))
+          (if (and (field (ref e) "valid")
+                (not (call cat_seen (ref out) (field (ref e) "category"))))
+            (call append (ref out) (field (ref e) "category"))
+            (ref out))))))
+
+  (fn sum_for
+    (params (param entries (vec Entry)) (param cat (prim string)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref entries)))
+        (acc s (prim i64) (int 0))
+        (let e (call get (ref entries) (ref i))
+          (if (and (field (ref e) "valid")
+                (== (field (ref e) "category") (ref cat)))
+            (+ (ref s) (field (ref e) "amount"))
+            (ref s))))))
+
+  ;; v1 report: "<cat>:<sum>" per category in first-seen order
+  (fn report
+    (params (param entries (vec Entry)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (let cats (call categories_in_order (ref entries))
+        (if (== (call len (ref cats)) (int 0))
+          (vec (prim string) (string "EMPTY"))
+          (fold i (range (int 0) (call len (ref cats)))
+            (acc out (vec (prim string)) (vec (prim string)))
+            (let cat (call get (ref cats) (ref i))
+              (call append (ref out)
+                (call concat (ref cat)
+                  (call concat (string ":")
+                    (call to-string (call sum_for (ref entries) (ref cat))))))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_entry
+    (params (param category (prim string)) (param amount (prim i64))
+            (param valid (prim bool)))
+    (returns Entry)
+    (pure)
+    (body
+      (record Entry
+        (category (ref category))
+        (amount (ref amount))
+        (valid (ref valid)))))
+
+  (fn print_report
+    (params (param lines (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref lines)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call get (ref lines) (ref i)))
+          (ref out)))))
+
+  (fn sc_single
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_report
+        (call report
+          (vec Entry (call mk_entry (string "food") (int 10) (bool true)))))))
+
+  (fn sc_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_report (call report (vec Entry)))))
+
+  (fn sc_grouped
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_report
+        (call report
+          (vec Entry
+            (call mk_entry (string "fuel") (int 30) (bool true))
+            (call mk_entry (string "food") (int 20) (bool true))
+            (call mk_entry (string "food") (int 5) (bool true)))))))
+
+  (fn sc_invalid
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_report
+        (call report
+          (vec Entry
+            (call mk_entry (string "food") (int 10) (bool true))
+            (call mk_entry (string "food") (int 99) (bool false))
+            (call mk_entry (string "fuel") (int 5) (bool true)))))))
+
+  (fn sc_negative
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_report
+        (call report
+          (vec Entry
+            (call mk_entry (string "food") (int -5) (bool true))
+            (call mk_entry (string "food") (int 7) (bool true)))))))
+
+  (fn sc_permuted
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_report
+        (call report
+          (vec Entry
+            (call mk_entry (string "fuel") (int 3) (bool true))
+            (call mk_entry (string "food") (int 5) (bool true)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H12_SCENARIO") (string "single"))
+        (if (== (ref scenario) (string "single"))
+          (call sc_single)
+          (if (== (ref scenario) (string "empty"))
+            (call sc_empty)
+            (if (== (ref scenario) (string "grouped"))
+              (call sc_grouped)
+              (if (== (ref scenario) (string "invalid"))
+                (call sc_invalid)
+                (if (== (ref scenario) (string "negative"))
+                  (call sc_negative)
+                  (if (== (ref scenario) (string "permuted"))
+                    (call sc_permuted)
+                    (err (call concat (string "E_H12_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))))

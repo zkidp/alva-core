@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_input_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "anonymous_execution_id": {
+      "type": "string"
+    },
+    "candidate_slot_universe": {
+      "const": "144 frozen empty SS2 slots"
+    },
+    "distinct_human_attestation": {
+      "type": "boolean"
+    },
+    "forbidden_input_attestation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "no_candidate_content_before_signature": {
+      "const": true
+    },
+    "role": {
+      "enum": [
+        "AUTHOR_A",
+        "AUTHOR_B",
+        "REVIEWER_C"
+      ]
+    },
+    "schema_version": {
+      "const": "ss2-g3-human-role-attestation-v1"
+    },
+    "signed_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "UNSIGNED_TEMPLATE",
+        "SIGNED_FROZEN"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "role",
+    "anonymous_execution_id",
+    "candidate_slot_universe",
+    "allowed_input_manifest_sha256",
+    "distinct_human_attestation",
+    "forbidden_input_attestation",
+    "no_candidate_content_before_signature",
+    "signed_at_utc"
+  ],
+  "type": "object"
+}

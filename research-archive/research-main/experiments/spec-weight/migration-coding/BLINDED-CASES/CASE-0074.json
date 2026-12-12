@@ -1,0 +1,84 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0074",
+ "diagnostics": {
+  "E_AEP_": 4,
+  "E_AEP_001": 5,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 8,
+  "E_AEP_CONFLICT": 2,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 6,
+  "E_AEP_LOCK_TIMEOUT": 3,
+  "E_AEP_NO_TRANSACTION": 11,
+  "E_AEP_OP": 13,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 31,
+  "E_AIR_CYCLE": 5,
+  "E_AIR_INPUT": 4,
+  "E_CALL_001": 5,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_EXPERIMENTAL_A1": 8,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 4,
+  "E_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_H06": 2,
+  "E_H06_REASON": 12,
+  "E_H06_STATE": 4,
+  "E_H06_UNKNOWN_SCENARIO": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 2,
+  "E_PARSE_004": 1,
+  "E_QUERY_TARGET_MISSING": 3,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 12,
+  "E_RECORD_UPDATE_TYPE_MISSING": 4,
+  "E_STORAGE_002": 1,
+  "E_TRIM_DOMAINS": 1
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\nexit=0\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42995 replace_expression parent=638a855978dd2eec0e16dfe36a3c65827997742b3c6f58a909c6fda65e3b77d7 child=86626eff36a0560cc91af98aea29a1f29dc4006b0b8bb5710f19b23af6305d9d position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42995 replace_expression parent=638a855978dd2eec0e16dfe36a3c65827997742b3c6f58a909c6fda65e3b77d7 child=86626eff36a0560cc91af98aea29a1f29dc4006b0b8bb5710f19b23af6305d9d position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":114,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"638a855978dd2eec0e16dfe36a3c65827997742b3c6f58a909c6fda65e3b77d7\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42995 replace_expression parent=2000f4635126011a731dd6937799a4169300be1974b3729bcb36202820162dbc child=92ee3fc2c4a94595dcea9c4db8227188ed6ec24bd822f84083a67f11bc271c95 position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42995 replace_expression parent=2000f4635126011a731dd6937799a4169300be1974b3729bcb36202820162dbc child=92ee3fc2c4a94595dcea9c4db8227188ed6ec24bd822f84083a67f11bc271c95 position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":115,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"2000f4635126011a731dd6937799a4169300be1974b3729bcb36202820162dbc\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42995 replace_expression parent=5d971562a424bb5d2fcac53273e7ef03c32d2af1b1b3467dc15dfc39f7e19fd5 child=88cf66afed10de75f23d021c743c2b4ab99fd30ba39e26e2a620dfbd6b405d9f position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42995 replace_expression parent=5d971562a424bb5d2fcac53273e7ef03c32d2af1b1b3467dc15dfc39f7e19fd5 child=88cf66afed10de75f23d021c743c2b4ab99fd30ba39e26e2a620dfbd6b405d9f position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":118,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"5d971562a424bb5d2fcac53273e7ef03c32d2af1b1b3467dc15dfc39f7e19fd5\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 406,
+ "task_text": "# Task: TASKID \u2014 Approval workflow: transition + associated-data invariant\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic approval-workflow program\n(single module). A case has a status from `Draft / UnderReview / Approved /\nRejected` and already carries a `decision_reason` string field (no schema\nevolution needed). Operations: `submit`, `approve`, `reject(reason)`,\n`reopen`. The current rules are **looser** than the required contract (e.g.,\na draft can be approved directly, an empty reject reason is accepted, and a\nstale decision reason survives approve/reopen). There is no persistence, no\nwall-clock dependency, and no restart logic.\n\nThe program is driven by the environment variable `H06_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the workflow to exactly:\n\n```text\nsubmit:        Draft       -> UnderReview\napprove:       UnderReview -> Approved      (decision_reason MUST be cleared)\nreject(reason): UnderReview -> Rejected     (reason MUST be non-empty and saved)\nreopen:        Rejected    -> UnderReview   (decision_reason MUST be cleared)\n```\n\nwith the invariants:\n\n- `Approved` may not be reopened or rejected;\n- `Draft` may not be approved or rejected;\n- a `Rejected` case may not be rejected again;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H06_STATE:` and names the operation and the source state;\n- rejecting with an empty reason must fail with an explicit error whose text\n  starts with `E_H06_REASON:`;\n- every transition must preserve all other case data (notably `note`).\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix, the\n`decision_reason` invariants (cleared on approve/reopen, non-empty on reject,\nstale reasons removed), and preservation of unrelated fields.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "CONSTRUCT": 40,
+  "INSPECT": 126,
+  "MUTATE": 36,
+  "OTHER": 12
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "INSPECT"
+ ],
+ "verifier_outcome": false
+}

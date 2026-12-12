@@ -1,0 +1,70 @@
+{
+  "adjudication_note": "Canonical resolution: Line-by-line (unified) diff output should be added to the output functions.; class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "ffee24d370ec2926875fb3c70d20070af462e0b255b9d2f5764a18c92b21a84a",
+  "authoritative_title_sha256": "ae5c093114a7eaa02b84b0ba3885a2269744af7fa349ba42db2e503ddcfebd47",
+  "bundle_manifest_sha256": "f13f915bf44b6a1a0ea0889ff9b400eb4ddd228010b340f3dec227b568f7f9aa",
+  "candidate_id": "B179",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "At the moment it is only easy to output inline diff outputs but something like this https://github.com/sergi/go-diff/pull/67/files?diff=unified would be a nice addition for the output functions.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O1",
+      "proposition": "Line-by-line (unified) diff output should be added to the output functions.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: 'would be a nice addition' proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "serialization/parsing",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O1",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The output function's interface and format are not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The exact output format is only referenced via a PR ('something like this'), not specified.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: generating diff output."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 69,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "sergi/go-diff",
+  "repository_id": 7148036,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O1"
+  ],
+  "workload_id": "B153"
+}

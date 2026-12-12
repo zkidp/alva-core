@@ -1,0 +1,12 @@
+{
+  "schema_version": "alva-v2-malformed-mutation-grammar-v1",
+  "status": "FROZEN",
+  "operators": [
+    {"id":"drop_closing_paren","target":"module_tail","expected":"COMPILER_FAIL"},
+    {"id":"unknown_call_target","target":"call_name","expected":"CHECK_FAIL"},
+    {"id":"wrong_literal_type","target":"integer_literal","expected":"CHECK_FAIL"},
+    {"id":"duplicate_export","target":"export_list","expected":"CHECK_FAIL"}
+  ],
+  "sampling": "SHA256(seed || candidate_id || operator_id) deterministic index",
+  "pre_event_use": "PERMANENTLY_EXCLUDED_TOY_FIXTURES_ONLY"
+}

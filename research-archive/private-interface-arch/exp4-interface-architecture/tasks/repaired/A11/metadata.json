@@ -1,0 +1,27 @@
+{
+  "task_id": "A11",
+  "module": "a11",
+  "title": "data-model propagation across modules",
+  "affordance": "NEUTRAL",
+  "coordination": {
+    "fan_out": 2,
+    "affected_modules": 2,
+    "dependent_sites": 3,
+    "level": "high"
+  },
+  "modules": [
+    "core",
+    "svc"
+  ],
+  "functions": [
+    "core.new_request",
+    "svc.consume1",
+    "svc.consume2"
+  ],
+  "repair": "TASK-CONCORDANCE-REPAIR-01",
+  "repair_note": "fixture realigned to the frozen statement: two consumers (was four); checkspec requires literal 1 in the constructor. Coordination re-derived: fan_out 2, modules 2, dependent_sites 3.",
+  "wrong_variants": {
+    "w1": "consumers unchanged (still len(name))",
+    "w2": "timeout field added but constructor never sets the literal 1"
+  }
+}

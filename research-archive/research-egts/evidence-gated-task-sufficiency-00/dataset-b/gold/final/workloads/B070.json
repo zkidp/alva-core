@@ -1,0 +1,86 @@
+{
+  "adjudication_note": "Canonical resolution: no valid obligations; class A; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "0c354dff400453045fcbfa5adf480ce4873028b04105a757f9e8cb6c89aeca35",
+  "authoritative_title_sha256": "c9461606f93b890dd13db08d91c105a55121e7a6911b84443f987e07d6df03ea",
+  "bundle_manifest_sha256": "9dd33180014868aa6b7c0b05ce4cd0563c687e6bff58ce507b68ac5b336e29db",
+  "candidate_id": "B079",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "In #77 I'm adding support for seeds in a way that's backward compatible with the v2 API.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Seed support is being added backward-compatibly with the v2 API.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of ongoing work does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "The three bullets are open design questions, not committed changes.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Reconsider the API around seeds",
+          "source": "title"
+        },
+        {
+          "exact_text": "For v3, we should think through whether we want to support seeds a little more deeply.",
+          "source": "body"
+        },
+        {
+          "exact_text": "Should `New` and `Reset` just take seeds rather than having separate `WithSeed` variants?",
+          "source": "body"
+        },
+        {
+          "exact_text": "Should the seed be stored in the `Digest` so that a Reset uses the same seed value?",
+          "source": "body"
+        },
+        {
+          "exact_text": "Should the one-shot hash functions (`Sum64`/`Sum64String`) accept seeds, either by adding seed parameters or `Sum64WithSeed` variants?",
+          "source": "body"
+        }
+      ],
+      "modality": "CONSIDERATION",
+      "obligation_id": "O2",
+      "proposition": "The v3 seed API should be reconsidered (New/Reset signatures, seed persistence, one-shot seed variants).",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule2: the issue poses design questions rather than asserting required behaviors",
+        "rule4: 'should think through' consideration modality is preserved",
+        "rule6: no concrete required or proposed target-state proposition is asserted"
+      ]
+    }
+  ],
+  "class": "A",
+  "class_name": "NO_VALID_SEMANTIC_OBLIGATION",
+  "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+  "domain": "data-structure/algorithm",
+  "gate_traces": [],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 78,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "cespare/xxhash",
+  "repository_id": 66737655,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "A",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 0,
+  "valid_obligation_ids": [],
+  "workload_id": "B070"
+}

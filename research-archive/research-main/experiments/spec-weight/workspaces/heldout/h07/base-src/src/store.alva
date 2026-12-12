@@ -1,0 +1,153 @@
+(module
+  (name "h07.store")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export TaskStatus encode_status decode_status render_status main)
+
+  ;; H07 v1 base: persisted task status with encoding P / C.
+  ;; encode_status / decode_status / render_status are the full persistence
+  ;; contract (string encoding = persistence format). Correct system; the
+  ;; task adds a new variant with full backward compatibility.
+  (type TaskStatus
+    (enum (variant pending) (variant completed)))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn encode_status
+    (params (param st TaskStatus))
+    (returns (prim string))
+    (pure)
+    (body
+      (match TaskStatus (ref st)
+        (case pending (string "P"))
+        (case completed (string "C")))))
+
+  (fn render_status
+    (params (param st TaskStatus))
+    (returns (prim string))
+    (pure)
+    (body
+      (match TaskStatus (ref st)
+        (case pending (string "PENDING"))
+        (case completed (string "COMPLETED")))))
+
+  (fn decode_status
+    (params (param code (prim string)))
+    (returns (result TaskStatus (prim string)))
+    (pure)
+    (body
+      (if (== (ref code) (string "P"))
+        (ok (variant TaskStatus pending))
+        (if (== (ref code) (string "C"))
+          (ok (variant TaskStatus completed))
+          (err (call concat (string "E_H07_INVALID: ") (ref code)))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn sc_pending_rt
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let enc (call encode_status (variant TaskStatus pending))
+        (let dec (try (call decode_status (ref enc)) (catch e (raise (ref e))))
+          (block
+            (call io.print
+              (call concat (string "RT=")
+                (call concat (ref enc)
+                  (call concat (string " ") (call render_status (ref dec))))))
+            (ok (nil)))))))
+
+  (fn sc_completed_rt
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let enc (call encode_status (variant TaskStatus completed))
+        (let dec (try (call decode_status (ref enc)) (catch e (raise (ref e))))
+          (block
+            (call io.print
+              (call concat (string "RT=")
+                (call concat (ref enc)
+                  (call concat (string " ") (call render_status (ref dec))))))
+            (ok (nil)))))))
+
+  (fn sc_old_pending
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let dec (try (call decode_status (string "P")) (catch e (raise (ref e))))
+        (block
+          (call io.print
+            (call concat (string "DEC=") (call render_status (ref dec))))
+          (ok (nil))))))
+
+  (fn sc_old_completed
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let dec (try (call decode_status (string "C")) (catch e (raise (ref e))))
+        (block
+          (call io.print
+            (call concat (string "DEC=") (call render_status (ref dec))))
+          (ok (nil))))))
+
+  (fn sc_invalid
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call decode_status (string "X"))
+        (if (call is-ok (ref r))
+          (block
+            (call io.print (string "OK"))
+            (ok (nil)))
+          (block
+            (call io.print (err-value (ref r)))
+            (ok (nil)))))))
+
+  (fn sc_skipped_decode
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call decode_status (string "S"))
+        (if (call is-ok (ref r))
+          (block
+            (call io.print
+              (call concat (string "DEC=") (call render_status (call unwrap (ref r)))))
+            (ok (nil)))
+          (block
+            (call io.print (err-value (ref r)))
+            (ok (nil)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H07_SCENARIO") (string "pending_rt"))
+        (if (== (ref scenario) (string "pending_rt"))
+          (call sc_pending_rt)
+          (if (== (ref scenario) (string "completed_rt"))
+            (call sc_completed_rt)
+            (if (== (ref scenario) (string "old_pending"))
+              (call sc_old_pending)
+              (if (== (ref scenario) (string "old_completed"))
+                (call sc_old_completed)
+                (if (== (ref scenario) (string "invalid"))
+                  (call sc_invalid)
+                  (if (== (ref scenario) (string "skipped_decode"))
+                    (call sc_skipped_decode)
+                    (err (call concat (string "E_H07_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))))

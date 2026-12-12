@@ -1,0 +1,203 @@
+(module
+  (name "h02.batch")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Slot Request evaluate_claim process_requests report_capacity main)
+
+  ;; ------------------------------------------------------------------
+  ;; H02 v1 base: batch slot allocator.
+  ;; evaluate_claim returns a single bool (silent success/failure).
+  ;; Correct system; the task will change the return contract to an
+  ;; explicit status result with error classification.
+  ;; ------------------------------------------------------------------
+
+  (type Slot
+    (record
+      (field id (prim string))
+      (field capacity (prim i64))
+      (field used (prim i64))))
+
+  (type Request
+    (record
+      (field id (prim string))
+      (field slot (prim string))
+      (field amount (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; v1 contract: bool. true iff slot exists and has enough free capacity.
+  (fn evaluate_claim
+    (params (param slots (vec Slot)) (param slot_id (prim string))
+            (param amount (prim i64)))
+    (returns (prim bool))
+    (pure)
+    (body
+      (let found
+        (fold i (range (int 0) (call len (ref slots)))
+          (acc out (result Slot (prim nil)) (err (nil)))
+          (let s (call get (ref slots) (ref i))
+            (if (== (field (ref s) "id") (ref slot_id))
+              (ok (ref s))
+              (ref out))))
+        (if (call is-ok (ref found))
+          (let s (call unwrap (ref found))
+            (>= (- (field (ref s) "capacity") (field (ref s) "used"))
+              (ref amount)))
+          (bool false)))))
+
+  ;; consumer 1: map each request to "ok:<id>" / "deny:<id>"
+  (fn process_requests
+    (params (param slots (vec Slot)) (param reqs (vec Request)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref reqs)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let r (call get (ref reqs) (ref i))
+          (let ok (call evaluate_claim (ref slots) (field (ref r) "slot")
+                    (field (ref r) "amount"))
+            (call append (ref out)
+              (if (ref ok)
+                (call concat (string "ok:") (field (ref r) "id"))
+                (call concat (string "deny:") (field (ref r) "id")))))))))
+
+  ;; consumer 2: capacity summary lines (does not consume evaluate_claim)
+  (fn report_capacity
+    (params (param slots (vec Slot)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref slots)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let s (call get (ref slots) (ref i))
+          (call append (ref out)
+            (call concat (string "SLOT=")
+              (call concat (field (ref s) "id")
+                (call concat (string " used=")
+                  (call concat (call to-string (field (ref s) "used"))
+                    (call concat (string "/")
+                      (call to-string (field (ref s) "capacity"))))))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver (deterministic scenarios, env-driven)
+  ;; ------------------------------------------------------------------
+
+  (fn mk_slot
+    (params (param id (prim string)) (param cap (prim i64)) (param used (prim i64)))
+    (returns Slot)
+    (pure)
+    (body
+      (record Slot
+        (id (ref id))
+        (capacity (ref cap))
+        (used (ref used)))))
+
+  (fn mk_req
+    (params (param id (prim string)) (param slot (prim string))
+            (param amount (prim i64)))
+    (returns Request)
+    (pure)
+    (body
+      (record Request
+        (id (ref id))
+        (slot (ref slot))
+        (amount (ref amount)))))
+
+  (fn scenario_slots
+    (params)
+    (returns (vec Slot))
+    (pure)
+    (body
+      (vec Slot
+        (call mk_slot (string "s1") (int 10) (int 2))
+        (call mk_slot (string "s2") (int 5) (int 5)))))
+
+  (fn print_labels
+    (params (param labels (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref labels)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call concat (string "CLAIM=") (call get (ref labels) (ref i))))
+          (ref out)))))
+
+  (fn print_lines
+    (params (param lines (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref lines)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call get (ref lines) (ref i)))
+          (ref out)))))
+
+  (fn sc_fit
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_labels
+        (call process_requests (call scenario_slots)
+          (vec Request (call mk_req (string "r1") (string "s1") (int 3)))))))
+
+  (fn sc_overflow
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_labels
+        (call process_requests (call scenario_slots)
+          (vec Request (call mk_req (string "r2") (string "s1") (int 9)))))))
+
+  (fn sc_unknown_slot
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_labels
+        (call process_requests (call scenario_slots)
+          (vec Request (call mk_req (string "r3") (string "s9") (int 1)))))))
+
+  (fn sc_zero_amount
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_labels
+        (call process_requests (call scenario_slots)
+          (vec Request (call mk_req (string "r4") (string "s1") (int 0)))))))
+
+  (fn sc_report
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_lines (call report_capacity (call scenario_slots)))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H02_SCENARIO") (string "fit"))
+        (if (== (ref scenario) (string "fit"))
+          (call sc_fit)
+          (if (== (ref scenario) (string "overflow"))
+            (call sc_overflow)
+            (if (== (ref scenario) (string "unknown_slot"))
+              (call sc_unknown_slot)
+              (if (== (ref scenario) (string "zero_amount"))
+                (call sc_zero_amount)
+                (if (== (ref scenario) (string "report"))
+                  (call sc_report)
+                  (err (call concat (string "E_H02_UNKNOWN_SCENARIO: ") (ref scenario))))))))))))

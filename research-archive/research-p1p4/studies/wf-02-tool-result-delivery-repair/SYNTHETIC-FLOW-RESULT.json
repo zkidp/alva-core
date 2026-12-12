@@ -1,0 +1,34 @@
+{
+  "schema": "wf-02-tool-result-delivery-synthetic-flow-v1",
+  "status": "PASS",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+  "sequence": [
+    {"ordinal": 1, "tool": "revision", "ok": true, "result_type": "dict"},
+    {"ordinal": 2, "tool": "search", "ok": true, "result_type": "list"},
+    {"ordinal": 3, "tool": "read", "ok": true, "result_type": "dict"},
+    {"ordinal": 4, "tool": "edit", "ok": true, "result_type": "dict"},
+    {"ordinal": 5, "tool": "edit", "ok": true, "result_type": "dict"},
+    {"ordinal": 6, "tool": "check", "ok": true, "result_type": "dict"},
+    {"ordinal": 7, "tool": "build", "ok": true, "result_type": "dict"}
+  ],
+  "expected": {
+    "revision_restored": true,
+    "search_nonempty_list": true,
+    "read_dictionary": true,
+    "check_returncode": 0,
+    "build_returncode": 0
+  },
+  "actual": {
+    "revision_restored": true,
+    "search_nonempty_list": true,
+    "read_dictionary": true,
+    "check_returncode": 0,
+    "build_returncode": 0
+  },
+  "cross_layer_tests_passed": 7,
+  "cross_layer_tests_failed": 0,
+  "generation_requests": 0,
+  "input_token_counter_calls": 0
+}

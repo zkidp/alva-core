@@ -1,0 +1,513 @@
+{
+  "status": "FROZEN_NONINDEPENDENT_PILOT",
+  "model": "deepseek-flash",
+  "parameters": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "low",
+    "max_tokens": 8192,
+    "stream": false
+  },
+  "limits": {
+    "seconds": 480,
+    "callbacks": 24,
+    "tokens_between_requests": 600000
+  },
+  "instructions": "You are editing one ALVA function with the advertised tools. Read it, then submit the replacement body using the format shown by read_target. Keep the declaration unchanged. Prepare, fix any rejection, then publish a passing proposal.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_target",
+        "description": "Read the current function declaration and editable body.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "function": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "function"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "prepare_change",
+        "description": "Stage and test a replacement function body using the current view ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "view_id": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "publish_change",
+        "description": "Publish a successfully prepared proposal.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "proposal_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposal_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "identities": {
+    "alva": "b39ea4fed1a830830a1817b3c09e5e97632e8926424f9cd056339ace42da2545",
+    "alva-old": "da8da71d0c88f7a4553776080a81b3818d4322c3e5e0a48b5c1642f2935c35ef",
+    "pilot_service.py": "03f73478b053a27463fa32fbc8011cbafc112e2429c2fe417ba31526097098ad",
+    "pilot_tasks.py": "8ca9a5433e25e2bdb285b17ec347baec2a1f0a1ccf57efeafee4cc938c19a972",
+    "integrations/codex/maintenance_host.py": "fd7a0bc3f15823a28bca8b2b13fa2a384696836a898a584fe6bd192a57d9d142",
+    "integrations/codex/maintenance_evaluator.py": "3dd94464d64c571896e5422ae95b57f97f7684c119b20354c1ff48089d6ef790",
+    "integrations/codex/precommit_scope_guard.py": "0b1d2bc60be8671278e58ae41613500e97f76df5dd17806737ca55f1ef1cfdfe",
+    "integrations/benchmark_runtime_v2/sandbox.py": "ee396bfcac4f74653617ee7eb726ede909cacedb6879ce4c8bb4cddda48aed14",
+    "toolchain/bin/rustc": "3690cc576ede140504698405d5d8fa3826aaadbe71699c6c4ed0a565d6f493e2",
+    "toolchain/bin/cargo": "ff3022fcbd13b08434ea7afde9a0ef9d5b3f5c17b5fc7a40031be3ee000a6a24"
+  },
+  "local": {
+    "pilot_runner.py": "51b739deeaecb6fb57b7068e3c821c6037df4f2bcaf18d8ffb5861a01e6a2659",
+    "pilot_service.py": "03f73478b053a27463fa32fbc8011cbafc112e2429c2fe417ba31526097098ad",
+    "pilot_tasks.py": "8ca9a5433e25e2bdb285b17ec347baec2a1f0a1ccf57efeafee4cc938c19a972"
+  },
+  "provider_adapter": {
+    "api.py": "da58e569cdf891954107260053499d852cc0f66d53ed19e74e2e938d3582d9dc",
+    "runner.py": "e92fa0df6e0f87608f39843cf520b7ab7aa65ee7e278a954c2ca61d177503393"
+  },
+  "schedule": [
+    {
+      "task": 4,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 4,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 4,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 2,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 2,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 2,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 7,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 7,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 7,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 1,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 1,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 1,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 0,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 0,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 0,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 5,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 5,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 5,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 9,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 9,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 9,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 8,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 8,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 8,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 0,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 0,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 0,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 10,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 10,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 10,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 6,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 6,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 6,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 9,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 9,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 9,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 8,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 8,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 8,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 3,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 3,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 3,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 1,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 1,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 1,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 5,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 5,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 5,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 7,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 7,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 7,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 11,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 11,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 11,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 11,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 11,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 11,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 2,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 2,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 2,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 10,
+      "replicate": 1,
+      "arm": "old"
+    },
+    {
+      "task": 10,
+      "replicate": 1,
+      "arm": "sexpr"
+    },
+    {
+      "task": 10,
+      "replicate": 1,
+      "arm": "new"
+    },
+    {
+      "task": 4,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 4,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 4,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 3,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 3,
+      "replicate": 2,
+      "arm": "sexpr"
+    },
+    {
+      "task": 3,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 6,
+      "replicate": 2,
+      "arm": "new"
+    },
+    {
+      "task": 6,
+      "replicate": 2,
+      "arm": "old"
+    },
+    {
+      "task": 6,
+      "replicate": 2,
+      "arm": "sexpr"
+    }
+  ],
+  "power_sensitivity": [
+    {
+      "baseline_assumption": 0.5,
+      "candidate_assumption": 0.6,
+      "probability_observed_candidate_higher": 0.7092
+    },
+    {
+      "baseline_assumption": 0.5,
+      "candidate_assumption": 0.7,
+      "probability_observed_candidate_higher": 0.8982
+    },
+    {
+      "baseline_assumption": 0.7,
+      "candidate_assumption": 0.7999999999999999,
+      "probability_observed_candidate_higher": 0.7318
+    },
+    {
+      "baseline_assumption": 0.7,
+      "candidate_assumption": 0.8999999999999999,
+      "probability_observed_candidate_higher": 0.9468
+    },
+    {
+      "baseline_assumption": 0.8,
+      "candidate_assumption": 0.9,
+      "probability_observed_candidate_higher": 0.77
+    },
+    {
+      "baseline_assumption": 0.8,
+      "candidate_assumption": 1.0,
+      "probability_observed_candidate_higher": 0.9954
+    },
+    {
+      "baseline_assumption": 0.9,
+      "candidate_assumption": 1.0,
+      "probability_observed_candidate_higher": 0.9252
+    },
+    {
+      "baseline_assumption": 0.9,
+      "candidate_assumption": 1,
+      "probability_observed_candidate_higher": 0.9208
+    }
+  ],
+  "design_limits": [
+    "Tasks authored during this implementation, with narrow arithmetic/string requirements.",
+    "Old arm uses the historical AEP projection and parser binary; all arms use the same Host, guard and Linux behavior evaluator.",
+    "AEP old arm has old syntax acceptance. First pass comparison includes the matching editable syntax surface.",
+    "No slot replacement or provider retry. Infrastructure failure holds the remaining schedule.",
+    "Report observed first parse/check pass, passing tests, publication and usage by arm. No default promotion from this non-independent pilot."
+  ]
+}

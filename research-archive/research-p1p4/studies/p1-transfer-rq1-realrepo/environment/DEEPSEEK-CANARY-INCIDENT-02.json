@@ -1,0 +1,15 @@
+{
+  "schema": "alva.p1transfer.deepseek-canary-incident.v1",
+  "scientific": false,
+  "formal_task_used": false,
+  "attempt": 2,
+  "provider_calls": 2,
+  "requested_model": "deepseek-flash",
+  "thinking": "enabled",
+  "tool_loop_result": "PASS",
+  "status": "DEVELOPMENT_ARCHIVE_REPAIR",
+  "defect": "The first payload retained a mutable reference to the messages list and was serialized only after the second request was constructed, producing duplicate request archive bytes.",
+  "repair": "Capture canonical request bytes at dispatch and archive those immutable bytes.",
+  "scientific_evidence_affected": false,
+  "credential_recorded": false
+}

@@ -1,0 +1,1051 @@
+{
+  "authorization": "TITLE_LICENSES_O_ADJUDICATION_AUTHORIZED",
+  "decision_counts": {
+    "TITLE_DOES_NOT_LICENSE_O": 49,
+    "TITLE_LICENSES_O": 17
+  },
+  "decisions_sha256": "efe328f189c73830b13d90923c19fba49bf8731fae95e8a6baa6931beb4eb6d7",
+  "input_package_sha256": "c724a1975778932b6116851e71c7b0cc45b0972b2b8f13af5f1fe3441921ec9f",
+  "n": 66,
+  "per_domain": {
+    "API/error semantics": {
+      "TITLE_DOES_NOT_LICENSE_O": 4,
+      "TITLE_LICENSES_O": 2,
+      "total": 6
+    },
+    "build/tooling": {
+      "TITLE_DOES_NOT_LICENSE_O": 7,
+      "TITLE_LICENSES_O": 1,
+      "total": 8
+    },
+    "configuration": {
+      "TITLE_DOES_NOT_LICENSE_O": 1,
+      "TITLE_LICENSES_O": 3,
+      "total": 4
+    },
+    "data-structure/algorithm": {
+      "TITLE_DOES_NOT_LICENSE_O": 3,
+      "TITLE_LICENSES_O": 2,
+      "total": 5
+    },
+    "date-time": {
+      "TITLE_DOES_NOT_LICENSE_O": 7,
+      "TITLE_LICENSES_O": 1,
+      "total": 8
+    },
+    "other": {
+      "TITLE_DOES_NOT_LICENSE_O": 4,
+      "TITLE_LICENSES_O": 3,
+      "total": 7
+    },
+    "security/privacy": {
+      "TITLE_DOES_NOT_LICENSE_O": 5,
+      "TITLE_LICENSES_O": 1,
+      "total": 6
+    },
+    "serialization/parsing": {
+      "TITLE_DOES_NOT_LICENSE_O": 13,
+      "TITLE_LICENSES_O": 0,
+      "total": 13
+    },
+    "validation": {
+      "TITLE_DOES_NOT_LICENSE_O": 5,
+      "TITLE_LICENSES_O": 4,
+      "total": 9
+    }
+  },
+  "records": [
+    {
+      "authoritative_title": "[BUG] Semicolon unduly acts as separator for query parameters (thereby creating a parser differential)",
+      "authoritative_title_sha256": "ea24d2d95bca0c7437f21da2d094856f7fe48de5631e011069547163587fc925",
+      "candidate_id": "B001",
+      "domain": "API/error semantics",
+      "o_star": {
+        "content_sha256": "2ddaceae27ddba0ac5f799c9aa2ebf85374f6634257ca836f0ee636c95bd2af7",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "gorilla/mux query-string parsing must split query-parameter pairs only on ampersands (not semicolons), following net/url's post-Go-1.17 behavior."
+      },
+      "rationale": "Title reports current behavior (semicolon acts as separator) and does not assert the required target behavior (split only on ampersands).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B001"
+    },
+    {
+      "authoritative_title": "[BUG] Allowing methods that are not uppercase should be possible but isn't ",
+      "authoritative_title_sha256": "52c6a326d61d9e1ff6b2eee29eeca732c1e0ee4dd77813d97557bdb4b4529d04",
+      "candidate_id": "B002",
+      "domain": "API/error semantics",
+      "o_star": {
+        "content_sha256": "170450e131ddc61d3021ce0a354b86923292b07de46124639954e1f80f290b38",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Gorilla's CORS middleware must not normalize (uppercase) the case of allowed method names."
+      },
+      "rationale": "Title directly asserts the required capability: allowing methods that are not uppercase should be possible; O* (must not normalize/uppercase allowed method names) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B002"
+    },
+    {
+      "authoritative_title": "Kratos 命令行工具创建的模板与自身版本不匹配",
+      "authoritative_title_sha256": "63f0ec036b2d87852fb3a32610f53de9329f94d262d2eeac9f699081fe77786d",
+      "candidate_id": "B005",
+      "domain": "API/error semantics",
+      "o_star": {
+        "content_sha256": "a485def9efd3538c0801d4ef8fc676dfe1e6aae5a95eae980123381e5a743a42",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The kratos version used by the CLI must match the version of the project template used to create the project."
+      },
+      "rationale": "Title only reports that the CLI-created template does not match its version; it does not assert the required target behavior (versions must match).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B005"
+    },
+    {
+      "authoritative_title": "`buffalo dev --debug` does not work with the current version of Delve",
+      "authoritative_title_sha256": "1badb59a2df50d9d9cde9584893391579a9cf31df9890aaa94ce5810846596ab",
+      "candidate_id": "B012",
+      "domain": "API/error semantics",
+      "o_star": {
+        "content_sha256": "ee1e3e3cf7f3954463d1966f7538ff86b0c0d2310820824228547b61ad62bfc3",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "buffalo dev --debug should start a running REST service listening on http://127.0.0.1:3000 and print a terminal message informing the user."
+      },
+      "rationale": "Title only reports that buffalo dev --debug does not work with current Delve; O*'s required behavior (start REST service on port 3000 and print a message) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B011"
+    },
+    {
+      "authoritative_title": "res.render()/app.render() throws opaque TypeError for a view name ending in \".\"",
+      "authoritative_title_sha256": "4e1c30b2b58585ff38d887aab4e2ac7696eab3e015b432ad50ed800dce9d4a4b",
+      "candidate_id": "B020",
+      "domain": "API/error semantics",
+      "o_star": {
+        "content_sha256": "8cbf4341c7879b821df499e3c5cc2dc03eacd915d883562694267716009ad61d",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "A view name ending in '.' should be handled like any unresolved view: the callback should receive a normal 'Failed to lookup view' error, and app.render() must never throw past its callback."
+      },
+      "rationale": "Title only reports the opaque TypeError symptom for view names ending in '.'; the required error behavior (normal 'Failed to lookup view' error, never throw past callback) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B017"
+    },
+    {
+      "authoritative_title": "Add extract support for executable war files",
+      "authoritative_title_sha256": "f201bf8f1d87c6555b2255d1103de77615de7e0ab199db16a06e3714bd572511",
+      "candidate_id": "B024",
+      "domain": "API/error semantics",
+      "o_star": {
+        "content_sha256": "564f4db28359c88506d0d642c663e071b9eaba9d15c60124c5d7d908dd78d5eb",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The tools jarmode extract command should complete on executable WARs, laying out archive contents and handling WEB-INF/lib-provided entries instead of asserting on the Spring-Boot-Lib prefix."
+      },
+      "rationale": "Title imperatively requests extract support for executable WAR files; O* (jarmode extract command should complete on executable WARs) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B021"
+    },
+    {
+      "authoritative_title": "[Bug]: generated `var` from object-rest lowering collides with an existing module variable when bundling",
+      "authoritative_title_sha256": "26b3117de1c510f5b5623c715405e4b3dc178bd182486ab4c70a71f2229a375e",
+      "candidate_id": "B031",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "74f8b0154be7ec1932e736e091881f1635f6180e2c6ca828ec5f50e1bdf01930",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Generated temporaries from object-rest lowering must be given unique names that do not collide with existing module variables when bundling."
+      },
+      "rationale": "Title only reports that generated temporaries collide with existing module variables; the required behavior (unique non-colliding names) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B028"
+    },
+    {
+      "authoritative_title": "SA5011: possible extension for checked map lookup",
+      "authoritative_title_sha256": "3e7f87863872fe159a0ea62a3f5c7252922ae5d1740d283c103d0552b725c73c",
+      "candidate_id": "B036",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "bafb34c37b28cedb010c9d75af219ddec36d8c27187914d28dbcf77078de9ccc",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "SA5011 should recognize that a checked lookup of a pointer-valued map yields nil on the !ok path, and warn accordingly."
+      },
+      "rationale": "Title proposes a possible extension without asserting the required analyzer behavior (recognize nil on the !ok path of checked pointer-valued map lookups).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B033"
+    },
+    {
+      "authoritative_title": "Formatting a dictionary with a long string and type ignore fails on --unstable",
+      "authoritative_title_sha256": "8e7f1bbebb042e335532c980fb50b0b0f4a4aa487289b2523df9f0c3668a5ae7",
+      "candidate_id": "B038",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "d6195953f094e93e25b0d1737d4324a13b8a888b4925c041e595726bd4610d9f",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Black should format the input successfully, splitting the long string and preserving the type: ignore comment, without an internal error."
+      },
+      "rationale": "Title only reports the formatting failure on --unstable; the required behavior (successful format with the type: ignore comment preserved) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B035"
+    },
+    {
+      "authoritative_title": "ISC003 fix is not safe when it creates a docstring",
+      "authoritative_title_sha256": "9d790457ba6ee9fd8d8bfb75f60e36da1d8e70786889dd45f8c86b772e9fc40e",
+      "candidate_id": "B039",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "a62867803d8153f41c42012c63c76bfb58e82654d0090912ab7de9eecc0391f3",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The ISC003 fix must not be marked safe when it would convert a non-docstring into a docstring."
+      },
+      "rationale": "Title asserts the required property: the ISC003 fix is not safe when it creates a docstring; O* (must not be marked safe when converting a non-docstring into a docstring) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B036"
+    },
+    {
+      "authoritative_title": "markdown: row indented GFM table rendering idempotency",
+      "authoritative_title_sha256": "50e2a36b0a83a99644417585f22fefe7ecc4b38ba2a4d35a93a8bc8313534a79",
+      "candidate_id": "B040",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "1887cfffd4a307aae44b078b2b481f915bce53f43f8a8762fe38db92f10937ae",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Markdown formatting of row-indented GFM tables should be idempotent: the first run should produce the stable second-run output."
+      },
+      "rationale": "Title only names the idempotency topic for row-indented GFM tables; it does not assert the required behavior (first run equals stable second-run output).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B037"
+    },
+    {
+      "authoritative_title": "🐛 Astro: `useValidAnchor` does not recognize shorthand properties (`{href}`) inside expressions.",
+      "authoritative_title_sha256": "f1d62ee739beca554d7adb64b7f62b41296214ba5124da74e53373b37988f68b",
+      "candidate_id": "B041",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "7939742dbc2a0428e3668d372f70d478e550d5603123028d195088d4811a7ace",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "useValidAnchor should not report an error for shorthand properties like {href} inside Astro expressions."
+      },
+      "rationale": "Title only reports that shorthand properties are not recognized; the required behavior (no error for {href} in Astro expressions) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B038"
+    },
+    {
+      "authoritative_title": "disasm: no matches found for regexp",
+      "authoritative_title_sha256": "402b6c097864a4df147ab159d6f890941d5da480ea2658e427e63a8702f165a8",
+      "candidate_id": "B043",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "436fe6c354e7688a822a9ee8e7e7a681b6ed37af9bb672cdb6eefa5e036807a9",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The disasm page should display the disassembly view for the profile instead of crashing with 'no matches found for regexp:'."
+      },
+      "rationale": "Title only reports the 'no matches found for regexp' symptom; the required behavior (display the disassembly view) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B040"
+    },
+    {
+      "authoritative_title": "README.md mention for Go 1.25 automaxprocs",
+      "authoritative_title_sha256": "c537a256ca508c65d34313b7c15ccde212eca3021f8906131f7def0be61aaaa2",
+      "candidate_id": "B045",
+      "domain": "build/tooling",
+      "o_star": {
+        "content_sha256": "2d84304c7500f0e46a8c0e079381f0e7240daa3739386c5ee2ceae5731e90100",
+        "modality": "PROPOSED",
+        "obligation_id": "O1",
+        "proposition": "README.md should mention that automaxprocs is no longer needed after the Go 1.25 release."
+      },
+      "rationale": "Title requests a README mention about automaxprocs/Go 1.25 but does not state the mention's content (that automaxprocs is no longer needed); O*'s substantive commitment is not asserted.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B042"
+    },
+    {
+      "authoritative_title": "Support Multi Value Flags in Config",
+      "authoritative_title_sha256": "d711b0c60b120794fdcff08eb66379138722c9f32465d1cf01f1d0c52a97e705",
+      "candidate_id": "B059",
+      "domain": "configuration",
+      "o_star": {
+        "content_sha256": "f656728cbb4e6be49d42b661f06c1df86ced36214693144f1b3ee1a15f1622fc",
+        "modality": "required",
+        "obligation_id": "O1",
+        "proposition": "multi-value flags should accumulate all values when parsed from a configuration file, matching command-line behavior"
+      },
+      "rationale": "Title imperatively requests multi-value flag support in config; O* (multi-value flags should accumulate all values when parsed from a configuration file) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B055"
+    },
+    {
+      "authoritative_title": "Respect Windows directory locations.",
+      "authoritative_title_sha256": "4bead895257636d4a91cb22d241d184c655febb4f074e697c4f896bcfcc24bcb",
+      "candidate_id": "B060",
+      "domain": "configuration",
+      "o_star": {
+        "content_sha256": "1ddea263bec31da01905d0c714e2861a0a534a8acf26a586d39864ee07c072b0",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "dirWindows should return the LOCALAPPDATA directory as the Windows home location, erroring when LOCALAPPDATA is missing or empty."
+      },
+      "rationale": "Title states a general goal (respect Windows directory locations) but not the specific obligation (dirWindows should return LOCALAPPDATA, erroring when missing/empty).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B056"
+    },
+    {
+      "authoritative_title": "Add syntax for hexadecimal floating point values",
+      "authoritative_title_sha256": "33e198a2e0330a2ff19de317bda341638457f311475ade7d14be17ed33bc7e53",
+      "candidate_id": "B064",
+      "domain": "configuration",
+      "o_star": {
+        "content_sha256": "97544c2854c93bc72ab215c833cf72505565727655ffcbab82ad1efb1b743bcc",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "TOML should add hexadecimal floating-point literal syntax (0x...p...) as described by the C/C++ floating_literal forms."
+      },
+      "rationale": "Title imperatively requests hexadecimal floating-point literal syntax; O* (TOML should add hex float syntax) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B059"
+    },
+    {
+      "authoritative_title": "Singleton resolvers that return error during resolution should not cache the concrete instance",
+      "authoritative_title_sha256": "6cf8a463a088d4ecb37c4af734aaae8ecb7a18f08d446b9241a362668b91e76e",
+      "candidate_id": "B068",
+      "domain": "configuration",
+      "o_star": {
+        "content_sha256": "c753847017089b34e5cb1a520b8d8405127a26706a2e5d85cdda34207be14f6c",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Singleton resolvers that return an error during resolution must not cache the failed (nil) instance; subsequent resolves should run the resolver again."
+      },
+      "rationale": "Title asserts the required behavior directly: singleton resolvers that error during resolution should not cache the concrete instance; O* is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B062"
+    },
+    {
+      "authoritative_title": "Create SECURITY.md",
+      "authoritative_title_sha256": "6ce475119eb1dbdf321d223ba9312fbc7f849749cf3b3a179cac8cf0fd5cf77c",
+      "candidate_id": "B081",
+      "domain": "data-structure/algorithm",
+      "o_star": {
+        "content_sha256": "84e6ffffee3b1bf0463df1093af6174e7960ab2b6cb0c471d73b2f9fa1aa1f0a",
+        "modality": "PROPOSED",
+        "obligation_id": "O1",
+        "proposition": "A SECURITY.md file with an email or other contact method should be added to the repository."
+      },
+      "rationale": "Title imperatively requests creating SECURITY.md; O* (a SECURITY.md file should be added) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B071"
+    },
+    {
+      "authoritative_title": "LongestPrefix function is not finding partial matches",
+      "authoritative_title_sha256": "b0c1b14c4e3959caad98a8655b036ad7bb9d4ffe2ceebece8a5e7a862b0c5aa5",
+      "candidate_id": "B083",
+      "domain": "data-structure/algorithm",
+      "o_star": {
+        "content_sha256": "a8602c191ccc4212da216fb139119aff8c20bcaf2f40905dd653301e05b7a684",
+        "modality": "required",
+        "obligation_id": "O1",
+        "proposition": "LongestPrefix should return the longest matching prefix for partial matches"
+      },
+      "rationale": "Title only reports that LongestPrefix is not finding partial matches; the required behavior (return the longest matching prefix) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B073"
+    },
+    {
+      "authoritative_title": "Collect underlying edges when computing condensation graph",
+      "authoritative_title_sha256": "a0543b598d95f41db0200fc337b7ae3f135323f4b7bfe15ae8d54d607f76a286",
+      "candidate_id": "B090",
+      "domain": "data-structure/algorithm",
+      "o_star": {
+        "content_sha256": "0e02275c9b7621800931d55e95a099b674ca19ed9d6c3e62224f9be436b9db98",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "An option should be added to associate underlying edges with the synthetic condensation edges, e.g., via a CondensedEdge class and a getCondensationWithEdges method."
+      },
+      "rationale": "Title imperatively requests collecting underlying edges when computing condensation graphs; O* (underlying edges should be associated with condensation edges) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B077"
+    },
+    {
+      "authoritative_title": "MultiReaderFastList returning incorrect types for select, selectWith, reject, rejectWith  ",
+      "authoritative_title_sha256": "3f111e4b4b3df789f7d45928b180ddb7f01c461a54803015d4022ec7b26ab676",
+      "candidate_id": "B093",
+      "domain": "data-structure/algorithm",
+      "o_star": {
+        "content_sha256": "cac4b86b65ae435d2243b0cee6b11e4922751504cde712a29a65a8e2a49650e5",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "The four methods select, selectWith, reject, rejectWith should be reverted to return FastList, consistent with the collect methods."
+      },
+      "rationale": "Title only reports incorrect return types for the four methods; the required behavior (revert to FastList) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B080"
+    },
+    {
+      "authoritative_title": "expirable: onEvict is called while holding the lock, re-entrant callbacks deadlock",
+      "authoritative_title_sha256": "b8c439db53670dd8a612c274b0e3f407b8578f0c698a8cfb7c207bda4d9410bc",
+      "candidate_id": "B095",
+      "domain": "data-structure/algorithm",
+      "o_star": {
+        "content_sha256": "5c46969350007cf96ffc91c6330ba05f9ce83d6542b179e534ddfdc0b533f3be",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "onEvict should be invoked after releasing the cache lock (with evicted key/value collected under the lock), matching lru.Cache's behavior."
+      },
+      "rationale": "Title only reports the deadlock; the required behavior (invoke onEvict after releasing the cache lock) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B082"
+    },
+    {
+      "authoritative_title": "Hijri year before year 1 is year -1 not 0.",
+      "authoritative_title_sha256": "4fe02318ae97828bad33beff32edcd396dbb0cf667256e166e332ccdd7f45c43",
+      "candidate_id": "B097",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "8e9a36e3f37fd46e34d217ab872213fe3b53bd1e415cf8d9b6978b2346709a7e",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "islamic.from_jd should return -1 for the Hijri year before year 1 (mirroring 1 BCE in the Gregorian calendar)."
+      },
+      "rationale": "Title asserts the expected value directly: the Hijri year before year 1 is -1, not 0; O* (islamic.from_jd should return -1) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B084"
+    },
+    {
+      "authoritative_title": "croniter_range stop test ignores the UTC offset: silently drops results and returns out-of-interval values",
+      "authoritative_title_sha256": "ad1fb0b926a7150690ab48ef3f36d333d4e3bd9921839dd2401687ea015051ba",
+      "candidate_id": "B103",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "be4c8eec83e88acdc8e30ca6fe64e3e9354bf5762a07e34a940a260aa380063e",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "croniter_range should compare instants (UTC-normalized) rather than wall-clock readings, so it neither drops valid fire times nor yields values outside the requested interval."
+      },
+      "rationale": "Title only reports dropped results and out-of-interval values; the required behavior (compare UTC-normalized instants) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B089"
+    },
+    {
+      "authoritative_title": "Security: ReDoS vulnerability in parse regex",
+      "authoritative_title_sha256": "a528f84bc1f4d987693b8c13470d27d40abe9c0b2f4d61902fba7b9d11a093d4",
+      "candidate_id": "B104",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "bf87509e45cec663e6aae7e20aa8e476a8f4867f6de305bc555f3cde99def901",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "parse() should be made robust against catastrophic backtracking (e.g., by validating input length before regex execution)."
+      },
+      "rationale": "Title identifies a ReDoS vulnerability area without asserting the required mitigation (robust parsing / input-length validation).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B090"
+    },
+    {
+      "authoritative_title": "Action to prepare releases",
+      "authoritative_title_sha256": "9c1b788b05df7521c6357ee5e54914fca9d4c5636f225fae04bae8c06e26c45b",
+      "candidate_id": "B107",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "07b9ea937ae87fbf7f97f8325907eacfe71ea34d97d28a426a4c4097c2bc01bf",
+        "modality": "REQUIRED",
+        "obligation_id": "O1",
+        "proposition": "A GitHub Action named prepare should be created, runnable from the GitHub UI, that updates version numbers in a commit and raises a PR for manual review."
+      },
+      "rationale": "Title requests an action to prepare releases without stating the action's required behavior (update version numbers and raise a PR); O*'s commitment is not asserted.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B091"
+    },
+    {
+      "authoritative_title": "Unexpected date when using moment.tz() with an object with time fields",
+      "authoritative_title_sha256": "941baa9f2b17c41ee99089f6f6d535d664534548080e3e59104a59a1595fb5c9",
+      "candidate_id": "B113",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "9d03adeded0f0ce27db4773414d5798cb845b337c7c9015f460cb7a310f55b1f",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "moment.tz with an object containing only time fields should use the current date in the specified timezone for omitted date units."
+      },
+      "rationale": "Title only reports an unexpected date; the required behavior (use the current date in the specified timezone for omitted units) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B095"
+    },
+    {
+      "authoritative_title": "ISO offset vs IANA code ambiguities",
+      "authoritative_title_sha256": "25cb699a81bd735b11d57ac55f6642498b5849147d38280b4e12c4bff594f505",
+      "candidate_id": "B114",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "c2178f8ab1846f6bc4f03b8f451c24c303fb02620bb44dbc2c162a840050f4ee",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Converting a datetime with an ISO offset to its matching IANA timezone should preserve the wall-clock time (1:39am in the example)."
+      },
+      "rationale": "Title only names an ambiguity area (ISO offset vs IANA code); it does not assert the required behavior (preserve wall-clock time when converting).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B096"
+    },
+    {
+      "authoritative_title": "2026a",
+      "authoritative_title_sha256": "f49e3b3e84698c3de729c44b905dc05d4f60ceff34ee13ae1d75b6385f1b00ee",
+      "candidate_id": "B117",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "762a26f7124f7da929ce553da1a4066aa3ae31644d0a7812dd39b99a1518cac1",
+        "modality": "PROPOSED",
+        "obligation_id": "O1",
+        "proposition": "chrono-tz should release a new version containing the latest time zone database release (2026a)."
+      },
+      "rationale": "Title is a bare version string (2026a); it does not assert the required release obligation.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B099"
+    },
+    {
+      "authoritative_title": "Bug/Exception: NoMethodError: undefined method `begin' for nil:NilClass",
+      "authoritative_title_sha256": "11e296099c0ee8fa2a67f6ee54f836519293ff424473f217b56264eebaf0a644",
+      "candidate_id": "B120",
+      "domain": "date-time",
+      "o_star": {
+        "content_sha256": "4d779bb06706944418224700ccc2fb8c8d025a7d43a1e3e89e271cf5b211c200",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Chronic.parse('five years after 11 May 2017') should not raise an exception (returning nil is acceptable)."
+      },
+      "rationale": "Title only reports the NoMethodError symptom; the required behavior (parse should not raise, nil acceptable) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B101"
+    },
+    {
+      "authoritative_title": "Potential race condition in clock sequence generation",
+      "authoritative_title_sha256": "832a94ee31ebe034ab25a35d4dae3236ad6ace72f36e72be49b8312c97279e2c",
+      "candidate_id": "B121",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "d1518026567bc5a777989317af4360bddefa1caed57df9f3ed9e64435302c384",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "V1 UUIDs must be unique when generated concurrently, even with a fixed timestamp; the clock sequence must increment to ensure uniqueness."
+      },
+      "rationale": "Title flags a potential race condition without asserting the required behavior (V1 UUID uniqueness with clock-sequence increment).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B102"
+    },
+    {
+      "authoritative_title": "otlptracehttp: Accept quoted finite double values in OTLP JSON",
+      "authoritative_title_sha256": "65a4e50c34ab8767a0fb88705dbccee3529ed232ebd3419e2c8930bab18e1c1c",
+      "candidate_id": "B129",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "de28941b9cf4e7621a298a7380d2c9dbbeee1d55bcf545cc8108f4075839e5b0",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The OTLP/JSON decoder should accept quoted finite double values and decode them numerically, while invalid strings must continue to error."
+      },
+      "rationale": "Title imperatively requests accepting quoted finite double values in OTLP JSON; O* (decoder should accept and decode them numerically) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B109"
+    },
+    {
+      "authoritative_title": "SI() silently drops the prefix outside 10^-30..10^30, returning a value off by up to 10^300",
+      "authoritative_title_sha256": "5754fc053938f7668653b0ad93e729a1ff4146cb700a6f50a4fe5e751317fd6d",
+      "candidate_id": "B135",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "bb5804f54256f682318e8e3daf8f64dc70dd538488c1970fe6339c99661d4dfc",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "SI/ComputeSI must produce correct prefix and value for magnitudes outside the table range (clamping the exponent so the value carries the remainder, preserving the SI/ParseSI round trip)."
+      },
+      "rationale": "Title only reports the dropped prefix and off-by-magnitude value; the required behavior (clamp exponent so the value carries the remainder) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B114"
+    },
+    {
+      "authoritative_title": "Support DNS-over-QUIC upstreams in forward",
+      "authoritative_title_sha256": "24f8b5dd5214936e37422d1cedc3e29892c92876600e69794d403133d2cdb58b",
+      "candidate_id": "B139",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "694c494ff15269a0cf7b5aa88eb553678fb1e357990f9980337639e2c044d730",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "The forward plugin should support DNS-over-QUIC upstreams via quic:// destinations, with the enumerated transport, security, health-check, and semantics requirements."
+      },
+      "rationale": "Title imperatively requests DNS-over-QUIC upstream support in the forward plugin; O* is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B118"
+    },
+    {
+      "authoritative_title": "Memory statistics never collected unless UseDerivedCumulative is used",
+      "authoritative_title_sha256": "2746cd5c774bafb8cfda1934916d75ef7d1d332d59008cc5c5973d84df4b40eb",
+      "candidate_id": "B141",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "6149431e2ba67f7a69e3dc393da023fd7e4685244ab9d7933ccee21a61a9f54e",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "With EnableMemory enabled, memory metrics should be updated."
+      },
+      "rationale": "Title only reports that memory statistics are never collected unless UseDerivedCumulative is used; the required behavior (update metrics with EnableMemory enabled) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B120"
+    },
+    {
+      "authoritative_title": "Support registering to globalThis",
+      "authoritative_title_sha256": "6bd399b0abdd289e76e2feebda2cdf778795ee6869d0af1fe40c6db5c80008c2",
+      "candidate_id": "B142",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "0078fe8dd4953eb0f0c188af79ed50a5e28203a94846313bad55b7c456572553",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "The gopherjs prelude should support registering to globalThis (e.g., by setting $global = globalThis in the environment-detection chain)."
+      },
+      "rationale": "Title imperatively requests support for registering to globalThis; O* (prelude should support globalThis registration) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B121"
+    },
+    {
+      "authoritative_title": "`CleanOnFinish` doesn't work as intended in pool",
+      "authoritative_title_sha256": "817915455c3a08748afc9ff4fe8f841287d67559400bbbfc7c2615bb58f57cf4",
+      "candidate_id": "B144",
+      "domain": "other",
+      "o_star": {
+        "content_sha256": "a4f5ac5bfc22a76fe45820cd1cda2a280a427ef2b9716032893eca9a78affc5a",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Finished bars with CleanOnFinish should be cleaned in a pool, leaving only the root bar output."
+      },
+      "rationale": "Title only reports that CleanOnFinish does not work as intended in a pool; the required behavior (clean finished bars, leaving only the root bar) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B123"
+    },
+    {
+      "authoritative_title": "[BUG] The ID parameter in the YAML file is not supported . symbol",
+      "authoritative_title_sha256": "d0d7717636e721c47ce9b17085ac0d7301722ebf725dd8c96e4e3c641ee496b0",
+      "candidate_id": "B151",
+      "domain": "security/privacy",
+      "o_star": {
+        "content_sha256": "7de104f345ec603addd91085c1c0c62730a0f3063bd46a2e685fc4bc1d31cba8",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Template IDs should support '.' characters (e.g., id: xxxx-xxx.asp-sql)."
+      },
+      "rationale": "Title only reports that the '.' symbol is not supported in the ID parameter; it does not assert the required behavior (template IDs should support '.' characters).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B129"
+    },
+    {
+      "authoritative_title": "Replace archived go-grpc-prometheus with go-grpc-middleware prometheus provider",
+      "authoritative_title_sha256": "78ee016f670f5aec3afa9b3ac195914bf0a7bc5f3247fad86ef0dc578853652d",
+      "candidate_id": "B156",
+      "domain": "security/privacy",
+      "o_star": {
+        "content_sha256": "923e369ceb2fdf241bc9471c673f8af9a17e98cca7a6c70829cdf98d1aa1ee98",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Fulcio should migrate from go-grpc-prometheus to the go-grpc-middleware prometheus provider, drop the deprecated dependency, and keep grpc_server_* metrics and label sets unchanged."
+      },
+      "rationale": "Title imperatively requests replacing the archived go-grpc-prometheus with the go-grpc-middleware prometheus provider; O* (migrate to the go-grpc-middleware provider) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B134"
+    },
+    {
+      "authoritative_title": "ComparePasswordAndHash panics when PHC iterations are zero",
+      "authoritative_title_sha256": "59fe0b56bdc029d1ae71dc26c7f51d91febda638a9b1e6f6be5aa3f3b4d7c63c",
+      "candidate_id": "B159",
+      "domain": "security/privacy",
+      "o_star": {
+        "content_sha256": "f2202e15bf1a8f874d001d25af270fa53b38dcefec0b8b4ccc7143bd8f7f8366",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "CheckHash and ComparePasswordAndHash should return an error for parameters that cannot be passed safely to argon2.IDKey (e.g., zero iterations/parallelism), with regression tests."
+      },
+      "rationale": "Title only reports the panic; the required behavior (return an error for parameters unsafe for argon2.IDKey) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B137"
+    },
+    {
+      "authoritative_title": "Offline sessions stored although not requested",
+      "authoritative_title_sha256": "51ae26c5ad7ca84da0fed5e2aabee933de29e972a7b861a9336a41f0beb037b2",
+      "candidate_id": "B161",
+      "domain": "security/privacy",
+      "o_star": {
+        "content_sha256": "cfafa9eeb92dad159a39d92270911409e078db38befb01c5e9ac02f9e733c71b",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "When a login is initiated without the offline_access scope, no offline sessions should be created in any storage."
+      },
+      "rationale": "Title only reports that offline sessions are stored although not requested; it does not assert the required behavior (no offline sessions without offline_access).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B139"
+    },
+    {
+      "authoritative_title": "Selected Organization is not preserved across SPA page refresh with login-required",
+      "authoritative_title_sha256": "7d9fb370af7d49809a2273f6d29c5a5b93d6f9181b45d5d685f7568d8b00db36",
+      "candidate_id": "B162",
+      "domain": "security/privacy",
+      "o_star": {
+        "content_sha256": "2078a29ca6e5b31110eed51a6809b3c9d694a04632adcc1b087958e9d460a1c3",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The selected Organization should be preserved for the SSO session, and Keycloak should reuse it after a page refresh without re-prompting."
+      },
+      "rationale": "Title only reports that the selected Organization is not preserved; the required behavior (preserve and reuse it after refresh) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B140"
+    },
+    {
+      "authoritative_title": "Max JWT duration for `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type is validated against (exp - iat) and not (exp - now)",
+      "authoritative_title_sha256": "50b4f4c27052078caec3d27bce98f0290299b26b9627bcd4d036e17c6acdcd9d",
+      "candidate_id": "B164",
+      "domain": "security/privacy",
+      "o_star": {
+        "content_sha256": "a4a310e715fa69dc30358f426287baae76ed522946be5e3098dbdf855519635e",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The max JWT duration for the jwt-bearer grant should be validated against (exp - now), so future-issued JWTs beyond the max duration are rejected."
+      },
+      "rationale": "Title only describes the current validation basis (exp - iat); it does not assert the required behavior (validate against exp - now).",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B142"
+    },
+    {
+      "authoritative_title": "Single-quoted multi-line flow scalar ending with a blank line loses indentation level on output",
+      "authoritative_title_sha256": "855dfac0a5e9747a21311eed170dd6c97d1e233afd01fbf78116eb5cb6c45a88",
+      "candidate_id": "B171",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "d496301e7f9b2897873610529e52fcd8e6fe3f5b418ce4ae67c135b7878af652",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "yq should preserve the indentation level of single-quoted multi-line flow scalars ending with a blank line."
+      },
+      "rationale": "Title only reports the indentation loss; the required behavior (preserve the indentation level) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B147"
+    },
+    {
+      "authoritative_title": "CSS parser ignoring comments within rulesets",
+      "authoritative_title_sha256": "cba47399f08b3be8796990c47eaf08723152712c5fc89e47470b8c4538f33348",
+      "candidate_id": "B174",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "e6565b2845fc7542cc09d5e9625b547d674da728f2674deee16179133c02b13f",
+        "modality": "required",
+        "obligation_id": "O1",
+        "proposition": "CSS parser should return comment grammar for comments inside rulesets"
+      },
+      "rationale": "Title only reports that comments inside rulesets are ignored; the required behavior (return comment grammar) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B150"
+    },
+    {
+      "authoritative_title": "Linkify may incorrectly include trailing parenthesis in URL",
+      "authoritative_title_sha256": "22eda9e37ed39fc2fdc16b1d25772e7d6a7cd5b8d11f6693bb782e168425fea6",
+      "candidate_id": "B175",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "888545002209c8c936624f98b740ee9be22495d585ddc4bf0ebc5528b7f2e7cc",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Linkify should exclude trailing punctuation and unmatched closing parentheses from autolink URLs per the GFM extended-autolink rules."
+      },
+      "rationale": "Title only reports possible incorrect inclusion of trailing parenthesis; the required behavior (exclude trailing punctuation per GFM rules) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B151"
+    },
+    {
+      "authoritative_title": "markdown link definition does not support angle brackets",
+      "authoritative_title_sha256": "4ab10ac3543eaa0fb795702c94c870052a2b889355b63d8c24de927dbec399af",
+      "candidate_id": "B177",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "58a5dc6e8617f034b697341234a5a604dd98be13d083e483adece78b0a17e095",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Link definitions with angle-bracketed URLs should be converted with the correct href (without the '&gt;' suffix)."
+      },
+      "rationale": "Title only reports that angle brackets are not supported in link definitions; the required behavior (convert with correct href) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B152"
+    },
+    {
+      "authoritative_title": "Fails with has and direct child selector",
+      "authoritative_title_sha256": "df3cc94205c385bad99bf5b13f864956ba50d2b2a651b449198a6d671281ccfe",
+      "candidate_id": "B180",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "f12addb60ff7d1ab35c6d994fe6ef0637297c2e0ce2525506b9459aeb0787f45",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "Cascadia should support :has() selectors with a direct child combinator (e.g., a:has(> img))."
+      },
+      "rationale": "Title only reports the failure with :has() and direct child selectors; the required behavior (support a:has(> img)) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B154"
+    },
+    {
+      "authoritative_title": "Xpath position function not working properly",
+      "authoritative_title_sha256": "8f95ee40508e3cd6479379111b918b960daea9158e55632bd91c80f78cb50f7c",
+      "candidate_id": "B181",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "8e2d6b1a5593d27ff23eadb8e64bd58ec7921b4421c753f88cdd5993f7c002c3",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "XPath position() should work per XPath semantics (e.g., //div[@class=\"test\" and position()=1] returns only the first matching node)."
+      },
+      "rationale": "Title only reports that the XPath position function is not working properly; the required semantics are not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B155"
+    },
+    {
+      "authoritative_title": "Missing AttributeNode prefix and namespace URI",
+      "authoritative_title_sha256": "1284f3c488d6046b697a79d5503134d4ce37c5e57334a073212f293446255a74",
+      "candidate_id": "B182",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "d0bf931f24f21e17024702d78204d6a0d98182e0706ac478c6bfb9b3e467acd3",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Attribute nodes returned for namespaced attributes should carry the correct NamespaceURI, Prefix, and Data."
+      },
+      "rationale": "Title only reports missing prefix/namespace on attribute nodes; the required behavior (carry correct NamespaceURI, Prefix, Data) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B156"
+    },
+    {
+      "authoritative_title": "Issue with tilde constraint",
+      "authoritative_title_sha256": "0a3b4035754cafce84e2859e16f64c9a48c7a7a27b7c0a6a4c80fa315cd871ed",
+      "candidate_id": "B185",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "e646a1571fac04737ad649f37ffda810509c50651d772cdebd11e312ed1b065c",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The tilde constraint ~0.0.0 must not match version 0.1.0."
+      },
+      "rationale": "Title only identifies an issue area with the tilde constraint; the required behavior (not match version 0.1.0) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B159"
+    },
+    {
+      "authoritative_title": "Invalid semver versions are treated as \"valid\"",
+      "authoritative_title_sha256": "da89acd0cca5da066c35bd73bc005e834649cf30d25969e641f84f4d9ed72e5e",
+      "candidate_id": "B186",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "e7049865b4c68cca1a2f232672f57033b943ad63859c98c7562080b82fc3c0c8",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "go-version must treat versions that do not follow SemVer as invalid."
+      },
+      "rationale": "Title only reports that invalid semver versions are treated as valid; it does not assert the required rejection behavior.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B160"
+    },
+    {
+      "authoritative_title": "Violation of the spec for dot-separated identifiers in prerelease label",
+      "authoritative_title_sha256": "878a6e11078fc4b7c178e221f3668c9ab9c945ebc756a803cdb85ec28f25db83",
+      "candidate_id": "B187",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "d4fbb52f598c73f11bf1a8dabfed79b060c598860d595ffe55e2b611d2cf3613",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "NewVersion should error on versions whose prerelease numeric identifiers have leading zeros (per SemVer 2.0)."
+      },
+      "rationale": "Title only reports a spec violation for prerelease numeric identifiers; the required behavior (error on leading zeros) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B161"
+    },
+    {
+      "authoritative_title": "Not equal expression with wildcards `!=1.0.x` checks failure",
+      "authoritative_title_sha256": "a847895291b758f05f9318858dd50dc4250614e2e2d1b9b8f43b90dc90e67a6c",
+      "candidate_id": "B188",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "ade715874c887a334f305d79db6b507f84d15e234d5563d2050147efe8fc5f90",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The !=1.0.x wildcard range should be evaluated with OR semantics so versions outside the excluded range (e.g., 1.1.1) are accepted."
+      },
+      "rationale": "Title only reports the wildcard checks failure; the required OR semantics for !=1.0.x are not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B162"
+    },
+    {
+      "authoritative_title": "This function is converting any numeric value  with more than 5 decimals into scientific notation",
+      "authoritative_title_sha256": "24f649179a166176e5ff3ce8532d3895ff283d938423b5bc946d598cb49b6a32",
+      "candidate_id": "B190",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "b97745cba2128adb4a286dcfd6ee7949ff67b8ceeccc33ab5408bd1395f240b7",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "The conversion should use plain (non-scientific) notation for values with many decimals, such as 0.000001."
+      },
+      "rationale": "Title only reports conversion to scientific notation; the required behavior (use plain notation) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B163"
+    },
+    {
+      "authoritative_title": "NewFromFloat loses precision on integers",
+      "authoritative_title_sha256": "8c84acd19be73bbd0afd937e41f01d0b3679c395e75c13f0954e89b78a8283ab",
+      "candidate_id": "B191",
+      "domain": "serialization/parsing",
+      "o_star": {
+        "content_sha256": "c24fedb8b0862bb7ef261f49ea1323086fab4d3a58fab08ec5b7b2cae68e2f7a",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "NewFromFloat must not lose precision for integer-valued float64 inputs (the result must equal NewFromInt(int64(f64)) for exactly representable values)."
+      },
+      "rationale": "Title only reports precision loss on integers; the required behavior (match NewFromInt for exactly representable values) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B164"
+    },
+    {
+      "authoritative_title": "[Bug] Negative POSIX timestamps cannot be deserialized after timestamp serialization",
+      "authoritative_title_sha256": "0fb7d7025e199222b741a99a81106bc7ef60f829e2e38c3baf2a11ec88e02e15",
+      "candidate_id": "B195",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "80f489607cb5a7d09dbf57054881feadbae64cbd673b80a3978ac6548989fcf2",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Valid negative POSIX timestamps should be accepted by the timestamp deserializer, making timestamp serialization round-trippable for pre-1970 dates."
+      },
+      "rationale": "Title only reports that negative POSIX timestamps cannot be deserialized; the required behavior (accept them and round-trip) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B168"
+    },
+    {
+      "authoritative_title": "`type` field cause exception",
+      "authoritative_title_sha256": "cefee7262505274eeb9be007d2dc0929ff22d5dcf15fe439f3bdf5fd70d17a63",
+      "candidate_id": "B197",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "3ca873163bb5e63e7a916d3fd6b1c51d18096b87ee541cd24bcddeaa5a871480",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Validation should return 'image_thumb must be a list' instead of raising an exception."
+      },
+      "rationale": "Title only reports the exception; the required validation message ('image_thumb must be a list') is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B169"
+    },
+    {
+      "authoritative_title": "Inconsistency in returned value for schema with transformation and default value",
+      "authoritative_title_sha256": "ecb289a3af360756e4351163c91b4e9e4b5195037586e9308d9ee68cb3d5d3f2",
+      "candidate_id": "B198",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "df05ac472a190cbe3746de8c196246e36e9e9775127167f94067d57cbd26af50",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Schemas combining transform() and default() should return the same value for undefined and {} inputs."
+      },
+      "rationale": "Title only reports the inconsistency; the required behavior (same value for undefined and {} inputs) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B170"
+    },
+    {
+      "authoritative_title": "pattern (regex) does not return consistent output when using the global modifier",
+      "authoritative_title_sha256": "9eedee307d7fb9b4ab6a95c44ecd32f2d8e6bfd514fd3574402cc5d3aa6cd85f",
+      "candidate_id": "B200",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "12419dd72d236bd52f4f15d099f747b0a91a96a568f382a5da5c3f7d753f17bd",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Each call to is() with a pattern regex should return the same output (no stateful regex behavior)."
+      },
+      "rationale": "Title only reports inconsistent output with the global modifier; the required behavior (stateless per-call consistency) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B172"
+    },
+    {
+      "authoritative_title": "Add support for inode/* MIME types in DetectFile",
+      "authoritative_title_sha256": "1e33b50ca207f8cb14db40423ca2ac5d2d47f8206e895ba34845f443c4dd3b42",
+      "candidate_id": "B203",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "ab13d874fd47873d1e57af0da85abbb06f790e6e41d156da2d125f3efb1d43d8",
+        "modality": "PROPOSED",
+        "obligation_id": "O1",
+        "proposition": "DetectFile should detect inode/* MIME types (blockdevice, chardevice, directory, fifo, mount-point, socket, symlink) via a stat call before detection."
+      },
+      "rationale": "Title imperatively requests inode/* MIME type support in DetectFile; O* (DetectFile should detect inode/* types) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B174"
+    },
+    {
+      "authoritative_title": "Request to update child dependency github.com/kr/pretty to a maintained version",
+      "authoritative_title_sha256": "72c2d9cb464fe7ffb176390c98ae7312bc6fbdfd7c5cd1c4e321f0e3f7ecc15c",
+      "candidate_id": "B205",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "b72a5ee1455ee094805a5f8ea6bcdd29e3c50657d7460b609a9745c384107edb",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "The github.com/kr/pretty dependency should be reviewed and updated to the latest stable release."
+      },
+      "rationale": "Title asserts the required action: update github.com/kr/pretty to a maintained version; O* (review and update the dependency to the latest stable release) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B176"
+    },
+    {
+      "authoritative_title": "Customizable <select>'s button and selectedcontent are not treated as inert, causing false button-name violations",
+      "authoritative_title_sha256": "db254a31d0a47a064b6330f1d507d4f8a16f7a494e616f4a10c0ee703f6422e5",
+      "candidate_id": "B208",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "8742e7d11c6aab0a5f4fab826c5ffb16b22bd17f666c5752ac72294d943a2d11",
+        "modality": "REQUIRED",
+        "obligation_id": "O2",
+        "proposition": "Select-internal buttons and selectedcontent should be treated as inert, so button-name and related rules treat them as inapplicable."
+      },
+      "rationale": "Title only reports that select-internal elements are not treated as inert; the required behavior (treat them as inert) is not stated.",
+      "title_license_decision": "TITLE_DOES_NOT_LICENSE_O",
+      "workload_id": "B179"
+    },
+    {
+      "authoritative_title": "Fix new errorprone warnings across java-json-tools",
+      "authoritative_title_sha256": "b54e6ac9876fbf1e6dcb96e13a3f33ec73e5604735720c5e8a2d6b89170abe15",
+      "candidate_id": "B213",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "d4b7bcb1c1eeef62073d192cd49fd1a63ee21f3beb8a3d692c6890a2c89d2d55",
+        "modality": "PROPOSED",
+        "obligation_id": "O1",
+        "proposition": "The repository should pull in errorprone 2.4.0 locally and commit fixes so the new errorprone is clean."
+      },
+      "rationale": "Title imperatively requests fixing the new errorprone warnings; O* (pull in errorprone 2.4.0 and commit fixes so the new errorprone is clean) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B183"
+    },
+    {
+      "authoritative_title": "Allow adding custom transform filters",
+      "authoritative_title_sha256": "351961329af7f9f82c7772cfeca6db594871e23165a8a6ff0686f5422fccd244",
+      "candidate_id": "B216",
+      "domain": "validation",
+      "o_star": {
+        "content_sha256": "f53c30a1dcf3bd2286e574d3fcdf482e94b1f23be6028374c9e3f0433966907a",
+        "modality": "PROPOSED",
+        "obligation_id": "O2",
+        "proposition": "The transform keyword should export its transform variable (like dynamicDefaults exports DEFAULTS) so users can add custom transformations."
+      },
+      "rationale": "Title imperatively requests allowing custom transform filters; O* (enable users to add custom transformations via the transform keyword) is the same commitment.",
+      "title_license_decision": "TITLE_LICENSES_O",
+      "workload_id": "B186"
+    }
+  ],
+  "records_sha256": "0be9a77bf547a187a9c5a7c1da2ea513dff0e48c6812f2ad72f527d4ac06a43f",
+  "schema_version": 1
+}

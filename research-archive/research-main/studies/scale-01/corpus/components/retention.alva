@@ -1,0 +1,116 @@
+module operations.retention version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+dep store.storage_model "0.1.0";
+dep store.storage_commit "0.1.0";
+cap io;
+export Object, Rule, Hold, Action, Plan, evaluate, plan, apply_action, purge_candidates, inspect_object, smoke;
+type Object = record { bucket: string, key: string, version: string, bytes: i64, created: i64, accessed: i64, tier: string, deleted: bool, tags: map<string, string> };
+type Rule = record { id: string, prefix: string, archive_after: i64, delete_after: i64, tag_key: string, tag_value: string, enabled: bool };
+type Hold = record { bucket: string, key: string, until: i64, reason: string };
+type Action = record { bucket: string, key: string, version: string, kind: string, reason: string, bytes: i64 };
+type Plan = record { id: string, at: i64, actions: vec<Action>, archive_bytes: i64, delete_bytes: i64 };
+fn prefix_matches(value: string, prefix: string) -> bool pure { prefix == "" || value == prefix || strip_prefix(value, prefix) != value }
+fn validate_rule(rule: Rule) -> result<nil, string> pure {
+  if rule.id == "" || rule.archive_after < 0 || rule.delete_after < 0 { err("invalid retention rule") } else {
+    if rule.archive_after > 0 && rule.delete_after > 0 && rule.delete_after <= rule.archive_after { err("delete before archive") } else {
+      if rule.tag_key == "" && rule.tag_value != "" { err("tag key required") } else { ok(nil) }
+    }
+  }
+}
+fn validate_object(object: Object, now: i64) -> result<nil, string> pure {
+  if object.bucket == "" || object.key == "" || object.version == "" || object.bytes < 0 || object.created < 0 || object.accessed < object.created || now < object.accessed { err("invalid retained object") } else {
+    if object.tier != "hot" && object.tier != "cold" && object.tier != "archive" { err("invalid storage tier") } else { ok(nil) }
+  }
+}
+fn held(object: Object, holds: vec<Hold>, now: i64) -> bool pure {
+  any hold in holds { hold.bucket == object.bucket && (hold.key == "*" || hold.key == object.key) && (hold.until == 0 || hold.until > now) }
+}
+fn matches(rule: Rule, object: Object) -> bool pure {
+  rule.enabled && prefix_matches(object.key, rule.prefix) &&
+  (rule.tag_key == "" || (contains(object.tags, rule.tag_key) && unwrap(lookup(object.tags, rule.tag_key)) == rule.tag_value))
+}
+fn evaluate(object: Object, rules: vec<Rule>, holds: vec<Hold>, now: i64) -> result<Action, string> pure {
+  validate_object(object, now)?;
+  let selected = for i in range(0, len(rules)) with best: result<i64, string> = ok(0 - 1) {
+    let previous = best?;
+    let rule = get(rules, i);
+    validate_rule(rule)?;
+    if matches(rule, object) && (previous < 0 || len(rule.prefix) > len(get(rules, previous).prefix)) { ok(i) } else { ok(previous) }
+  };
+  let index = selected?;
+  let kind = if object.deleted || index < 0 || held(object, holds, now) { "keep" } else {
+    let rule = get(rules, index);
+    let age = now - object.created;
+    if rule.delete_after > 0 && age >= rule.delete_after { "delete" } else {
+      if rule.archive_after > 0 && age >= rule.archive_after && object.tier == "hot" { "archive" } else { "keep" }
+    }
+  };
+  let reason = if held(object, holds, now) { "legal hold" } else { if index < 0 { "no rule" } else { get(rules, index).id } };
+  ok(Action { bucket: object.bucket, key: object.key, version: object.version, kind: kind, reason: reason, bytes: object.bytes })
+}
+fn plan(id: string, objects: vec<Object>, rules: vec<Rule>, holds: vec<Hold>, now: i64, limit: i64) -> result<Plan, string> pure {
+  if id == "" || limit <= 0 { err("invalid plan") } else {
+    let actions = for i in range(0, len(objects)) with current: result<vec<Action>, string> = ok(vec<Action>[]) {
+      let previous = current?;
+      let object = get(objects, i);
+      let duplicate = for j in range(0, i) with found: bool = false {
+        let before = get(objects, j);
+        found || (before.bucket == object.bucket && before.key == object.key && before.version == object.version)
+      };
+      if duplicate { err("duplicate object version") } else {
+        let action = evaluate(object, rules, holds, now)?;
+        if action.kind == "keep" || len(previous) >= limit { ok(previous) } else { ok(append(previous, action)) }
+      }
+    };
+    let selected = actions?;
+    let archive_bytes = for i in range(0, len(selected)) with total: i64 = 0 { let action = get(selected, i); total + if action.kind == "archive" { action.bytes } else { 0 } };
+    let delete_bytes = for i in range(0, len(selected)) with total: i64 = 0 { let action = get(selected, i); total + if action.kind == "delete" { action.bytes } else { 0 } };
+    ok(Plan { id: id, at: now, actions: selected, archive_bytes: archive_bytes, delete_bytes: delete_bytes })
+  }
+}
+fn apply_action(object: Object, action: Action, holds: vec<Hold>, now: i64) -> result<Object, string> pure {
+  validate_object(object, now)?;
+  if object.bucket != action.bucket || object.key != action.key || object.version != action.version { err("stale action") } else {
+    if held(object, holds, now) && action.kind != "keep" { err("legal hold") } else {
+      if action.kind == "delete" { ok(Object { ..object, deleted: true }) } else {
+        if action.kind == "archive" { ok(Object { ..object, tier: "archive" }) } else {
+          if action.kind == "keep" { ok(object) } else { err("unknown action") }
+        }
+      }
+    }
+  }
+}
+fn purge_candidates(objects: vec<Object>, now: i64, grace: i64) -> result<vec<Object>, string> pure {
+  if grace < 0 { err("invalid grace interval") } else {
+    ok(for i in range(0, len(objects)) with selected: vec<Object> = vec<Object>[] {
+      let object = get(objects, i);
+      if object.deleted && now >= object.accessed + grace { append(selected, object) } else { selected }
+    })
+  }
+}
+fn restore(object: Object, now: i64) -> result<Object, string> pure {
+  if object.deleted { err("object deleted") } else { ok(Object { ..object, tier: "hot", accessed: now }) }
+}
+fn bytes_by_tier(objects: vec<Object>, tier: string) -> i64 pure {
+  for i in range(0, len(objects)) with total: i64 = 0 { let object = get(objects, i); total + if !object.deleted && object.tier == tier { object.bytes } else { 0 } }
+}
+fn package_rule(package: build.model.Package, archive: i64, delete: i64) -> Rule pure {
+  Rule { id: package.name, prefix: concat("packages/", package.name), archive_after: archive, delete_after: delete, tag_key: "", tag_value: "", enabled: true }
+}
+fn inspect_object(root: string, bucket: string, key: string) -> result<store.storage_model.StoredObject, store.storage_model.StorageError> eff io {
+  store.storage_commit.head_object(root, bucket, key)
+}
+fn response(plan: Plan) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(concat(to_string(plan.archive_bytes), concat(":", to_string(plan.delete_bytes))))) }
+fn fixture() -> Object pure { Object { bucket: "data", key: "logs/app", version: "v1", bytes: 100, created: 0, accessed: 0, tier: "hot", deleted: false, tags: map<string, string>{ "class": "temporary" } } }
+fn rules() -> vec<Rule> pure { vec<Rule>[Rule { id: "logs", prefix: "logs/", archive_after: 10, delete_after: 20, tag_key: "", tag_value: "", enabled: true }] }
+fn smoke() -> bool pure { unwrap(evaluate(fixture(), rules(), vec<Hold>[], 10)).kind == "archive" }
+test archive_boundary { smoke() }
+test deletion_boundary { unwrap(evaluate(fixture(), rules(), vec<Hold>[], 20)).kind == "delete" }
+test hold_blocks { unwrap(evaluate(fixture(), rules(), vec<Hold>[Hold { bucket: "data", key: "*", until: 0, reason: "case" }], 100)).kind == "keep" }
+test expired_hold { unwrap(evaluate(fixture(), rules(), vec<Hold>[Hold { bucket: "data", key: "*", until: 20, reason: "case" }], 20)).kind == "delete" }
+test plan_sums { unwrap(plan("P", vec<Object>[fixture()], rules(), vec<Hold>[], 20, 10)).delete_bytes == 100 }
+test stale_version { !is_ok(apply_action(Object { ..fixture(), version: "v2" }, unwrap(evaluate(fixture(), rules(), vec<Hold>[], 20)), vec<Hold>[], 20)) }
+test duplicate_versions { !is_ok(plan("P", vec<Object>[fixture(), fixture()], rules(), vec<Hold>[], 20, 10)) }
+test already_archived { unwrap(evaluate(Object { ..fixture(), tier: "archive" }, rules(), vec<Hold>[], 10)).kind == "keep" }
+test future_access { !is_ok(evaluate(Object { ..fixture(), accessed: 11 }, rules(), vec<Hold>[], 10)) }

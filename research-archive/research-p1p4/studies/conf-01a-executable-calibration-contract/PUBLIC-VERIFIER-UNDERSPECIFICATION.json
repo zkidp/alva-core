@@ -1,0 +1,40 @@
+{
+  "schema": "alva.conf-01a.public-verifier-underspecification.v1",
+  "status": "HOLD_CONF_01A_PUBLIC_VERIFIER_UNDERSPECIFIED",
+  "packages_checked": 8,
+  "descriptors_parsed": 8,
+  "descriptor_hashes_matched": 8,
+  "descriptors_uniquely_executable": 0,
+  "common_descriptor_shape": {
+    "command": "conf-public-verify",
+    "family": "family_label_only",
+    "public_cases": [0, 1, 2]
+  },
+  "missing_normative_fields": [
+    "executable predicate",
+    "expected output or expected relation",
+    "case-to-input mapping",
+    "program entry point and invocation arguments",
+    "working-directory and result-parsing contract"
+  ],
+  "descriptor_sha256": {
+    "CONF-CAL-C-SIGNATURE-01": "709f6d459b034ce2307d43c2901ad9fc669222ea57df24217a195394305878f8",
+    "CONF-CAL-C-EXPORT-01": "bbddc5a20d1fbfb412711a7edc97a173b11edd3bdb61ea6ae490370da02fa276",
+    "CONF-CAL-C-TYPE-01": "6dd92b0d0bb5b8e86d0e1c5e6c0511afcba268eeb011c259747d3f7cf6dd7d3d",
+    "CONF-CAL-C-EFFECT-01": "f3f1b34ce72f204b1f012fad571b4bace168b349ff297c10d7deb3d15a4c922c",
+    "CONF-CAL-B-BOUNDARY-01": "277b217ff09393046c995040848f71f184bbf7e1b209cfeece147ff0038283ef",
+    "CONF-CAL-B-STATE-01": "fb6b9426c4704fa1759f53bb11f1f2c0c8b2daab5ed89a2a3f1f4ae0b02b6daf",
+    "CONF-CAL-B-ORDER-01": "0408d87bf3abc70efd8089440c4005e00a23533d03c605a3e1f51ef5fd1f7424",
+    "CONF-CAL-B-REGRESSION-01": "7858c3acefc13a9920dd23873e3bb7767285a7835ebcc02151cf3881b394fe29"
+  },
+  "related_component_findings": {
+    "reference": "template_id_and_reference_commitment_only; no source tree",
+    "hidden_acceptance": "template_id_seed_tag_and_case_numbers_only; no predicate",
+    "regression": "template_id_seed_tag_and_case_numbers_only; no predicate"
+  },
+  "repository_search": {
+    "conf_public_verify_mentions": "generator descriptor, zero-model fixture identity, and prior HOLD records only",
+    "executable_interpreter_found": false
+  },
+  "required_action": "STOP_WITHOUT_INVENTING_PREDICATES"
+}

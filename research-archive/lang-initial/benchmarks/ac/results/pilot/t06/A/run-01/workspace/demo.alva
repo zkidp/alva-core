@@ -1,0 +1,29 @@
+(module
+  (name "store.recovery")
+  (version "0.1.0")
+  (export recover)
+
+  (fn handle
+    (params
+      (param issue (prim string)))
+    (returns (prim string))
+    (pure)
+    (body
+      (call concat (string "handled:") (ref issue))))
+
+  (fn recover
+    (params
+      (param issues (prim string)))
+    (returns (prim string))
+    (pure)
+    (body
+      (block
+        (call handle (string "corrupt-meta"))
+        (call handle (string "missing-blob"))
+        (call handle (string "orphan-blob"))
+        (call concat (ref issues) (string ":recovered")))))
+
+  (test recover_ok
+    (body
+      (call ends-with (call recover (string "scan1"))
+        (string ":recovered")))))

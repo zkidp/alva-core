@@ -1,0 +1,117 @@
+module observability.telemetry version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Sample, Window, Aggregate, append_sample, aggregate, percentile, alert, response, smoke;
+type Sample = record { at: i64, value: i64, host: string, label: string };
+type Window = record { start: i64, end: i64, samples: vec<Sample>, max_samples: i64 };
+type Aggregate = record { count: i64, sum: i64, minimum: i64, maximum: i64, mean: i64 };
+type Alert = record { active: bool, reason: string, observed: i64, threshold: i64 };
+fn in_window(sample: Sample, window: Window) -> bool pure { sample.at >= window.start && sample.at < window.end }
+fn validate(window: Window) -> result<nil, string> pure {
+  if window.end <= window.start || window.max_samples <= 0 { err("invalid window") } else {
+    if len(window.samples) > window.max_samples { err("window capacity") } else { ok(nil) }
+  }
+}
+fn append_sample(window: Window, sample: Sample) -> result<Window, string> pure {
+  validate(window)?;
+  if !in_window(sample, window) { err("outside window") } else {
+    if sample.host == "" || sample.label == "" { err("missing dimensions") } else {
+      if len(window.samples) >= window.max_samples { err("window full") } else {
+        ok(Window { ..window, samples: append(window.samples, sample) })
+      }
+    }
+  }
+}
+fn select(window: Window, host: string, label: string) -> vec<Sample> pure {
+  for i in range(0, len(window.samples)) with values: vec<Sample> = vec<Sample>[] {
+    let sample = get(window.samples, i);
+    if in_window(sample, window) && (host == "*" || sample.host == host) && (label == "*" || sample.label == label) {
+      append(values, sample)
+    } else { values }
+  }
+}
+fn aggregate(samples: vec<Sample>) -> result<Aggregate, string> pure {
+  if len(samples) == 0 { err("no samples") } else {
+    let initial = get(samples, 0).value;
+    let total = for i in range(0, len(samples)) with value: i64 = 0 { value + get(samples, i).value };
+    let minimum = for i in range(0, len(samples)) with value: i64 = initial { if get(samples, i).value < value { get(samples, i).value } else { value } };
+    let maximum = for i in range(0, len(samples)) with value: i64 = initial { if get(samples, i).value > value { get(samples, i).value } else { value } };
+    ok(Aggregate { count: len(samples), sum: total, minimum: minimum, maximum: maximum, mean: total / len(samples) })
+  }
+}
+fn values(samples: vec<Sample>) -> vec<i64> pure {
+  for i in range(0, len(samples)) with selected: vec<i64> = vec<i64>[] { append(selected, get(samples, i).value) }
+}
+fn insert_sorted(sorted: vec<i64>, value: i64) -> vec<i64> pure {
+  let position = for i in range(0, len(sorted)) with selected: i64 = len(sorted) {
+    if get(sorted, i) >= value && selected == len(sorted) { i } else { selected }
+  };
+  let prefix = for i in range(0, position) with current: vec<i64> = vec<i64>[] { append(current, get(sorted, i)) };
+  let with_value = append(prefix, value);
+  for i in range(position, len(sorted)) with current: vec<i64> = with_value { append(current, get(sorted, i)) }
+}
+fn ordered(values: vec<i64>) -> vec<i64> pure {
+  for i in range(0, len(values)) with sorted: vec<i64> = vec<i64>[] { insert_sorted(sorted, get(values, i)) }
+}
+fn percentile(samples: vec<Sample>, basis_points: i64) -> result<i64, string> pure {
+  if basis_points < 0 || basis_points > 10000 { err("invalid percentile") } else {
+    if len(samples) == 0 { err("no samples") } else {
+      let sorted = ordered(values(samples));
+      let rank = (basis_points * len(sorted) + 9999) / 10000;
+      ok(get(sorted, if rank == 0 { 0 } else { rank - 1 }))
+    }
+  }
+}
+fn rate(samples: vec<Sample>, seconds: i64) -> result<i64, string> pure {
+  if seconds <= 0 { err("invalid interval") } else {
+    let summary = aggregate(samples)?;
+    ok(summary.sum / seconds)
+  }
+}
+fn delta(samples: vec<Sample>) -> result<i64, string> pure {
+  if len(samples) < 2 { err("two samples required") } else {
+    let first = get(samples, 0);
+    let last = get(samples, len(samples) - 1);
+    if last.at <= first.at { err("unordered samples") } else {
+      if last.value < first.value { err("counter reset") } else { ok(last.value - first.value) }
+    }
+  }
+}
+fn alert(samples: vec<Sample>, threshold: i64, minimum_count: i64) -> Alert pure {
+  let summary = aggregate(samples);
+  if !is_ok(summary) || len(samples) < minimum_count {
+    Alert { active: false, reason: "insufficient samples", observed: 0, threshold: threshold }
+  } else {
+    let value = unwrap(summary).mean;
+    Alert { active: value > threshold, reason: if value > threshold { "above threshold" } else { "within threshold" }, observed: value, threshold: threshold }
+  }
+}
+fn merge(left: Window, right: Window) -> result<Window, string> pure {
+  validate(left)?;
+  validate(right)?;
+  if left.start != right.start || left.end != right.end { err("different window") } else {
+    for i in range(0, len(right.samples)) with current: result<Window, string> = ok(left) {
+      append_sample(current?, get(right.samples, i))
+    }
+  }
+}
+fn package_sample(package: build.model.Package, at: i64) -> Sample pure {
+  let ready = match build.model.BuildState package.state { pending => 0, built => 1, cached => 1, failed => 0 };
+  Sample { at: at, value: ready, host: package.name, label: "ready" }
+}
+fn response(window: Window) -> store.model.RouteResult pure {
+  let summary = aggregate(window.samples);
+  if is_ok(summary) { store.model.text_response(200, to_bytes(to_string(unwrap(summary).mean))) } else { store.model.text_response(204, 0x"") }
+}
+fn fixture() -> vec<Sample> pure {
+  vec<Sample>[Sample { at: 1, value: 30, host: "a", label: "latency" }, Sample { at: 2, value: 10, host: "a", label: "latency" }, Sample { at: 3, value: 20, host: "b", label: "latency" }]
+}
+fn smoke() -> bool pure { unwrap(aggregate(fixture())).mean == 20 && unwrap(percentile(fixture(), 5000)) == 20 }
+test statistics { smoke() }
+test maximum_percentile { unwrap(percentile(fixture(), 10000)) == 30 }
+test zero_percentile { unwrap(percentile(fixture(), 0)) == 10 }
+test empty { !is_ok(aggregate(vec<Sample>[])) }
+test strict_alert { !alert(fixture(), 20, 3).active }
+test insufficient_alert { !alert(fixture(), 0, 4).active }
+test endpoint_exclusive { !in_window(Sample { at: 10, value: 0, host: "a", label: "x" }, Window { start: 0, end: 10, samples: vec<Sample>[], max_samples: 10 }) }
+test counter_reset { !is_ok(delta(fixture())) }

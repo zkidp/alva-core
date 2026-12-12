@@ -1,0 +1,11 @@
+(module
+  (name "build.evolution_policy")
+  (version "0.1.0")
+
+  (export format_stage)
+  (fn format_stage
+    (params (param name (prim string)) (param state (prim string))) (returns (prim string)) (pure)
+    (body (call concat (ref name) (call concat (string ":") (ref state)))))
+
+  (test built_example (body (== (call format_stage (string "api") (string "BUILT")) (string "api:BUILT"))))
+)

@@ -1,0 +1,27 @@
+\section{Treatment Design}
+\subsection{Evaluated Implementation}
+The empirical treatment is a live Python AST adapter attached to an otherwise conventional source workflow. It is not a new programming language, intermediate representation, or persistent program store. This distinction prevents results from being attributed to architecture that the study did not execute.
+
+\subsection{Source-Authoritative Operation}
+The treatment-only operation, \texttt{change\_signature}, accepts exactly four inputs: \texttt{base\_revision}, \texttt{target\_entity}, \texttt{new\_parameter\_name}, and \texttt{new\_parameter\_type}. At invocation, the adapter parses current top-level Python source, resolves supported imports and alias re-exports, constructs the transitive reverse-caller set, adds the parameter to each affected signature, and forwards that parameter through modeled calls. It does not accept per-call business values from the agent.
+
+The adapter builds and validates a complete staged copy before publishing changed files in the serial study host. Stale bases fail closed. Tested publication failures restore saved source bytes. These tests do not establish crash-atomic or concurrent multi-file publication guarantees. The same ordinary host checks, tests, and final acceptance remain available in both arms.
+
+The operator's authority is intentionally narrow. It propagates the mechanical structure of the requested signature evolution. It does not select a task-specific value, rewrite the target body to implement the desired relation, invoke hidden acceptance, or infer a reference patch. The adapter created zero typed holes in this generated workload; this is an observed property of the bounded task family, not a general guarantee.
+
+\subsection{Illustrative Reduction}
+The following schematic reduction shows the allocation boundary:
+\begin{lstlisting}[language=Python]
+# Before
+def quote(base: int) -> str:
+    return str(base)
+def checkout(x: int) -> str:
+    return quote(x)
+
+# After mechanical propagation of mode: str
+def quote(base: int, mode: str) -> str:
+    return str(base)  # Required behavior remains open.
+def checkout(x: int, mode: str) -> str:
+    return quote(x, mode)
+\end{lstlisting}
+The concrete names are illustrative substitutions. The operation adds the new parameter to the resolved reverse-caller closure and forwards it through modeled calls. It leaves the target body unchanged and does not infer task-specific argument values. The reduction preserves only the public task grammar and was not taken from a held-out solution, hidden acceptance, or model trajectory.

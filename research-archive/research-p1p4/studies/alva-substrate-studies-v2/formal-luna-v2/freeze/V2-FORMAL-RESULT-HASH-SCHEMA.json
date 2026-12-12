@@ -1,0 +1,29 @@
+{
+  "exactly_once": "sealed session-state reused; raw response files never overwritten",
+  "raw_response_binding": [
+    "local_request_id",
+    "request_body_sha256",
+    "raw_response_sha256",
+    "response_id",
+    "response_model",
+    "usage"
+  ],
+  "resume_policy": "verify and reuse sealed session state",
+  "retry_policy": {
+    "backoff_seconds": [
+      2,
+      8
+    ],
+    "transport_retries": 2
+  },
+  "schema_version": "alva-v2-formal-result-hash-schema-v1",
+  "session_identity": [
+    "study",
+    "candidate_id",
+    "arm",
+    "replicate",
+    "interleaving",
+    "agent_role",
+    "session_id"
+  ]
+}

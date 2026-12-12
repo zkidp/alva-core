@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "anonymous_execution_id": {
+      "const": "SS2-HUMAN-C-001"
+    },
+    "author_a_raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "author_b_raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "candidate_id": {
+      "pattern": "^SS2-(EFP|SIG|API|CON|RND|MSI|CCC|MIX)-(00[1-9]|01[0-8])$",
+      "type": "string"
+    },
+    "checks": {
+      "additionalProperties": false,
+      "properties": {
+        "coordination_task_eligibility": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "determinacy": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "fixture_validity": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "floor_ceiling_risk": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "freshness_historical_exclusion": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "mechanical_impact_oracle_validity": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "plain_structured_serializer_equivalence": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "reference_validity": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "repair_closure_fidelity": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "substrate_equality": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "task_correctness_oracle_validity": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "verifier_validity": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        }
+      },
+      "required": [
+        "determinacy",
+        "fixture_validity",
+        "reference_validity",
+        "verifier_validity",
+        "task_correctness_oracle_validity",
+        "mechanical_impact_oracle_validity",
+        "repair_closure_fidelity",
+        "plain_structured_serializer_equivalence",
+        "substrate_equality",
+        "coordination_task_eligibility",
+        "floor_ceiling_risk",
+        "freshness_historical_exclusion"
+      ],
+      "type": "object"
+    },
+    "disposition": {
+      "enum": [
+        "QUALIFIED_PENDING_MEMBERSHIP_FREEZE",
+        "REJECTED_NO_REPAIR"
+      ]
+    },
+    "mechanical_impact_oracle_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "output_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "repair_closure_fidelity_record_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "role": {
+      "const": "REVIEWER_C"
+    },
+    "schema_version": {
+      "const": "ss2-g3-human-reviewer-c-candidate-v1"
+    },
+    "treatment_blind": {
+      "const": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "role",
+    "anonymous_execution_id",
+    "candidate_id",
+    "author_a_raw_sha256",
+    "author_b_raw_sha256",
+    "mechanical_impact_oracle_sha256",
+    "repair_closure_fidelity_record_sha256",
+    "treatment_blind",
+    "checks",
+    "disposition",
+    "output_sha256"
+  ],
+  "type": "object"
+}

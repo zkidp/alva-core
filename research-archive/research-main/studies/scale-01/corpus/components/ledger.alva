@@ -1,0 +1,154 @@
+module commerce.ledger version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Account, Posting, Entry, Ledger, balance, validate_entry, post, reverse, trial_balance, smoke;
+type Account = record { code: string, currency: string, opening: i64, overdraft: i64, frozen: bool };
+type Posting = record { account: string, debit: i64, credit: i64 };
+type Entry = record { id: string, at: i64, memo: string, postings: vec<Posting>, reversed_by: string };
+type Ledger = record { accounts: vec<Account>, entries: vec<Entry>, revision: i64 };
+type Trial = record { account: string, debits: i64, credits: i64, balance: i64 };
+fn account_index(ledger: Ledger, code: string) -> i64 pure {
+  for i in range(0, len(ledger.accounts)) with found: i64 = 0 - 1 { if get(ledger.accounts, i).code == code { i } else { found } }
+}
+fn entry_index(ledger: Ledger, id: string) -> i64 pure {
+  for i in range(0, len(ledger.entries)) with found: i64 = 0 - 1 { if get(ledger.entries, i).id == id { i } else { found } }
+}
+fn entry_amount(entry: Entry, code: string) -> i64 pure {
+  for i in range(0, len(entry.postings)) with total: i64 = 0 {
+    let posting = get(entry.postings, i);
+    total + if posting.account == code { posting.debit - posting.credit } else { 0 }
+  }
+}
+fn balance(ledger: Ledger, code: string, through: i64) -> result<i64, string> pure {
+  let position = account_index(ledger, code);
+  if position < 0 { err("unknown account") } else {
+    ok(for i in range(0, len(ledger.entries)) with amount: i64 = get(ledger.accounts, position).opening {
+      let entry = get(ledger.entries, i);
+      amount + if entry.at <= through { entry_amount(entry, code) } else { 0 }
+    })
+  }
+}
+fn validate_posting(posting: Posting) -> result<nil, string> pure {
+  if posting.account == "" || posting.debit < 0 || posting.credit < 0 { err("invalid posting") } else {
+    if (posting.debit == 0 && posting.credit == 0) || (posting.debit > 0 && posting.credit > 0) { err("one posting side required") } else { ok(nil) }
+  }
+}
+fn validate_entry(ledger: Ledger, entry: Entry) -> result<nil, string> pure {
+  if entry.id == "" || entry.at < 0 || len(entry.postings) < 2 || entry.reversed_by != "" { err("invalid entry") } else {
+    if entry_index(ledger, entry.id) >= 0 { err("duplicate entry") } else {
+      let checked = for i in range(0, len(entry.postings)) with status: result<nil, string> = ok(nil) {
+        status?;
+        let posting = get(entry.postings, i);
+        validate_posting(posting)?;
+        let index = account_index(ledger, posting.account);
+        if index < 0 { err("unknown account") } else {
+          if get(ledger.accounts, index).frozen { err("account frozen") } else { ok(nil) }
+        }
+      };
+      checked?;
+      let net = for i in range(0, len(entry.postings)) with amount: i64 = 0 { let p = get(entry.postings, i); amount + p.debit - p.credit };
+      if net != 0 { err("unbalanced entry") } else {
+        let first = get(entry.postings, 0);
+        let currency = get(ledger.accounts, account_index(ledger, first.account)).currency;
+        if all p in entry.postings { get(ledger.accounts, account_index(ledger, p.account)).currency == currency } { ok(nil) } else { err("cross currency posting") }
+      }
+    }
+  }
+}
+fn post(ledger: Ledger, entry: Entry, expected: i64) -> result<Ledger, string> pure {
+  if expected != ledger.revision { err("stale ledger") } else {
+    validate_entry(ledger, entry)?;
+    let candidate = Ledger { ..ledger, entries: append(ledger.entries, entry), revision: ledger.revision + 1 };
+    let checked = for i in range(0, len(ledger.accounts)) with status: result<nil, string> = ok(nil) {
+      status?;
+      let account = get(ledger.accounts, i);
+      let amount = balance(candidate, account.code, entry.at)?;
+      if amount < 0 - account.overdraft { err("overdraft exceeded") } else { ok(nil) }
+    };
+    checked?;
+    ok(candidate)
+  }
+}
+fn reverse(ledger: Ledger, id: string, reversal_id: string, at: i64, expected: i64) -> result<Ledger, string> pure {
+  let index = entry_index(ledger, id);
+  if index < 0 { err("unknown entry") } else {
+    let entry = get(ledger.entries, index);
+    if entry.reversed_by != "" || at < entry.at { err("cannot reverse entry") } else {
+      let postings = for i in range(0, len(entry.postings)) with values: vec<Posting> = vec<Posting>[] {
+        let p = get(entry.postings, i);
+        append(values, Posting { account: p.account, debit: p.credit, credit: p.debit })
+      };
+      let updated = post(ledger, Entry { id: reversal_id, at: at, memo: concat("reverse:", id), postings: postings, reversed_by: "" }, expected)?;
+      let entries = for i in range(0, len(updated.entries)) with values: vec<Entry> = vec<Entry>[] {
+        append(values, if i == index { Entry { ..entry, reversed_by: reversal_id } } else { get(updated.entries, i) })
+      };
+      ok(Ledger { ..updated, entries: entries })
+    }
+  }
+}
+fn add_account(ledger: Ledger, account: Account) -> result<Ledger, string> pure {
+  if account.code == "" || account.currency == "" || account.overdraft < 0 || account.opening < 0 - account.overdraft { err("invalid account") } else {
+    if account_index(ledger, account.code) >= 0 { err("duplicate account") } else {
+      ok(Ledger { ..ledger, accounts: append(ledger.accounts, account), revision: ledger.revision + 1 })
+    }
+  }
+}
+fn freeze_account(ledger: Ledger, code: string, frozen: bool) -> result<Ledger, string> pure {
+  let index = account_index(ledger, code);
+  if index < 0 { err("unknown account") } else {
+    let accounts = for i in range(0, len(ledger.accounts)) with values: vec<Account> = vec<Account>[] {
+      let account = get(ledger.accounts, i);
+      append(values, if i == index { Account { ..account, frozen: frozen } } else { account })
+    };
+    ok(Ledger { ..ledger, accounts: accounts, revision: ledger.revision + 1 })
+  }
+}
+fn account_trial(ledger: Ledger, code: string, through: i64) -> result<Trial, string> pure {
+  let amount = balance(ledger, code, through)?;
+  let debits = for i in range(0, len(ledger.entries)) with total: i64 = 0 {
+    let entry = get(ledger.entries, i);
+    total + if entry.at <= through {
+      for j in range(0, len(entry.postings)) with sum: i64 = 0 { let p = get(entry.postings, j); sum + if p.account == code { p.debit } else { 0 } }
+    } else { 0 }
+  };
+  let credits = for i in range(0, len(ledger.entries)) with total: i64 = 0 {
+    let entry = get(ledger.entries, i);
+    total + if entry.at <= through {
+      for j in range(0, len(entry.postings)) with sum: i64 = 0 { let p = get(entry.postings, j); sum + if p.account == code { p.credit } else { 0 } }
+    } else { 0 }
+  };
+  ok(Trial { account: code, debits: debits, credits: credits, balance: amount })
+}
+fn trial_balance(ledger: Ledger, through: i64) -> result<vec<Trial>, string> pure {
+  for i in range(0, len(ledger.accounts)) with rows: result<vec<Trial>, string> = ok(vec<Trial>[]) {
+    let previous = rows?;
+    ok(append(previous, account_trial(ledger, get(ledger.accounts, i).code, through)?))
+  }
+}
+fn reconcile(ledger: Ledger, through: i64) -> result<i64, string> pure {
+  let rows = trial_balance(ledger, through)?;
+  ok(for i in range(0, len(rows)) with total: i64 = 0 { total + get(rows, i).debits - get(rows, i).credits })
+}
+fn package_memo(package: build.model.Package, entry: Entry) -> string pure { concat(package.name, concat(":", entry.id)) }
+fn response(ledger: Ledger, code: string, now: i64) -> store.model.RouteResult pure {
+  let amount = balance(ledger, code, now);
+  if is_ok(amount) { store.model.text_response(200, to_bytes(to_string(unwrap(amount)))) } else { store.model.text_response(404, to_bytes("account missing")) }
+}
+fn fixture() -> Ledger pure {
+  Ledger { accounts: vec<Account>[Account { code: "cash", currency: "AUD", opening: 1000, overdraft: 0, frozen: false }, Account { code: "sales", currency: "AUD", opening: 0, overdraft: 100000, frozen: false }],
+    entries: vec<Entry>[], revision: 0 }
+}
+fn entry() -> Entry pure {
+  Entry { id: "E1", at: 1, memo: "sale", postings: vec<Posting>[Posting { account: "cash", debit: 100, credit: 0 }, Posting { account: "sales", debit: 0, credit: 100 }], reversed_by: "" }
+}
+fn smoke() -> bool pure { unwrap(balance(unwrap(post(fixture(), entry(), 0)), "cash", 1)) == 1100 }
+test balanced_post { smoke() }
+test trial_balances { unwrap(reconcile(unwrap(post(fixture(), entry(), 0)), 1)) == 0 }
+test stale_version { !is_ok(post(fixture(), entry(), 1)) }
+test duplicate { !is_ok(post(unwrap(post(fixture(), entry(), 0)), entry(), 1)) }
+test reversal { unwrap(balance(unwrap(reverse(unwrap(post(fixture(), entry(), 0)), "E1", "R1", 2, 1)), "cash", 2)) == 1000 }
+test no_double_reversal { !is_ok(reverse(unwrap(reverse(unwrap(post(fixture(), entry(), 0)), "E1", "R1", 2, 1)), "E1", "R2", 3, 2)) }
+test frozen_rejects { !is_ok(post(unwrap(freeze_account(fixture(), "cash", true)), entry(), 1)) }
+test historical_balance { unwrap(balance(unwrap(post(fixture(), entry(), 0)), "cash", 0)) == 1000 }
+test unknown_account { !is_ok(balance(fixture(), "missing", 0)) }
+test opening_limit { !is_ok(add_account(fixture(), Account { code: "debt", currency: "AUD", opening: 0 - 1, overdraft: 0, frozen: false })) }

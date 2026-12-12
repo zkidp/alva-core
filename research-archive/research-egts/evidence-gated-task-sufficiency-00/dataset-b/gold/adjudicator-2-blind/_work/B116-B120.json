@@ -1,0 +1,326 @@
+{
+  "B116": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B116-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "etcd hangs indefinitely when its stdout/stderr log sink stops being drained"
+          },
+          {
+            "source": "body",
+            "exact_text": "When etcd's zap logger writes to `stdout`/`stderr` in a container and the reader on the other end of that pipe stops (the container runtime is killed), etcd doesn't crash or time out - it deadlocks indefinitely."
+          }
+        ],
+        "proposition": "etcd currently deadlocks indefinitely when a stdout/stderr log sink stops being drained.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B116-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Either etcd keeps working (a file-based `log-outputs` sink is still writable and functioning fine the whole time) or it fails visibly (crash/exit), not silently deadlock forever with no crash."
+          }
+        ],
+        "proposition": "etcd must not silently deadlock when a log sink stops being drained: it should either keep working or fail visibly.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two acceptable outcomes form a single disjunctive obligation",
+          "rule6: expected behavior asserts a required target-state proposition"
+        ],
+        "alternative_solution_note": "Both outcomes (continue working vs visible failure) satisfy the obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B116-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B116-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when a stdout/stderr log sink's reader stops draining the pipe."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: etcd log writing to a stalled pipe sink."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The outcome contract is underdetermined: continuing to work vs failing visibly are distinct behaviors with no basis to choose, and the required mechanism is unspecified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Required no-deadlock behavior with a disjunctive outcome contract."
+  },
+  "B117": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B117-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Consul validate misses typo in path to TLS certificates in configuration file that prevents start"
+          },
+          {
+            "source": "body",
+            "exact_text": "`consul validate` returns valid if typo in path to TLS cert file location but consul will fail to start when it can't find the cert file"
+          }
+        ],
+        "proposition": "consul validate currently reports config as valid even when a TLS cert path typo will prevent consul from starting.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; describes the validation gap but asserts no target-state proposition."
+  },
+  "B118": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B118-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "CoreDNS can serve DNS over QUIC, but it cannot currently forward queries to a DoQ resolver. `forward` recognizes the `quic://` transport prefix through the shared parser but rejects it as an unsupported destination protocol, and the shared proxy has no DoQ connection path."
+          }
+        ],
+        "proposition": "CoreDNS currently cannot forward queries to a DoQ resolver.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B118-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Support DNS-over-QUIC upstreams in forward"
+          },
+          {
+            "source": "body",
+            "exact_text": "Add DNS-over-QUIC (DoQ, RFC 9250) as an upstream transport for the `forward` plugin, using `quic://` destinations."
+          },
+          {
+            "source": "body",
+            "exact_text": "The implementation should:\n\n- use the `doq` ALPN and RFC 9250 two-octet DNS message framing;\n- verify upstream certificates by default, with no implicit insecure mode;\n- reuse QUIC connections while opening one bidirectional stream per query;\n- make dial, stream open, write, and read operations context-aware and bounded by the existing forward request budget;\n- discard and safely retry stale or closed connections within the existing forward retry semantics;\n- perform in-band health checks over DoQ;\n- preserve forward metrics, dnstap behavior, policy selection, failover, and shutdown semantics;\n- cover certificate/SNI validation, malformed framing, cancellation, connection reuse, concurrent streams, stale-connection retry, health checks, and an in-process DoQ integration path."
+          }
+        ],
+        "proposition": "The forward plugin should support DNS-over-QUIC upstreams via quic:// destinations, with the enumerated transport, security, health-check, and semantics requirements.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: enhancement-request modality preserved",
+          "rule6: proposed target-state proposition asserted with a detailed requirement list"
+        ],
+        "alternative_solution_note": "The earlier PR is prior work to preserve credit, not a separate obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B118-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B118-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the forward plugin configured with a quic:// upstream destination."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: outbound DoQ transport for the forward plugin."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required beyond the enumerated connection-reuse/retry semantics."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The transport contract is specified in detail: doq ALPN, RFC 9250 framing, cert verification, connection reuse, context-aware operations, health checks, and preserved semantics."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Highly specified enhancement request with an enumerated implementation contract."
+  },
+  "B119": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B119-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Currently, htpasswd only produces version 2a for hashing which is not accepted in more modern systems."
+          }
+        ],
+        "proposition": "The htpasswd function currently only produces bcrypt version 2a hashes.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B119-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Allow specifying bcrypt version for htpasswd"
+          },
+          {
+            "source": "body",
+            "exact_text": "it should at least be configurable using additional arguments passed in to the htpasswd function."
+          }
+        ],
+        "proposition": "The htpasswd function should allow specifying the bcrypt version via additional arguments.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B119-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B119-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: calling the htpasswd function with a version argument."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of supported bcrypt versions (2a, 2y, others) is not enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The additional argument's shape, defaults, and validation are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature proposal for configurable bcrypt version with unspecified argument contract and version set."
+  },
+  "B120": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B120-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "What did you see instead?\r\nMemory metrics are NOT updated."
+          }
+        ],
+        "proposition": "Memory metrics are currently not updated when EnableMemory is set.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B120-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "What did you expect to see?\r\nThat memory metrics were being updated"
+          }
+        ],
+        "proposition": "With EnableMemory enabled, memory metrics should be updated.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the expected-behavior section asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B120-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B120-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: runmetrics.Enable with EnableMemory true."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: memory metric collection under the enabled option."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: enabling memory metrics must produce updated memory metric values."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected behavior (memory metrics update when enabled)."
+  }
+}

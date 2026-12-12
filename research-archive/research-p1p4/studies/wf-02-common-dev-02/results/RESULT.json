@@ -1,0 +1,96 @@
+{
+  "schema": "wf-02-common-dev-02-result-v1",
+  "id": "WF02-COMMON-DEV-02",
+  "task": "W02-1",
+  "arm": "T",
+  "classification": "SINGLE_DEVELOPMENT_INTEGRATION_NOT_COMPARISON",
+  "relationship_to_dev01": "NEW_RUN_NOT_RETRY_OR_REPLACEMENT",
+  "started_at": "2026-09-10T01:45:29.58049+10:00",
+  "operative_binding": {
+    "research_execution_commit": "a2f8565b998c283790aa08a41d8face598acd1b4",
+    "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+    "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+    "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+    "workflow_repository_relative_path": "studies/wf-02-tool-result-delivery-repair/workflow.py",
+    "workflow_absolute_path": "/mnt/c/Users/BEStaff/Desktop/alva-repos/_tmp/wf02-common-dev01-exec-research-sparse/studies/wf-02-tool-result-delivery-repair/workflow.py",
+    "workflow_sha256": "ff3eae72cb9e6c94314cfd5d6d735f016b3dba9a243090d9a2e6dd38e8ff8ed4",
+    "execute_call_module": "wf02_tool_result_delivery_repair_operative",
+    "prompt_sha256": "8f27b5df009f6b87635957a9ed06babefffa9677e7ff38c95ef76f4fc6c60a3e",
+    "first_request_sha256": "95222fe414870adea612086806c7562a280e464118081a830549f72b65ec8e47",
+    "observe_exposed": false
+  },
+  "final_disposition": "TOKEN_ADMISSION_CAP",
+  "tool_accounting": {
+    "tool_calls": 20,
+    "revision": 1,
+    "search": 2,
+    "read": 17,
+    "check": 0,
+    "build": 0,
+    "test": 0,
+    "edit": 0,
+    "accepted_edits": 0,
+    "rejected_edits": 0,
+    "first_edit_request_ordinal": null,
+    "actual_cumulative_tokens_before_first_edit": null,
+    "invalid_read_calls": 1,
+    "invalid_read_details": [
+      {
+        "generation_request": 10,
+        "path": "src/engine.alva",
+        "invalid_arguments": {"line_count": 130},
+        "error": "INVALID_READ_RANGE",
+        "legal_line_count": {"minimum": 1, "maximum": 100}
+      }
+    ],
+    "host_errors_excluding_structured_tool_rejection": 0,
+    "adapter_errors": 0,
+    "search_delivery": {
+      "nonempty_list_results": 1,
+      "empty_list_results": 1,
+      "delivery_errors": 0
+    }
+  },
+  "request_and_token_accounting": {
+    "generation_requests": 20,
+    "input_token_counter_calls": 21,
+    "measured_input_count_successes": 21,
+    "fallbacks": 0,
+    "fallback_reasons": [],
+    "sent_request_measured_input_tokens": 210255,
+    "sent_request_provider_input_tokens": 210255,
+    "measured_vs_provider_input_difference": 0,
+    "actual_input_tokens": 210255,
+    "actual_cached_input_tokens": 189041,
+    "actual_output_tokens": 2182,
+    "actual_total_tokens": 212437,
+    "final_admission": {
+      "candidate_generation_request": 21,
+      "admitted": false,
+      "reason": "TOKEN_ADMISSION_CAP",
+      "request_utf8_bytes": 99958,
+      "next_measured_input_tokens": 21722,
+      "cumulative_actual_total_tokens": 212437,
+      "output_reserve_tokens": 8192,
+      "projected_token_budget_use": 242351,
+      "total_token_budget": 240000,
+      "max_request_bytes": 131072
+    }
+  },
+  "source_state": {
+    "initial_revision": "24877a742e767772abbb4143c9ab067bf47045fe7db9658d2a958afc032df8df",
+    "final_revision": "24877a742e767772abbb4143c9ab067bf47045fe7db9658d2a958afc032df8df",
+    "authoritative_source_changed": false,
+    "impact_recorded": false,
+    "impact_timing": "ABSENT_RETAINED_NOT_BACKFILLED"
+  },
+  "independent_verification": {
+    "overall": "FAIL",
+    "build": "PASS",
+    "w02_1_acceptance": "FAIL",
+    "w02_1_failure": "missing dependency must reject",
+    "B1_B11": "PASS",
+    "C1_C11": "PASS"
+  },
+  "additional_runs_executed": 0
+}

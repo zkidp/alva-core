@@ -1,0 +1,14 @@
+{
+  "schema": "alva.bcm.conventional-tool-trials.v1",
+  "local_trials": [
+    {"tool":"pytest","version":"9.0.2","result":"PASS","detail":"two executable contract tests completed"},
+    {"tool":"Hypothesis","version":"6.138.15","result":"PASS","detail":"integer clamp property exercised through pytest"},
+    {"tool":"icontract","version":"2.7.1","result":"PASS","detail":"invalid precondition rejected with ViolationError"}
+  ],
+  "documented_existing_mechanisms": [
+    {"tool":"GitHub Checks","capability":"check runs and suites attach validation status to a repository commit SHA","locally_integrated":false},
+    {"tool":"in-toto Statement v1","capability":"attestation subjects are identified by required artifact digests","locally_integrated":false},
+    {"tool":"GitHub CODEOWNERS and protected-branch review","capability":"review policy can guard changes to contract/test paths","locally_integrated":false}
+  ],
+  "boundary":"local trials test executable-specification behavior; documented mechanisms are not claimed as locally deployed integrations"
+}

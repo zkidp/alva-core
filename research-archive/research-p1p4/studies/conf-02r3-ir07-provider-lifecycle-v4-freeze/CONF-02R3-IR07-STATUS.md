@@ -1,0 +1,12 @@
+# CONF-02R3 IR07 status
+
+`CONF_02R3_PROVIDER_LIFECYCLE_AMENDMENT_V4_FROZEN_PASS`
+
+- V3: `NON_OPERATIVE_PROVIDER_RESPONSE_CONTRACT_DEFECT`
+- V4 packages: `8 / 8` qualified
+- V4 schedule: `480` slots; SHA-256 `0827211d95d29eb3f0830986d45a9a7aec9a6cd4302092b836398b4ccd9d7c90`
+- common-path checks: `129 / 129`
+- lifecycle checks: `32 / 32`
+- provider/model calls: `0 / 0`
+
+`CONF_02R4_CALIBRATION_EXECUTION = AUTHORIZED`

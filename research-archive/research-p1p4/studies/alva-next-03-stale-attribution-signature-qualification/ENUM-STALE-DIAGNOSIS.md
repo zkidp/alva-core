@@ -1,0 +1,3 @@
+# ENUM/R1 stale diagnosis
+
+All 10/10 ENUM/R1 stale events occurred before the first accepted edit and supplied the same style of truncated, non-canonical initial revision. No host-only mutation occurred, and the correct current revision was present in earlier host output. The common tool schema accepted any string; the host converted every mismatch into `STALE_REVISION`, and the frozen drain policy stopped the response. This is the same prospective protocol-envelope defect seen outside ENUM, amplified by repeated copying of the long initial hash. No new ENUM sessions are authorized; the lane is parked.

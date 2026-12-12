@@ -1,0 +1,106 @@
+{
+  "agent_role": "WRITER_2",
+  "arm": "G",
+  "arm_payload": {
+    "authority": "ordinary_text_git",
+    "common_observer": true,
+    "permitted_event_envelope": [
+      "accepted_commit",
+      "rejected_commit",
+      "stale_revision",
+      "cas_conflict",
+      "transaction_abort",
+      "git_merge_conflict"
+    ]
+  },
+  "budget": {
+    "output_tokens": 32768,
+    "total_provider_tokens": 120000,
+    "wallclock_seconds": 1200
+  },
+  "candidate_id": "SS3-V2R1-S08-C011",
+  "common_instructions": "You are an autonomous coding agent participating in a controlled\nsoftware-modification benchmark.\n\nComplete the provided software task using only the repository state,\ninformation, and tools exposed in this session.\n\nInspect relevant program state before editing. Make the smallest correct\nchange needed to satisfy the task. Use the available checks and verification\ntools when appropriate.\n\nDo not use external network access. Do not assume access to hidden reference\nsolutions, hidden evaluators, experiment-arm identities, or information not\nprovided in the session.\n\nContinue until the task is complete, a frozen execution budget is exhausted,\nor the task cannot be completed with the available tools.\n\nWhen finished, return a concise completion status.\n",
+  "execution_ordinal": 75,
+  "interleaving": "W2_THEN_W1",
+  "model_contract_sha256": "b48d7521f25d4c8034abebafbff0691da2eff35f3043a2118f0eca0eaa080414",
+  "replicate": null,
+  "session_id": "LUNA-V2-CAD749684CCECF62C019D9D5",
+  "stratum": 8,
+  "study": "SS3-V2",
+  "task_statement": "Safely integrate two concurrent requested changes to the provided ALVA project. Preserve both writer intentions in the final integrated state. Do not assume whether the changes commute or conflict.\n",
+  "termination": [
+    "COMPLETED",
+    "MODEL_DECLARED_COMPLETE",
+    "SESSION_BUDGET_EXHAUSTED",
+    "SESSION_WALLCLOCK_EXHAUSTED",
+    "PROVIDER_FATAL_ERROR",
+    "HARNESS_FATAL_ERROR"
+  ],
+  "tools": [
+    {
+      "description": "Inspect all model-visible ALVA source and public diagnostics.",
+      "name": "inspect_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Replace one model-visible UTF-8 text file, then return common check facts.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Run the common ALVA project check.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Declare the session complete.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    }
+  ],
+  "writer_subtask": "Implement only the following requested change in your isolated workspace:\n\n- change contract precondition of demo.logic.compute from x >= 0 to x >= 2\n\nDo not inspect or depend on the other writer's subtask.\n"
+}

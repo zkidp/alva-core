@@ -1,0 +1,608 @@
+{
+  "candidate_scientific_content": 0,
+  "diagnostic_count": 12,
+  "diagnostics": [
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible type dependency 1",
+            "source": "module_1.entity_1",
+            "target_entity": "module_2.dependent_1_1",
+            "target_location": "module_2:11:1-11:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_1.entity_1",
+        "cause": "compiler-observed type inconsistency 1",
+        "diagnostic_code": "SS2-G1-D001",
+        "facts": [
+          {
+            "kind": "type",
+            "subject": "entity_1",
+            "value": "required_state_1"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_1",
+            "value": "dependent_1_a"
+          }
+        ],
+        "location": {
+          "module": "module_1",
+          "span": "1:1-1:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D001",
+      "program_state": {
+        "air_revision": "g1-rehearsal-001",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible effect dependency 1",
+            "source": "module_2.entity_2",
+            "target_entity": "module_3.dependent_2_1",
+            "target_location": "module_3:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible effect dependency 2",
+            "source": "module_2.entity_2",
+            "target_entity": "module_4.dependent_2_2",
+            "target_location": "module_4:12:1-12:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_2.entity_2",
+        "cause": "compiler-observed effect inconsistency 2",
+        "diagnostic_code": "SS2-G1-D002",
+        "facts": [
+          {
+            "kind": "effect",
+            "subject": "entity_2",
+            "value": "required_state_2"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_2",
+            "value": "dependent_2_a"
+          }
+        ],
+        "location": {
+          "module": "module_2",
+          "span": "2:1-2:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D002",
+      "program_state": {
+        "air_revision": "g1-rehearsal-002",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible contract dependency 1",
+            "source": "module_3.entity_3",
+            "target_entity": "module_4.dependent_3_1",
+            "target_location": "module_4:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible contract dependency 2",
+            "source": "module_3.entity_3",
+            "target_entity": "module_5.dependent_3_2",
+            "target_location": "module_5:12:1-12:8"
+          },
+          {
+            "graph_rule": "contract-dependent",
+            "obligation": "reconcile compiler-visible contract dependency 3",
+            "source": "module_3.entity_3",
+            "target_entity": "module_6.dependent_3_3",
+            "target_location": "module_6:13:1-13:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_3.entity_3",
+        "cause": "compiler-observed contract inconsistency 3",
+        "diagnostic_code": "SS2-G1-D003",
+        "facts": [
+          {
+            "kind": "contract",
+            "subject": "entity_3",
+            "value": "required_state_3"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_3",
+            "value": "dependent_3_a"
+          }
+        ],
+        "location": {
+          "module": "module_3",
+          "span": "3:1-3:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D003",
+      "program_state": {
+        "air_revision": "g1-rehearsal-003",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible dependency dependency 1",
+            "source": "module_4.entity_4",
+            "target_entity": "module_5.dependent_4_1",
+            "target_location": "module_5:11:1-11:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_4.entity_4",
+        "cause": "compiler-observed dependency inconsistency 4",
+        "diagnostic_code": "SS2-G1-D004",
+        "facts": [
+          {
+            "kind": "dependency",
+            "subject": "entity_4",
+            "value": "required_state_4"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_4",
+            "value": "dependent_4_a"
+          }
+        ],
+        "location": {
+          "module": "module_4",
+          "span": "4:1-4:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D004",
+      "program_state": {
+        "air_revision": "g1-rehearsal-004",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible constraint dependency 1",
+            "source": "module_5.entity_5",
+            "target_entity": "module_6.dependent_5_1",
+            "target_location": "module_6:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible constraint dependency 2",
+            "source": "module_5.entity_5",
+            "target_entity": "module_7.dependent_5_2",
+            "target_location": "module_7:12:1-12:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_5.entity_5",
+        "cause": "compiler-observed constraint inconsistency 5",
+        "diagnostic_code": "SS2-G1-D005",
+        "facts": [
+          {
+            "kind": "constraint",
+            "subject": "entity_5",
+            "value": "required_state_5"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_5",
+            "value": "dependent_5_a"
+          }
+        ],
+        "location": {
+          "module": "module_5",
+          "span": "5:1-5:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D005",
+      "program_state": {
+        "air_revision": "g1-rehearsal-005",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible type dependency 1",
+            "source": "module_6.entity_6",
+            "target_entity": "module_7.dependent_6_1",
+            "target_location": "module_7:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible type dependency 2",
+            "source": "module_6.entity_6",
+            "target_entity": "module_8.dependent_6_2",
+            "target_location": "module_8:12:1-12:8"
+          },
+          {
+            "graph_rule": "contract-dependent",
+            "obligation": "reconcile compiler-visible type dependency 3",
+            "source": "module_6.entity_6",
+            "target_entity": "module_9.dependent_6_3",
+            "target_location": "module_9:13:1-13:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_6.entity_6",
+        "cause": "compiler-observed type inconsistency 6",
+        "diagnostic_code": "SS2-G1-D006",
+        "facts": [
+          {
+            "kind": "type",
+            "subject": "entity_6",
+            "value": "required_state_6"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_6",
+            "value": "dependent_6_a"
+          }
+        ],
+        "location": {
+          "module": "module_6",
+          "span": "6:1-6:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D006",
+      "program_state": {
+        "air_revision": "g1-rehearsal-006",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible effect dependency 1",
+            "source": "module_7.entity_7",
+            "target_entity": "module_8.dependent_7_1",
+            "target_location": "module_8:11:1-11:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_7.entity_7",
+        "cause": "compiler-observed effect inconsistency 7",
+        "diagnostic_code": "SS2-G1-D007",
+        "facts": [
+          {
+            "kind": "effect",
+            "subject": "entity_7",
+            "value": "required_state_7"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_7",
+            "value": "dependent_7_a"
+          }
+        ],
+        "location": {
+          "module": "module_7",
+          "span": "7:1-7:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D007",
+      "program_state": {
+        "air_revision": "g1-rehearsal-007",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible contract dependency 1",
+            "source": "module_8.entity_8",
+            "target_entity": "module_9.dependent_8_1",
+            "target_location": "module_9:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible contract dependency 2",
+            "source": "module_8.entity_8",
+            "target_entity": "module_10.dependent_8_2",
+            "target_location": "module_10:12:1-12:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_8.entity_8",
+        "cause": "compiler-observed contract inconsistency 8",
+        "diagnostic_code": "SS2-G1-D008",
+        "facts": [
+          {
+            "kind": "contract",
+            "subject": "entity_8",
+            "value": "required_state_8"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_8",
+            "value": "dependent_8_a"
+          }
+        ],
+        "location": {
+          "module": "module_8",
+          "span": "8:1-8:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D008",
+      "program_state": {
+        "air_revision": "g1-rehearsal-008",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible dependency dependency 1",
+            "source": "module_9.entity_9",
+            "target_entity": "module_10.dependent_9_1",
+            "target_location": "module_10:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible dependency dependency 2",
+            "source": "module_9.entity_9",
+            "target_entity": "module_11.dependent_9_2",
+            "target_location": "module_11:12:1-12:8"
+          },
+          {
+            "graph_rule": "contract-dependent",
+            "obligation": "reconcile compiler-visible dependency dependency 3",
+            "source": "module_9.entity_9",
+            "target_entity": "module_12.dependent_9_3",
+            "target_location": "module_12:13:1-13:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_9.entity_9",
+        "cause": "compiler-observed dependency inconsistency 9",
+        "diagnostic_code": "SS2-G1-D009",
+        "facts": [
+          {
+            "kind": "dependency",
+            "subject": "entity_9",
+            "value": "required_state_9"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_9",
+            "value": "dependent_9_a"
+          }
+        ],
+        "location": {
+          "module": "module_9",
+          "span": "9:1-9:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D009",
+      "program_state": {
+        "air_revision": "g1-rehearsal-009",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible constraint dependency 1",
+            "source": "module_10.entity_10",
+            "target_entity": "module_11.dependent_10_1",
+            "target_location": "module_11:11:1-11:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_10.entity_10",
+        "cause": "compiler-observed constraint inconsistency 10",
+        "diagnostic_code": "SS2-G1-D010",
+        "facts": [
+          {
+            "kind": "constraint",
+            "subject": "entity_10",
+            "value": "required_state_10"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_10",
+            "value": "dependent_10_a"
+          }
+        ],
+        "location": {
+          "module": "module_10",
+          "span": "10:1-10:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D010",
+      "program_state": {
+        "air_revision": "g1-rehearsal-010",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible type dependency 1",
+            "source": "module_11.entity_11",
+            "target_entity": "module_12.dependent_11_1",
+            "target_location": "module_12:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible type dependency 2",
+            "source": "module_11.entity_11",
+            "target_entity": "module_13.dependent_11_2",
+            "target_location": "module_13:12:1-12:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_11.entity_11",
+        "cause": "compiler-observed type inconsistency 11",
+        "diagnostic_code": "SS2-G1-D011",
+        "facts": [
+          {
+            "kind": "type",
+            "subject": "entity_11",
+            "value": "required_state_11"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_11",
+            "value": "dependent_11_a"
+          }
+        ],
+        "location": {
+          "module": "module_11",
+          "span": "11:1-11:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D011",
+      "program_state": {
+        "air_revision": "g1-rehearsal-011",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    },
+    {
+      "compiler_graphs": {
+        "edges": [
+          {
+            "graph_rule": "caller",
+            "obligation": "reconcile compiler-visible effect dependency 1",
+            "source": "module_12.entity_12",
+            "target_entity": "module_13.dependent_12_1",
+            "target_location": "module_13:11:1-11:8"
+          },
+          {
+            "graph_rule": "type-dependent",
+            "obligation": "reconcile compiler-visible effect dependency 2",
+            "source": "module_12.entity_12",
+            "target_entity": "module_14.dependent_12_2",
+            "target_location": "module_14:12:1-12:8"
+          },
+          {
+            "graph_rule": "contract-dependent",
+            "obligation": "reconcile compiler-visible effect dependency 3",
+            "source": "module_12.entity_12",
+            "target_entity": "module_15.dependent_12_3",
+            "target_location": "module_15:13:1-13:8"
+          }
+        ]
+      },
+      "diagnostic": {
+        "affected_entity": "module_12.entity_12",
+        "cause": "compiler-observed effect inconsistency 12",
+        "diagnostic_code": "SS2-G1-D012",
+        "facts": [
+          {
+            "kind": "effect",
+            "subject": "entity_12",
+            "value": "required_state_12"
+          },
+          {
+            "kind": "dependency",
+            "subject": "entity_12",
+            "value": "dependent_12_a"
+          }
+        ],
+        "location": {
+          "module": "module_12",
+          "span": "12:1-12:12"
+        }
+      },
+      "diagnostic_id": "SS2-G1-D012",
+      "program_state": {
+        "air_revision": "g1-rehearsal-012",
+        "read_only": true
+      },
+      "public_config": {
+        "deterministic": true,
+        "diagnostic_level": "full"
+      }
+    }
+  ],
+  "schema_version": "ss2-g1-rehearsal-diagnostics-v1",
+  "status": "FROZEN_NONSCIENTIFIC_INTERFACE_FIXTURES"
+}

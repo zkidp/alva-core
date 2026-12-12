@@ -1,0 +1,15 @@
+{
+  "schema": "alva.paper2.p1_1.metric-bindings.v1",
+  "denominator_policy": "24 runs per arm; 24 paired tasks; all 48 runs have non-null stable mechanical closure",
+  "bindings": [
+    {"metric":"median mechanical-edit requests","source":"MECHANISM-METRICS.json","arms":{"S0":5.5,"S1":1.0},"unit":"requests per run","denominator_per_arm":24,"locations":["abstract","Table II","RQ1","Figure 2"]},
+    {"metric":"median stable mechanical-closure request","source":"MECHANISM-METRICS.json","arms":{"S0":18.0,"S1":12.0},"unit":"request ordinal","denominator_per_arm":24,"null_per_arm":{"S0":0,"S1":0},"locations":["abstract","Table II","RQ1","Figure 2"]},
+    {"metric":"median observed generation requests after closure","source":"MECHANISM-METRICS.json and finalize.py:118","formula":"actual final generation requests - closure request","arms":{"S0":5.0,"S1":10.5},"unit":"requests per closed run","denominator_per_arm":24,"locations":["abstract","Methodology","Table II","RQ2","Figure 2"]},
+    {"metric":"final correctness","source":"PRIMARY-RESULTS.json","arms":{"S0":4,"S1":6},"unit":"tasks","denominator_per_arm":24,"locations":["abstract","Table II","RQ3"]},
+    {"metric":"paired correctness transitions","source":"PAIRED-TRANSITIONS.json","cells":{"both_pass":4,"S0_fail_S1_pass":2,"S0_pass_S1_fail":0,"both_fail":18},"unit":"paired tasks","denominator":24,"locations":["Table III","RQ3"]},
+    {"metric":"provider requests","source":"COST-METRICS.json","arms":{"S0":547,"S1":540},"unit":"requests","denominator_per_arm":24,"locations":["Table II","RQ2"]},
+    {"metric":"provider tokens","source":"COST-METRICS.json","arms":{"S0":1878748,"S1":1790488},"unit":"tokens","denominator_per_arm":24,"locations":["Table II","RQ2"]},
+    {"metric":"operator adoption","source":"COST-METRICS.json","arms":{"S1":22},"unit":"runs","denominator":24,"locations":["abstract","Table II","RQ1"]},
+    {"metric":"safety counters","source":"SAFETY-METRICS.json","arms":{"S0":"all six zero","S1":"all six zero"},"unit":"events","denominator_per_arm":24,"locations":["Table III","RQ3"]}
+  ]
+}

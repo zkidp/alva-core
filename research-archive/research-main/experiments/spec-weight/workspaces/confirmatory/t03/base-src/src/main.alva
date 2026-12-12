@@ -1,0 +1,122 @@
+(module
+  (name "t03.main")
+  (version "0.1.0")
+  (dep "t03.meter" "0.1.0")
+  (dep "t03.budget" "0.1.0")
+  (cap io unsafe-ffi)
+  (export main)
+
+  ;; T03 base v1 driver: prints VERDICT <status> <total>.
+  ;; The task adds an optional `ECO <n>` line when the verdict carries an
+  ;; eco count greater than zero.
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn mk_device
+    (params (param id (prim string)) (param mode (prim string))
+            (param watts (prim i64)))
+    (returns t03.meter.Device)
+    (pure)
+    (body
+      (record t03.meter.Device
+        (id (ref id))
+        (mode (ref mode))
+        (watts (ref watts)))))
+
+  (fn scenario_ok
+    (params)
+    (returns (vec t03.meter.Device))
+    (pure)
+    (body
+      (vec t03.meter.Device
+        (call mk_device (string "d1") (string "normal") (int 120)))))
+
+  (fn scenario_default
+    (params)
+    (returns (vec t03.meter.Device))
+    (pure)
+    (body
+      (vec t03.meter.Device
+        (call mk_device (string "d1") (string "normal") (int 120))
+        (call mk_device (string "d2") (string "eco") (int 200)))))
+
+  (fn scenario_over
+    (params)
+    (returns (vec t03.meter.Device))
+    (pure)
+    (body
+      (vec t03.meter.Device
+        (call mk_device (string "d3") (string "normal") (int 200))
+        (call mk_device (string "d2") (string "eco") (int 200)))))
+
+  (fn scenario_empty
+    (params)
+    (returns (vec t03.meter.Device))
+    (pure)
+    (body
+      (vec t03.meter.Device)))
+
+  (fn print_verdict
+    (params (param devices (vec t03.meter.Device)) (param limit (prim i64)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let v (call t03.budget.verdict (ref devices) (ref limit))
+        (block
+          (call io.print
+            (call concat (string "VERDICT ")
+              (call concat (field (ref v) "status")
+                (call concat (string " ")
+                  (call to-string (field (ref v) "total"))))))
+          (ok (nil))))))
+
+  (fn sc_ok
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_verdict (call scenario_ok) (int 150))))
+
+  (fn sc_default
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_verdict (call scenario_default) (int 150))))
+
+  (fn sc_over
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_verdict (call scenario_over) (int 150))))
+
+  (fn sc_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_verdict (call scenario_empty) (int 150))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T03_SCENARIO") (string "ok"))
+        (if (== (ref scenario) (string "ok"))
+          (call sc_ok)
+          (if (== (ref scenario) (string "default"))
+            (call sc_default)
+            (if (== (ref scenario) (string "over"))
+              (call sc_over)
+              (if (== (ref scenario) (string "empty"))
+                (call sc_empty)
+                (err (call concat (string "E_T03_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

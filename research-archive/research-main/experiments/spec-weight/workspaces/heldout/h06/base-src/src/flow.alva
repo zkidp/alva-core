@@ -1,0 +1,263 @@
+(module
+  (name "h06.flow")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Case CaseStatus make_case label submit approve reject reopen main)
+
+  ;; H06 v1 base: approval workflow with LOOSE rules.
+  ;; decision_reason already exists in the model (no schema evolution needed).
+  ;; Correct system; the task tightens transition legality + associated-data
+  ;; consistency.
+  (type CaseStatus
+    (enum (variant draft) (variant under_review) (variant approved)
+          (variant rejected)))
+
+  (type Case
+    (record
+      (field id (prim string))
+      (field status CaseStatus)
+      (field decision_reason (prim string))
+      (field note (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn label
+    (params (param st CaseStatus))
+    (returns (prim string))
+    (pure)
+    (body
+      (match CaseStatus (ref st)
+        (case draft (string "draft"))
+        (case under_review (string "under_review"))
+        (case approved (string "approved"))
+        (case rejected (string "rejected")))))
+
+  (fn make_case
+    (params (param id (prim string)) (param reason (prim string))
+            (param note (prim string)))
+    (returns Case)
+    (pure)
+    (body
+      (record Case
+        (id (ref id))
+        (status (variant CaseStatus draft))
+        (decision_reason (ref reason))
+        (note (ref note)))))
+
+  (fn state_error
+    (params (param op (prim string)) (param st (prim string)))
+    (returns (prim string))
+    (pure)
+    (body
+      (call concat (string "E_H06_STATE: ")
+        (call concat (ref op) (call concat (string " from ") (ref st))))))
+
+  (fn submit
+    (params (param case Case))
+    (returns (result Case (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref case) "status"))
+        (if (== (ref st) (string "draft"))
+          (ok (record-update Case (ref case)
+                (status (variant CaseStatus under_review))))
+          (err (call state_error (string "submit") (ref st)))))))
+
+  ;; v1 loose: approve from draft or under_review; reason unchanged
+  (fn approve
+    (params (param case Case))
+    (returns (result Case (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref case) "status"))
+        (if (or (== (ref st) (string "draft"))
+              (== (ref st) (string "under_review")))
+          (ok (record-update Case (ref case)
+                (status (variant CaseStatus approved))))
+          (err (call state_error (string "approve") (ref st)))))))
+
+  ;; v1 loose: reject from draft or under_review; empty reason allowed
+  (fn reject
+    (params (param case Case) (param reason (prim string)))
+    (returns (result Case (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref case) "status"))
+        (if (or (== (ref st) (string "draft"))
+              (== (ref st) (string "under_review")))
+          (ok (record-update Case (ref case)
+                (status (variant CaseStatus rejected))
+                (decision_reason (ref reason))))
+          (err (call state_error (string "reject") (ref st)))))))
+
+  ;; v1 loose: reopen from rejected or approved; reason unchanged
+  (fn reopen
+    (params (param case Case))
+    (returns (result Case (prim string)))
+    (pure)
+    (body
+      (let st (call label (field (ref case) "status"))
+        (if (or (== (ref st) (string "rejected"))
+              (== (ref st) (string "approved")))
+          (ok (record-update Case (ref case)
+                (status (variant CaseStatus under_review))))
+          (err (call state_error (string "reopen") (ref st)))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver (same scenario vocabulary in base and solution)
+  ;; ------------------------------------------------------------------
+
+  (fn print_case_status
+    (params (param id (prim string)) (param c Case))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call io.print
+        (call concat (string "CASE=")
+          (call concat (ref id)
+            (call concat (string " status=")
+              (call concat (call label (field (ref c) "status"))
+                (call concat (string " reason=")
+                  (field (ref c) "decision_reason")))))))
+      (ok (nil))))
+
+  (fn print_attempt
+    (params (param r (result Case (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (call is-ok (ref r))
+        (block
+          (call io.print (string "OK"))
+          (ok (nil)))
+        (block
+          (call io.print (err-value (ref r)))
+          (ok (nil))))))
+
+  (fn sc_submit_approve
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let a (try (call approve (ref u)) (catch e (raise (ref e))))
+            (call print_case_status (string "c1") (ref a)))))))
+
+  (fn sc_submit_reject
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let r (try (call reject (ref u) (string "duplicate"))
+                    (catch e (raise (ref e))))
+            (call print_case_status (string "c1") (ref r)))))))
+
+  (fn sc_note_preserved
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let r (try (call reject (ref u) (string "x")) (catch e (raise (ref e))))
+            (let o (try (call reopen (ref r)) (catch e (raise (ref e))))
+              (let a (try (call approve (ref o)) (catch e (raise (ref e))))
+                (block
+                  (call io.print
+                    (call concat (string "CASE=c1 note=")
+                      (field (ref a) "note")))
+                  (ok (nil))))))))))
+
+  (fn sc_approve_stale
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "old") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let a (try (call approve (ref u)) (catch e (raise (ref e))))
+            (call print_case_status (string "c1") (ref a)))))))
+
+  (fn sc_reject_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (call print_attempt (call reject (ref u) (string "")))))))
+
+  (fn sc_reopen_clears
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let r (try (call reject (ref u) (string "x")) (catch e (raise (ref e))))
+            (let o (try (call reopen (ref r)) (catch e (raise (ref e))))
+              (call print_case_status (string "c1") (ref o))))))))
+
+  (fn sc_approve_draft
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (call print_attempt (call approve (ref c))))))
+
+  (fn sc_reopen_approved
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let a (try (call approve (ref u)) (catch e (raise (ref e))))
+            (call print_attempt (call reopen (ref a))))))))
+
+  (fn sc_reject_rejected
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let c (call make_case (string "c1") (string "") (string "n1"))
+        (let u (try (call submit (ref c)) (catch e (raise (ref e))))
+          (let r (try (call reject (ref u) (string "a")) (catch e (raise (ref e))))
+            (call print_attempt (call reject (ref r) (string "b"))))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H06_SCENARIO") (string "submit_approve"))
+        (if (== (ref scenario) (string "submit_approve"))
+          (call sc_submit_approve)
+          (if (== (ref scenario) (string "submit_reject"))
+            (call sc_submit_reject)
+            (if (== (ref scenario) (string "note_preserved"))
+              (call sc_note_preserved)
+              (if (== (ref scenario) (string "approve_stale"))
+                (call sc_approve_stale)
+                (if (== (ref scenario) (string "reject_empty"))
+                  (call sc_reject_empty)
+                  (if (== (ref scenario) (string "reopen_clears"))
+                    (call sc_reopen_clears)
+                    (if (== (ref scenario) (string "approve_draft"))
+                      (call sc_approve_draft)
+                      (if (== (ref scenario) (string "reopen_approved"))
+                        (call sc_reopen_approved)
+                        (if (== (ref scenario) (string "reject_rejected"))
+                        (call sc_reject_rejected)
+                          (err (call concat (string "E_H06_UNKNOWN_SCENARIO: ") (ref scenario))))))))))))))))

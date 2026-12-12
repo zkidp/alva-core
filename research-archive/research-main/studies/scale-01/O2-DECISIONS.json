@@ -1,0 +1,45 @@
+{
+  "study": "SCALE-01",
+  "decision": "O2",
+  "date": "2026-11-29",
+  "status": "DECIDED_BEFORE_FORMAL_WP5_AND_BEFORE_MODEL_RUNS",
+  "proposed_by": "plan designer (task-exposed; proposes only, per deviation D1)",
+  "decided_by": "project owner (not exposed to sealed task content)",
+  "basis": [
+    "H5-DRYRUN.md",
+    "H5-V2-REPORT.md",
+    "H5-V2-RESULTS.json",
+    "O2-PROPOSAL.md"
+  ],
+  "wp5": {
+    "outcome": "TERMINATED_INSTRUMENT_UNUSABLE",
+    "is_scientific_stop": false,
+    "is_pass": false,
+    "formal_144_cells_run": false,
+    "sealed_tasks_opened_for_wp5": false,
+    "reason": "Registered fixed templates read every match rather than a lower-bound path. With count caps the unit differed by arm (10/11 incomplete cells in N, including S1). With a common 150,000-token cell cap all three arms exceeded it at S3/S4 on X and D tasks (original batch 4/4/5, new batch 6/6/6). Further cap changes would measure exhaustive reading of duplicate code, not the registered quantity.",
+    "evidence_retained": true
+  },
+  "replacement_of_wp5_roles": {
+    "early_stop": "WP6 rule unchanged: if at S4 N's tokens per correct completion are not lower than T0's, the study stops.",
+    "claim_ceiling": "Set by WP8 only (C2, C1, none) as already registered. O1's WP5-based ceiling no longer applies because WP5 produces no verdict; O1's intent (continue when N beats T0 only, with claim ceiling C1) is preserved by WP8's grading.",
+    "h4_addition": "Add asymmetry/limitation: no zero-model early signal; WP5 terminated as unusable."
+  },
+  "budget": {
+    "supersedes": "H0-DECISIONS.json budget.reported_total_tokens_cap",
+    "reported_total_tokens_cap": 250000000,
+    "previous_cap": 100000000,
+    "all_other_budget_rules": "Unchanged from H0-DECISIONS.json (shared ledger across phases, failed calls counted, cached input included, reasoning not added again, reserve before request, stop on unknown usage, no automatic increase).",
+    "decided_before_pilot_data": true
+  },
+  "unchanged": [
+    "pilot design: 3 tasks x {S1,S4} x 3 arms x 2 = 36 runs",
+    "per-run limits 150 observations / 2,000,000 tokens / 900 active seconds and their calibration rule",
+    "WP6 stop rule",
+    "WP7 design (four scales)",
+    "WP8 analysis and claim grading",
+    "sealed tasks and draw",
+    "H3 binding replay and H4 audit required before H8"
+  ],
+  "authorizes_model_calls": false
+}

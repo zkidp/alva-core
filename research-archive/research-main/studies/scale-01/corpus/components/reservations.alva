@@ -1,0 +1,138 @@
+module warehouse.reservations version "1";
+dep warehouse.inventory "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Demand, Allocation, Plan, allocate, validate, commit_plan, release_plan, plan_for_package, smoke;
+type Demand = record { order: string, sku: string, quantity: i64, priority: i64, created: i64, allow_partial: bool };
+type Allocation = record { order: string, sku: string, requested: i64, assigned: i64, reservation: string, backordered: i64 };
+type Plan = record { allocations: vec<Allocation>, stock: warehouse.inventory.Stock, created: i64, expires: i64, state: string };
+type Transfer = record { id: string, sku: string, source: string, destination: string, quantity: i64, state: string };
+fn validate(demands: vec<Demand>) -> result<nil, string> pure {
+  for i in range(0, len(demands)) with checked: result<nil, string> = ok(nil) {
+    checked?;
+    let demand = get(demands, i);
+    if demand.order == "" || demand.sku == "" || demand.quantity <= 0 || demand.created < 0 { err("invalid demand") } else {
+      let duplicate = for j in range(0, i) with found: bool = false { found || (get(demands, j).order == demand.order && get(demands, j).sku == demand.sku) };
+      if duplicate { err("duplicate order line") } else { ok(nil) }
+    }
+  }
+}
+fn stock_item(stock: warehouse.inventory.Stock, sku: string) -> result<warehouse.inventory.Item, string> pure {
+  let matches = for i in range(0, len(stock.items)) with found: vec<warehouse.inventory.Item> = vec<warehouse.inventory.Item>[] {
+    let item = get(stock.items, i);
+    if item.sku == sku { append(found, item) } else { found }
+  };
+  if len(matches) == 1 { ok(get(matches, 0)) } else { err("unknown or ambiguous sku") }
+}
+fn precedes(left: Demand, right: Demand) -> bool pure {
+  left.priority > right.priority || (left.priority == right.priority && left.created < right.created)
+}
+fn insert_ordered(items: vec<Demand>, demand: Demand) -> vec<Demand> pure {
+  let position = for i in range(0, len(items)) with selected: i64 = len(items) {
+    if precedes(demand, get(items, i)) && selected == len(items) { i } else { selected }
+  };
+  let prefix = for i in range(0, position) with current: vec<Demand> = vec<Demand>[] { append(current, get(items, i)) };
+  for i in range(position, len(items)) with current: vec<Demand> = append(prefix, demand) { append(current, get(items, i)) }
+}
+fn ordered(demands: vec<Demand>) -> vec<Demand> pure {
+  for i in range(0, len(demands)) with items: vec<Demand> = vec<Demand>[] { insert_ordered(items, get(demands, i)) }
+}
+fn allocate_one(plan: Plan, demand: Demand) -> result<Plan, string> pure {
+  let item = stock_item(plan.stock, demand.sku)?;
+  let available = warehouse.inventory.available(item);
+  let assigned = if available >= demand.quantity { demand.quantity } else { if demand.allow_partial { available } else { 0 } };
+  let id = concat(demand.order, concat(":", demand.sku));
+  let stock = if assigned == 0 { plan.stock } else { warehouse.inventory.reserve(plan.stock, id, demand.sku, assigned, plan.created, plan.expires - plan.created)? };
+  let allocation = Allocation { order: demand.order, sku: demand.sku, requested: demand.quantity, assigned: assigned, reservation: if assigned == 0 { "" } else { id }, backordered: demand.quantity - assigned };
+  ok(Plan { ..plan, allocations: append(plan.allocations, allocation), stock: stock })
+}
+fn allocate(stock: warehouse.inventory.Stock, demands: vec<Demand>, now: i64, ttl: i64) -> result<Plan, string> pure {
+  validate(demands)?;
+  if ttl <= 0 { err("invalid allocation lease") } else {
+    let sorted = ordered(demands);
+    let initial = Plan { allocations: vec<Allocation>[], stock: stock, created: now, expires: now + ttl, state: "reserved" };
+    for i in range(0, len(sorted)) with plan: result<Plan, string> = ok(initial) { allocate_one(plan?, get(sorted, i)) }
+  }
+}
+fn commit_plan(plan: Plan, now: i64) -> result<Plan, string> pure {
+  if plan.state == "committed" { ok(plan) } else {
+    if plan.state != "reserved" || now >= plan.expires { err("plan unavailable") } else {
+      let stock = for i in range(0, len(plan.allocations)) with current: result<warehouse.inventory.Stock, string> = ok(plan.stock) {
+        let previous = current?;
+        let allocation = get(plan.allocations, i);
+        if allocation.assigned > 0 { warehouse.inventory.commit(previous, allocation.reservation, now) } else { ok(previous) }
+      };
+      ok(Plan { ..plan, stock: stock?, state: "committed" })
+    }
+  }
+}
+fn release_plan(plan: Plan) -> result<Plan, string> pure {
+  if plan.state == "released" { ok(plan) } else {
+    if plan.state != "reserved" { err("plan cannot be released") } else {
+      let stock = for i in range(0, len(plan.allocations)) with current: result<warehouse.inventory.Stock, string> = ok(plan.stock) {
+        let previous = current?;
+        let allocation = get(plan.allocations, i);
+        if allocation.assigned > 0 { warehouse.inventory.release(previous, allocation.reservation) } else { ok(previous) }
+      };
+      ok(Plan { ..plan, stock: stock?, state: "released" })
+    }
+  }
+}
+fn assigned_total(plan: Plan, order: string) -> i64 pure {
+  for i in range(0, len(plan.allocations)) with amount: i64 = 0 {
+    let allocation = get(plan.allocations, i);
+    amount + if allocation.order == order { allocation.assigned } else { 0 }
+  }
+}
+fn backorders(plan: Plan) -> vec<Demand> pure {
+  for i in range(0, len(plan.allocations)) with demands: vec<Demand> = vec<Demand>[] {
+    let allocation = get(plan.allocations, i);
+    if allocation.backordered > 0 {
+      append(demands, Demand { order: allocation.order, sku: allocation.sku, quantity: allocation.backordered, priority: 0, created: plan.created, allow_partial: true })
+    } else { demands }
+  }
+}
+fn fill_rate(plan: Plan) -> i64 pure {
+  let requested = for i in range(0, len(plan.allocations)) with total: i64 = 0 { total + get(plan.allocations, i).requested };
+  let assigned = for i in range(0, len(plan.allocations)) with total: i64 = 0 { total + get(plan.allocations, i).assigned };
+  if requested == 0 { 10000 } else { assigned * 10000 / requested }
+}
+fn start_transfer(id: string, sku: string, source: string, destination: string, quantity: i64) -> result<Transfer, string> pure {
+  if id == "" || sku == "" || source == "" || destination == "" || source == destination || quantity <= 0 { err("invalid transfer") } else {
+    ok(Transfer { id: id, sku: sku, source: source, destination: destination, quantity: quantity, state: "planned" })
+  }
+}
+fn ship_transfer(transfer: Transfer) -> result<Transfer, string> pure {
+  if transfer.state != "planned" { err("transfer cannot ship") } else { ok(Transfer { ..transfer, state: "in_transit" }) }
+}
+fn accept_transfer(transfer: Transfer, stock: warehouse.inventory.Stock) -> result<warehouse.inventory.Stock, string> pure {
+  if transfer.state != "in_transit" { err("transfer not in transit") } else {
+    warehouse.inventory.receive(stock, transfer.sku, transfer.quantity, transfer.id)
+  }
+}
+fn plan_for_package(package: build.model.Package, quantity: i64, created: i64) -> Demand pure {
+  Demand { order: package.name, sku: package.output_hash, quantity: quantity, priority: match build.model.BuildState package.state { pending => 2, built => 1, cached => 1, failed => 3 }, created: created, allow_partial: false }
+}
+fn response(plan: Plan) -> store.model.RouteResult pure {
+  store.model.text_response(if fill_rate(plan) == 10000 { 200 } else { 206 }, to_bytes(to_string(fill_rate(plan))))
+}
+fn fixture_stock() -> warehouse.inventory.Stock pure {
+  warehouse.inventory.Stock { items: vec<warehouse.inventory.Item>[warehouse.inventory.Item { sku: "bolt", on_hand: 10, reserved: 0, reorder_point: 1, batch: "B" }], reservations: vec<warehouse.inventory.Reservation>[], version: 0 }
+}
+fn fixture_demand(id: string, quantity: i64, priority: i64) -> Demand pure {
+  Demand { order: id, sku: "bolt", quantity: quantity, priority: priority, created: 0, allow_partial: true }
+}
+fn smoke() -> bool pure {
+  let plan = unwrap(allocate(fixture_stock(), vec<Demand>[fixture_demand("low", 8, 1), fixture_demand("high", 8, 2)], 0, 10));
+  assigned_total(plan, "high") == 8 && assigned_total(plan, "low") == 2
+}
+test priority_allocation { smoke() }
+test backorders_count { len(backorders(unwrap(allocate(fixture_stock(), vec<Demand>[fixture_demand("A", 12, 1)], 0, 10)))) == 1 }
+test fill_percentage { fill_rate(unwrap(allocate(fixture_stock(), vec<Demand>[fixture_demand("A", 20, 1)], 0, 10))) == 5000 }
+test no_partial { assigned_total(unwrap(allocate(fixture_stock(), vec<Demand>[Demand { ..fixture_demand("A", 20, 1), allow_partial: false }], 0, 10)), "A") == 0 }
+test plan_commit { get(unwrap(commit_plan(unwrap(allocate(fixture_stock(), vec<Demand>[fixture_demand("A", 3, 1)], 0, 10)), 1)).stock.items, 0).on_hand == 7 }
+test release_all { get(unwrap(release_plan(unwrap(allocate(fixture_stock(), vec<Demand>[fixture_demand("A", 3, 1)], 0, 10)))).stock.items, 0).reserved == 0 }
+test expired_plan { !is_ok(commit_plan(unwrap(allocate(fixture_stock(), vec<Demand>[fixture_demand("A", 3, 1)], 0, 10)), 10)) }
+test duplicate_order_line { !is_ok(validate(vec<Demand>[fixture_demand("A", 1, 0), fixture_demand("A", 2, 1)])) }
+test transfer_route { !is_ok(start_transfer("T", "bolt", "same", "same", 1)) }
+test transfer_receipt { get(unwrap(accept_transfer(unwrap(ship_transfer(unwrap(start_transfer("T", "bolt", "A", "B", 5)))), fixture_stock())).items, 0).on_hand == 15 }

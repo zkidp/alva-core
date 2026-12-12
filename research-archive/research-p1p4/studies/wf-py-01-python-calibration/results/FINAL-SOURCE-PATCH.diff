@@ -1,0 +1,20 @@
+--- fixture/pybuild/model.py
++++ final/pybuild/model.py
+@@ -11,7 +11,16 @@ class Package:
+ 
+ 
+ def topological_order(packages: dict[str, Package]) -> list[str]:
+-    """Return a stable order. Unknown dependencies are baseline-ignored."""
++    """Return a stable order, rejecting dependencies outside the manifest."""
++    missing = [
++        f"{package.name} -> {dependency}"
++        for package in packages.values()
++        for dependency in package.dependencies
++        if dependency not in packages
++    ]
++    if missing:
++        raise ValueError("missing dependencies: " + ", ".join(missing))
++
+     indegree = {name: 0 for name in packages}
+     children = {name: [] for name in packages}
+     for package in packages.values():

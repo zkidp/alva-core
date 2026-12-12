@@ -1,0 +1,312 @@
+{
+  "adjudication_note": "Canonical resolution: v3 should support help sections for man pages and plain text output. (+7 more); class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "094198002328f6fdefb57ddd85d3899aced6dbe89c622a83947030639ff8b8c0",
+  "authoritative_title_sha256": "09a66cd55c001ce09947c16db66bbf52a34b76b7ab2210e463566084abd9ffb7",
+  "bundle_manifest_sha256": "d13f677d4fd029236ada85303ae07910edd10ae4a6f41c4e42032867d044d0d3",
+  "candidate_id": "B058",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "This issue is to track feature implementation for v3. I'm mostly happy with the core functionality in v2, but there are a few rough edges. To that end, v3 will be mostly cleanup and streamlining.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "v3 will be a cleanup and streamlining release tracking a checklist of features.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive framing of a tracking issue does not create an obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Help \"sections\". This would be used to add sections to man pages, and to the plain text output.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "v3 should support help sections for man pages and plain text output.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "The desired behavior is explicitly deferred to #65.",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "Rethink the way `@` and `-` work. See #65.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O3",
+      "proposition": "v3 should rethink how @ and - arguments work.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 4,
+      "evidence_spans": [
+        {
+          "exact_text": "Support a single environment variable that is parsed for flags. eg. `APP=\"-a -bfoo --something\"`",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O4",
+      "proposition": "v3 should support a single environment variable whose contents are parsed as flags.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted with an example"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 5,
+      "evidence_spans": [
+        {
+          "exact_text": "Allow recursive value expansion: eg. given flag `foo=${BAR}` and flag `bar=asdf`, `foo` will evaluate to `asdf`.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O5",
+      "proposition": "v3 should allow recursive value expansion where flag values reference other flags.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted with an example"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 6,
+      "evidence_spans": [
+        {
+          "exact_text": "Support [mutually exclusive groups](https://docs.python.org/3/library/argparse.html#mutual-exclusion).",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O6",
+      "proposition": "v3 should support mutually exclusive flag groups.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "The author's uncertainty about the design is preserved as provisional modality.",
+      "evidence_order": 7,
+      "evidence_spans": [
+        {
+          "exact_text": "Support for mixed mode boolean+value flags. eg. `--purge`, `--purge=24h`? Could use a nil value to indicate not provided? Not sure this is a good idea, plus it's hard to parse.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O7",
+      "proposition": "v3 should support mixed-mode boolean+value flags (e.g., --purge and --purge=24h).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: doubts and provisional mechanics preserved within the proposed feature",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "The specific problem is deferred to #115.",
+      "evidence_order": 8,
+      "evidence_spans": [
+        {
+          "exact_text": "\"Fix\" default values (see #115).",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O8",
+      "proposition": "v3 should fix default-value handling.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "The mechanism is explicitly open ('somehow').",
+      "evidence_order": 9,
+      "evidence_spans": [
+        {
+          "exact_text": "Allow values to be configurable somehow (1)",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O9",
+      "proposition": "v3 should allow values to be configurable somehow.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tracking-issue proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "configuration",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The API for defining help sections is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: help sections in man pages and plain text output.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: help output generation (man pages and plain text)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_YES",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The resulting behavior/interface for @ and - is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The set of @ and - behaviors to change is not bounded here (deferred to #65).",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The behavior/outcome is stated only as 'rethink'; no condition or input semantics for @ and - are determined in this issue."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O4",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The configuration/interface for the single env var is not specified beyond an example.",
+        "MISSING_DOMAIN_BOUNDARY": "Which environment variable, its naming/setup, and interaction with existing env-var fallback mechanisms is not bounded.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: a designated environment variable is parsed as flags."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O5",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The expansion interface and error semantics are not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The expansion semantics (cycle handling, ordering, which values expand) are not bounded.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: a flag value referencing another flag via ${...} syntax."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O6",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The group declaration API and enforcement semantics are not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "How groups are declared and the boundary of mutual exclusion is not specified (argparse reference only).",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: flags within a mutually exclusive group."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O7",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The flag interface/parsing contract for mixed mode is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The set of such flags and the value semantics are not bounded; the author explicitly says the mechanics are undecided.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: a flag usable both as boolean and with a value (--purge / --purge=24h)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_YES",
+      "obligation_id": "O8",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The corrected default-value behavior is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The set of default-value problems to fix is not bounded.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition under which default values misbehave is not specified in this issue (deferred to #115)."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_YES",
+      "obligation_id": "O9",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The configurability API is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "Which values and which configuration dimensions is not bounded.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition/usage for configurability of values is not specified ('somehow')."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 90,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "alecthomas/kingpin",
+  "repository_id": 19794451,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 8,
+  "valid_obligation_ids": [
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9"
+  ],
+  "workload_id": "B054"
+}

@@ -1,0 +1,81 @@
+(module
+  (name "t14.park")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Entry total main)
+
+  ;; T14 base v1: parking fee total = hours * rate.
+  ;; The task adds a backward-compatible `extended_total(entry, extra_hours)`
+  ;; while keeping `total` exactly unchanged.
+
+  (type Entry
+    (record
+      (field id (prim string))
+      (field hours (prim i64))
+      (field rate (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn total
+    (params (param e Entry))
+    (returns (prim i64))
+    (pure)
+    (body
+      (* (field (ref e) "hours") (field (ref e) "rate"))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_entry
+    (params (param id (prim string)) (param hours (prim i64))
+            (param rate (prim i64)))
+    (returns Entry)
+    (pure)
+    (body
+      (record Entry
+        (id (ref id))
+        (hours (ref hours))
+        (rate (ref rate)))))
+
+  (fn scenario_old
+    (params)
+    (returns (vec Entry))
+    (pure)
+    (body
+      (vec Entry
+        (call mk_entry (string "e1") (int 3) (int 10))
+        (call mk_entry (string "e2") (int 5) (int 8)))))
+
+  (fn print_total
+    (params (param entries (vec Entry)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref entries)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (let e (call get (ref entries) (ref i))
+          (block
+            (call io.print
+              (call concat (string "TOTAL ")
+                (call concat (field (ref e) "id")
+                  (call concat (string " ")
+                    (call to-string (call total (ref e)))))))
+            (ref out))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T14_SCENARIO") (string "old"))
+        (if (== (ref scenario) (string "old"))
+          (call print_total (call scenario_old))
+          (err (call concat (string "E_T14_UNKNOWN_SCENARIO: ") (ref scenario))))))))

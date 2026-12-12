@@ -1,0 +1,90 @@
+{
+  "snapshot_id": "control-plane-stack-freeze-2026-08-18",
+  "phase": "confirmatory evaluation preparation (zero model tokens)",
+  "freeze_date": "2026-08-18",
+  "evidence_overview_commit": "277369c",
+  "stack": {
+    "layers": {
+      "RFC-0005": {"status": "implemented", "code_ref": "alva-core 97c88fd (merged main; v0.9 baseline)", "note": "operation grounding; efficacy failure-as-implemented in FORMAL-72"},
+      "RFC-0006": {"status": "implemented", "code_ref": "alva-core f494106", "note": "typed semantic construction; 8-run mechanism GO"},
+      "RFC-0007": {"status": "implemented", "code_ref": "alva-core c2498fd", "note": "semantic operand grounding; controlled D02 replay PASS 8/8; naturalistic INCONCLUSIVE"},
+      "LayerA": {"status": "implemented", "code_ref": "alva-core 0162dcb", "note": "handle canonicalization; 112-case replay GO"},
+      "RFC-0008": {"status": "implemented", "code_ref": "alva-core f54155f (contract: alias vs declared synonym)", "note": "capability catalog; mechanical GO 6/6 + naturalistic C01/C02 GO"}
+    },
+    "head_commit": "alva-core f54155f (codex/capability-catalog)",
+    "intervention_binary": {
+      "label": "v0.14.1-rfc0008",
+      "path": "~/replay/bins/alva-v0.14.1-rfc0008",
+      "sha256": "23213D914911A5385C55BE3C567CC0BD40BE8FC6E7D9DD2A8D2AAD52AF9A1B9D",
+      "recheck": "every run start; mismatch -> INVALID HARNESS"
+    },
+    "control_binary": {
+      "label": "v0.9-rfc0005-aep",
+      "path": "~/replay/bins/alva-v0.9-rfc0005-aep",
+      "sha256": "B649C8FC5831C496744CD3886C267A5D498579444A5620976E071A130AF14004",
+      "code_commit": "alva-core 97c88fd",
+      "note": "RFC-0005 ON surface (37 tools); CONTROL arm of CONFIRMATORY-01"
+    },
+    "docs": {
+      "CONTROL": {"file": "heldout-rfc0005/docs/AEP_TOOLS.on.md", "chash": "E4F489C5A872D676242B6D372B9B3593BB0A7C23D659442C677FA2B17EF66FB2", "tools": 37},
+      "TREATMENT": {"file": "capability-suite/confirmatory-01/docs/AEP_TOOLS.on.md", "chash": "D1D91086F5FB2DE88D2E90FCE5185409250A9FA5213806E10C253253815BB08A", "tools": 41, "status": "ACTIVE CONFIRMATORY-01 CANONICAL"}
+    },
+    "docs_history": {
+      "87D0FD4636FD7BC7C6A7806C0471A237B0EEE854BAFB3BCC26AC66692AEAC294": {
+        "status": "SUPERSEDED",
+        "reason": "AP-01 pre-run arm-purity defect: incomplete diagnostic delta document (omitted RFC-0005/base AEP surface)",
+        "superseded_by": "D1D91086F5FB2DE88D2E90FCE5185409250A9FA5213806E10C253253815BB08A"
+      }
+    },
+    "incidents": {
+      "AP-01": {
+        "title": "incomplete TREATMENT agent-facing documentation",
+        "discovered_at": "arm-purity final check (gate 1), before any confirmatory run",
+        "model_runs_before_correction": 0,
+        "outcomes_observed": 0,
+        "task_authoring_changed": false,
+        "binary_changed": false,
+        "protocol_hypothesis_changed": false,
+        "intervention_changed": false,
+        "fix": "new CONFIRMATORY-01 canonical TREATMENT doc (RFC-0005 37 + RFC-0006 2 + RFC-0008 2 = 41; RFC-0007/Layer A as semantic enhancements)",
+        "fix_chash": "D1D91086F5FB2DE88D2E90FCE5185409250A9FA5213806E10C253253815BB08A"
+      },
+      "AP-02": {
+        "title": "base_air task hashes recorded with non-canonical sort order",
+        "discovered_at": "no-model rehearsal (before any model run)",
+        "detail": "16/16 base_air hashes in SUITE-MANIFEST were computed with culture-aware sort ('_' before '.'), diverging from the runner's canonical byte-order sorted chash; base-air file CONTENT verified byte-identical on both sides",
+        "fix": "recomputed 16 base_air hashes with canonical Python chash (byte-order sorted); updated SUITE-MANIFEST.json + 16 MANIFEST.md",
+        "model_runs_before_correction": 0,
+        "task_content_changed": false,
+        "binary_changed": false
+      }
+    },
+    "feature_gates": {
+      "A1": "unset (ALVA_AEP_ENABLE_EXPERIMENTAL_A1 absent)",
+      "RFC0004": "absent",
+      "experimental_others": "none"
+    }
+  },
+  "runtime_envelope": {
+    "image": {"name": "alva-heldout-agent:local", "digest": "sha256:0d391ed545285ea8ad7237483186f6af1fa2b0ab24cad624abc0fa0941b9a0d5"},
+    "model": {
+      "primary": "deepseek-v4-flash",
+      "provider": "deepseek",
+      "relay": "https://api.deepseek.com",
+      "env": {"CODEX_MODEL": "deepseek-v4-flash", "MODEL_RELAY": "https://api.deepseek.com", "ALVA_PROVIDER": "deepseek"},
+      "temperature": "not set",
+      "seed": "not set"
+    },
+    "prompt": {"template": "HELDOUT_PROMPT_AEP", "sha256": "F8BF0C9EE6416403D80117E1F1FEDAF320F3E8A65CCC1102C5E3F924A343AE9E"},
+    "hard_cap": {"seconds": 3600, "mechanism": "docker run -> p.wait(3600) -> kill; before any model call"},
+    "toolchain": {"rustc": "1.97.1 (8bab26f4f 2026-07-14)", "cargo": "1.97.1 (c980f4866 2026-06-30)", "target": "stable-x86_64-unknown-linux-gnu", "flags": "RUSTFLAGS='-C target-feature=+crt-static'", "artifact": "ELF 64-bit static-pie x86-64"},
+    "runner": {"base": "heldout_capability_host.py v0.6", "confirmatory_runner": "to be frozen at no-model rehearsal (must not alter envelope)"},
+    "isolation": {"network": "alva-replay-relay (relay-only)", "verifier": "host-only", "workspace": "fresh per run, source absent"}
+  },
+  "frozen_evidence_refs": [
+    "research/CONTROL-PLANE-EVIDENCE-OVERVIEW.md @ 277369c",
+    "rfc/RFC-0005/0006/0007/0008 + backlog/Layer-A docs (see overview)",
+    "capability-suite/heldout-rfc0006, heldout-rfc0007, heldout-capability-catalog datasets"
+  ],
+  "next": "CONFIRMATORY-01-PROTOCOL.md + new held-out task suite design (no model tokens until rehearsal + freeze)"
+}
