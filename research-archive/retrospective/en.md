@@ -1,7 +1,7 @@
 # I spent four months trying to prove coding agents should edit programs differently. Mostly, they shouldn't.
 
 *A retrospective on ALVA: ~67 studies, August 5 – December 2, 2026, mostly negative results.*
-*Raw data and reports: [research-archive](../README.md) (chapter-to-data map: [INDEX.md](../INDEX.md)) · Discussion: [link TBD] · 中文完整版: [zh.md](zh.md)*
+*Raw data and reports: [research-archive](../README.md) (chapter-to-data map: [INDEX.md](../INDEX.md)) · Discussion: [GitHub Discussions #50](https://github.com/zkidp/alva-core/discussions/50) · 中文完整版: [zh.md](zh.md)*
 
 ## TL;DR
 
@@ -334,7 +334,7 @@ Nearly all the code, tasks, verifiers, runs, analyses and reports were produced 
 6. Is −28% tokens at equal correctness worth it in practice, given that most of those tokens are cached?
 7. How do you get real independence when AI agents run your research?
 
-Comments, replications and rebuttals using the raw data are very welcome: [discussion link TBD].
+Comments, replications and rebuttals using the raw data are very welcome in the [discussion thread](https://github.com/zkidp/alva-core/discussions/50).
 
 *Disclosure: most code, experiment execution, analysis and reports were produced by AI coding agents (mainly OpenAI Codex) under rules I set. This write-up was drafted with Claude and checked against the original reports; I am responsible for its content.*
 
