@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "c531ff14f16b16c7d1f3b3e91ccedd4ac4009a8a6effdad52a8a59b08394434e",
+        "reason": "rename relation is absent",
+        "resulting_revision": "c531ff14f16b16c7d1f3b3e91ccedd4ac4009a8a6effdad52a8a59b08394434e",
+        "state_changed": false,
+        "status": "RECOVERY_UNRESOLVED",
+        "witness_status": "UNSATISFIED"
+      },
+      "case_id": "A_NOOP_INTENT_ABSENT",
+      "expected": "RECOVERY_UNRESOLVED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "d201ff35bc5b9813820ad40a35609f9ca7bb1dfa810620ae48e903be80e9f087",
+        "reason": "new name exists and old name is absent",
+        "resulting_revision": "d201ff35bc5b9813820ad40a35609f9ca7bb1dfa810620ae48e903be80e9f087",
+        "state_changed": false,
+        "status": "RECOVERY_ALREADY_SATISFIED",
+        "witness_status": "SATISFIED"
+      },
+      "case_id": "B_NOOP_ALREADY_SATISFIED",
+      "expected": "RECOVERY_ALREADY_SATISFIED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "c531ff14f16b16c7d1f3b3e91ccedd4ac4009a8a6effdad52a8a59b08394434e",
+        "reason": "rename relation is absent",
+        "resulting_revision": "41c3b9fb0de9d17acfd780240514e4abfef91373495e5bd14b5c233aea180517",
+        "state_changed": true,
+        "status": "RECOVERY_UNRESOLVED",
+        "witness_status": "UNSATISFIED"
+      },
+      "case_id": "C_CHANGED_INTENT_ABSENT",
+      "expected": "RECOVERY_UNRESOLVED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "c531ff14f16b16c7d1f3b3e91ccedd4ac4009a8a6effdad52a8a59b08394434e",
+        "reason": "new name exists and old name is absent",
+        "resulting_revision": "d201ff35bc5b9813820ad40a35609f9ca7bb1dfa810620ae48e903be80e9f087",
+        "state_changed": true,
+        "status": "RECOVERY_APPLIED",
+        "witness_status": "SATISFIED"
+      },
+      "case_id": "D_CHANGED_INTENT_SATISFIED",
+      "expected": "RECOVERY_APPLIED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "5def52d51ec0c0bbe4ac3238086f4921fa0989114b1d1cfe2ea2c53e48de3acd",
+        "reason": "requested signature is present",
+        "resulting_revision": "2ab497d76d330e9514aa751d673c27dd58f2f166085fd5246ce05ae34cb02241",
+        "state_changed": true,
+        "status": "RECOVERY_APPLIED",
+        "witness_status": "SATISFIED"
+      },
+      "case_id": "E_SIGNATURE_STALE",
+      "expected": "RECOVERY_APPLIED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "b3f101fdbb1333227e5886657284d65ecc38b7f2d8c931bffc0f5388f9a4143a",
+        "reason": "operation is not legal at current revision",
+        "resulting_revision": "b3f101fdbb1333227e5886657284d65ecc38b7f2d8c931bffc0f5388f9a4143a",
+        "state_changed": false,
+        "status": "RECOVERY_REJECTED",
+        "witness_status": "UNSATISFIED"
+      },
+      "case_id": "F_GENUINE_CONFLICT",
+      "expected": "RECOVERY_REJECTED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "06ca5a8af3262f3d5d0424a71ae0a62ab25537db0ae1e6687f9a5a7fbf25115b",
+        "reason": "rename requires valid old/new names and entity_id",
+        "resulting_revision": "06ca5a8af3262f3d5d0424a71ae0a62ab25537db0ae1e6687f9a5a7fbf25115b",
+        "state_changed": false,
+        "status": "RECOVERY_REJECTED",
+        "witness_status": "INVALID_OPERATION"
+      },
+      "case_id": "G_INVALID_OPERATION",
+      "expected": "RECOVERY_REJECTED",
+      "pass": true
+    },
+    {
+      "actual": {
+        "base_revision": "stale-base",
+        "current_revision": "da3d82890371fb53f859786d09da3ea16910be6b18f2f8f72076328d527a09b3",
+        "reason": "unsupported operation kind: REWRITE_BEHAVIOR",
+        "resulting_revision": "da3d82890371fb53f859786d09da3ea16910be6b18f2f8f72076328d527a09b3",
+        "state_changed": false,
+        "status": "RECOVERY_REJECTED",
+        "witness_status": "INTENT_NOT_MACHINE_CHECKABLE"
+      },
+      "case_id": "H_UNSUPPORTED_WITNESS",
+      "expected": "RECOVERY_REJECTED",
+      "pass": true
+    }
+  ],
+  "passed": 8,
+  "schema": "alva.rr00.fixture-results.v1",
+  "status": "PASS",
+  "total": 8
+}

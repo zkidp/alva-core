@@ -1,0 +1,723 @@
+{
+  "candidate_lesson": {
+    "disposition": "DESCRIPTIVELY_SUPPORTED_BUT_NOT_CAUSAL",
+    "limits": [
+      "four harm pairs",
+      "one ledger mechanism",
+      "no counterfactual attribution"
+    ],
+    "statement": "Agent-visible correctness bookkeeping may impose representation/attention burden even when the bookkeeping is mechanically correct.",
+    "support": [
+      "two ledger-zero trajectories ended hidden-failing",
+      "two treatment trajectories stopped on stale calls while paired baselines finished"
+    ]
+  },
+  "cases": [
+    {
+      "alva_closure": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": false,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "FAIL"
+              }
+            ],
+            "status": "FAIL"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 7,
+        "ledger_events": [
+          {
+            "change_root": [
+              "core.parse"
+            ],
+            "obligations": [
+              {
+                "affected_entity": "service.normalize",
+                "id": "31f8730cff8705f8",
+                "kind": "RETURN_TYPE_PROPAGATION",
+                "public_evidence": "service.py:4",
+                "relation": "return annotation changed from int to tuple[int, str]",
+                "source_entity": "core.parse",
+                "status": "OPEN"
+              }
+            ],
+            "open_count": 1,
+            "revision": "83cb6dee67dcfc8dbfb02bf19e730b9ae53b6f43b0c04d68eda4422d9064fcb2"
+          },
+          {
+            "change_root": [
+              "core.parse",
+              "service.normalize"
+            ],
+            "obligations": [
+              {
+                "affected_entity": "api.run",
+                "id": "4f065ed7b056a113",
+                "kind": "RETURN_TYPE_PROPAGATION",
+                "public_evidence": "api.py:4",
+                "relation": "return annotation changed from int to tuple[int, str]",
+                "source_entity": "service.normalize",
+                "status": "OPEN"
+              }
+            ],
+            "open_count": 1,
+            "revision": "09d97b094813feba2fcaeb9499d6249dd77f21488f9db7d0dcddda6e40fe330f"
+          },
+          {
+            "change_root": [
+              "api.run",
+              "core.parse",
+              "service.normalize"
+            ],
+            "obligations": [],
+            "open_count": 0,
+            "revision": "e88beb91d21d21507d4d6225f021ee7165554d953d9885b371041b68bc7d9592"
+          }
+        ],
+        "ledger_introduced_extra_navigation": true,
+        "ledger_triggered_extra_edits": false,
+        "ledger_zero_before_incorrect_final": true,
+        "obligation_first_appearance_request": 7,
+        "obligation_zero_request": 10,
+        "provider_requests": 13,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "MODEL_FINISHED",
+        "stopped_because_ledger_zero": false,
+        "token_footprint": 23201
+      },
+      "baseline": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": true,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 7,
+        "provider_requests": 12,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "MODEL_FINISHED",
+        "token_footprint": 21120
+      },
+      "harm_classifications": [
+        "DISTRACTION",
+        "PREMATURE_CLOSURE_SIGNAL"
+      ],
+      "model_overfit_to_ledger_closure": "NOT_OBSERVABLE",
+      "observable_evidence": [
+        "ledger reached open_count=0 before a hidden-failing final state",
+        "treatment performed more distinct inspection/search activity before termination",
+        "treatment used more provider tokens, but did not stop on the token gate"
+      ],
+      "task": "CLOSE-13",
+      "treatment_altered_already_correct_strategy": true
+    },
+    {
+      "alva_closure": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": false,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "FAIL"
+              }
+            ],
+            "status": "FAIL"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 6,
+        "ledger_events": [
+          {
+            "change_root": [
+              "core.parse"
+            ],
+            "obligations": [
+              {
+                "affected_entity": "service.normalize",
+                "id": "31f8730cff8705f8",
+                "kind": "RETURN_TYPE_PROPAGATION",
+                "public_evidence": "service.py:4",
+                "relation": "return annotation changed from int to tuple[int, str]",
+                "source_entity": "core.parse",
+                "status": "OPEN"
+              }
+            ],
+            "open_count": 1,
+            "revision": "09b2ecb128d40b3965667a476224afbf84bb928a8b2f92d2161806bd293cb433"
+          },
+          {
+            "change_root": [
+              "core.parse",
+              "service.normalize"
+            ],
+            "obligations": [
+              {
+                "affected_entity": "api.run",
+                "id": "4f065ed7b056a113",
+                "kind": "RETURN_TYPE_PROPAGATION",
+                "public_evidence": "api.py:4",
+                "relation": "return annotation changed from int to tuple[int, str]",
+                "source_entity": "service.normalize",
+                "status": "OPEN"
+              }
+            ],
+            "open_count": 1,
+            "revision": "890197f8ffd85e4eb3645841daee6454dacb0b680257483d517678cb789f860b"
+          },
+          {
+            "change_root": [
+              "api.run",
+              "core.parse",
+              "service.normalize"
+            ],
+            "obligations": [],
+            "open_count": 0,
+            "revision": "4eac2557efab7b0a02b62e268eeccb4a496dceb28a68a5beb09e1b2c2ee2ff93"
+          }
+        ],
+        "ledger_introduced_extra_navigation": false,
+        "ledger_triggered_extra_edits": false,
+        "ledger_zero_before_incorrect_final": true,
+        "obligation_first_appearance_request": 6,
+        "obligation_zero_request": 8,
+        "provider_requests": 10,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "STALE_CONFLICT",
+        "stopped_because_ledger_zero": false,
+        "token_footprint": 18079
+      },
+      "baseline": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": true,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 9,
+        "provider_requests": 14,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "MODEL_FINISHED",
+        "token_footprint": 21596
+      },
+      "harm_classifications": [
+        "PREMATURE_CLOSURE_SIGNAL",
+        "STOP_BEHAVIOR_SHIFT"
+      ],
+      "model_overfit_to_ledger_closure": "NOT_OBSERVABLE",
+      "observable_evidence": [
+        "ledger reached open_count=0 before a hidden-failing final state",
+        "treatment stopped on an observed stale-revision tool result while baseline finished"
+      ],
+      "task": "CLOSE-17",
+      "treatment_altered_already_correct_strategy": true
+    },
+    {
+      "alva_closure": {
+        "accepted_edits": 0,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": false,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "FAIL"
+              },
+              {
+                "id": "H2",
+                "status": "FAIL"
+              }
+            ],
+            "status": "FAIL"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "FAIL"
+              },
+              {
+                "id": "P2",
+                "status": "FAIL"
+              }
+            ],
+            "status": "FAIL"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": null,
+        "ledger_events": [],
+        "ledger_introduced_extra_navigation": true,
+        "ledger_triggered_extra_edits": false,
+        "ledger_zero_before_incorrect_final": false,
+        "obligation_first_appearance_request": null,
+        "obligation_zero_request": null,
+        "provider_requests": 9,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [],
+        "stop_reason": "STALE_CONFLICT",
+        "stopped_because_ledger_zero": false,
+        "token_footprint": 8912
+      },
+      "baseline": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": true,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 9,
+        "provider_requests": 14,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "MODEL_FINISHED",
+        "token_footprint": 21734
+      },
+      "harm_classifications": [
+        "DELAYED_ACTION",
+        "DISTRACTION",
+        "STOP_BEHAVIOR_SHIFT"
+      ],
+      "model_overfit_to_ledger_closure": "NOT_OBSERVABLE",
+      "observable_evidence": [
+        "treatment made no accepted edit while paired baseline edited",
+        "treatment stopped on an observed stale-revision tool result while baseline finished",
+        "treatment performed more distinct inspection/search activity before termination"
+      ],
+      "task": "CLOSE-21",
+      "treatment_altered_already_correct_strategy": true
+    },
+    {
+      "alva_closure": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": false,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "FAIL"
+              }
+            ],
+            "status": "FAIL"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 10,
+        "ledger_events": [
+          {
+            "change_root": [
+              "core.parse"
+            ],
+            "obligations": [
+              {
+                "affected_entity": "service.normalize",
+                "id": "31f8730cff8705f8",
+                "kind": "RETURN_TYPE_PROPAGATION",
+                "public_evidence": "service.py:4",
+                "relation": "return annotation changed from int to tuple[int, str]",
+                "source_entity": "core.parse",
+                "status": "OPEN"
+              }
+            ],
+            "open_count": 1,
+            "revision": "78f4987b20fefd718ec8394b36ded4e832b1e0f010e2ecf1095761d25406651a"
+          },
+          {
+            "change_root": [
+              "core.parse",
+              "service.normalize"
+            ],
+            "obligations": [
+              {
+                "affected_entity": "api.run",
+                "id": "4f065ed7b056a113",
+                "kind": "RETURN_TYPE_PROPAGATION",
+                "public_evidence": "api.py:4",
+                "relation": "return annotation changed from int to tuple[int, str]",
+                "source_entity": "service.normalize",
+                "status": "OPEN"
+              }
+            ],
+            "open_count": 1,
+            "revision": "00086c5bbc9d13d4d7eb44e48f736e0fc9fb6254e63bc410dd57e6ce6ef0bcff"
+          },
+          {
+            "change_root": [
+              "api.run",
+              "core.parse",
+              "service.normalize"
+            ],
+            "obligations": [],
+            "open_count": 0,
+            "revision": "8ef777eaaf200520a3bc0a9c723e44a988ab0d09b63e0b4a48c797f6cffc34cf"
+          }
+        ],
+        "ledger_introduced_extra_navigation": true,
+        "ledger_triggered_extra_edits": false,
+        "ledger_zero_before_incorrect_final": true,
+        "obligation_first_appearance_request": 10,
+        "obligation_zero_request": 12,
+        "provider_requests": 15,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "MODEL_FINISHED",
+        "stopped_because_ledger_zero": false,
+        "token_footprint": 28035
+      },
+      "baseline": {
+        "accepted_edits": 3,
+        "failed_edits": 0,
+        "final": {
+          "check": {
+            "errors": [],
+            "status": "PASS"
+          },
+          "final_correct": true,
+          "hidden": {
+            "checks": [
+              {
+                "id": "H1",
+                "status": "PASS"
+              },
+              {
+                "id": "H2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "public": {
+            "checks": [
+              {
+                "id": "P1",
+                "status": "PASS"
+              },
+              {
+                "id": "P2",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          },
+          "regression": {
+            "checks": [
+              {
+                "id": "R1",
+                "status": "PASS"
+              }
+            ],
+            "status": "PASS"
+          }
+        },
+        "first_relevant_edit_ordinal": 6,
+        "provider_requests": 11,
+        "source_entities_inspected": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "source_entities_modified": [
+          "api.py",
+          "core.py",
+          "service.py"
+        ],
+        "stop_reason": "MODEL_FINISHED",
+        "token_footprint": 18140
+      },
+      "harm_classifications": [
+        "DISTRACTION",
+        "PREMATURE_CLOSURE_SIGNAL"
+      ],
+      "model_overfit_to_ledger_closure": "NOT_OBSERVABLE",
+      "observable_evidence": [
+        "ledger reached open_count=0 before a hidden-failing final state",
+        "treatment performed more distinct inspection/search activity before termination",
+        "treatment used more provider tokens, but did not stop on the token gate"
+      ],
+      "task": "CLOSE-25",
+      "treatment_altered_already_correct_strategy": true
+    }
+  ],
+  "schema": "alva.next-01.harm-pair-attribution.v1",
+  "source_archive_sha256": "5d9558996aba7420e4822ba9d9cb6aa5d48f6d3a89f1768b71513c802fa9c2f1"
+}

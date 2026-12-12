@@ -1,0 +1,77 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0021",
+ "diagnostics": {
+  "E_AEP_002": 4,
+  "E_AEP_AMBIGUOUS_ENTITY": 4,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 40,
+  "E_AEP_NO_TRANSACTION": 4,
+  "E_AEP_OP": 41,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 51,
+  "E_AIR_DANGLING_CHILD": 8,
+  "E_DIAG": 4,
+  "E_EXPERIMENTAL_A1": 8,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H11_UNKNOWN_SCENARIO": 1,
+  "E_MODULE_004": 7,
+  "E_NAME_001": 24,
+  "E_NAME_003": 14,
+  "E_PARSE_001": 2,
+  "E_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TYPE_001": 3,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "True check ok\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38299 add_function module=TASKID.dispatch name=vv_a returns=i64 >/dev/null; python3 /opt/alva/aep.py --port 38299 add_function module=TASKID.dispatch name=vv_b returns=i64 >/dev/null; RA=$(python3 /opt/alva/aep.py --port 38299 resolve_entity name=vv_a kind=func",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38299 add_function module=TASKID.dispatch name=vv_a returns=i64 >/dev/null; python3 /opt/alva/aep.py --port 38299 add_function module=TASKID.dispatch name=vv_b returns=i64 >/dev/null; RA=$(python3 /opt/alva/aep.py --port 38299 resolve_entity name=vv_a kind=func",
+    "out": "A=bd623aa0472e6444cf967cb3e328e40a7b44a70bb0816b1d7cc0239f2ecb8bc3 B=ead4510e6a1d07378574a566db192878b97ab90c838f0ac8503b5bbdb69887f3\nbodies before append:\nA: ['28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2']\nB: ['28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2']\nappend to vv_a:\n{'new_revision': '28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2'}\nbodies after:\nA: ['28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2']\nB: ['28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2']\ninspect_body A:\n(block rev=5ce4a94133294f70c1da58149602bf38005de661a2fc86ace58992ab06036bcb steps:((literal value=99 rev=1751592bad1562868e67d3970ae9a6af0a01877a32a21\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"echo \\\"== mutate id node value to ref item ==\\\"; python3 /opt/alva/aep.py --port 38299 replace_expression parent=7aef87792f8231f393a9a7499e112b90b1ac1deddfd570b17ea26792c5bd7c47 child=280bdbdc1aee2288f7865036c86f6c966e098fd9a1c0f7d953b8d8ddceb6d1f2 position=value; echo \\\"== print_list b",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"echo \\\"== mutate id node value to ref item ==\\\"; python3 /opt/alva/aep.py --port 38299 replace_expression parent=7aef87792f8231f393a9a7499e112b90b1ac1deddfd570b17ea26792c5bd7c47 child=280bdbdc1aee2288f7865036c86f6c966e098fd9a1c0f7d953b8d8ddceb6d1f2 position=value; echo \\\"== print_list b",
+    "out": "body slot: ['fc2fc827baf8c71785db80954e0dd57e94898b9b79993093c63c2a2e5335d608']\n== print_list body dump: find id field ==\n                              args:\n                                - field 7aef87792f82 name=id\n                                  value:\n                                    - ref 280bdbdc1aee name=item\n== id node now ==\n{'value': ['280bdbdc1aee2288f7865036c86f6c966e098fd9a1c0f7d953b8d8ddceb6d1f2']}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 38299 replace_expression parent=7f8bf32deafc1dbca06e18c0eb215a2b9132e1a36b4e766da00fc3a5d5e693ca child=da72d03422d5812303e9893e9b1bb41a35fca8347c46ee62e3ede73e7f53bf1f position=cond; echo \\\"== check ==\\\"; python3 /opt/alva/aep.py --port 38299 check_transa",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 38299 replace_expression parent=7f8bf32deafc1dbca06e18c0eb215a2b9132e1a36b4e766da00fc3a5d5e693ca child=da72d03422d5812303e9893e9b1bb41a35fca8347c46ee62e3ede73e7f53bf1f position=cond; echo \\\"== check ==\\\"; python3 /opt/alva/aep.py --port 38299 check_transa",
+    "out": "False check failed: 0:0: error: E_TYPE_001: if condition must be bool (found i64)\n"
+   }
+  ]
+ },
+ "n_items": 677,
+ "task_text": "# Task: TASKID \u2014 Candidate normalization: stable filter + dedup + ordering\n\n> Held-out RFC suite \u00b7 Shape: Collection/data transformation (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic candidate-normalization\nmodule (`TASKID.dispatch`). Candidates have `id`, `zone`, `score`, `seq`, and\n`active`. The current `normalize` keeps only active candidates and sorts them\nby score descending (ties keep input order); it does **not** remove duplicate\nids and does not apply a secondary tie-break. The program is driven by the\nenvironment variable `H11_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nExtend `normalize` to the full contract:\n\n1. keep only `active = true`;\n2. when the same `id` appears more than once, keep only the **best** record\n   (higher `score` wins; equal score -> smaller `seq` wins; fully identical\n   records -> first occurrence);\n3. order the result by `score` **descending**;\n4. on equal score, order by `seq` **ascending**;\n5. records that rank fully equal must keep their **original stable order**.\n\nThe result still contains multiple distinct ids (this is not a\nbest-candidate pick). Empty input produces the fixed output `EMPTY`.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios (including\npermuted input arrangements) and checks exact output lines: filtering,\ndedup identity, dedup winner selection, primary ordering, tie-break ordering,\nstability, and empty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "ABORT": 164,
+  "CHECK": 12,
+  "CONSTRUCT": 26,
+  "INSPECT": 184,
+  "MUTATE": 34,
+  "OTHER": 40
+ },
+ "trajectory_first_last": [
+  "OTHER",
+  "ABORT"
+ ],
+ "verifier_outcome": false
+}

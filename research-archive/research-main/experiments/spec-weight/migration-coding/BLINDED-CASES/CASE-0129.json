@@ -1,0 +1,88 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0129",
+ "diagnostics": {
+  "E_AEP_002": 2,
+  "E_AEP_004": 24,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 2,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 27,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 40,
+  "E_AIR_CYCLE": 1,
+  "E_CALL_001": 9,
+  "E_CALL_001E_CALL_002E_CALL_003": 1,
+  "E_CALL_002": 3,
+  "E_DIAG": 37,
+  "E_EXPERIMENTAL_A1": 3,
+  "E_FLAG_BACKUP_SEMANTICS": 6,
+  "E_MODULE_004": 13,
+  "E_NAME_001": 66,
+  "E_NAME_003": 4,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICAT": 1,
+  "E_QUERY_ELEM_VAR_INVALID": 2,
+  "E_QUERY_ELEM_VAR_MISSING": 2,
+  "E_QUERY_PREDICATE_MISSING": 2,
+  "E_QUERY_TARGET_MISSING": 1,
+  "E_QUERY_UNKNOWN_KIND": 7,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_DUPLICATE_FIELD": 1,
+  "E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_RECORD_UPDATE_TYPE_": 1,
+  "E_STORAGE_002": 28,
+  "E_STORAGE_003": 8,
+  "E_STORAGE_004": 2,
+  "E_T03_UNKNOWN_SCENARIO": 2,
+  "E_TYPE_001": 4,
+  "E_VALUE": 4
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 3 modules checked (project TASKID)\ncheck_exit=0\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40901 replace_expression parent=745abdc7f0866a497c3c358462ecfc2256b58ca361b1bf162d52d16b1c24cd84 child=c17fc6ae41112ac89d69ba76fcfc348422b10bd04629b8031401a85c4c0c4649 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40901 replace_expression parent=745abdc7f0866a497c3c358462ecfc2256b58ca361b1bf162d52d16b1c24cd84 child=c17fc6ae41112ac89d69ba76fcfc348422b10bd04629b8031401a85c4c0c4649 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":519,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"745abdc7f0866a497c3c358462ecfc2256b58ca361b1bf162d52d16b1c24cd84\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40901 replace_expression parent=c9ed40e9d72be1430da2081684698d6d6d12e8386434640305fdeb710985b1e2 child=40e9ae405e780462f2442abc6e9cd7037e7882be44636bb9e72856c6e6baf349 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40901 replace_expression parent=c9ed40e9d72be1430da2081684698d6d6d12e8386434640305fdeb710985b1e2 child=40e9ae405e780462f2442abc6e9cd7037e7882be44636bb9e72856c6e6baf349 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":524,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"c9ed40e9d72be1430da2081684698d6d6d12e8386434640305fdeb710985b1e2\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40901 replace_expression parent=41075ed61a0642ad06e2557088cb7925b940fabd760d1c2789186a561f359f6f child=76f9947a3efc5fbaad70c4ab986fffbf81c1ad0047742beb0712f76ec9953d8e position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 40901 replace_expression parent=41075ed61a0642ad06e2557088cb7925b940fabd760d1c2789186a561f359f6f child=76f9947a3efc5fbaad70c4ab986fffbf81c1ad0047742beb0712f76ec9953d8e position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":533,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"41075ed61a0642ad06e2557088cb7925b940fabd760d1c2789186a561f359f6f\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1051,
+ "task_text": "# Task: TASKID \u2014 Energy budget: cross-module change to \"what counts against the limit\"\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: cross-module semantic\n> change.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic energy-accounting program\nwith three modules:\n\n- `TASKID.meter` defines devices (`id`, `mode`, `watts`). `consumption` returns\n  the device's energy draw: `watts` for `normal` devices, half the watts for\n  `eco` devices.\n- `TASKID.budget` defines a budget verdict. `verdict` sums the consumption of\n  every device, then reports `OK` when the total is at most the limit and\n  `OVER` otherwise. The verdict is a record with a status string and the\n  total.\n- `TASKID.main` drives the program from the environment variable `T03_SCENARIO`\n  and prints deterministic lines: `VERDICT <status> <total>`.\n\n## Required change\n\nChange the **budget semantics across the module boundary**: `eco` devices\nare now exempt from the budget limit \u2014 their consumption is informational\nonly and does **not** count against the limit.\n\nConcretely:\n\n1. In `TASKID.meter`, add a `budgetable` function that returns the amount of a\n   device's consumption that counts against the budget: `0` for `eco`\n   devices, the normal consumption for every other mode.\n2. In `TASKID.budget`, `verdict` must now total the **budgetable** amounts\n   (not raw consumption), and the verdict record must additionally carry the\n   number of `eco` devices seen.\n3. In `TASKID.main`, when the eco count is greater than zero, print\n   `ECO <n>` before the verdict line; otherwise print only the verdict line.\n\nThe `consumption` function, the `OK`/`OVER` rule (total \u2264 limit), the\nverdict-line format `VERDICT <status> <total>`, and the empty-list behavior\n(`VERDICT OK 0`) must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T03_SCENARIO` and checks exact output lines: preserved OK/empty behavior,\neco exemption in the total, the `ECO <n>` line, and an over-budget case that\nstays over even after exemption.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 12,
+  "CONSTRUCT": 176,
+  "INSPECT": 356,
+  "MUTATE": 98,
+  "OTHER": 56
+ },
+ "trajectory_first_last": [
+  "OTHER",
+  "INSPECT"
+ ],
+ "verifier_outcome": true
+}

@@ -1,0 +1,88 @@
+{
+  "adjudication_note": "Canonical resolution: onEvict should be invoked after releasing the cache lock (with evicted key/value collected under the lock), matching lru.Cache's behavior.; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "a5c0ffe7fbbd7bc64131992909b56ce26d0e77335a9614897217b0d60087c955",
+  "authoritative_title_sha256": "b8c439db53670dd8a612c274b0e3f407b8578f0c698a8cfb7c207bda4d9410bc",
+  "bundle_manifest_sha256": "508ffd10d55d04cfc8646aa16b6e81ebccf65aa0d3a6fc23edabf0a44c1d7324",
+  "candidate_id": "B095",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "expirable: onEvict is called while holding the lock, re-entrant callbacks deadlock",
+          "source": "title"
+        },
+        {
+          "exact_text": "`expirable.LRU` invokes `onEvict` while holding `c.mu`, so a callback that touches the cache deadlocks.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "expirable.LRU currently invokes onEvict while holding the lock, so re-entrant callbacks deadlock.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "The suggested fix is a remedy, not a separate obligation.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Collect the evicted key and value under the lock, release it, then invoke `onEvict`, matching what `lru.Cache` already does. `Remove`, `Add`, `Purge`, `DeleteExpired` and the cleanup goroutine would each need the callback moved past their unlock.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "onEvict should be invoked after releasing the cache lock (with evicted key/value collected under the lock), matching lru.Cache's behavior.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: the report asserts a required target-state proposition (callbacks must not deadlock; invocation moves past unlock)"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "data-structure/algorithm",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: the callback runs after the lock is released, matching lru.Cache.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the enumerated eviction paths of expirable.LRU.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: when onEvict is invoked for an evicted entry (Remove, Add, Purge, DeleteExpired, cleanup goroutine)."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 230,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "hashicorp/golang-lru",
+  "repository_id": 22700054,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B082"
+}

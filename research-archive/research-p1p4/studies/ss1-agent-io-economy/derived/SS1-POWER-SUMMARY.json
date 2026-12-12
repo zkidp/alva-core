@@ -1,0 +1,228 @@
+{
+  "schema_version": "ss1-power-simulation-v1",
+  "simulation_seed": 2026090501,
+  "simulations_per_scenario": 5000,
+  "alpha_each_coprimary": 0.04,
+  "token_sesoi_reduction": 0.1,
+  "token_design_alternative_reduction": 0.2,
+  "multiple_testing_rule": "intersection-union; both co-primary tests must pass",
+  "model": {
+    "correctness": "task-paired Gaussian-copula Bernoulli replicates",
+    "correctness_task_correlation": 0.55,
+    "tokens": "paired lognormal replicate totals",
+    "token_log_sd": 0.45,
+    "token_baseline_mean": 50000.0
+  },
+  "grids": {
+    "task_counts": [
+      48,
+      60,
+      72,
+      96,
+      104,
+      120
+    ],
+    "replicates": [
+      1,
+      2,
+      3
+    ],
+    "correctness_baselines": [
+      0.6,
+      0.7,
+      0.8
+    ],
+    "noninferiority_margins": [
+      0.05,
+      0.075,
+      0.1
+    ],
+    "paired_token_correlations": [
+      0.3,
+      0.6,
+      0.8
+    ],
+    "relative_token_reductions": [
+      0.0,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "correctness_token_task_loadings": [
+      -0.3,
+      0.0,
+      0.3
+    ]
+  },
+  "proposed_design": {
+    "tasks": 120,
+    "replicates_per_arm": 3,
+    "formal_sessions": 720,
+    "correctness_margin": 0.075,
+    "design_baseline_correctness": 0.7,
+    "design_paired_token_correlation": 0.6
+  },
+  "selected_joint_sensitivity": [
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.1,
+      "correctness_token_task_loading": -0.3,
+      "correctness_power": 0.8382,
+      "token_power": 0.0408,
+      "joint_power": 0.0346,
+      "mcse": 0.0025846794772273023
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.1,
+      "correctness_token_task_loading": 0.0,
+      "correctness_power": 0.8382,
+      "token_power": 0.0414,
+      "joint_power": 0.0352,
+      "mcse": 0.0026061834164156595
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.1,
+      "correctness_token_task_loading": 0.3,
+      "correctness_power": 0.8358,
+      "token_power": 0.0388,
+      "joint_power": 0.0318,
+      "mcse": 0.002481481815367584
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.15,
+      "correctness_token_task_loading": -0.3,
+      "correctness_power": 0.8388,
+      "token_power": 0.7862,
+      "joint_power": 0.655,
+      "mcse": 0.006722722662731224
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.15,
+      "correctness_token_task_loading": 0.0,
+      "correctness_power": 0.8314,
+      "token_power": 0.7984,
+      "joint_power": 0.6652,
+      "mcse": 0.006673963739787623
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.15,
+      "correctness_token_task_loading": 0.3,
+      "correctness_power": 0.8336,
+      "token_power": 0.7938,
+      "joint_power": 0.6616,
+      "mcse": 0.006691568426011946
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.2,
+      "correctness_token_task_loading": -0.3,
+      "correctness_power": 0.8382,
+      "token_power": 0.9996,
+      "joint_power": 0.8378,
+      "mcse": 0.00521327459472451
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.2,
+      "correctness_token_task_loading": 0.0,
+      "correctness_power": 0.829,
+      "token_power": 0.9998,
+      "joint_power": 0.8288,
+      "mcse": 0.005327111036950516
+    },
+    {
+      "tasks": 120,
+      "replicates": 3,
+      "baseline": 0.7,
+      "margin": 0.075,
+      "true_correctness_delta": 0.0,
+      "paired_token_correlation": 0.6,
+      "relative_token_reduction": 0.2,
+      "correctness_token_task_loading": 0.3,
+      "correctness_power": 0.827,
+      "token_power": 1.0,
+      "joint_power": 0.827,
+      "mcse": 0.005349224242822506
+    }
+  ],
+  "primary_size_validation": {
+    "schema_version": "ss1-primary-size-validation-v1",
+    "seed": 2026090502,
+    "simulations": 50000,
+    "primary_nominal_alpha": 0.04,
+    "acceptance_cap": 0.05,
+    "selected_design": {
+      "tasks": 120,
+      "replicates": 3,
+      "correctness_baseline": 0.7,
+      "correctness_margin": 0.075,
+      "paired_token_correlation": 0.6,
+      "token_sesoi_reduction": 0.1
+    },
+    "correctness_null_boundary": {
+      "rejections": 2055,
+      "rate": 0.0411,
+      "mcse": 0.0008878151834700733
+    },
+    "token_null_boundary": {
+      "rejections": 2086,
+      "rate": 0.04172,
+      "mcse": 0.0008941973115593672
+    },
+    "status": "PASS"
+  },
+  "output_sha256": {
+    "correctness": "c4099239196a6ef302412bd4727c8fa926a6fb0f659fe9e3ddfb1e68cbdb1e3a",
+    "tokens": "c7271e828702dd024714169d15502399a2ee330e19aa94f9632186ec7b27ba76",
+    "joint": "7adfea82aeca90958b0fb6080df1e9dcf0bc7491fa50226174e2458d67bc3cc6",
+    "primary_size_validation": "81310586078629d3b075e1bec81109e17306e149b9af55c642d612ce9dbf2b25"
+  },
+  "interpretation_boundary": "Synthetic design sensitivity only; no model sessions or observed study outcomes"
+}

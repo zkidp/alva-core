@@ -1,0 +1,123 @@
+{
+  "adjudication_note": "Canonical resolution: argocd-cmp-server when PID 1 should reap orphaned children, or the documented sidecar command should put an init in front of it. (+1 more); class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "4ab800179cd75eb68aef504625ded4e3a01679ae5a0147e4c2341f3a3e3010d6",
+  "authoritative_title_sha256": "0dcfb3225d2790f3e97d48f9a50c3542ca055a0b09cb4d0afffca85596b58fe0",
+  "bundle_manifest_sha256": "25d07b84284e91a0f175bf0eb23236c3cdb70f5b435851ba8802494a2d652079",
+  "candidate_id": "B027",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "`argocd-cmp-server` runs as PID 1 in a CMP sidecar container and never reaps orphaned children.",
+          "source": "body"
+        },
+        {
+          "exact_text": "After that **every `fork`/`exec` in the sidecar fails with `EAGAIN`**, and manifest generation stops working entirely.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "argocd-cmp-server as PID 1 currently never reaps orphaned children, accumulating zombies until manifest generation fails.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "Both remedy branches (server-side reaping vs documented init wrapper) are acceptable within the single obligation.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "`argocd-cmp-server`, when it is PID 1, should reap orphaned children — or the documented sidecar command should put an init in front of it.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "argocd-cmp-server when PID 1 should reap orphaned children, or the documented sidecar command should put an init in front of it.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the two remedies form a single disjunctive obligation",
+        "rule6: expected behavior asserts a required target-state proposition"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "Nothing should accumulate unboundedly during normal operation.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O3",
+      "proposition": "Zombie processes should not accumulate unboundedly during normal CMP sidecar operation.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: expected behavior asserts a required target-state outcome proposition"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is underdetermined: two distinct remedies (server reaps orphans vs documented init wrapper) are offered with no basis to choose, and the chosen behavior's interface is unspecified.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the CMP sidecar container scenario.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: when argocd-cmp-server runs as PID 1 and plugin tooling forks child processes."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable outcome is stated: no unbounded accumulation of zombies during normal operation.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the CMP sidecar container's process space.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: normal CMP sidecar operation."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 29349,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "argoproj/argo-cd",
+  "repository_id": 120896210,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 2,
+  "valid_obligation_ids": [
+    "O2",
+    "O3"
+  ],
+  "workload_id": "B024"
+}

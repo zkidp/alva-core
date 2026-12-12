@@ -1,0 +1,15 @@
+(module
+  (name "invoice.render")
+  (version "0.1.0")
+  (dep "catalog.model" "0.1.0")
+  (export price_line)
+
+  ;; consumer B: only price changes
+  (fn price_line
+    (params
+      (param it catalog.model.Item)
+      (param price_delta (prim i64)))
+    (returns catalog.model.Item)
+    (pure)
+    (body
+      (call catalog.model.adjust (ref it) (int 0) (ref price_delta)))))

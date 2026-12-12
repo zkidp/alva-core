@@ -1,0 +1,53 @@
+{
+  "record": "E5_QUALIFICATION_REVIEWER_C_PACKET_INTERFACE_AMENDMENT_05_FREEZE",
+  "version": 1,
+  "status": "FROZEN_PROSPECTIVE_OVERLAY",
+  "freeze_timestamp": "2026-08-31T19:19:53Z",
+  "implementation_commit": "3744002e9213770bb592258df49996048a4b285c",
+  "parent_commit": "aac2e1ec524736deca81bc2514c6f9bcd41df710",
+  "amendment_document": "QUALIFICATION-REVIEWER-C-PACKET-INTERFACE-AMENDMENT-05.md",
+  "amendment_document_status": "DRAFT (closed by this freeze record; document bytes unchanged)",
+  "scope_audit": {
+    "commits": 1,
+    "files": 3,
+    "additions": 292,
+    "deletions": 17,
+    "reviewer_c_packet_changed": false,
+    "candidate_content_changed": false,
+    "frozen_role_outputs_changed": false,
+    "seed_selection_model_changed": false
+  },
+  "reviewer_c_packet_interface": {
+    "shape": "REAL_FROZEN_GATES_LIST",
+    "exact_gate_set": "G1-G8",
+    "duplicates_allowed": false,
+    "all_individual_verdicts_must_pass": true,
+    "top_level_summary_cross_check": "ALL_G1_G8_PASS",
+    "gate_records_fallback": "FORBIDDEN",
+    "substantive_g1_g8_rejudgment": false,
+    "status": "PASS_REVIEWED"
+  },
+  "validation": {
+    "regression_171_of_171": "PRE_FREEZE_LOCAL_VALIDATION",
+    "real_c39f4b5_parser_preflight": "PRE_FREEZE_LOCAL_VALIDATION_PASS"
+  },
+  "run02": {
+    "sha256": "26e4b269668873f39bb15e83d18c867cd0fa9d2792fbcb1d69df6e064d09092c",
+    "disposition": "NON_BINDING_DIAGNOSTIC",
+    "qualification_effect": "NONE"
+  },
+  "mechanical_i1_i8": {
+    "existing_post_freeze_packet": "8_OF_8_PASS_FINAL",
+    "additional_mechanical_only_rerun": "NOT_REQUIRED"
+  },
+  "scientific_semantics": "UNCHANGED",
+  "authorization_boundary": {
+    "amendment_05": "CLOSED_AFTER_THIS_FREEZE",
+    "c001_normative_qualification": "NOT_AUTHORIZED_UNTIL_FREEZE_REVIEW",
+    "c002_c216": "PAUSED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  },
+  "note": "Freeze record closes Amendment 05 as a prospective overlay. Normative qualification stays NOT_AUTHORIZED until this freeze SHA is reviewed; after review, run the fresh normative qualify_candidate.py rerun (program-produced verdict). No mechanical-only rerun is required."
+}

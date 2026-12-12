@@ -1,0 +1,100 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "dcaa032320add54f4d5a1de6333976d2d025cd1176d1c869804093b53071ce80",
+  "authoritative_title_sha256": "6076ac3d534214d477d97fec502fb3224ead3f9341db66b6d31bfd2afd664ef4",
+  "bundle_manifest_sha256": "8c75483acfd948154876e1cd35735b61c278216d8a808de30a80687e578ae97f",
+  "candidate_id": "C044",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "// Expected result: ['2020-03-14']",
+          "source": "body"
+        }
+      ],
+      "modality": "required expected behavior",
+      "obligation_id": "W038-O01",
+      "proposition": "Parsing the shown text must return only 2020-03-14 and not unrelated dates derived from time strings.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Also since the `Start Date:` and `End Date:` are the same, the `End Date:` should be filtered out to avoid duplicate start date in the parsed result.",
+          "source": "body"
+        }
+      ],
+      "modality": "required behavior",
+      "obligation_id": "W038-O02",
+      "proposition": "Filter the duplicate End Date when Start Date and End Date are the same.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_OBLIGATIONS_ALL_GATES_DETERMINATE_NO_OR_NOT_APPLICABLE",
+  "domain": "date-time",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W038-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Parsing the shown text must return only 2020-03-14 and not unrelated dates derived from time strings.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Parsing the shown text must return only 2020-03-14 and not unrelated dates derived from time strings.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Parsing the shown text must return only 2020-03-14 and not unrelated dates derived from time strings."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W038-O02",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Filter the duplicate End Date when Start Date and End Date are the same.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Filter the duplicate End Date when Start Date and End Date are the same.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Filter the duplicate End Date when Start Date and End Date are the same."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 609,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "wanasit/chrono",
+  "repository_id": 5297944,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Parsing the shown text must return only 2020-03-14 and not unrelated dates derived from time strings.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W038-O01",
+    "W038-O02"
+  ],
+  "workload_id": "W038"
+}

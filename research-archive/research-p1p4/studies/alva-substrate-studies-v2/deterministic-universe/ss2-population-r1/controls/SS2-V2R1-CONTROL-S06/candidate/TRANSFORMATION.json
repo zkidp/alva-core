@@ -1,0 +1,92 @@
+{
+  "behavior_source": "demo.logic.compute",
+  "behavior_sources": [
+    "demo.logic.compute"
+  ],
+  "candidate_id": "SS2-V2R1-S06-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "eb80853b2d0bb9a2f73ac9009ad95667f6d4c1db94061afbda9bb0697fbc029c",
+  "dependent_entities": [
+    "demo.logic.make_state",
+    "demo.logic.rebalance"
+  ],
+  "entry_function": "demo.logic.compute",
+  "expected_increment": 14,
+  "family": "multi_site_state_invariant",
+  "family_contract": {
+    "cross_module": false,
+    "definition": "demo.logic.state_invariant_v1",
+    "effect": "pure",
+    "implemented_operations": [
+      "change_invariant",
+      "update_dependents"
+    ],
+    "module_count": 2,
+    "operation_family": "multi_site_state_invariant",
+    "signature_arity": 2
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.state_invariant_v1",
+    "edges": [
+      [
+        "demo.logic.make_state",
+        "demo.logic.state_invariant_v1"
+      ],
+      [
+        "demo.logic.rebalance",
+        "demo.logic.state_invariant_v1"
+      ],
+      [
+        "demo.logic.compute",
+        "demo.logic.make_state"
+      ],
+      [
+        "demo.logic.compute",
+        "demo.logic.rebalance"
+      ],
+      [
+        "demo.app.run",
+        "demo.logic.compute"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.logic.make_state",
+      "demo.logic.rebalance",
+      "demo.logic.compute",
+      "demo.app.run"
+    ],
+    "nodes": [
+      "demo.logic.state_invariant_v1",
+      "demo.logic.make_state",
+      "demo.logic.rebalance",
+      "demo.logic.compute",
+      "demo.app.run"
+    ]
+  },
+  "index": 0,
+  "motif": "state invariant coordinated across sites",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "change_invariant",
+    "post_entity": "demo.logic.state_invariant_v1",
+    "pre_entity": "demo.logic.state_invariant_v0"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 6,
+  "structural_required": {
+    "arity": 1,
+    "effect": "pure",
+    "function": "demo.logic.compute",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 14,
+  "toy_permanently_excluded": true
+}

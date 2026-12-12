@@ -1,0 +1,7 @@
+I've noticed that when reading a config file with a field that is not available in env, its [custom function](https://github.com/ilyakaznacheev/cleanenv#custom-functions) won't run.
+
+The reason seems to be that for these kind of fields, `parseValue` won't be called and therefore the corresponding custom function.
+
+Custom functions runs only if the field was provided as an env argument or with a zero'ed value: 
+* https://github.com/ilyakaznacheev/cleanenv/blob/ce3ee7fb74f018e1dc0f302520bba3c44ce2f786/cleanenv.go#L309  
+* https://github.com/ilyakaznacheev/cleanenv/blob/ce3ee7fb74f018e1dc0f302520bba3c44ce2f786/cleanenv.go#L321

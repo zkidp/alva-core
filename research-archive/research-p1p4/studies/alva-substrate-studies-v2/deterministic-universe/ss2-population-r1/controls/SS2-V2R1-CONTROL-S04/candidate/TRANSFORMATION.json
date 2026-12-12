@@ -1,0 +1,76 @@
+{
+  "behavior_source": "demo.logic.compute",
+  "behavior_sources": [
+    "demo.logic.compute"
+  ],
+  "candidate_id": "SS2-V2R1-S04-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "1cdb6468be81dc874d8fb249fb9df35a28e00cdfbe56c65d71b96523dc8c8c5d",
+  "dependent_entities": [
+    "demo.logic.compute",
+    "demo.bridge.forward"
+  ],
+  "entry_function": "demo.logic.compute",
+  "expected_increment": 32,
+  "family": "contract_propagation",
+  "family_contract": {
+    "cross_module": true,
+    "definition": "demo.logic.contract_guard_v1",
+    "effect": "pure",
+    "implemented_operations": [
+      "change_contract",
+      "update_dependents"
+    ],
+    "module_count": 3,
+    "operation_family": "cross_module_contract_coordination",
+    "signature_arity": 1
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.contract_guard_v1",
+    "edges": [
+      [
+        "demo.app.run",
+        "demo.bridge.forward"
+      ],
+      [
+        "demo.bridge.forward",
+        "demo.logic.contract_guard_v1"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.bridge.forward",
+      "demo.app.run"
+    ],
+    "nodes": [
+      "demo.logic.contract_guard_v1",
+      "demo.bridge.forward",
+      "demo.app.run"
+    ]
+  },
+  "index": 0,
+  "motif": "contract and all dependent obligations",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "change_contract",
+    "post_entity": "demo.logic.contract_guard_v1",
+    "pre_entity": "demo.logic.contract_guard_v0"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 4,
+  "structural_required": {
+    "arity": 1,
+    "effect": "pure",
+    "function": "demo.logic.compute",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 32,
+  "toy_permanently_excluded": true
+}

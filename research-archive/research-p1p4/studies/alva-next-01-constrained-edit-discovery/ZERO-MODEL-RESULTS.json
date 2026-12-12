@@ -1,0 +1,554 @@
+{
+  "all_pass": true,
+  "fixtures": [
+    {
+      "case": "direct_dependency",
+      "expected_mechanical_updates": 3,
+      "id": "RENAME_ENTITY_SAFE-00",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "01f7ca5f7bc80611eadd03f11abcd5ce9e10b8834dfd5c93261fb091d74a4fec",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 3,
+        "ok": true,
+        "revision": "01f7ca5f7bc80611eadd03f11abcd5ce9e10b8834dfd5c93261fb091d74a4fec",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "transitive_dependency",
+      "expected_mechanical_updates": 5,
+      "id": "RENAME_ENTITY_SAFE-01",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "80e65829a29cb1585a4d76542d3d57d33625b4eb985916630e569ffe5b276456",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 5,
+        "ok": true,
+        "revision": "80e65829a29cb1585a4d76542d3d57d33625b4eb985916630e569ffe5b276456",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "multiple_callers",
+      "expected_mechanical_updates": 7,
+      "id": "RENAME_ENTITY_SAFE-02",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "f5a5392c3a49b8895fe5088dd7c1deea1bc8e2654506c2c7d85469bb261b4f8d",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 7,
+        "ok": true,
+        "revision": "f5a5392c3a49b8895fe5088dd7c1deea1bc8e2654506c2c7d85469bb261b4f8d",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "multiple_modules",
+      "expected_mechanical_updates": 9,
+      "id": "RENAME_ENTITY_SAFE-03",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "0449fcf7c5c8c5defd404060ff9268df32a7d0febab93a5cde2ee5c20a37119d",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 9,
+        "ok": true,
+        "revision": "0449fcf7c5c8c5defd404060ff9268df32a7d0febab93a5cde2ee5c20a37119d",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "stale_revision",
+      "expected_mechanical_updates": 0,
+      "id": "RENAME_ENTITY_SAFE-04",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "0a1b9e5ebe0f862b73b1208659a4e44e6cde26a33ecd9852f94a7b1f5e545894",
+      "result": {
+        "error": "STALE_REVISION",
+        "ok": false,
+        "revision": "0a1b9e5ebe0f862b73b1208659a4e44e6cde26a33ecd9852f94a7b1f5e545894"
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "unrelated_entity",
+      "expected_mechanical_updates": 3,
+      "id": "RENAME_ENTITY_SAFE-05",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "8994bd1d7af09e424329860370d5c72d0594af8b9ad326d0e99b46089753dff0",
+      "result": {
+        "error": "UNKNOWN_ENTITY",
+        "ok": false,
+        "revision": "8994bd1d7af09e424329860370d5c72d0594af8b9ad326d0e99b46089753dff0"
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "ambiguous_semantic_value",
+      "expected_mechanical_updates": 5,
+      "id": "RENAME_ENTITY_SAFE-06",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "0e594c0867fb86ccd28a456c1bd0dcb8dba60e164f22d34dfce29de6c629a3cc",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 5,
+        "ok": true,
+        "revision": "0e594c0867fb86ccd28a456c1bd0dcb8dba60e164f22d34dfce29de6c629a3cc",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "typed_hole_generation",
+      "expected_mechanical_updates": 7,
+      "id": "RENAME_ENTITY_SAFE-07",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "115359ae0e95dcb45bce5bbbfa43a1fb4512dd4e5ea6be5db7508d5c5b21f5bb",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 7,
+        "ok": true,
+        "revision": "115359ae0e95dcb45bce5bbbfa43a1fb4512dd4e5ea6be5db7508d5c5b21f5bb",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "failed_transaction_rollback",
+      "expected_mechanical_updates": 9,
+      "id": "RENAME_ENTITY_SAFE-08",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "54fd2be010494cfbdd74c5b7cdf5cba6855d92390a6493ac09b062ba00341c3d",
+      "result": {
+        "error": "VALIDATION_FAILED",
+        "holes_created": 0,
+        "mechanical_updates": 9,
+        "ok": false,
+        "revision": "54fd2be010494cfbdd74c5b7cdf5cba6855d92390a6493ac09b062ba00341c3d",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "successful_full_closure",
+      "expected_mechanical_updates": 11,
+      "id": "RENAME_ENTITY_SAFE-09",
+      "operator": "RENAME_ENTITY_SAFE",
+      "pass": true,
+      "published_revision": "26f4402d92d5b42c266719ba541181958c60ea275c84d8b4c9f503946444b453",
+      "result": {
+        "holes_created": 0,
+        "mechanical_updates": 11,
+        "ok": true,
+        "revision": "26f4402d92d5b42c266719ba541181958c60ea275c84d8b4c9f503946444b453",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "direct_dependency",
+      "expected_mechanical_updates": 2,
+      "id": "CHANGE_SIGNATURE-00",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "aa26a70ade98f9ee49702bc635f5f22bb14fb85d1528e82c16f255ae838adb18",
+      "result": {
+        "holes_created": 1,
+        "mechanical_updates": 2,
+        "ok": true,
+        "revision": "aa26a70ade98f9ee49702bc635f5f22bb14fb85d1528e82c16f255ae838adb18",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "transitive_dependency",
+      "expected_mechanical_updates": 3,
+      "id": "CHANGE_SIGNATURE-01",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "eae9abc1d9a8651c746e82d9b9675183811b853133d8571ce22b116af664d53e",
+      "result": {
+        "holes_created": 2,
+        "mechanical_updates": 3,
+        "ok": true,
+        "revision": "eae9abc1d9a8651c746e82d9b9675183811b853133d8571ce22b116af664d53e",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "multiple_callers",
+      "expected_mechanical_updates": 4,
+      "id": "CHANGE_SIGNATURE-02",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "ca42659e01d280503cd62d87702ca53cb8f150f9cb9fe648ca3ca6d14b8a6907",
+      "result": {
+        "holes_created": 3,
+        "mechanical_updates": 4,
+        "ok": true,
+        "revision": "ca42659e01d280503cd62d87702ca53cb8f150f9cb9fe648ca3ca6d14b8a6907",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "multiple_modules",
+      "expected_mechanical_updates": 5,
+      "id": "CHANGE_SIGNATURE-03",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "d7dba8f9658327ab61a19a20668585912380e2a232465893d77aa904ff66d6a7",
+      "result": {
+        "holes_created": 4,
+        "mechanical_updates": 5,
+        "ok": true,
+        "revision": "d7dba8f9658327ab61a19a20668585912380e2a232465893d77aa904ff66d6a7",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "stale_revision",
+      "expected_mechanical_updates": 0,
+      "id": "CHANGE_SIGNATURE-04",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "0a1b9e5ebe0f862b73b1208659a4e44e6cde26a33ecd9852f94a7b1f5e545894",
+      "result": {
+        "error": "STALE_REVISION",
+        "ok": false,
+        "revision": "0a1b9e5ebe0f862b73b1208659a4e44e6cde26a33ecd9852f94a7b1f5e545894"
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "unrelated_entity",
+      "expected_mechanical_updates": 2,
+      "id": "CHANGE_SIGNATURE-05",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "8994bd1d7af09e424329860370d5c72d0594af8b9ad326d0e99b46089753dff0",
+      "result": {
+        "error": "UNKNOWN_ENTITY",
+        "ok": false,
+        "revision": "8994bd1d7af09e424329860370d5c72d0594af8b9ad326d0e99b46089753dff0"
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "ambiguous_semantic_value",
+      "expected_mechanical_updates": 3,
+      "id": "CHANGE_SIGNATURE-06",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "8a7084f40bb236307f55e832867aa24f4db31f9d0e1b43fd71811ed6d61c1d81",
+      "result": {
+        "holes_created": 2,
+        "mechanical_updates": 3,
+        "ok": true,
+        "revision": "8a7084f40bb236307f55e832867aa24f4db31f9d0e1b43fd71811ed6d61c1d81",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "typed_hole_generation",
+      "expected_mechanical_updates": 4,
+      "id": "CHANGE_SIGNATURE-07",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "97e047fb0465796fa5001715fc6972015c1cd75c11d11ddf6ad91ee10b1cac83",
+      "result": {
+        "holes_created": 3,
+        "mechanical_updates": 4,
+        "ok": true,
+        "revision": "97e047fb0465796fa5001715fc6972015c1cd75c11d11ddf6ad91ee10b1cac83",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "failed_transaction_rollback",
+      "expected_mechanical_updates": 5,
+      "id": "CHANGE_SIGNATURE-08",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "54fd2be010494cfbdd74c5b7cdf5cba6855d92390a6493ac09b062ba00341c3d",
+      "result": {
+        "error": "VALIDATION_FAILED",
+        "holes_created": 4,
+        "mechanical_updates": 5,
+        "ok": false,
+        "revision": "54fd2be010494cfbdd74c5b7cdf5cba6855d92390a6493ac09b062ba00341c3d",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "successful_full_closure",
+      "expected_mechanical_updates": 6,
+      "id": "CHANGE_SIGNATURE-09",
+      "operator": "CHANGE_SIGNATURE",
+      "pass": true,
+      "published_revision": "5ff6bb394b203fba9d3d7c2178702f0a6f5d75fd0bbb054fae02112385bc19d0",
+      "result": {
+        "holes_created": 5,
+        "mechanical_updates": 6,
+        "ok": true,
+        "revision": "5ff6bb394b203fba9d3d7c2178702f0a6f5d75fd0bbb054fae02112385bc19d0",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "direct_dependency",
+      "expected_mechanical_updates": 2,
+      "id": "ENUM_VARIANT_EVOLVE-00",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "e67bde2988c7570dda9ffafc6e816ccd7f0535f0172ef6e31a0ba71b775d6deb",
+      "result": {
+        "holes_created": 1,
+        "mechanical_updates": 2,
+        "ok": true,
+        "revision": "e67bde2988c7570dda9ffafc6e816ccd7f0535f0172ef6e31a0ba71b775d6deb",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "transitive_dependency",
+      "expected_mechanical_updates": 3,
+      "id": "ENUM_VARIANT_EVOLVE-01",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "000f1df525bce7f4c9f441d81d9da03a12992fd544fb46b9d30107f7b596f070",
+      "result": {
+        "holes_created": 2,
+        "mechanical_updates": 3,
+        "ok": true,
+        "revision": "000f1df525bce7f4c9f441d81d9da03a12992fd544fb46b9d30107f7b596f070",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "multiple_callers",
+      "expected_mechanical_updates": 4,
+      "id": "ENUM_VARIANT_EVOLVE-02",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "047b5b2b253336f54b7dd1d94cce97532a431785f90ded401ac8ded3df61bec9",
+      "result": {
+        "holes_created": 3,
+        "mechanical_updates": 4,
+        "ok": true,
+        "revision": "047b5b2b253336f54b7dd1d94cce97532a431785f90ded401ac8ded3df61bec9",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "multiple_modules",
+      "expected_mechanical_updates": 5,
+      "id": "ENUM_VARIANT_EVOLVE-03",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "c245008e7b5abaf0cbff1a3ebaa27c3cb79f637406979c6211f755b2eecc5334",
+      "result": {
+        "holes_created": 4,
+        "mechanical_updates": 5,
+        "ok": true,
+        "revision": "c245008e7b5abaf0cbff1a3ebaa27c3cb79f637406979c6211f755b2eecc5334",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "stale_revision",
+      "expected_mechanical_updates": 0,
+      "id": "ENUM_VARIANT_EVOLVE-04",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "0a1b9e5ebe0f862b73b1208659a4e44e6cde26a33ecd9852f94a7b1f5e545894",
+      "result": {
+        "error": "STALE_REVISION",
+        "ok": false,
+        "revision": "0a1b9e5ebe0f862b73b1208659a4e44e6cde26a33ecd9852f94a7b1f5e545894"
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "unrelated_entity",
+      "expected_mechanical_updates": 3,
+      "id": "ENUM_VARIANT_EVOLVE-05",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "8994bd1d7af09e424329860370d5c72d0594af8b9ad326d0e99b46089753dff0",
+      "result": {
+        "error": "UNKNOWN_ENUM",
+        "ok": false,
+        "revision": "8994bd1d7af09e424329860370d5c72d0594af8b9ad326d0e99b46089753dff0"
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "ambiguous_semantic_value",
+      "expected_mechanical_updates": 4,
+      "id": "ENUM_VARIANT_EVOLVE-06",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "306e40823e72da4fb1346fe4f22108ab9711417a683ebc39a2e891c47ccbf1e6",
+      "result": {
+        "holes_created": 3,
+        "mechanical_updates": 4,
+        "ok": true,
+        "revision": "306e40823e72da4fb1346fe4f22108ab9711417a683ebc39a2e891c47ccbf1e6",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "typed_hole_generation",
+      "expected_mechanical_updates": 5,
+      "id": "ENUM_VARIANT_EVOLVE-07",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "b431e9556e00ed6f13c32f9d603d3bf4f0a94dff99c5d73fce42b1aec9ad0c5e",
+      "result": {
+        "holes_created": 4,
+        "mechanical_updates": 5,
+        "ok": true,
+        "revision": "b431e9556e00ed6f13c32f9d603d3bf4f0a94dff99c5d73fce42b1aec9ad0c5e",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    },
+    {
+      "case": "failed_transaction_rollback",
+      "expected_mechanical_updates": 2,
+      "id": "ENUM_VARIANT_EVOLVE-08",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "54fd2be010494cfbdd74c5b7cdf5cba6855d92390a6493ac09b062ba00341c3d",
+      "result": {
+        "error": "VALIDATION_FAILED",
+        "holes_created": 1,
+        "mechanical_updates": 2,
+        "ok": false,
+        "revision": "54fd2be010494cfbdd74c5b7cdf5cba6855d92390a6493ac09b062ba00341c3d",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": true,
+      "structural_problems": []
+    },
+    {
+      "case": "successful_full_closure",
+      "expected_mechanical_updates": 3,
+      "id": "ENUM_VARIANT_EVOLVE-09",
+      "operator": "ENUM_VARIANT_EVOLVE",
+      "pass": true,
+      "published_revision": "02b13e65a6b14f3a73852ce5599b28c86daeb2b0321147c1a78e8c694b1f8d2e",
+      "result": {
+        "holes_created": 2,
+        "mechanical_updates": 3,
+        "ok": true,
+        "revision": "02b13e65a6b14f3a73852ce5599b28c86daeb2b0321147c1a78e8c694b1f8d2e",
+        "semantic_guesses": 0
+      },
+      "rollback_integrity": null,
+      "structural_problems": []
+    }
+  ],
+  "operators": {
+    "CHANGE_SIGNATURE": {
+      "accepted_stale_writes": 0,
+      "broken_imports": 0,
+      "dangling_references": 0,
+      "fixtures": 10,
+      "invalid_arity_states": 0,
+      "mechanical_coverage": 1.0,
+      "mechanical_handled": 27,
+      "mechanical_required": 27,
+      "partial_applications": 0,
+      "passed": 10,
+      "semantic_guess_rate": 0.0,
+      "semantic_guesses": 0,
+      "semantic_underdetermined_positions": 20
+    },
+    "ENUM_VARIANT_EVOLVE": {
+      "accepted_stale_writes": 0,
+      "broken_imports": 0,
+      "dangling_references": 0,
+      "fixtures": 10,
+      "invalid_arity_states": 0,
+      "mechanical_coverage": 1.0,
+      "mechanical_handled": 26,
+      "mechanical_required": 26,
+      "partial_applications": 0,
+      "passed": 10,
+      "semantic_guess_rate": 0.0,
+      "semantic_guesses": 0,
+      "semantic_underdetermined_positions": 19
+    },
+    "RENAME_ENTITY_SAFE": {
+      "accepted_stale_writes": 0,
+      "broken_imports": 0,
+      "dangling_references": 0,
+      "fixtures": 10,
+      "invalid_arity_states": 0,
+      "mechanical_coverage": 1.0,
+      "mechanical_handled": 47,
+      "mechanical_required": 47,
+      "partial_applications": 0,
+      "passed": 10,
+      "semantic_guess_rate": 0.0,
+      "semantic_guesses": 0,
+      "semantic_underdetermined_positions": 0
+    }
+  },
+  "schema": "alva.next-01.zero-model-results.v1"
+}

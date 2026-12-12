@@ -1,0 +1,245 @@
+{
+  "B081": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B081-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Panic when seek bound after seek prefix"
+          },
+          {
+            "source": "body",
+            "exact_text": "if there are no keys match the prefix, then I call `SeekLowerBound`, it will panic."
+          }
+        ],
+        "proposition": "SeekLowerBound currently panics when called after SeekPrefix with no matching keys.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; describes the panic but asserts no target-state proposition."
+  },
+  "B082": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B082-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "expirable: onEvict is called while holding the lock, re-entrant callbacks deadlock"
+          },
+          {
+            "source": "body",
+            "exact_text": "`expirable.LRU` invokes `onEvict` while holding `c.mu`, so a callback that touches the cache deadlocks."
+          }
+        ],
+        "proposition": "expirable.LRU currently invokes onEvict while holding the lock, so re-entrant callbacks deadlock.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B082-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Collect the evicted key and value under the lock, release it, then invoke `onEvict`, matching what `lru.Cache` already does. `Remove`, `Add`, `Purge`, `DeleteExpired` and the cleanup goroutine would each need the callback moved past their unlock."
+          }
+        ],
+        "proposition": "onEvict should be invoked after releasing the cache lock (with evicted key/value collected under the lock), matching lru.Cache's behavior.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: the report asserts a required target-state proposition (callbacks must not deadlock; invocation moves past unlock)"
+        ],
+        "alternative_solution_note": "The suggested fix is a remedy, not a separate obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B082-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B082-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when onEvict is invoked for an evicted entry (Remove, Add, Purge, DeleteExpired, cleanup goroutine)."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the enumerated eviction paths of expirable.LRU."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: the callback runs after the lock is released, matching lru.Cache."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with a concrete required callback-locking behavior."
+  },
+  "B083": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B083-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "The callback function OnRemoveWithReason suddenly stops being called, even though there is new data being written"
+          },
+          {
+            "source": "body",
+            "exact_text": "I'm certain I configured OnRemoveWithReason and it had been triggering callbacks continuously, but for some reason it suddenly stopped."
+          }
+        ],
+        "proposition": "OnRemoveWithReason currently stops being called even though new data is being written.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report with environment details but no explicit expected behavior or asserted obligation."
+  },
+  "B084": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B084-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Hijri year before year 1 is year -1 not 0."
+          },
+          {
+            "source": "body",
+            "exact_text": "The output was: \r\n\r\nHijri Date: 0/12/25"
+          }
+        ],
+        "proposition": "islamic.from_jd currently returns year 0 for the Hijri year before year 1.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B084-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "While it should have been:\r\n\r\nHijri Date: -1/12/25"
+          }
+        ],
+        "proposition": "islamic.from_jd should return -1 for the Hijri year before year 1 (mirroring 1 BCE in the Gregorian calendar).",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'it should have been' asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B084-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B084-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: converting a Julian day to a Hijri date falling before Hijri year 1."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the year-before-1 case for Hijri conversion."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: the year before Hijri year 1 must be -1, not 0."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected output."
+  },
+  "B085": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B085-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Data Race accessing `m.now` outside of lock"
+          },
+          {
+            "source": "body",
+            "exact_text": "When running tests in my application with  `-race`, they fail due to a race accessing `m.now` outside of a lock."
+          }
+        ],
+        "proposition": "Mock clock accesses m.now outside the lock, causing a data race under -race.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report without an explicit expected-behavior statement; describes the race but asserts no target-state proposition."
+  }
+}

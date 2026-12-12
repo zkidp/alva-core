@@ -1,0 +1,88 @@
+{
+  "adjudication_note": "Canonical resolution: dirWindows should return the LOCALAPPDATA directory as the Windows home location, erroring when LOCALAPPDATA is missing or empty.; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "08f895cf65428a3819a55c2fe31e7aec0a59802365b74c5813a783a4465643df",
+  "authoritative_title_sha256": "4bead895257636d4a91cb22d241d184c655febb4f074e697c4f896bcfcc24bcb",
+  "bundle_manifest_sha256": "ed4722c90c56abd986d32e277c0175b544f056970558ae456a11b80ef1c583ba",
+  "candidate_id": "B060",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "`$HOME` is non-standard on Windows, and likely references `$USERPROFILE`.  `$USERPROFILE` is *not* meant to be a location that applications store files other than via a save dialog box or similar situation where the user is *explicitly* putting files there.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "The library currently resolves the Windows home directory via $HOME/$USERPROFILE, which is not the proper location for application data.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Respect Windows directory locations.",
+          "source": "title"
+        },
+        {
+          "exact_text": "TL;DR, change code to\r\n```go\r\nfunc dirWindows() (string, error) {\r\n\thome := os.Getenv(\"LOCALAPPDATA\")\r\n \tif home == \"\" {\r\n\t\treturn \"\", errors.New(\"LOCALAPPDATA environment variable is missing or empty\")\r\n\t}\r\n\treturn home, nil",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "dirWindows should return the LOCALAPPDATA directory as the Windows home location, erroring when LOCALAPPDATA is missing or empty.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: 'change code to' asserts a required target-state semantic proposition with a concrete behavior"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "configuration",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is fully specified: return LOCALAPPDATA or an explicit error when it is missing/empty.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: Windows directory resolution in dirWindows.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: on Windows, when the library resolves the home directory."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 30,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "mitchellh/go-homedir",
+  "repository_id": 23121609,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B056"
+}

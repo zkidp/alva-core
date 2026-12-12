@@ -1,0 +1,25 @@
+(module
+  (name "t03.meter")
+  (version "0.1.0")
+  (export Device consumption)
+
+  ;; T03 base v1: device model with raw consumption.
+  ;;  normal -> watts
+  ;;  eco    -> watts / 2
+  ;; The task adds a `budgetable` semantic (eco devices count as 0 against
+  ;; a budget) that the aggregator module consumes.
+
+  (type Device
+    (record
+      (field id (prim string))
+      (field mode (prim string))
+      (field watts (prim i64))))
+
+  (fn consumption
+    (params (param d Device))
+    (returns (prim i64))
+    (pure)
+    (body
+      (if (== (field (ref d) "mode") (string "eco"))
+        (/ (field (ref d) "watts") (int 2))
+        (field (ref d) "watts")))))

@@ -1,0 +1,25 @@
+## Defect
+With `_stmt_cache_size` enabled, the statement cache returns cached statements that a schema change has expired, producing silently wrong results.
+
+## Reproduction
+```go
+// open with ?_stmt_cache_size=8
+db.Exec("CREATE TABLE t (a TEXT)")
+db.Query("SELECT * FROM t").Close()     // cached
+db.Exec("ALTER TABLE t ADD COLUMN b TEXT")
+rows, _ := db.Query("SELECT * FROM t")  // cache hit
+cols, _ := rows.Columns()
+// cols == [a]  <- b is silently missing
+```
+
+## Cause
+`takeCachedStmt` returns the cached `sqlite3_stmt` without checking `sqlite3_stmt_expired()` (or the schema cookie). SQLite re-prepares on the first `sqlite3_step` after the schema change, but `SQLiteRows.nc`/column metadata were captured at `query()` time from the expired statement, so the Go side reports the old columns and silently omits new ones.
+
+Observed at current master (stmt cache landed in #1387 lineage); reproduced empirically by the 0xCarbon fork's sync review.
+
+## Suggested directions
+- check `sqlite3_stmt_expired()` on cache reuse and re-prepare when set, or
+- capture `nc`/column metadata lazily on first step, or
+- invalidate the cache on schema-cookie change.
+
+Happy to send a PR if you prefer a specific direction.

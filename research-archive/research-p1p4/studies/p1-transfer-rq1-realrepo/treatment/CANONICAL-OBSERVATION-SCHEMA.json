@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "input": "only model-visible upstream rendered text",
+  "variants": [
+    [
+      "returncode",
+      "exception",
+      "output"
+    ],
+    [
+      "returncode",
+      "exception",
+      "warning",
+      "head",
+      "elided_characters",
+      "tail"
+    ],
+    [
+      "normal_text"
+    ]
+  ],
+  "command_identity": "unchanged external function call ID and history; not newly injected in content",
+  "context": "only what upstream exposes",
+  "opaque_fallback": "lossless normal text for unrecognized or ambiguous framing",
+  "information_equivalence": "restore_normal(parse_compact(C(N))) == N byte-for-byte"
+}

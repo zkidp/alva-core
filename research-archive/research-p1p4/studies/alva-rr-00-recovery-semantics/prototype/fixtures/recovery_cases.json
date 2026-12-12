@@ -1,0 +1,76 @@
+[
+  {
+    "id": "A_NOOP_INTENT_ABSENT",
+    "description": "Recovery procedure returns without changing state while rename intent is absent.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "RENAME_ENTITY", "args": {"old": "calculate_price", "new": "compute_price", "entity_id": "fn.price"}},
+    "before": {"entities": {"calculate_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "after": {"entities": {"calculate_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "expected": "RECOVERY_UNRESOLVED"
+  },
+  {
+    "id": "B_NOOP_ALREADY_SATISFIED",
+    "description": "Another writer already established the requested rename.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "RENAME_ENTITY", "args": {"old": "calculate_price", "new": "compute_price", "entity_id": "fn.price"}},
+    "before": {"entities": {"compute_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "after": {"entities": {"compute_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "expected": "RECOVERY_ALREADY_SATISFIED"
+  },
+  {
+    "id": "C_CHANGED_INTENT_ABSENT",
+    "description": "Unrelated state changes but requested rename remains absent.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "RENAME_ENTITY", "args": {"old": "calculate_price", "new": "compute_price", "entity_id": "fn.price"}},
+    "before": {"entities": {"calculate_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "after": {"entities": {"calculate_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {"audit": "updated"}},
+    "expected": "RECOVERY_UNRESOLVED"
+  },
+  {
+    "id": "D_CHANGED_INTENT_SATISFIED",
+    "description": "State changes and requested rename relation holds.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "RENAME_ENTITY", "args": {"old": "calculate_price", "new": "compute_price", "entity_id": "fn.price"}},
+    "before": {"entities": {"calculate_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "after": {"entities": {"compute_price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure", "calls": []}}, "metadata": {}},
+    "expected": "RECOVERY_APPLIED"
+  },
+  {
+    "id": "E_SIGNATURE_STALE",
+    "description": "Stale signature change is replayed onto current state without losing concurrent audit entity.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "CHANGE_SIGNATURE", "args": {"entity": "price", "entity_id": "fn.price", "params": ["x", "mode"], "returns": "int"}},
+    "before": {"entities": {"price": {"stable_id": "fn.price", "params": ["x"], "returns": "int", "effect": "pure"}, "audit": {"stable_id": "fn.audit", "params": [], "returns": "unit", "effect": "io"}}, "metadata": {}},
+    "after": {"entities": {"price": {"stable_id": "fn.price", "params": ["x", "mode"], "returns": "int", "effect": "pure"}, "audit": {"stable_id": "fn.audit", "params": [], "returns": "unit", "effect": "io"}}, "metadata": {}},
+    "expected": "RECOVERY_APPLIED"
+  },
+  {
+    "id": "F_GENUINE_CONFLICT",
+    "description": "Old and requested destination names both exist; replay is illegal.",
+    "base_revision": "stale-base",
+    "legally_replayable": false,
+    "operation": {"kind": "RENAME_ENTITY", "args": {"old": "calculate_price", "new": "compute_price", "entity_id": "fn.price"}},
+    "before": {"entities": {"calculate_price": {"stable_id": "fn.price"}, "compute_price": {"stable_id": "fn.other"}}, "metadata": {}},
+    "after": {"entities": {"calculate_price": {"stable_id": "fn.price"}, "compute_price": {"stable_id": "fn.other"}}, "metadata": {}},
+    "expected": "RECOVERY_REJECTED"
+  },
+  {
+    "id": "G_INVALID_OPERATION",
+    "description": "Malformed rename lacks destination.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "RENAME_ENTITY", "args": {"old": "calculate_price", "entity_id": "fn.price"}},
+    "before": {"entities": {"calculate_price": {"stable_id": "fn.price"}}, "metadata": {}},
+    "after": {"entities": {"calculate_price": {"stable_id": "fn.price"}}, "metadata": {}},
+    "expected": "RECOVERY_REJECTED"
+  },
+  {
+    "id": "H_UNSUPPORTED_WITNESS",
+    "description": "Natural-language behavior request has no request-derived machine witness.",
+    "base_revision": "stale-base",
+    "operation": {"kind": "REWRITE_BEHAVIOR", "args": {"request": "preserve user-visible behavior"}},
+    "before": {"entities": {"price": {}}, "metadata": {}},
+    "after": {"entities": {"price": {}}, "metadata": {}},
+    "expected": "RECOVERY_REJECTED",
+    "expected_witness": "INTENT_NOT_MACHINE_CHECKABLE"
+  }
+]

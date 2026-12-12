@@ -1,0 +1,138 @@
+{
+  "classification_rule": {
+    "BUDGET_EXHAUSTED_DURING_LIFECYCLE": "The 24-request limit was reached while such a live transaction remained uncommitted.",
+    "TASK_LOGIC_INCOMPLETE": "At least one final failed acceptance row retained its exact baseline actual output.",
+    "TASK_LOGIC_INCORRECT": "At least one final failed acceptance row changed from baseline but remained incorrect.",
+    "TRANSACTION_LIFECYCLE_NOT_CLOSED": "A non-invalidated transaction contained an accepted stage without successful commit."
+  },
+  "rows": [
+    {
+      "categories": [
+        "TASK_LOGIC_INCORRECT",
+        "TRANSACTION_LIFECYCLE_NOT_CLOSED",
+        "POST_COMMIT_TASK_FAILURE",
+        "BUDGET_EXHAUSTED_DURING_LIFECYCLE"
+      ],
+      "evidence": {
+        "failed_acceptance_rows": 1,
+        "failed_rows_changed_from_baseline_but_still_fail": 1,
+        "failed_rows_equal_to_baseline_actual": 0,
+        "final_regression": "PASS",
+        "final_task": "FAIL",
+        "final_test_sha256": "6429aa1f198da309dc1af0af68df821ddd30a652528e3ff1ee255e90bb663bce",
+        "live_unclosed_transaction": true,
+        "stop_reason": "MAX_GENERATION_REQUESTS",
+        "successful_commit_requests": [
+          20
+        ]
+      },
+      "id": "P3-API-01-S1",
+      "task": "P3-API-01"
+    },
+    {
+      "categories": [
+        "TASK_LOGIC_INCOMPLETE",
+        "STALE_RECOVERY_NOT_COMPLETED"
+      ],
+      "evidence": {
+        "failed_acceptance_rows": 3,
+        "failed_rows_changed_from_baseline_but_still_fail": 0,
+        "failed_rows_equal_to_baseline_actual": 3,
+        "final_regression": "PASS",
+        "final_task": "FAIL",
+        "final_test_sha256": "1ba76b5776c9b4428fbf84dfd87250b88cea04c125d7f08c5820b69b4c301b3d",
+        "live_unclosed_transaction": false,
+        "stop_reason": "MAX_GENERATION_REQUESTS",
+        "successful_commit_requests": []
+      },
+      "id": "P3-API-02-S1",
+      "task": "P3-API-02"
+    },
+    {
+      "categories": [],
+      "evidence": {
+        "failed_acceptance_rows": 0,
+        "failed_rows_changed_from_baseline_but_still_fail": 0,
+        "failed_rows_equal_to_baseline_actual": 0,
+        "final_regression": "PASS",
+        "final_task": "PASS",
+        "final_test_sha256": "c4be1cc49535fb4bf77451f49e2bb9a9c3360a2ff3244c0d5c76c650f4da4a98",
+        "live_unclosed_transaction": false,
+        "stop_reason": "MAX_GENERATION_REQUESTS",
+        "successful_commit_requests": [
+          16,
+          24
+        ]
+      },
+      "id": "P3-STATE-01-S1",
+      "task": "P3-STATE-01"
+    },
+    {
+      "categories": [
+        "TASK_LOGIC_INCORRECT",
+        "STALE_RECOVERY_NOT_COMPLETED",
+        "POST_COMMIT_TASK_FAILURE"
+      ],
+      "evidence": {
+        "failed_acceptance_rows": 3,
+        "failed_rows_changed_from_baseline_but_still_fail": 3,
+        "failed_rows_equal_to_baseline_actual": 0,
+        "final_regression": "PASS",
+        "final_task": "FAIL",
+        "final_test_sha256": "edfae431ffa253f0e30b8392e73d2fcf6b81eda7e7b58df00cdea33524a82cda",
+        "live_unclosed_transaction": false,
+        "stop_reason": "MAX_GENERATION_REQUESTS",
+        "successful_commit_requests": [
+          24
+        ]
+      },
+      "id": "P3-STATE-02-S1",
+      "task": "P3-STATE-02"
+    },
+    {
+      "categories": [
+        "TASK_LOGIC_INCOMPLETE",
+        "TRANSACTION_LIFECYCLE_NOT_CLOSED",
+        "POST_COMMIT_TASK_FAILURE",
+        "BUDGET_EXHAUSTED_DURING_LIFECYCLE"
+      ],
+      "evidence": {
+        "failed_acceptance_rows": 3,
+        "failed_rows_changed_from_baseline_but_still_fail": 0,
+        "failed_rows_equal_to_baseline_actual": 3,
+        "final_regression": "PASS",
+        "final_task": "FAIL",
+        "final_test_sha256": "5745d5bc4544dd8e1659aa92855961baa2563ffc429fc44e99cd217831d2172b",
+        "live_unclosed_transaction": true,
+        "stop_reason": "MAX_GENERATION_REQUESTS",
+        "successful_commit_requests": [
+          20
+        ]
+      },
+      "id": "P3-CONFIG-01-S1",
+      "task": "P3-CONFIG-01"
+    },
+    {
+      "categories": [
+        "TASK_LOGIC_INCOMPLETE",
+        "TRANSACTION_LIFECYCLE_NOT_CLOSED",
+        "STALE_RECOVERY_NOT_COMPLETED",
+        "BUDGET_EXHAUSTED_DURING_LIFECYCLE"
+      ],
+      "evidence": {
+        "failed_acceptance_rows": 3,
+        "failed_rows_changed_from_baseline_but_still_fail": 0,
+        "failed_rows_equal_to_baseline_actual": 3,
+        "final_regression": "PASS",
+        "final_task": "FAIL",
+        "final_test_sha256": "f4631b9315bf8922b331ad908dd080ff0c06110eddeac1c5b07212e67f8180fe",
+        "live_unclosed_transaction": true,
+        "stop_reason": "MAX_GENERATION_REQUESTS",
+        "successful_commit_requests": []
+      },
+      "id": "P3-CONFIG-02-S1",
+      "task": "P3-CONFIG-02"
+    }
+  ],
+  "schema": "alva.p3-02.failure-decomposition.v1"
+}

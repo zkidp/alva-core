@@ -1,0 +1,26 @@
+{
+  "schema": "alva.cl-pilot-01.incident.v1",
+  "incident": "CL-PILOT-01-INCIDENT-01",
+  "slot": "CLP-W02-1-ALVA",
+  "request_ordinal": 23,
+  "classification": "COMMON_HOST_ARGUMENT_ENVELOPE_DEFECT",
+  "trigger": {
+    "tool": "edit",
+    "complete_provider_response": true,
+    "arguments_present": ["revision", "path", "old"],
+    "required_argument_missing": "new"
+  },
+  "expected_host_behavior": "Structured ordinary invalid-argument result without adapter HOLD.",
+  "actual_host_behavior": {
+    "exception": "KeyError: 'new'",
+    "adapter_code": "UNEXPECTED_HOST_ADAPTER_EXCEPTION",
+    "runner_stop": "HOST_ADAPTER_EXCEPTION_HOLD"
+  },
+  "tool_record_sha256": "dfd1da1a6d72ce4d6f8f1d3095650d6652fa491c5411833abff7ef7438eabbb7",
+  "scope": "The shared pilot Workbench catches typed Rejected errors but not missing-key argument exceptions. The zero-model cross-layer suite did not cover a missing required argument.",
+  "scientific_effect": "Slot 1 is preserved as an incident trajectory. Its final task correctness is not interpretable. The remaining common-host wave is stopped before any further provider request.",
+  "does_not_claim": "This incident does not explain whether the two accepted edits would have produced a correct W02-1 solution.",
+  "slot_1_rerun": false,
+  "remaining_slots_started": false,
+  "silent_repair_or_overwrite": false
+}

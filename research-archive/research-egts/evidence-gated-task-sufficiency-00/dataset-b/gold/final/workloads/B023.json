@@ -1,0 +1,174 @@
+{
+  "adjudication_note": "Canonical resolution: Helm should allow chart identity to differ from pull identity, with Chart.yaml able to declare both (e.g., an optional artifact field or repository as full OCI  (+2 more); class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "e6f1afb2755f255610b13975c11eeb3db8c3b5d5c716aedaab78648d94fa9e80",
+  "authoritative_title_sha256": "c1ec51a7928adf10520a95d4baebaddc7236e0a196dd9f21c810d8b2fcdd13c3",
+  "bundle_manifest_sha256": "20ef8ba2c8b0273148d7a727960d573e6634b1fb73f12c6174cff27565931878",
+  "candidate_id": "B026",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "When an OCI chart artifact is stored under a registry path whose **basename differs** from the chart's `Chart.yaml` `name`, `helm dependency update` can still pull the artifact (using `dependencies[].name` as the OCI basename), but `helm lint` then fails with a paired ERROR + WARNING",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "helm lint currently fails with paired ERROR/WARNING when the OCI pull basename differs from the chart identity.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "The concrete artifactName proposal in the discussion section instantiates this obligation; field name is explicitly TBD.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Helm should allow **chart identity** (the packaged chart's `name`, used for `charts/`, lint, alias/values wiring) to differ from **pull identity** (OCI artifact basename / full OCI reference used to fetch).",
+          "source": "body"
+        },
+        {
+          "exact_text": "**Chart.yaml** can declare both, e.g. one of:\n   - an optional field such as `ociArtifact` / `artifactName` used only for OCI fetch, while `name` remains the Helm chart identity; or\n   - `repository` may be a full OCI reference to the artifact (without appending `name` again), while `name` stays the chart identity.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "Helm should allow chart identity to differ from pull identity, with Chart.yaml able to declare both (e.g., an optional artifact field or repository as full OCI reference).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the field-shape alternatives form one disjunctive proposal",
+        "rule4: proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "**`helm dependency update`** pulls using pull identity, vendors under chart identity (`charts/metrics-server-chart/…` or matching `.tgz`).",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O3",
+      "proposition": "helm dependency update should pull using the pull identity and vendor the chart under the chart identity.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: expectation in a feature proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 4,
+      "evidence_spans": [
+        {
+          "exact_text": "**`helm lint`** compares `dependencies[].name` (chart identity) to the vendored chart's `Chart.yaml` `name`, and does **not** require that identity to equal the OCI basename.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O4",
+      "proposition": "helm lint should compare dependencies[].name (chart identity) to the vendored chart's name and must not require identity to equal the OCI basename.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: expectation in a feature proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 5,
+      "evidence_spans": [
+        {
+          "exact_text": "This is **not** a request to silently ignore lint mismatches.",
+          "source": "body"
+        }
+      ],
+      "modality": "CLARIFICATION",
+      "obligation_id": "O5",
+      "proposition": "Lint mismatches should not be silently ignored.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule4: negative clarification preserved; it does not add a target-state obligation beyond the positive proposal",
+        "rule6: no separate required or proposed proposition is asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The new Chart.yaml field/API contract (name, semantics, interaction with repository) is not specified.",
+        "MISSING_DOMAIN_BOUNDARY": "The schema boundary is open: which Chart.yaml shape (optional artifact field vs full-OCI-reference repository) becomes normative is not determined, and the field name is explicitly TBD.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: OCI dependencies whose registry basename differs from the chart's Chart.yaml name."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable behavior (pull identity used to fetch; chart identity used for vendoring location) is stated.",
+        "MISSING_DOMAIN_BOUNDARY": "The behavior is bounded: pull by pull identity, vendor under chart identity (charts/<name>/ or matching .tgz).",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: helm dependency update resolving an OCI dependency."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O4",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The lint comparison contract is stated: identity equality with OCI basename must not be required.",
+        "MISSING_DOMAIN_BOUNDARY": "The comparison rule is bounded: dependencies[].name (chart identity) vs vendored chart Chart.yaml name.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: helm lint comparing dependencies to vendored charts."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 32529,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "helm/helm",
+  "repository_id": 43723161,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "C",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 3,
+  "valid_obligation_ids": [
+    "O2",
+    "O3",
+    "O4"
+  ],
+  "workload_id": "B023"
+}

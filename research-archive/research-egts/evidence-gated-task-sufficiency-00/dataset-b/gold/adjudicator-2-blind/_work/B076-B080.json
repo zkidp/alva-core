@@ -1,0 +1,410 @@
+{
+  "B076": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B076-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Support `sort` operation for ArrayMap (by key)"
+          },
+          {
+            "source": "body",
+            "exact_text": "I think this is possible to implement, thanks!"
+          }
+        ],
+        "proposition": "ArrayMap should support a sort operation by key.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tentative proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B076-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I think this can be also added to LinkedOpenHashMap too, but not so direct like ArrayMap"
+          }
+        ],
+        "proposition": "LinkedOpenHashMap should also support a sort operation.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: tentative proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B076-O1",
+      "B076-O2"
+    ],
+    "valid_obligation_count": 2,
+    "gate_traces": [
+      {
+        "obligation_id": "B076-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: sorting an ArrayMap's entries by key."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: ArrayMap."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The sort method's interface (name, comparator handling, mutability semantics) is not specified."
+        }
+      },
+      {
+        "obligation_id": "B076-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: sorting a LinkedOpenHashMap by key."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: LinkedOpenHashMap."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The sort method's interface and semantics for LinkedOpenHashMap are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Terse feature request for sort support; API contract unspecified."
+  },
+  "B077": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B077-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "In `AbstractStrongConnectivityInspector.getCondensation`, we currently iterate over all of the original edges of the graph when computing the condensation, but discard them."
+          }
+        ],
+        "proposition": "getCondensation currently discards the underlying edges when computing the condensation graph.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B077-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "As an option, we could instead associate them with the synthetic edges created."
+          },
+          {
+            "source": "body",
+            "exact_text": "add new `CondensedEdge` which contains a set of underlying edges"
+          },
+          {
+            "source": "body",
+            "exact_text": "add new method `getCondensationWithEdges`, same as current `getCondensation`, except synthesizes `CondensedEdge` instead of DefaultEdge"
+          }
+        ],
+        "proposition": "An option should be added to associate underlying edges with the synthetic condensation edges, e.g., via a CondensedEdge class and a getCondensationWithEdges method.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'As an option, we could' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with a concrete API sketch"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B077-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B077-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when computing the condensation graph with edge retention."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: synthetic condensation edges and their underlying original edges."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The proposed API is specified: CondensedEdge holding the underlying edge set and a getCondensationWithEdges method mirroring getCondensation."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Feature proposal with a concrete API sketch for edge-retaining condensation."
+  },
+  "B078": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B078-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "it sounds like GraalVM's build-time initialization can reflectively initialize classes in arbitrary order. That can lead to initializing `RegularImmutableList` first, producing problems"
+          },
+          {
+            "source": "body",
+            "exact_text": "we've gotten a couple bug reports over the years that suggest a bug in someone's Android toolchain that can likewise cause `RegularImmutableList` to be initialized first, producing the same kind of problem."
+          }
+        ],
+        "proposition": "Arbitrary-order reflective initialization (GraalVM, some Android toolchains) can currently break circular class initialization in Guava.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B078-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "So we may want to be resilient to that, in the name of making GraalVM build-time initialization of Guava classes more likely to work"
+          },
+          {
+            "source": "body",
+            "exact_text": "The workaround for `ImmutableList` is probably [simple](https://github.com/google/guava/blob/f1ad7da4942e8658a27ce20e0c1082c063650db8/android/guava/src/com/google/common/collect/ImmutableList.java#L394)."
+          }
+        ],
+        "proposition": "Guava classes (starting with ImmutableList/RegularImmutableList) should be resilient to arbitrary-order class initialization.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'may want to be resilient' provisional proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The native-image.properties/community-metadata avenue is mentioned as an alternative lever."
+      },
+      {
+        "obligation_id": "B078-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "It would be nice to detect it in more than just the (still useful!) cases that Error Prone does already. (Googlers can see some prior discussion in issue 35029034.) Maybe we can do that someday"
+          }
+        ],
+        "proposition": "Circular-initialization problems should be detected more broadly than Error Prone currently does.",
+        "modality": "SPECULATIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: 'Maybe we can do that someday' speculative modality preserved; no asserted target-state proposition",
+          "rule6: no committed proposed behavior"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B078-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B078-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The condition under which resilience must apply is not determined: which initialization orders, which optimizers (GraalVM build-time init, Android toolchains), and which classes must be handled is unspecified."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of classes needing the fix is not bounded (ImmutableList is one example; 'this general problem may exist more widely')."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The resilience mechanism/interface is not specified; the ImmutableList workaround is a sketch."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Provisional resilience proposal with unspecified trigger boundary and mechanism; speculative detection idea excluded."
+  },
+  "B079": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B079-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Add Java 8 Map shortcut methods"
+          },
+          {
+            "source": "body",
+            "exact_text": "- `putIfAbsent`\r\n- `computeIfAbsent`\r\n- `computeIfPresent`\r\n- etc."
+          }
+        ],
+        "proposition": "Java 8 Map shortcut methods (putIfAbsent, computeIfAbsent, computeIfPresent, etc.) should be added.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B079-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B079-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: map operations corresponding to Java 8 Map default methods."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of shortcut methods is not enumerated ('etc.' leaves the boundary open)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The semantics and return types of the added methods are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature request with an open method set and unspecified semantics."
+  },
+  "B080": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B080-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "These methods are now returning a `MultiReaderFastList` instead of a `FastList`. From an interface perspective, this is fine. Unfortunately, there is a behavior change because MultiReaderList implementations do not allow iterator to be used, so methods like equals will not work without taking an explicit lock."
+          }
+        ],
+        "proposition": "select, selectWith, reject, rejectWith currently return MultiReaderFastList, causing a behavior change versus the previous FastList return.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B080-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I think these four methods should be reverted back in the short-term, because they are now inconsistent with all of the `collect` methods on `MultiReaderFastList` which return the same type as a delegate, which would be `FastList`."
+          }
+        ],
+        "proposition": "The four methods select, selectWith, reject, rejectWith should be reverted to return FastList, consistent with the collect methods.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'I think ... should be reverted' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The covariant-override alternative is a separate remedy, not an independent obligation."
+      },
+      {
+        "obligation_id": "B080-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "An alternative solution would be to make sure there are covariant overrides for `select`, `selectWith`, `reject`, `rejectWith` that return `MultiReaderList`."
+          }
+        ],
+        "proposition": "Covariant overrides returning MultiReaderList should be provided for the four methods.",
+        "modality": "ALTERNATIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule3: alternative remedy is not an independent obligation unless separately required"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B080-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B080-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: calling select, selectWith, reject, or rejectWith on MultiReaderFastList."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the four enumerated methods."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: the methods must return FastList (consistent with collect methods)."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Concrete revert proposal with specified return-type contract; alternative excluded per rule 3."
+  }
+}

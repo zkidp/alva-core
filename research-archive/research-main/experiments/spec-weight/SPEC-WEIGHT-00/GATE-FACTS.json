@@ -1,0 +1,29 @@
+{
+  "audit": "SPEC-WEIGHT-00",
+  "phase": "GATE FACTS - factual status of frozen GO/HOLD gates 1-4",
+  "note": "Thresholds are frozen in SPEC-WEIGHT-00-PROTOCOL.md and are NOT changed, relaxed, or strengthened here. This file only records threshold, observed facts, and whether the gate passes. A gate marked passes=false is a factual HOLD signal; the GO/HOLD decision itself is Session C's job and is not made here.",
+  "gates": {
+    "gate_1_recurrence": {
+      "threshold": ">= 3 independent historical tasks exhibit the same recurring shape: pre-existing declared specification contradicts implementation but the current checker does not reject it",
+      "observed": "0 independent historical tasks. All 5 frozen G6a-G6d residuals (r19 t16, r37 t14, r49 t08, r53 t10, r64 t11) have NO pre-existing declared contract (no (pre|post|inv) clauses in base-src; no contract nodes in base-air; final states also contain no contracts). There is therefore no contract-vs-implementation contradiction in any case.",
+      "passes": false
+    },
+    "gate_2_compiler_owned_information": {
+      "threshold": "All information needed to detect the conflict comes from the existing contract + existing program/path facts + compiler-known types/constants; no dependence on the hidden verifier or the task spec",
+      "observed": "compiler_known_only = no for all 5 G6a-G6d cases. The expected semantics that define each residual failure exist only in the hidden verifier and task-spec prose (e.g., T16 floor rule, T14 extra_hours scenario values, T08 4-alert summary dataset, T10 'all' scenario, T11 variant acceptance boundary); no compiler-visible contract carries any of these facts.",
+      "passes": false
+    },
+    "gate_3_pre_existing_specification": {
+      "threshold": "Every counted case's contract predates the failure (contracts introduced or strengthened after the failing run are excluded)",
+      "observed": "0 counted cases. No pre-existing contracts exist at any of the 5 G6a-G6d sites; the gate's condition is therefore not satisfied (there is no addressable historical evidence). Post-run contracts, if any, are excluded by the hard rule.",
+      "passes": false
+    },
+    "gate_4_density_experimental_ceiling": {
+      "threshold": "It must be possible to independently author >= 8 target tasks whose base programs already contain relevant contracts, without artificially adding contracts to the treatment",
+      "observed": "ELIGIBLE_INDEPENDENT_TARGET_SEEDS = 0. All 5 AUTHORING_POOL assets are host-only (none present/authenticated in this export), so no seed whose base program already contains relevant contracts can be established. Independently, the HISTORICAL_CORPUS base programs contain 0 contracted functions out of 322 (overall_contract_function_density = 0), so natural contract density is 0 in the only fully inspectable corpus.",
+      "passes": false
+    }
+  },
+  "hold_paths": "Predeclared HOLD paths in SPEC-WEIGHT-00-PROTOCOL.md are preserved unchanged; this audit does not convert a HOLD into a GO.",
+  "decision_note": "No DECISION.md is written (Session C's responsibility)."
+}

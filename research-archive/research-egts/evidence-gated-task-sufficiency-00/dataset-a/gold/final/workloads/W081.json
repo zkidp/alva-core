@@ -1,0 +1,76 @@
+{
+  "adjudication_note": "Independent initial judgment using title/body only; supporting material was not consulted.",
+  "authoritative_body_sha256": "9bb93ca62ecd4b419f3c3e9a00f2e8e7f6a9318a360ebe0e07e17e29dfc67a15",
+  "authoritative_title_sha256": "abbfa47219f9bbb66fe945f4f6f52fea5753dba1ded33eb9a7d0b3145d72e584",
+  "bundle_manifest_sha256": "f9ae2a735c72f06166d6ff38f9bc64878e39207ac09c59ad73ad9bab5ab3a494",
+  "candidate_id": "C097",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "NONE",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Allow active log file to be located in a separated directory",
+          "source": "title"
+        },
+        {
+          "exact_text": "Thus, it would make sense to add an additional parameter to the `Logger` structure (I would propose `BackupDirectory`), which specifies where the old log files should be stored.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "W081-O1",
+      "proposition": "Allow the active log file and rotated backup log files to reside in separate configured directories.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "Rule 6: authoritative title/body state a correctness-relevant target-state proposition without inventing an outcome."
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_AND_ALL_GATES_NO_OR_NOT_APPLICABLE",
+  "domain": "other",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "The relevant externally observable operation and required outcome are sufficiently determined; missing implementation detail alone is not an API-contract gap under rule 5.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "The obligation is scoped to the named operation/case rather than an unspecified conceptual case universe.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "The obligation does not depend on an incompletely enumerated application state machine.",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "The authoritative evidence identifies the relevant operation, input, event, or an unconditional target behavior.",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "W081-O1"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 152,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "natefinch/lumberjack",
+  "repository_id": 20831114,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Allow the active log file and rotated backup log files to reside in separate configured directories.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W081-O1"
+  ],
+  "workload_id": "W081"
+}

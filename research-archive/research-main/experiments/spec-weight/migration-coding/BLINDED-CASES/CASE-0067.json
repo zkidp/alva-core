@@ -1,0 +1,93 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0067",
+ "diagnostics": {
+  "E_AEP_001": 4,
+  "E_AEP_002": 9,
+  "E_AEP_003": 1,
+  "E_AEP_004": 1,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 4,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 6,
+  "E_AEP_CONFLICT": 4,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 28,
+  "E_AEP_LOCK_TIMEOUT": 4,
+  "E_AEP_NO_TRANSACTION": 7,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 4,
+  "E_AEP_OP": 54,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 29,
+  "E_AIR_CYCLE": 3,
+  "E_AIR_INPUT": 4,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 8,
+  "E_CALL_001": 7,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_CALL_002": 4,
+  "E_DIAG": 9,
+  "E_EXPERIMENTAL_A1": 17,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 4,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_MODULE_004": 11,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 4,
+  "E_QUERY_TARGET_MISSING": 8,
+  "E_QUERY_UNKNOWN_KIND": 18,
+  "E_RECORD_UPDATE_EMPTY": 6,
+  "E_RECORD_UPDATE_TYPE_MISSING": 6,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_T08_UNKNOWN_SCENARIO": 3,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37161 replace_expression parent=f5a76459c6f76844baa83818b2afa04ab3673bd4093b9a433478c77db6cd8ae0 child=bef561b0b18c432a2b0d9001abaef0bf26216f894b3e38387f05762c2d6c1772 position=arg'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37161 replace_expression parent=f5a76459c6f76844baa83818b2afa04ab3673bd4093b9a433478c77db6cd8ae0 child=bef561b0b18c432a2b0d9001abaef0bf26216f894b3e38387f05762c2d6c1772 position=arg'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":340,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"f5a76459c6f76844baa83818b2afa04ab3673bd4093b9a433478c77db6cd8ae0\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37161 add_call_arg call=f5a76459c6f76844baa83818b2afa04ab3673bd4093b9a433478c77db6cd8ae0 arg=4f1a25cfc6cf261ef95b6568c467fed918f94f6b63cb28ce34313efad34d63bd'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37161 add_call_arg call=f5a76459c6f76844baa83818b2afa04ab3673bd4093b9a433478c77db6cd8ae0 arg=4f1a25cfc6cf261ef95b6568c467fed918f94f6b63cb28ce34313efad34d63bd'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":341,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"f5a76459c6f76844baa83818b2afa04ab3673bd4093b9a433478c77db6cd8ae0\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37161 add_call_arg call=ae8662be236f18c59d323bd517b3fad3df3ed9e68c7166a5d882cb781bb253d3 arg=4f1a25cfc6cf261ef95b6568c467fed918f94f6b63cb28ce34313efad34d63bd'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37161 add_call_arg call=ae8662be236f18c59d323bd517b3fad3df3ed9e68c7166a5d882cb781bb253d3 arg=4f1a25cfc6cf261ef95b6568c467fed918f94f6b63cb28ce34313efad34d63bd'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":345,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"ae8662be236f18c59d323bd517b3fad3df3ed9e68c7166a5d882cb781bb253d3\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 801,
+ "task_text": "# Task: TASKID \u2014 Alert triage: unify the priority rule into one shared source\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: semantic refactor.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic alert-triage module\n(`TASKID.alert`). Alerts have an `id` and a `severity` (`low` or `high`). The\npriority rule is: `high` alerts are `urgent`, everything else is `normal`.\nThe rule currently exists **in two places**: the line renderer (prints\n`ALERT <id> <urgent|normal>` per alert) and the urgent counter (prints\n`URGENT <n>`). Both agree for the current severity vocabulary.\n\nThe program is driven by `T08_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nRefactor the priority rule into a **single shared semantic source**, and add\na new severity:\n\n1. Introduce a shared `priority(alert)` function whose value is\n   `urgent` when the severity is `high` or the **new** severity `critical`,\n   and `normal` otherwise.\n2. Both existing consumers must use `priority` \u2014 their output formats are\n   unchanged.\n3. Add a new caller `summary(alerts)` that also uses `priority`: it prints\n   `SUM <id> <urgent|normal>` per alert, then `URGENT <n>` and\n   `NORMAL <m>` counts.\n\nThe `ALERT <id> <label>` / `URGENT <n>` formats must not change, and the\n`low` / `high` behavior must be exactly preserved.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T08_SCENARIO` and checks exact output lines: preserved low/high behavior,\nthe new `critical` severity classified as urgent everywhere, and the summary\ncaller agreeing with the existing consumers.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 10,
+  "CONSTRUCT": 140,
+  "INSPECT": 276,
+  "MUTATE": 74,
+  "OTHER": 62
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "INSPECT"
+ ],
+ "verifier_outcome": false
+}

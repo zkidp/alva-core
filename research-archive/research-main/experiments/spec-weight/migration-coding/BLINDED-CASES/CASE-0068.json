@@ -1,0 +1,105 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0068",
+ "diagnostics": {
+  "E_11V": 2,
+  "E_21I": 1,
+  "E_AEP": 2,
+  "E_AEP_": 2,
+  "E_AEP_001": 8,
+  "E_AEP_002": 1,
+  "E_AEP_003": 1,
+  "E_AEP_004": 1,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_007": 1,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 6,
+  "E_AEP_CONFLICT": 4,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 10,
+  "E_AEP_LOCK_TIMEOUT": 6,
+  "E_AEP_NO_TRANSACTION": 7,
+  "E_AEP_OP": 14,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 3,
+  "E_AEP_UNKNOWN_TOOL": 48,
+  "E_AIR_CYCLE": 4,
+  "E_AIR_DANGLING_CHILD": 8,
+  "E_AIR_INPUT": 12,
+  "E_AVAILABLE": 1,
+  "E_B5T_EE0E0E0E0E0": 2,
+  "E_BUILTIN": 2,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 1,
+  "E_CALL_001": 9,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_EIN": 1,
+  "E_EXPERIMENTAL_A1": 9,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 4,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H10_INTERNAL": 13,
+  "E_H10_INVALID": 13,
+  "E_H10_MISSING": 2,
+  "E_H10_UNKNOWN_SCENARIO": 5,
+  "E_NAME_001": 6,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 3,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 4,
+  "E_PARSE_004": 6,
+  "E_QUERY_TARGET_MISSING": 6,
+  "E_QUERY_UNKNOWN_KIND": 2,
+  "E_RECORD_SCHEMA_INCOMPLETE": 6,
+  "E_RECORD_UPDATE_EMPTY": 6,
+  "E_RECORD_UPDATE_TYPE_MISSING": 6,
+  "E_STORAGE_002": 19,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TRIM_DOMAINS": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41205 replace_expression parent=da85d5da806d3355e2dd0287d78aa882f11652cc53ec330fc1fc38abc9460c51 child=b246f8191e2c35f7a69251c11e26943d28ffaf9e9ee8aea486b713b2b2f06ff0 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41205 replace_expression parent=da85d5da806d3355e2dd0287d78aa882f11652cc53ec330fc1fc38abc9460c51 child=b246f8191e2c35f7a69251c11e26943d28ffaf9e9ee8aea486b713b2b2f06ff0 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":165,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"da85d5da806d3355e2dd0287d78aa882f11652cc53ec330fc1fc38abc9460c51\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41205 replace_expression parent=23cf5c9695715378ce35b5266d281d7adcd664ecc208f2ded54f6ffae129f7b1 child=3ce07672c427935c78755046b18091ca54a8ed3541e96b03f64a830a2320a3c0 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41205 replace_expression parent=23cf5c9695715378ce35b5266d281d7adcd664ecc208f2ded54f6ffae129f7b1 child=3ce07672c427935c78755046b18091ca54a8ed3541e96b03f64a830a2320a3c0 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":166,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"23cf5c9695715378ce35b5266d281d7adcd664ecc208f2ded54f6ffae129f7b1\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41205 replace_expression parent=98c7c44dc284ae963dc3068ffbc5e67b793ac228f426c2930a8622c2644097bd child=b246f8191e2c35f7a69251c11e26943d28ffaf9e9ee8aea486b713b2b2f06ff0 position=else && python3 /opt/alva/aep.py --port 41205 inspect_body function=TASKID.profil",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41205 replace_expression parent=98c7c44dc284ae963dc3068ffbc5e67b793ac228f426c2930a8622c2644097bd child=b246f8191e2c35f7a69251c11e26943d28ffaf9e9ee8aea486b713b2b2f06ff0 position=else && python3 /opt/alva/aep.py --port 41205 inspect_body function=TASKID.profil",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":169,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"98c7c44dc284ae963dc3068ffbc5e67b793ac228f426c2930a8622c2644097bd\"},\"diagnostics\":[],\"message\":\"ok\"}\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":170,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"eff\":\"\",\"pure\":\"true\",\"body\":\"(block rev=dba3d6bd1ce4cfb531a1bada2570e07451ce8bd3953c0894542250dfc5f7953d steps:((binding name=found rev=48b45d443506cfd707d8b7a4e40b31a57da61bb7ffd3ba1e88afa11fc3fd117f body:((if rev=0397fa3b6ce4cf7d34d2b2efc487b85f33fe1406a44ef51290570aaf44cd5683 cond:((call name=is-ok rev=8f73d6cab1332e2f4f49dadb69a404793998e713cf207de5f9ef9f47cfd11873 args:((ref name=found rev=6711ae0ba2185930002d9c8ef6443ce64fe443a18474927368c111600ac4abff)))) else:((err rev=b246f8191e2c35f7a69251c11e26943d28ffaf9e9ee8aea486b713b2b2f06ff0 value:((call name=con"
+   }
+  ]
+ },
+ "n_items": 374,
+ "task_text": "# Task: TASKID \u2014 Configuration resolver: selective recovery policy\n\n> Held-out RFC suite \u00b7 Shape: Error-handling evolution (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic configuration resolver\n(single module `TASKID.profile`). Profiles have an id, a value, and a state\n(`ok` / `malformed` / `internal`). `resolve_value(profiles, key)` returns the\nvalue of an `ok` profile. The result type is already `result string string`;\n**do not change any return type**. The current policy is coarse: **every**\nnon-ok outcome silently recovers to the deterministic default `\"unknown\"` \u2014\nincluding malformed and internal failures.\n\nThe program is driven by the environment variable `H10_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nIntroduce a **selective recovery policy**:\n\n```text\nmissing key             -> recover with the deterministic default \"unknown\"\nmalformed value         -> propagate  E_H10_INVALID: <key>\ninternal failure        -> propagate  E_H10_INTERNAL: <key>\n```\n\nRequirements:\n\n- the default fallback may be used **only** for a missing key;\n- malformed / invalid values must **not** silently fall back;\n- internal failures must **not** be masked by the default;\n- success inputs must keep the real value (must not always return the\n  default);\n- a recovered result is observable: it returns exactly `\"unknown\"` (the\n  deterministic default), distinguishable from any real profile value.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: success value, missing-key recovery, malformed\npropagation, internal propagation, and the absence of silent fallback on\nnon-missing failures.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 74,
+  "INSPECT": 82,
+  "MUTATE": 22,
+  "OTHER": 12
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "INSPECT"
+ ],
+ "verifier_outcome": true
+}

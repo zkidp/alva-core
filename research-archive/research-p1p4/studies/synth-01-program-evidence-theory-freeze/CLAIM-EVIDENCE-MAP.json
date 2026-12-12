@@ -1,0 +1,54 @@
+{
+  "schema": "alva.synth-01.claim-evidence-map.v1",
+  "research_start": "b0cc778d8ea9e5ee647030ea5f1ca6d5c3cbfb0d",
+  "definitions": {
+    "PROGRAM_VALIDITY": "parse/check/compile closure of the relevant authoritative program state",
+    "CHANGE_SAFETY": "stale rejection, atomicity, lost-update protection, and absence of partial/invalid publication",
+    "BEHAVIORAL_CLOSURE": "satisfaction of public and hidden task requirements"
+  },
+  "non_implications": [
+    {
+      "id": "N01",
+      "relation": "PROGRAM_VALIDITY_DOES_NOT_IMPLY_BEHAVIORAL_CLOSURE",
+      "observations": [
+        {"study": "P3-01", "detail": "Five atomic commits passed commit-time checks; three belonged to runs that ultimately failed task acceptance.", "artifact": "studies/p3-02-explicit-transaction-lifecycle-burden-audit/COMMIT-VS-TASK.json", "sha256": "62e5fa20c2f167b7f751a09fe137cd7cc20663432ba653e0c9a90b89b9adb3b5"},
+        {"study": "P3-03", "detail": "Nine final authoritative trees were check-valid and regression-passing but task-failing.", "artifact": "studies/p3-03-transparent-transactional-substrate/RESULTS.json", "sha256": "62f21ec5f79d84471bbc3c3dbac42fdd3b18de705d2258cc74ca46b991d75161"},
+        {"study": "P3-04", "detail": "The bounded synthesis classified 24 check-valid/task-failing trajectories.", "artifact": "studies/p3-04-cross-study-behavioral-closure-synthesis/BEHAVIORAL-FAILURE-TAXONOMY.json", "sha256": "9fbdc45a84781e2d2f1b8fd1f9dc67991170c4c7d7a953cca499cf5a2dbdbe5c"},
+        {"study": "CL-MECH-03", "detail": "W02-3 C1 reached compiler and B/C PASS while failing the behavioral task.", "artifact": "studies/cl-mech-03-compact-actionable-projection/results/RESULTS.json", "sha256": "a8ccf3720dd3609445a191f4bbd2d16d6d7fb649c0aae9e5da95aeb914c0de4f"}
+      ]
+    },
+    {
+      "id": "N02",
+      "relation": "CHANGE_SAFETY_DOES_NOT_IMPLY_BEHAVIORAL_CLOSURE",
+      "observations": [
+        {"study": "P3-01", "detail": "Both arms recorded zero accepted stale writes, partial publications, invalid integrations, and lost updates, yet S1 passed only 1/6 tasks.", "artifact": "studies/p3-01-python-transactional-substrate/SAFETY-RESULTS.json", "sha256": "1816fedac029df7ac1250f58760bd5c05835934cc9eeb531f5bfd7236cfbc749"},
+        {"study": "P3-03", "detail": "The transparent arm had zero targeted safety violations and three successful automatic replays, yet passed 1/6 tasks.", "artifact": "studies/p3-03-transparent-transactional-substrate/CONCURRENT-RESULTS.json", "sha256": "27c6c285f1d67e1076bb8adb185b2e6d5d5b9656c849d75bbf231c179372a5de"},
+        {"study": "SS3-V2", "detail": "Arm A recorded no accepted stale-write, partial-application, or invalid-integration event, yet its primary A-G effect was -0.185185.", "artifact": "reports/v2/formal-confirmatory-analysis/SS3-FORMAL-CONFIRMATORY-ANALYSIS.json", "sha256": "cd07e8a56a9b613dcc138185fb2f0cb8dd8487a43734e0b8e144ff5a500b956a"}
+      ]
+    },
+    {
+      "id": "N03",
+      "relation": "FAITHFUL_DELIVERY_DOES_NOT_IMPLY_CONSUMPTION_OR_UTILITY",
+      "observations": [
+        {"study": "CL-MECH-02", "detail": "Automatic diagnostic bytes were present in the next request where one existed; no construction-closure gain followed.", "artifact": "studies/cl-mech-02-immediate-post-edit-check/results/RESULTS.json", "sha256": "85e417fc724b4e895304fb211e0b1c4ca51620cf182a38a5fdc73b3ffa49ff40"},
+        {"study": "WF02-COMMON-DEV-04", "detail": "The map was in request context but the run made no edit.", "artifact": "studies/wf-02-common-dev-04/results/RESULT.json", "sha256": "eda95bc37bd1473e4737860a1cdd15b3b659a40faa02d9f825fb82307023bcb9"},
+        {"study": "P3-05", "detail": "Automatic feedback was exposed as specified; all arms were already 6/6, so incremental correctness utility was absent/evaluable only at ceiling.", "artifact": "studies/p3-05-compact-behavioral-closure-feedback/RESULTS.json", "sha256": "ced9dc43891a73a0b4c02ff66a82f4110dd4500f20f5741765aa871bd6d5fe28"}
+      ]
+    }
+  ],
+  "claim_groups": {
+    "representation": ["C01", "C02", "C05", "C07", "C08", "C09"],
+    "compiler_guidance": ["C03", "C06"],
+    "transaction_and_authority": ["C04", "C10", "C11", "C12"],
+    "behavioral_feedback": ["C13"],
+    "program_theory": ["C14", "C15"],
+    "prohibited_program_conclusions": ["C16", "C17", "C18", "C19"]
+  },
+  "evidence_integrity": {
+    "formal_task_level_recomputation": {"path": "reports/v2/formal-confirmatory-analysis/FORMAL-CONFIRMATORY-TASK-LEVEL.jsonl", "sha256": "e74cf1d20f7dcb1d44d9e1f657fd9d16840362c4bd8ada65e7ca2e2bba0fd2a1", "rows": 288, "recomputed": {"SS1_C_minus_V": 0.0, "SS1_geometric_token_effect": -0.46607376983296533, "SS2_R_minus_S": -0.1701388888888889, "SS2_S_minus_P": 0.0, "SS3_A_minus_G": -0.1851851851851852}},
+    "formal_analysis_validation": {"path": "reports/v2/formal-confirmatory-analysis/FORMAL-CONFIRMATORY-VALIDATION.json", "sha256": "3acb3a015dd648e4425e29de9cddf4e2fecf0fa0ed6e8e5ccc1eaf6ede9437b6", "status": "PASS"},
+    "formal_analysis_freeze": {"path": "reports/v2/formal-confirmatory-analysis/FORMAL-CONFIRMATORY-EVIDENCE-FREEZE.json", "sha256": "3e6c04963a66139a971756fe7f0f8d85056f298466c5491c7852cc5e09794ba7", "status": "SS1_HOLD_SS2_FAIL_SS3_FAIL"},
+    "developmental_validation_statuses": "All selected CL/P3 source validations report PASS; PASS validates record integrity, not mechanism utility."
+  },
+  "interpretation_boundary": "The map is a typed provenance index, not a meta-analytic dataset. No cross-study effect size is computed."
+}

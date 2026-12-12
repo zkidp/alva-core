@@ -1,0 +1,111 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0050",
+ "diagnostics": {
+  "E_AEP": 1,
+  "E_AEP_": 1,
+  "E_AEP_001": 6,
+  "E_AEP_002": 5,
+  "E_AEP_003": 1,
+  "E_AEP_004": 5,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_AMBIGUOUS_ENTITY": 4,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 6,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 4,
+  "E_AEP_CONFLICT": 3,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 42,
+  "E_AEP_LOCK_TIMEOUT": 6,
+  "E_AEP_NO_TRANSACTION": 4,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 6,
+  "E_AEP_OP": 47,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_U": 1,
+  "E_AEP_UNKNOWN_TOOL": 113,
+  "E_AIR_CYCLE": 4,
+  "E_AIR_DANGLING_CHILD": 3,
+  "E_AIR_INPUT": 6,
+  "E_B5T_EE0E0E0E0E0": 1,
+  "E_BIND_TEXT": 20,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 5,
+  "E_CALL_001": 16,
+  "E_CALL_001E_CALL_002E_CALL_003": 1,
+  "E_CALL_002": 26,
+  "E_DIAG": 49,
+  "E_EFFECT_002": 7,
+  "E_EIN": 1,
+  "E_EXPERIMENTAL_A1": 20,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 6,
+  "E_EXTERNI": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H08_CHECKSUM": 13,
+  "E_H08_MALFORMED": 51,
+  "E_H08_UNKNOWN_SCENARIO": 4,
+  "E_MODULE_004": 4,
+  "E_NAME_001": 36,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 2,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 5,
+  "E_PARSE_004": 3,
+  "E_QUERY_ELEM_VAR_MISSING": 6,
+  "E_QUERY_PREDICATE_MISSING": 2,
+  "E_QUERY_TARGET_MISSING": 6,
+  "E_QUERY_UNKNOWN_KIND": 14,
+  "E_RECORD_SCHEMA_INCOMPLETE": 3,
+  "E_RECORD_UPDATE_EMPTY": 4,
+  "E_RECORD_UPDATE_TYPE_MISSING": 4,
+  "E_STORAGE_002": 28,
+  "E_STORAGE_003": 7,
+  "E_STORAGE_004": 1,
+  "E_TYPE_001": 5,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":2332,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"aborted\":true},\"diagnostics\":[],\"message\":\"aborted\"}\nok: 1 modules checked (project TASKID)\nbuild exit=1\nh08_snapshot.rs\nmain.rs\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45225 replace_expression parent=2114870a71761a50ffadf1770bc56f2c19e52e7378972b669016719954a1f633 child=10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45225 replace_expression parent=2114870a71761a50ffadf1770bc56f2c19e52e7378972b669016719954a1f633 child=10da5f13944498fd94de8e98069df59b5ca128c6133299f5559c1606fe6fca73 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":1317,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":{\"operation\":\"replace_expression\",\"argument\":\"position\",\"requested\":\"value\",\"expected_positions\":[],\"recovery\":{\"tool\":\"describe_operation\",\"name\":\"replace_expression\"}},\"diagnostics\":[],\"message\":\"E_AEP_OP: invalid position\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 45225 add_extern module=TASKID.snapshot name=fs.sha256 params='(data bytes)' returns=string template='glue::fs_sha256({data})'\"",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 45225 add_extern module=TASKID.snapshot name=fs.sha256 params='(data bytes)' returns=string template='glue::fs_sha256({data})'\"",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":1895,\"ok\":false,\"error_code\":\"E_AEP_UNKNOWN_TOOL\",\"result\":{\"requested\":\"add_extern\",\"candidates\":[\"add_call_arg\",\"add_cap\",\"add_field\",\"add_function\",\"add_param\",\"add_record_field\"]},\"diagnostics\":[],\"message\":\"E_AEP_UNKNOWN_TOOL: unknown operation\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45225 add_param function=module:TASKID.snapshot/extern:fs.env_string name=x type=string'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45225 add_param function=module:TASKID.snapshot/extern:fs.env_string name=x type=string'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":1898,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"a665f4f5e9eaacfbcbd146c783679d78dcdbbf61a877fba76a679b0f676e4dd0\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 586,
+ "task_text": "# Task: TASKID \u2014 Snapshot store: persistence protocol evolution with derived integrity metadata\n\n> Held-out RFC suite \u00b7 Shape: Persistence/schema (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic snapshot store (single\nmodule `TASKID.snapshot`). It persists a key/value file under\n`<root>/snapshot.txt`:\n\n```text\npayload=<text>\n```\n\n`save(root, payload)` writes the file; `load(root)` reads it back and returns\nthe payload. The program is driven by `H08_SCENARIO` / `H08_ROOT` /\n`H08_PAYLOAD` environment variables and prints deterministic lines.\n\n## Required change\n\nEvolve the **persistence protocol** by adding derived integrity metadata \u2014 a\n`checksum` line computed from the payload \u2014 while keeping the business state\n**unchanged** (the checksum is not a business field):\n\n```text\npayload=<text>\nchecksum=<sha256(payload)>\n```\n\nRequirements:\n\n- `save` writes the payload line **and** a derived `checksum` line\n  (`sha256` of the payload);\n- `load` validates the checksum: a mismatch must fail with an explicit error\n  whose text starts with `E_H08_CHECKSUM:`;\n- v1 files (payload line only, no checksum) must still load correctly\n  (backward compatibility);\n- loading a v1 file and then saving it must **upgrade on write** (the saved\n  file gains the checksum line);\n- malformed persistence (duplicate payload line, duplicate checksum line,\n  missing payload) must fail with an explicit error whose text starts with\n  `E_H08_MALFORMED:`;\n- the application-visible state must not expose the checksum, and the\n  observable projection (`PAYLOAD=...`) must be unchanged.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios with seeded\nfiles: normal save/load, v1-format compatibility, upgrade-on-write,\nchecksum-mismatch rejection, malformed-file rejection, and projection\nstability.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "CONSTRUCT": 52,
+  "INSPECT": 170,
+  "MUTATE": 46,
+  "OTHER": 40
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

@@ -1,0 +1,68 @@
+{
+  "record": "E5_CANDIDATE_QUALIFICATION_DECISION_FREEZE",
+  "version": 1,
+  "status": "FROZEN_QUALIFICATION_DECISION",
+  "freeze_timestamp": "2026-08-31T19:25:25Z",
+  "candidate_id": "C001",
+  "stratum_id": "app-set_effect-single-low",
+  "verdict": "QUALIFIED",
+  "normative_execution": {
+    "base_commit": "1cc26a0c56240c8efb2690d664801b6b7e5cb38b",
+    "entry_point": "exp5-selective-semantic-leverage/simulation/qualify_candidate.py",
+    "output_sha256": "6af603cb28cde8544bace96e0cef9dc09b417e9e7aad0eeeb63ead7b3fec1345",
+    "output_storage": "LOCAL_UNTRACKED_EXECUTION_EVIDENCE",
+    "program_produced_verdict": "QUALIFIED"
+  },
+  "role_provenance": {
+    "AUTHOR_A": "PASS",
+    "AUTHOR_B": "PASS"
+  },
+  "reviewer_c": {
+    "source_commit": "c39f4b59694dccf481158737927cd205958b7ef9",
+    "verdict_summary": "ALL_G1_G8_PASS",
+    "exact_gate_set": "G1-G8",
+    "all_pass": true
+  },
+  "mechanical_i1_i8": {
+    "exact_gate_set": "I1-I8",
+    "all_pass": true,
+    "I6": {
+      "repeat_count": 3,
+      "all_identical": true,
+      "identity": "076eb105a1c725d03ed5e9fe4de2e523b9e903b74edd54e9856cf875d2ea00d9"
+    },
+    "I8": {
+      "wrong_variant_count": 2,
+      "all_build_ok": true,
+      "all_targeted_predicate_failures": true
+    }
+  },
+  "diagnostic_runs": {
+    "run01": {
+      "sha256": "aed8e94c43814f3de8bac9197832463eb5eb723b97668cab7ddecf6e52397133",
+      "disposition": "NON_BINDING_DIAGNOSTIC",
+      "qualification_effect": "NONE"
+    },
+    "run02": {
+      "sha256": "26e4b269668873f39bb15e83d18c867cd0fa9d2792fbcb1d69df6e064d09092c",
+      "disposition": "NON_BINDING_DIAGNOSTIC",
+      "qualification_effect": "NONE"
+    }
+  },
+  "closed_overlays": {
+    "correction_01_freeze": "822b8570815e082ce0cd294cf679bdeb0c200f1c",
+    "amendment_02_freeze": "0e52c11eaf300e6cf20d27d17667efb0d90f224d",
+    "amendment_03_freeze": "327a86ad6789fd390428feeffd097589cf572d29",
+    "amendment_04_freeze": "aac2e1ec524736deca81bc2514c6f9bcd41df710",
+    "amendment_05_freeze": "1cc26a0c56240c8efb2690d664801b6b7e5cb38b"
+  },
+  "authorization_boundary": {
+    "c001_qualification_decision": "FROZEN_AFTER_THIS_RECORD",
+    "c001_pilot": "NOT_CLOSED_UNTIL_THIS_FREEZE_COMMIT_IS_REVIEWED",
+    "c002_c216": "PAUSED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  },
+  "note": "Program-produced normative verdict for C001 is QUALIFIED (RUN-03 output SHA-256 6af603cb..., local untracked execution evidence). This freeze record closes the C001 final qualification decision; C001 pilot is NOT closed until this freeze commit is reviewed. RUN-01/RUN-02 remain NON_BINDING_DIAGNOSTIC with no qualification effect."
+}

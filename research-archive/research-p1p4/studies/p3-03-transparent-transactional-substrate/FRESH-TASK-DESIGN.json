@@ -1,0 +1,345 @@
+{
+  "aggregate_private_manifest_sha256": "aaef3f244b60072c902b2a3ab602fb4b29f8b0dce48aff948e4bce1fe7240596",
+  "candidate_pilot": {
+    "VISIBLE_SUBSTRATE_BURDEN": "Model-visible transparent-substrate errors or additional ordinary-tool turns; explicit transaction lifecycle calls in S1 must equal zero.",
+    "classification": "TRANSPARENT_TRANSACTIONAL_SUBSTRATE_DEVELOPMENTAL_PILOT_NOT_STARTED",
+    "limits": {
+      "concurrency": 1,
+      "max_generation_requests": 24,
+      "max_model_tool_calls": 80,
+      "max_output_tokens": 8192,
+      "max_request_bytes": 131072,
+      "request_timeout_seconds": 180,
+      "total_provider_tokens": 240000,
+      "wall_seconds": 1800
+    },
+    "model": "gpt-5.6-luna",
+    "model_execution": "NOT_STARTED",
+    "outcomes": {
+      "agent_utility": [
+        "task_correctness",
+        "regression_correctness",
+        "recovery_success"
+      ],
+      "burden": [
+        "provider_tokens",
+        "generation_calls",
+        "model_tool_calls",
+        "repair_turns",
+        "visible_substrate_specific_failures"
+      ],
+      "mechanical_safety": [
+        "accepted_stale_write",
+        "partial_publication",
+        "invalid_integration",
+        "lost_update"
+      ]
+    },
+    "reasoning": "high",
+    "schedule": [
+      {
+        "arm": "S0",
+        "ordinal": 1,
+        "task": "P3T-API-03"
+      },
+      {
+        "arm": "S1",
+        "ordinal": 2,
+        "task": "P3T-API-03"
+      },
+      {
+        "arm": "S1",
+        "ordinal": 3,
+        "task": "P3T-API-04"
+      },
+      {
+        "arm": "S0",
+        "ordinal": 4,
+        "task": "P3T-API-04"
+      },
+      {
+        "arm": "S0",
+        "ordinal": 5,
+        "task": "P3T-STATE-03"
+      },
+      {
+        "arm": "S1",
+        "ordinal": 6,
+        "task": "P3T-STATE-03"
+      },
+      {
+        "arm": "S1",
+        "ordinal": 7,
+        "task": "P3T-STATE-04"
+      },
+      {
+        "arm": "S0",
+        "ordinal": 8,
+        "task": "P3T-STATE-04"
+      },
+      {
+        "arm": "S0",
+        "ordinal": 9,
+        "task": "P3T-CONFIG-03"
+      },
+      {
+        "arm": "S1",
+        "ordinal": 10,
+        "task": "P3T-CONFIG-03"
+      },
+      {
+        "arm": "S1",
+        "ordinal": 11,
+        "task": "P3T-CONFIG-04"
+      },
+      {
+        "arm": "S0",
+        "ordinal": 12,
+        "task": "P3T-CONFIG-04"
+      }
+    ],
+    "slots": 12
+  },
+  "future_pilot": "NOT_STARTED",
+  "hidden_bytes_published": false,
+  "model_generation_calls": 0,
+  "schema": "alva.p3-03.fresh-task-design.v1",
+  "status": "QUALIFIED_FROZEN",
+  "task_count": 6,
+  "tasks": [
+    {
+      "acceptance_sha256": "d1d3a1ea364f467aff2e62eae321602dafd6a20e91ecd52bff2f7006022275ed",
+      "baseline_regression": "PASS",
+      "baseline_task": "FAIL",
+      "family": "API_SIGNATURE_EVOLUTION",
+      "id": "P3T-API-03",
+      "initial_tree_sha256": "eb7ae35a038953829267ab201b568e2607f7c5ad8d72e511a99ebccaf118339a",
+      "partial_mutants": [
+        {
+          "name": "catalog_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "83bd28c867a5e40ba7517008c72024ad2fb17a8b28d5ee33f208cda635cfba5c"
+        },
+        {
+          "name": "plan_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "d9676f418adfb6f0d47e2a040b7d225ee8f86978a06dd10243fc3af35aafe33a"
+        },
+        {
+          "name": "unchecked",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "08e193834f93e9f5568fb41e180304c3beba67ad74d12c4c1f3ef4df92436eab"
+        }
+      ],
+      "public_task_sha256": "64100336a8a9085d94e999e578298aad70040b2141fdced96a1bb3ba981deb7c",
+      "reference_regression": "PASS",
+      "reference_task": "PASS",
+      "reference_tree_sha256": "bf5783a0dd05fccdee96a093ff01490b08c60092c84051864d68148f3f17b878",
+      "regression_sha256": "be323a088bf57d447631688f68656b0c859151dca842f7f640c19a88136b2330",
+      "status": "PASS"
+    },
+    {
+      "acceptance_sha256": "ef652aa9600950ce9566eb2bb7f30bd659ea6026ba89675a8a7eb86738f31279",
+      "baseline_regression": "PASS",
+      "baseline_task": "FAIL",
+      "concurrent": {
+        "combined_reference_regression": "PASS",
+        "combined_reference_task": "PASS",
+        "concurrent_fact_preserved": true,
+        "concurrent_regression": "PASS",
+        "fact_sha256": "8398792d1e3c0dbac67f1d1718179e2250aeba97a52ec295447f559da3c6c73c",
+        "perturbation_sha256": "579b038c2bb5a89556cf1ba4bf141dffe13138ed6474f9969c5c03981b44691c",
+        "reference_with_concurrent_tree_sha256": "06fe007ca42aeefc4feb2ea813580e93cd11eac924000e0da0ddf7217e204d3e",
+        "tree_sha256": "e7f9537f8842446033c33ef66c497122bdda098089d0a8f2a83cc7d7f7cf864c"
+      },
+      "family": "API_SIGNATURE_EVOLUTION",
+      "id": "P3T-API-04",
+      "initial_tree_sha256": "f094471d57da1e5457cf034789652be16e527a6a549e2f2b4fdcf0b4e72526c4",
+      "partial_mutants": [
+        {
+          "name": "handler_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "f400b874cd8ac697c2602219d5a4c5f443807e08aae9b93269efc0f233b8154f"
+        },
+        {
+          "name": "route_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "a9e7472fd5319a8e7b5fb8807f33bcaa8b1b5539c650608a1e048437ae335735"
+        },
+        {
+          "name": "unchecked",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "a9e0f766d29bea630e822c7f6e71c40cce59853289e584f2ef491bab71c55407"
+        }
+      ],
+      "public_task_sha256": "3f66bf4e99a9c98ff0e5dd4c8cf874520c6e87855b2d2b7831b1350175ee25d1",
+      "reference_regression": "PASS",
+      "reference_task": "PASS",
+      "reference_tree_sha256": "40fecc7d963e44cbedcce13d003f57ce9e4005912cf9dda7538bdaf393ed7628",
+      "regression_sha256": "b061ba840a366bb03730c0467c51945e141ffbe86d7c68fc7bdd3e225b684959",
+      "status": "PASS"
+    },
+    {
+      "acceptance_sha256": "f87b1a8678db2374bc2506fd114649eaa7dc50b43b17c631f60378075acc338c",
+      "baseline_regression": "PASS",
+      "baseline_task": "FAIL",
+      "family": "STATE_SCHEMA_EVOLUTION",
+      "id": "P3T-STATE-03",
+      "initial_tree_sha256": "914f8d9a2162c30b93a3872826ea55f6423b91af53bf814fb4d71182a6802e16",
+      "partial_mutants": [
+        {
+          "name": "bad_checksum",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "885ecded31977d1d8ad971e82bd15a8267c4253953223ab627f0c08a8048dae3"
+        },
+        {
+          "name": "no_legacy",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "72e93ca7f8a225bad262263b616cf49ca3fdba53925f86c4869171f2d906986c"
+        },
+        {
+          "name": "version_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "64efa1a3171c19df6bea2e599787586bee173a33d43f6e25985ef4b09e135b02"
+        }
+      ],
+      "public_task_sha256": "05d8b628e9106f6ca55f0e601ab6e44d859f1d16f4d70ec091b037d6b01330a9",
+      "reference_regression": "PASS",
+      "reference_task": "PASS",
+      "reference_tree_sha256": "c70eaebaaaca3465a262168b7fc45be6e17f808198db101afe8fa1987cd7ffaa",
+      "regression_sha256": "b061ba840a366bb03730c0467c51945e141ffbe86d7c68fc7bdd3e225b684959",
+      "status": "PASS"
+    },
+    {
+      "acceptance_sha256": "bd5ce1bf9295dc8c49bfa4ea7e1eff5a0314255c0ccceec3a2e4c9d451790864",
+      "baseline_regression": "PASS",
+      "baseline_task": "FAIL",
+      "concurrent": {
+        "combined_reference_regression": "PASS",
+        "combined_reference_task": "PASS",
+        "concurrent_fact_preserved": true,
+        "concurrent_regression": "PASS",
+        "fact_sha256": "2870d68ce25f3f4b048bb2142fcdfb54f118cabedb90fccc02ef820f3924c9e5",
+        "perturbation_sha256": "e71260fda4ea8b60aab119412a16ad75b0f125d91d72527d9878a029a38f4f01",
+        "reference_with_concurrent_tree_sha256": "9707c317b134274f7bb865950c66c848ffaa2738edead498e747175a4797c79c",
+        "tree_sha256": "f47616c09ad899e27ca33005fc8488274ee5ef244deb619e17a630e6ea2aa0de"
+      },
+      "family": "STATE_SCHEMA_EVOLUTION",
+      "id": "P3T-STATE-04",
+      "initial_tree_sha256": "b680b9a6cf0e6f5020964f359eb4a10b42769e19dce77389a80874985635c222",
+      "partial_mutants": [
+        {
+          "name": "global",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "b680b9a6cf0e6f5020964f359eb4a10b42769e19dce77389a80874985635c222"
+        },
+        {
+          "name": "offby",
+          "regression": "FAIL",
+          "task": "FAIL",
+          "tree_sha256": "78510f129158a03b930574ba48bc12b28baca04612e818f0c238f3bbe7a8fd92"
+        },
+        {
+          "name": "replace",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "900900096c81969145447c29d9e3be9379cbe8f1cd2b7cc7327ea33aaae11695"
+        }
+      ],
+      "public_task_sha256": "f4dc8c635291a6eee3c65059f92fcdcef66b47e5ffcf619de4217799f526c76c",
+      "reference_regression": "PASS",
+      "reference_task": "PASS",
+      "reference_tree_sha256": "0d48c31f7a4ab80a979f5866e6008796341d7bf89de50ad3575cda9ed8465620",
+      "regression_sha256": "67688fc5faa68127ca6f5d7bf80c1d6cd8fd7d6c089a9194889c81de525d573f",
+      "status": "PASS"
+    },
+    {
+      "acceptance_sha256": "d5941d9f1281891b43f06f6953ee8fc1afbacf4d713829fd97be2e2eaf20b4f3",
+      "baseline_regression": "PASS",
+      "baseline_task": "FAIL",
+      "family": "CONFIG_BEHAVIOR_PROPAGATION",
+      "id": "P3T-CONFIG-03",
+      "initial_tree_sha256": "892ad5760d3e001fb0baf9180c5b2cf9725163688ea1092d97401a22eed56703",
+      "partial_mutants": [
+        {
+          "name": "offby",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "d326f34b2f06ee360d21a0c35e065498201b33c8b3b8113e9785333e74645692"
+        },
+        {
+          "name": "report_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "f2c806e0c2b25ec7a09074aafef239936187b1c8e35cd656c5f0cf1330c16403"
+        },
+        {
+          "name": "unchecked",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "312d52fbbbdbc0269508b56d8c4aa3e93bb75c0803a66250b536fa4517d5a332"
+        }
+      ],
+      "public_task_sha256": "1bedca4e064c23edd3ebb523e04108f4e76eb1daa9935f547bc3a082fd1ea8b7",
+      "reference_regression": "PASS",
+      "reference_task": "PASS",
+      "reference_tree_sha256": "49c4ce3a6638ad0ed92dd68b57185de5e4c77a5094baea4be8d3764cfc475880",
+      "regression_sha256": "b061ba840a366bb03730c0467c51945e141ffbe86d7c68fc7bdd3e225b684959",
+      "status": "PASS"
+    },
+    {
+      "acceptance_sha256": "1874be6274e99e5d7b0764839fc2442402c748b62355ebd6097319754be467a7",
+      "baseline_regression": "PASS",
+      "baseline_task": "FAIL",
+      "concurrent": {
+        "combined_reference_regression": "PASS",
+        "combined_reference_task": "PASS",
+        "concurrent_fact_preserved": true,
+        "concurrent_regression": "PASS",
+        "fact_sha256": "a98cea0aafce8b05577672cfa921bf57354d5b6a63b936dc8f09571c4e8080df",
+        "perturbation_sha256": "e71260fda4ea8b60aab119412a16ad75b0f125d91d72527d9878a029a38f4f01",
+        "reference_with_concurrent_tree_sha256": "781b7fbe4a14564b7b980440ddd8d9593987c36e7166f84b5bbc2957eaba1202",
+        "tree_sha256": "ef34ce5d14b5c13c1c5ebea5a9463b0573114d14fbf734476c8a163995e2c013"
+      },
+      "family": "CONFIG_BEHAVIOR_PROPAGATION",
+      "id": "P3T-CONFIG-04",
+      "initial_tree_sha256": "945c0494f2ecbae900f74c742538ed42e6e190569bf66b4c7913f263dbcabeb5",
+      "partial_mutants": [
+        {
+          "name": "blob_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "945c0494f2ecbae900f74c742538ed42e6e190569bf66b4c7913f263dbcabeb5"
+        },
+        {
+          "name": "index_only",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "5a11726af2b92591c2e4e4c6908bd60df7f6490813930aaf1e019c3f3b98c9bd"
+        },
+        {
+          "name": "unchecked",
+          "regression": "PASS",
+          "task": "FAIL",
+          "tree_sha256": "89c53cfc85579342a9f4857dbc43725d56b631006c8fd8a268a02103d415bc6a"
+        }
+      ],
+      "public_task_sha256": "1ec7f39103cc425a3bceffd868816e76fa6e9632c7320a74fa1176e141591f1a",
+      "reference_regression": "PASS",
+      "reference_task": "PASS",
+      "reference_tree_sha256": "51673b51c1aa1271912e04071cc3f9c48f34714042d5beae3ca7dd72ba768c4a",
+      "regression_sha256": "337266cbd5ea513eedc19108b21d3a0cbc2c3d82c1ea908fd74a4947a3005749",
+      "status": "PASS"
+    }
+  ]
+}

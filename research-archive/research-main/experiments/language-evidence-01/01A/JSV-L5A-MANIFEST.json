@@ -1,0 +1,1952 @@
+{
+ "suite_commit": "6648e8194c69697b2e1a15fe76a06a480b183a51",
+ "draft": "draft2020-12",
+ "level": "JSV-L5a",
+ "inclusion_rule": "root + transitive resources within L1..L4b U {unevaluatedProperties, unevaluatedItems, dependentSchemas} U {$schema} U annotations; patternProperties excluded (L5b); custom metaschema excluded (semantic dependency)",
+ "l5a_keywords": [
+  "dependentSchemas",
+  "unevaluatedItems",
+  "unevaluatedProperties"
+ ],
+ "files": [
+  {
+   "file": "dependentSchemas.json",
+   "groups": [
+    {
+     "description": "single dependency",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 8,
+     "tests": [
+      {
+       "description": "valid",
+       "valid": true
+      },
+      {
+       "description": "no dependency",
+       "valid": true
+      },
+      {
+       "description": "wrong type",
+       "valid": false
+      },
+      {
+       "description": "wrong type other",
+       "valid": false
+      },
+      {
+       "description": "wrong type both",
+       "valid": false
+      },
+      {
+       "description": "ignores arrays",
+       "valid": true
+      },
+      {
+       "description": "ignores strings",
+       "valid": true
+      },
+      {
+       "description": "ignores other non-objects",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "boolean subschemas",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "object with property having schema true is valid",
+       "valid": true
+      },
+      {
+       "description": "object with property having schema false is invalid",
+       "valid": false
+      },
+      {
+       "description": "object with both properties is invalid",
+       "valid": false
+      },
+      {
+       "description": "empty object is valid",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "dependencies with escaped characters",
+     "family": [
+      "objects",
+      "required",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "quoted tab",
+       "valid": true
+      },
+      {
+       "description": "quoted quote",
+       "valid": false
+      },
+      {
+       "description": "quoted tab invalid under dependent schema",
+       "valid": false
+      },
+      {
+       "description": "quoted quote invalid under dependent schema",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "dependent subschema incompatible with root",
+     "family": [
+      "objects",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "matches root",
+       "valid": false
+      },
+      {
+       "description": "matches dependency",
+       "valid": true
+      },
+      {
+       "description": "matches both",
+       "valid": false
+      },
+      {
+       "description": "no dependency",
+       "valid": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unevaluatedItems.json",
+   "groups": [
+    {
+     "description": "unevaluatedItems true",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems false",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems as schema",
+     "family": [
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with valid unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with invalid unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with uniform items",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "unevaluatedItems doesn't apply",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with tuple",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with items and prefixItems",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "unevaluatedItems doesn't apply",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with items",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "valid under items",
+       "valid": true
+      },
+      {
+       "description": "invalid under items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with nested tuple",
+     "family": [
+      "arrays",
+      "composition",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with nested items",
+     "family": [
+      "arrays",
+      "composition",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "with only (valid) additional items",
+       "valid": true
+      },
+      {
+       "description": "with no additional items",
+       "valid": true
+      },
+      {
+       "description": "with invalid additional item",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with nested prefixItems and items",
+     "family": [
+      "arrays",
+      "composition",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional items",
+       "valid": true
+      },
+      {
+       "description": "with additional items",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with nested unevaluatedItems",
+     "family": [
+      "arrays",
+      "composition",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional items",
+       "valid": true
+      },
+      {
+       "description": "with additional items",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with anyOf",
+     "family": [
+      "arrays",
+      "composition",
+      "enum/const",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "when one schema matches and has no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "when one schema matches and has unevaluated items",
+       "valid": false
+      },
+      {
+       "description": "when two schemas match and has no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "when two schemas match and has unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with oneOf",
+     "family": [
+      "arrays",
+      "composition",
+      "enum/const",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with not",
+     "family": [
+      "arrays",
+      "composition",
+      "enum/const",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with if/then/else",
+     "family": [
+      "arrays",
+      "composition",
+      "enum/const",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "when if matches and it has no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "when if matches and it has unevaluated items",
+       "valid": false
+      },
+      {
+       "description": "when if doesn't match and it has no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "when if doesn't match and it has unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with boolean schemas",
+     "family": [
+      "composition",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with $ref",
+     "family": [
+      "arrays",
+      "refs",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems before $ref",
+     "family": [
+      "arrays",
+      "refs",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with $dynamicRef",
+     "family": [
+      "arrays",
+      "dynamic-refs",
+      "refs",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated items",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated items",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems can't see inside cousins",
+     "family": [
+      "arrays",
+      "composition",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "always fails",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "item is evaluated in an uncle schema to unevaluatedItems",
+     "family": [
+      "arrays",
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "no extra items",
+       "valid": true
+      },
+      {
+       "description": "uncle keyword evaluation is not significant",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems depends on adjacent contains",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "second item is evaluated by contains",
+       "valid": true
+      },
+      {
+       "description": "contains fails, second item is not evaluated",
+       "valid": false
+      },
+      {
+       "description": "contains passes, second item is not evaluated",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems depends on multiple nested contains",
+     "family": [
+      "arrays",
+      "composition",
+      "numeric",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "5 not evaluated, passes unevaluatedItems",
+       "valid": true
+      },
+      {
+       "description": "7 not evaluated, fails unevaluatedItems",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems and contains interact to control item dependency relationship",
+     "family": [
+      "arrays",
+      "composition",
+      "enum/const",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 8,
+     "tests": [
+      {
+       "description": "empty array is valid",
+       "valid": true
+      },
+      {
+       "description": "only a's are valid",
+       "valid": true
+      },
+      {
+       "description": "a's and b's are valid",
+       "valid": true
+      },
+      {
+       "description": "a's, b's and c's are valid",
+       "valid": true
+      },
+      {
+       "description": "only b's are invalid",
+       "valid": false
+      },
+      {
+       "description": "only c's are invalid",
+       "valid": false
+      },
+      {
+       "description": "only b's and c's are invalid",
+       "valid": false
+      },
+      {
+       "description": "only a's and c's are invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with minContains = 0",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: minContains",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "empty array is valid",
+       "valid": true
+      },
+      {
+       "description": "no items evaluated by contains",
+       "valid": false
+      },
+      {
+       "description": "some but not all items evaluated by contains",
+       "valid": false
+      },
+      {
+       "description": "all items evaluated by contains",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "non-array instances are valid",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 6,
+     "tests": [
+      {
+       "description": "ignores booleans",
+       "valid": true
+      },
+      {
+       "description": "ignores integers",
+       "valid": true
+      },
+      {
+       "description": "ignores floats",
+       "valid": true
+      },
+      {
+       "description": "ignores objects",
+       "valid": true
+      },
+      {
+       "description": "ignores strings",
+       "valid": true
+      },
+      {
+       "description": "ignores null",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems with null instance elements",
+     "family": [
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "allows null elements",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedItems can see annotations from if without then and else",
+     "family": [
+      "arrays",
+      "composition",
+      "enum/const",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "valid in case if is evaluated",
+       "valid": true
+      },
+      {
+       "description": "invalid in case if is evaluated",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "Evaluated items collection needs to consider instance location",
+     "family": [
+      "arrays",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "with an unevaluated item that exists at another location",
+       "valid": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "unevaluatedProperties.json",
+   "groups": [
+    {
+     "description": "unevaluatedProperties true",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties schema",
+     "family": [
+      "state",
+      "string-length",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with valid unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with invalid unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties false",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with adjacent properties",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with adjacent patternProperties",
+     "family": [
+      "state",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: patternProperties",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with adjacent bool additionalProperties",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional properties",
+       "valid": true
+      },
+      {
+       "description": "with additional properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with adjacent non-bool additionalProperties",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional properties",
+       "valid": true
+      },
+      {
+       "description": "with additional properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with nested properties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional properties",
+       "valid": true
+      },
+      {
+       "description": "with additional properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with nested patternProperties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: patternProperties",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional properties",
+       "valid": true
+      },
+      {
+       "description": "with additional properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with nested additionalProperties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional properties",
+       "valid": true
+      },
+      {
+       "description": "with additional properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with nested unevaluatedProperties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "string-length",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with anyOf",
+     "family": [
+      "composition",
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "when one matches and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when one matches and has unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "when two match and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when two match and has unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with oneOf",
+     "family": [
+      "composition",
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with not",
+     "family": [
+      "composition",
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with if/then/else",
+     "family": [
+      "composition",
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "when if is true and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when if is true and has unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "when if is false and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when if is false and has unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with if/then/else, then not defined",
+     "family": [
+      "composition",
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "when if is true and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when if is true and has unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "when if is false and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when if is false and has unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with if/then/else, else not defined",
+     "family": [
+      "composition",
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "when if is true and has no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "when if is true and has unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "when if is false and has no unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "when if is false and has unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with dependentSchemas",
+     "family": [
+      "enum/const",
+      "objects",
+      "required",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with boolean schemas",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with $ref",
+     "family": [
+      "objects",
+      "refs",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties before $ref",
+     "family": [
+      "objects",
+      "refs",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with $dynamicRef",
+     "family": [
+      "dynamic-refs",
+      "objects",
+      "refs",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties can't see inside cousins",
+     "family": [
+      "composition",
+      "objects",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "always fails",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties can't see inside cousins (reverse order)",
+     "family": [
+      "composition",
+      "objects",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "always fails",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "nested unevaluatedProperties, outer false, inner true, properties outside",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "nested unevaluatedProperties, outer false, inner true, properties inside",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "nested unevaluatedProperties, outer true, inner false, properties outside",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "nested unevaluatedProperties, outer true, inner false, properties inside",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "cousin unevaluatedProperties, true and false, true with properties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": false
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "cousin unevaluatedProperties, true and false, false with properties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no nested unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with nested unevaluated properties",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "property is evaluated in an uncle schema to unevaluatedProperties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "no extra properties",
+       "valid": true
+      },
+      {
+       "description": "uncle keyword evaluation is not significant",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "in-place applicator siblings, allOf has unevaluated",
+     "family": [
+      "composition",
+      "objects",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "base case: both properties present",
+       "valid": false
+      },
+      {
+       "description": "in place applicator siblings, bar is missing",
+       "valid": true
+      },
+      {
+       "description": "in place applicator siblings, foo is missing",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "in-place applicator siblings, anyOf has unevaluated",
+     "family": [
+      "composition",
+      "objects",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "base case: both properties present",
+       "valid": false
+      },
+      {
+       "description": "in place applicator siblings, bar is missing",
+       "valid": false
+      },
+      {
+       "description": "in place applicator siblings, foo is missing",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties + single cyclic ref",
+     "family": [
+      "objects",
+      "refs",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 7,
+     "tests": [
+      {
+       "description": "Empty is valid",
+       "valid": true
+      },
+      {
+       "description": "Single is valid",
+       "valid": true
+      },
+      {
+       "description": "Unevaluated on 1st level is invalid",
+       "valid": false
+      },
+      {
+       "description": "Nested is valid",
+       "valid": true
+      },
+      {
+       "description": "Unevaluated on 2nd level is invalid",
+       "valid": false
+      },
+      {
+       "description": "Deep nested is valid",
+       "valid": true
+      },
+      {
+       "description": "Unevaluated on 3rd level is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties + ref inside allOf / oneOf",
+     "family": [
+      "composition",
+      "objects",
+      "refs",
+      "required",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 8,
+     "tests": [
+      {
+       "description": "Empty is invalid (no x or y)",
+       "valid": false
+      },
+      {
+       "description": "a and b are invalid (no x or y)",
+       "valid": false
+      },
+      {
+       "description": "x and y are invalid",
+       "valid": false
+      },
+      {
+       "description": "a and x are valid",
+       "valid": true
+      },
+      {
+       "description": "a and y are valid",
+       "valid": true
+      },
+      {
+       "description": "a and b and x are valid",
+       "valid": true
+      },
+      {
+       "description": "a and b and y are valid",
+       "valid": true
+      },
+      {
+       "description": "a and b and x and y are invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "dynamic evalation inside nested refs",
+     "family": [
+      "composition",
+      "objects",
+      "refs",
+      "required",
+      "state"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: patternProperties",
+     "test_count": 21,
+     "tests": [
+      {
+       "description": "Empty is invalid",
+       "valid": false
+      },
+      {
+       "description": "a is valid",
+       "valid": true
+      },
+      {
+       "description": "b is valid",
+       "valid": true
+      },
+      {
+       "description": "c is valid",
+       "valid": true
+      },
+      {
+       "description": "d is valid",
+       "valid": true
+      },
+      {
+       "description": "a + b is invalid",
+       "valid": false
+      },
+      {
+       "description": "a + c is invalid",
+       "valid": false
+      },
+      {
+       "description": "a + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "b + c is invalid",
+       "valid": false
+      },
+      {
+       "description": "b + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "c + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx is valid",
+       "valid": true
+      },
+      {
+       "description": "xx + foox is valid",
+       "valid": true
+      },
+      {
+       "description": "xx + foo is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + a is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + b is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + c is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "all is valid",
+       "valid": true
+      },
+      {
+       "description": "all + foo is valid",
+       "valid": true
+      },
+      {
+       "description": "all + a is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "non-object instances are valid",
+     "family": [
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 6,
+     "tests": [
+      {
+       "description": "ignores booleans",
+       "valid": true
+      },
+      {
+       "description": "ignores integers",
+       "valid": true
+      },
+      {
+       "description": "ignores floats",
+       "valid": true
+      },
+      {
+       "description": "ignores arrays",
+       "valid": true
+      },
+      {
+       "description": "ignores strings",
+       "valid": true
+      },
+      {
+       "description": "ignores null",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with null valued instance properties",
+     "family": [
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "allows null valued properties",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties not affected by propertyNames",
+     "family": [
+      "state",
+      "string-length",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: propertyNames",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "allows only number properties",
+       "valid": true
+      },
+      {
+       "description": "string property is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties can see annotations from if without then and else",
+     "family": [
+      "composition",
+      "state",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: patternProperties",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "valid in case if is evaluated",
+       "valid": true
+      },
+      {
+       "description": "invalid in case if is evaluated",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "dependentSchemas with unevaluatedProperties",
+     "family": [
+      "objects",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 3,
+     "tests": [
+      {
+       "description": "unevaluatedProperties doesn't consider dependentSchemas",
+       "valid": false
+      },
+      {
+       "description": "unevaluatedProperties doesn't see bar when foo2 is absent",
+       "valid": false
+      },
+      {
+       "description": "unevaluatedProperties sees bar when foo2 is present",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "Evaluated properties collection needs to consider instance location",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "with an unevaluated property that exists at another location",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "Evaluated properties collection needs to consider instance location with patternProperties",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": false,
+     "exclusion_reason": "keywords outside JSV-L5a: patternProperties",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with only the nested evaluated property",
+       "valid": true
+      },
+      {
+       "description": "with an unevaluated property that exists at another location",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "Evaluated properties collection needs to consider instance location with additionalProperties",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with only the nested evaluated property",
+       "valid": true
+      },
+      {
+       "description": "with an unevaluated property that exists at another location",
+       "valid": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "included_tests": 185,
+  "excluded_tests": 35,
+  "included_groups": 70,
+  "excluded_groups": 7
+ }
+}

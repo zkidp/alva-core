@@ -1,0 +1,440 @@
+{
+  "format": "air",
+  "nodes": [
+    {
+      "entity": "",
+      "fields": {
+        "name": "demo.logic.contract_guard_v0"
+      },
+      "kind": "call",
+      "revision": "07621df49fcc4d1e3a09caa879c4e74300cd8309f781023b19419ab97223d970",
+      "slots": {
+        "args": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "value": 31
+      },
+      "kind": "literal",
+      "revision": "0908e71f3e8a4f0fbc34fc4f70ce0bd5258a07974904516579df9bf1a0d54568",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "value": 0
+      },
+      "kind": "literal",
+      "revision": "113eaf4de5696c46dd4ff15c147494d15ea4a5061e93ff98efbdbc5fa1317d89",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "demo.logic.compute"
+      },
+      "kind": "call",
+      "revision": "1654e45a68510c5d7f8cd940a0099ffdf6716dca1fd008a8542ca3be5be49042",
+      "slots": {
+        "args": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.app/fn:run",
+      "fields": {
+        "eff": [],
+        "name": "run",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "1ea6a38bf2acaf7cb580e2a6ec1d787cc2863a4c171259bc6bab54ddcf33d57d",
+      "slots": {
+        "body": [
+          "ef6a1b6f936b01ee8fed57c08e7b2a5da58750de8187c4295fbee441033c472e"
+        ],
+        "inv": [],
+        "params": [],
+        "post": [],
+        "pre": [],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "op": ">="
+      },
+      "kind": "binary",
+      "revision": "38ffcb93fd7d2327112187db0dcd0a26906b02ab421230a72d1233d6690bac94",
+      "slots": {
+        "left": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ],
+        "right": [
+          "b9271b1cbee775d66ea7e3f574103bee75cd7950c04e299101685b1e9240898b"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "i64",
+        "shape": "prim"
+      },
+      "kind": "type_expr",
+      "revision": "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "demo.bridge.forward"
+      },
+      "kind": "call",
+      "revision": "508552b49f5fe039a32d1c4ca8fff9a20453bf608ca33590992a60d59f19c333",
+      "slots": {
+        "args": [
+          "113eaf4de5696c46dd4ff15c147494d15ea4a5061e93ff98efbdbc5fa1317d89"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "kind": "pre"
+      },
+      "kind": "contract",
+      "revision": "70a34315e8bca8c4d21c37348f59b07ed8400855b6cb5644e134cf1b0120adb1",
+      "slots": {
+        "expr": [
+          "07621df49fcc4d1e3a09caa879c4e74300cd8309f781023b19419ab97223d970"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.bridge",
+      "fields": {
+        "caps": [],
+        "deps": [
+          "demo.logic@0.1.0"
+        ],
+        "exports": [
+          "forward"
+        ],
+        "name": "demo.bridge",
+        "rust_deps": [],
+        "version": "0.1.0"
+      },
+      "kind": "module",
+      "revision": "76a3df174e1ffa3d2ee5855414b453788daf88e275010a7ae2610f8d1f532281",
+      "slots": {
+        "benches": [],
+        "externs": [],
+        "functions": [
+          "844a8259583829b637bda4a1068eac0e7475f38f1adef3e8b02dc0cf31abfc1b"
+        ],
+        "tests": [],
+        "types": []
+      }
+    },
+    {
+      "entity": "module:demo.bridge/fn:forward/param:x",
+      "fields": {
+        "name": "x"
+      },
+      "kind": "param",
+      "revision": "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf",
+      "slots": {
+        "type": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "op": "+"
+      },
+      "kind": "binary",
+      "revision": "824ce9f7593fbc0d69194157bab11abd904b4c6b0c50eaaa389648454eed6393",
+      "slots": {
+        "left": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ],
+        "right": [
+          "0908e71f3e8a4f0fbc34fc4f70ce0bd5258a07974904516579df9bf1a0d54568"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.bridge/fn:forward",
+      "fields": {
+        "eff": [],
+        "name": "forward",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "844a8259583829b637bda4a1068eac0e7475f38f1adef3e8b02dc0cf31abfc1b",
+      "slots": {
+        "body": [
+          "c6f400be7cd2d6edf4642a3d138afa905bab8d4677e6c68444c2073acbdee238"
+        ],
+        "inv": [],
+        "params": [
+          "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf"
+        ],
+        "post": [],
+        "pre": [
+          "70a34315e8bca8c4d21c37348f59b07ed8400855b6cb5644e134cf1b0120adb1"
+        ],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "op": ">="
+      },
+      "kind": "binary",
+      "revision": "87224eaad2e3cbfc6937d03ebb15496747f57749bdb5d90425773881d92c29b5",
+      "slots": {
+        "left": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ],
+        "right": [
+          "113eaf4de5696c46dd4ff15c147494d15ea4a5061e93ff98efbdbc5fa1317d89"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.logic/fn:contract_guard_v0",
+      "fields": {
+        "eff": [],
+        "name": "contract_guard_v0",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "9307c5972d178c8641ed3da28c286f52189e9f560217116f6aab7edc917bfc6f",
+      "slots": {
+        "body": [
+          "fa32ea35468a53fd52117f098c14b59db69120589db0098d370723988e7bc1b2"
+        ],
+        "inv": [],
+        "params": [
+          "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf"
+        ],
+        "post": [],
+        "pre": [],
+        "returns": [
+          "f2ae5286f996faadcff7c8064de91c6866b7f8bf42c7ca4ceed81738a1ba0505"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "96b47ffb033a85f4af338ece401a61fe5f02fb1cd74e5c033c803c7c53289924",
+      "slots": {
+        "steps": [
+          "824ce9f7593fbc0d69194157bab11abd904b4c6b0c50eaaa389648454eed6393"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "kind": "pre"
+      },
+      "kind": "contract",
+      "revision": "9d8d9316595e1ed23cfdd1ac690e28185ce87493d1cce74800c8b776354d7403",
+      "slots": {
+        "expr": [
+          "87224eaad2e3cbfc6937d03ebb15496747f57749bdb5d90425773881d92c29b5"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "x"
+      },
+      "kind": "ref",
+      "revision": "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {
+        "value": -1
+      },
+      "kind": "literal",
+      "revision": "b9271b1cbee775d66ea7e3f574103bee75cd7950c04e299101685b1e9240898b",
+      "slots": {}
+    },
+    {
+      "entity": "module:demo.app",
+      "fields": {
+        "caps": [],
+        "deps": [
+          "demo.bridge@0.1.0"
+        ],
+        "exports": [
+          "run"
+        ],
+        "name": "demo.app",
+        "rust_deps": [],
+        "version": "0.1.0"
+      },
+      "kind": "module",
+      "revision": "bf15aef0f28d94ade852f2358d30b3de466d8a6b1cfb2fb75ec3336a911ffde1",
+      "slots": {
+        "benches": [],
+        "externs": [],
+        "functions": [
+          "1ea6a38bf2acaf7cb580e2a6ec1d787cc2863a4c171259bc6bab54ddcf33d57d"
+        ],
+        "tests": [],
+        "types": []
+      }
+    },
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "c6f400be7cd2d6edf4642a3d138afa905bab8d4677e6c68444c2073acbdee238",
+      "slots": {
+        "steps": [
+          "1654e45a68510c5d7f8cd940a0099ffdf6716dca1fd008a8542ca3be5be49042"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.logic/fn:compute",
+      "fields": {
+        "eff": [],
+        "name": "compute",
+        "pure": true
+      },
+      "kind": "function",
+      "revision": "c830e7ca2fe04ea8a6c74a719569dfe06461618eb9387d05db68142a401fc9f4",
+      "slots": {
+        "body": [
+          "96b47ffb033a85f4af338ece401a61fe5f02fb1cd74e5c033c803c7c53289924"
+        ],
+        "inv": [],
+        "params": [
+          "7aba03ccfcdd3fe6955dc2ed8e90e0fb6f19a36a8b7e1c4ccb2e703b3b2838bf"
+        ],
+        "post": [],
+        "pre": [
+          "9d8d9316595e1ed23cfdd1ac690e28185ce87493d1cce74800c8b776354d7403",
+          "fbff2cf3120337bfd329972ea761fe8bf20964d564b94a5464f452c42a387d47"
+        ],
+        "returns": [
+          "3b14a279a134487d0bfb5316aa6bc031629df2379450352b76db7d24e19b21b4"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "ef6a1b6f936b01ee8fed57c08e7b2a5da58750de8187c4295fbee441033c472e",
+      "slots": {
+        "steps": [
+          "508552b49f5fe039a32d1c4ca8fff9a20453bf608ca33590992a60d59f19c333"
+        ]
+      }
+    },
+    {
+      "entity": "module:demo.logic",
+      "fields": {
+        "caps": [],
+        "deps": [],
+        "exports": [
+          "contract_guard_v0",
+          "compute"
+        ],
+        "name": "demo.logic",
+        "rust_deps": [],
+        "version": "0.1.0"
+      },
+      "kind": "module",
+      "revision": "f00666cd98483e0b1ae3b4aee559305861497f1f3d5cba725cd65bf19e3b569a",
+      "slots": {
+        "benches": [],
+        "externs": [],
+        "functions": [
+          "9307c5972d178c8641ed3da28c286f52189e9f560217116f6aab7edc917bfc6f",
+          "c830e7ca2fe04ea8a6c74a719569dfe06461618eb9387d05db68142a401fc9f4"
+        ],
+        "tests": [],
+        "types": []
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "bool",
+        "shape": "prim"
+      },
+      "kind": "type_expr",
+      "revision": "f2ae5286f996faadcff7c8064de91c6866b7f8bf42c7ca4ceed81738a1ba0505",
+      "slots": {}
+    },
+    {
+      "entity": "",
+      "fields": {},
+      "kind": "block",
+      "revision": "fa32ea35468a53fd52117f098c14b59db69120589db0098d370723988e7bc1b2",
+      "slots": {
+        "steps": [
+          "38ffcb93fd7d2327112187db0dcd0a26906b02ab421230a72d1233d6690bac94"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "kind": "pre"
+      },
+      "kind": "contract",
+      "revision": "fbff2cf3120337bfd329972ea761fe8bf20964d564b94a5464f452c42a387d47",
+      "slots": {
+        "expr": [
+          "fdef04d0146ff0c2e27a933edf9375aa8eeb63cc4c9004391d1f29e7038a3512"
+        ]
+      }
+    },
+    {
+      "entity": "",
+      "fields": {
+        "name": "contract_guard_v0"
+      },
+      "kind": "call",
+      "revision": "fdef04d0146ff0c2e27a933edf9375aa8eeb63cc4c9004391d1f29e7038a3512",
+      "slots": {
+        "args": [
+          "a6e5d450d232a6b3be06082d43f13c7c792fe36ee8af22eb3ee8015e15449294"
+        ]
+      }
+    }
+  ],
+  "roots": [
+    "f00666cd98483e0b1ae3b4aee559305861497f1f3d5cba725cd65bf19e3b569a",
+    "76a3df174e1ffa3d2ee5855414b453788daf88e275010a7ae2610f8d1f532281",
+    "bf15aef0f28d94ade852f2358d30b3de466d8a6b1cfb2fb75ec3336a911ffde1"
+  ],
+  "semantic_hash": "d535ffd56d572bdc5222d4100c2831b2dad4058cf0dcb08d563dfc487ec3718c"
+}

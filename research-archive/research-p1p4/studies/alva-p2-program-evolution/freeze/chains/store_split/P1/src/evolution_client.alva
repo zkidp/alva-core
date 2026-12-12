@@ -1,0 +1,9 @@
+(module
+  (name "store.evolution_client")
+  (version "0.1.0")
+  (dep "store.evolution_policy" "0.1.0")
+  (export public_status)
+  (fn public_status
+    (params (param status (prim i64))) (returns (prim string)) (pure)
+    (body (call store.evolution_policy.response_label (ref status))))
+)

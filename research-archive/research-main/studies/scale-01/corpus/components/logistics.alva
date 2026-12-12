@@ -1,0 +1,103 @@
+module transport.logistics version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Parcel, Shipment, Event, Route, validate, dispatch, deliver, return_to_sender, price, response, smoke;
+type Parcel = record { id: string, weight_grams: i64, length_mm: i64, width_mm: i64, height_mm: i64, declared_value: i64, fragile: bool };
+type Route = record { origin: string, destination: string, zone: i64, max_weight: i64, base_price: i64, per_kilo: i64 };
+type Event = record { at: i64, status: string, location: string, detail: string };
+type Shipment = record { id: string, route: Route, parcels: vec<Parcel>, events: vec<Event>, state: string, signature: string };
+fn volume(parcel: Parcel) -> i64 pure { parcel.length_mm * parcel.width_mm * parcel.height_mm }
+fn chargeable_weight(parcel: Parcel) -> i64 pure {
+  let volumetric = (volume(parcel) + 4999) / 5000;
+  if volumetric > parcel.weight_grams { volumetric } else { parcel.weight_grams }
+}
+fn validate_parcel(parcel: Parcel) -> result<nil, string> pure {
+  if parcel.id == "" || parcel.weight_grams <= 0 || parcel.length_mm <= 0 || parcel.width_mm <= 0 || parcel.height_mm <= 0 {
+    err("invalid parcel")
+  } else {
+    if parcel.length_mm > 2000 || parcel.width_mm > 2000 || parcel.height_mm > 2000 || parcel.weight_grams > 100000 || parcel.declared_value < 0 { err("parcel limit") } else { ok(nil) }
+  }
+}
+fn total_weight(parcels: vec<Parcel>) -> i64 pure {
+  for i in range(0, len(parcels)) with total: i64 = 0 { total + chargeable_weight(get(parcels, i)) }
+}
+fn validate(shipment: Shipment) -> result<nil, string> pure {
+  if shipment.id == "" || shipment.route.origin == "" || shipment.route.destination == "" || len(shipment.parcels) == 0 { err("incomplete shipment") } else {
+    let checked = for i in range(0, len(shipment.parcels)) with current: result<nil, string> = ok(nil) {
+      current?;
+      let parcel = get(shipment.parcels, i);
+      validate_parcel(parcel)?;
+      let duplicates = for j in range(0, i) with count: i64 = 0 { count + if get(shipment.parcels, j).id == parcel.id { 1 } else { 0 } };
+      if duplicates > 0 { err("duplicate parcel") } else { ok(nil) }
+    };
+    checked?;
+    if total_weight(shipment.parcels) > shipment.route.max_weight { err("route weight limit") } else { ok(nil) }
+  }
+}
+fn price(shipment: Shipment) -> result<i64, string> pure {
+  validate(shipment)?;
+  if shipment.route.base_price < 0 || shipment.route.per_kilo < 0 || shipment.route.zone < 1 { err("invalid tariff") } else {
+    let kilos = (total_weight(shipment.parcels) + 999) / 1000;
+    let fragile = for i in range(0, len(shipment.parcels)) with fee: i64 = 0 { fee + if get(shipment.parcels, i).fragile { 500 } else { 0 } };
+    let insurance = for i in range(0, len(shipment.parcels)) with fee: i64 = 0 { fee + (get(shipment.parcels, i).declared_value + 99) / 100 };
+    ok(shipment.route.base_price + kilos * shipment.route.per_kilo * shipment.route.zone + fragile + insurance)
+  }
+}
+fn append_event(shipment: Shipment, event: Event, state: string) -> result<Shipment, string> pure {
+  if event.location == "" || event.status == "" || event.at < 0 { err("invalid event") } else {
+    if len(shipment.events) > 0 && get(shipment.events, len(shipment.events) - 1).at > event.at { err("event out of order") } else {
+      ok(Shipment { ..shipment, events: append(shipment.events, event), state: state })
+    }
+  }
+}
+fn dispatch(shipment: Shipment, now: i64) -> result<Shipment, string> pure {
+  validate(shipment)?;
+  if shipment.state != "created" { err("not ready for dispatch") } else {
+    append_event(shipment, Event { at: now, status: "dispatched", location: shipment.route.origin, detail: "" }, "in_transit")
+  }
+}
+fn arrive(shipment: Shipment, location: string, now: i64) -> result<Shipment, string> pure {
+  if shipment.state != "in_transit" { err("not in transit") } else {
+    append_event(shipment, Event { at: now, status: "arrived", location: location, detail: "" }, "in_transit")
+  }
+}
+fn deliver(shipment: Shipment, signature: string, now: i64) -> result<Shipment, string> pure {
+  if shipment.state != "in_transit" || signature == "" { err("delivery not permitted") } else {
+    let delivered = append_event(shipment, Event { at: now, status: "delivered", location: shipment.route.destination, detail: signature }, "delivered")?;
+    ok(Shipment { ..delivered, signature: signature })
+  }
+}
+fn return_to_sender(shipment: Shipment, reason: string, now: i64) -> result<Shipment, string> pure {
+  if shipment.state != "in_transit" || reason == "" { err("return not permitted") } else {
+    append_event(shipment, Event { at: now, status: "returning", location: shipment.route.destination, detail: reason }, "returning")
+  }
+}
+fn accept_return(shipment: Shipment, now: i64) -> result<Shipment, string> pure {
+  if shipment.state != "returning" { err("not returning") } else {
+    append_event(shipment, Event { at: now, status: "returned", location: shipment.route.origin, detail: "" }, "returned")
+  }
+}
+fn cancel(shipment: Shipment, now: i64) -> result<Shipment, string> pure {
+  if shipment.state != "created" { err("already dispatched") } else {
+    append_event(shipment, Event { at: now, status: "cancelled", location: shipment.route.origin, detail: "" }, "cancelled")
+  }
+}
+fn manifest_package(package: build.model.Package, shipment: Shipment) -> string pure {
+  concat(build.model.serialize_package(package), concat("\n", shipment.id))
+}
+fn response(shipment: Shipment) -> store.model.RouteResult pure {
+  store.model.text_response(200, to_bytes(concat(shipment.id, concat(":", shipment.state))))
+}
+fn fixture() -> Shipment pure {
+  Shipment { id: "S1", route: Route { origin: "BNE", destination: "SYD", zone: 1, max_weight: 30000, base_price: 500, per_kilo: 200 },
+    parcels: vec<Parcel>[Parcel { id: "P1", weight_grams: 1500, length_mm: 100, width_mm: 100, height_mm: 100, declared_value: 10000, fragile: false }],
+    events: vec<Event>[], state: "created", signature: "" }
+}
+fn smoke() -> bool pure { unwrap(price(fixture())) == 1000 && is_ok(dispatch(fixture(), 1)) }
+test tariff { smoke() }
+test signed_delivery { unwrap(deliver(unwrap(dispatch(fixture(), 1)), "Alice", 2)).state == "delivered" }
+test missing_signature { !is_ok(deliver(unwrap(dispatch(fixture(), 1)), "", 2)) }
+test ordered_events { !is_ok(arrive(unwrap(dispatch(fixture(), 10)), "hub", 9)) }
+test returned { unwrap(accept_return(unwrap(return_to_sender(unwrap(dispatch(fixture(), 1)), "address", 2)), 3)).state == "returned" }
+test no_cancel_in_transit { !is_ok(cancel(unwrap(dispatch(fixture(), 1)), 2)) }
+test dimensional { chargeable_weight(Parcel { id: "box", weight_grams: 1, length_mm: 200, width_mm: 100, height_mm: 100, declared_value: 0, fragile: false }) == 400 }

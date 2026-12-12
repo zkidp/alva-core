@@ -1,0 +1,38 @@
+(module
+  (name "catalog.model")
+  (version "0.1.0")
+  (export Item make_item adjust)
+
+  ;; H04 v1 base: single combined public helper `adjust` (qty + price deltas).
+  ;; Correct system; the task will split it into two explicit operations.
+  (type Item
+    (record
+      (field id (prim string))
+      (field qty (prim i64))
+      (field price (prim i64))))
+
+  (fn make_item
+    (params
+      (param id (prim string))
+      (param qty (prim i64))
+      (param price (prim i64)))
+    (returns Item)
+    (pure)
+    (body
+      (record Item
+        (id (ref id))
+        (qty (ref qty))
+        (price (ref price)))))
+
+  (fn adjust
+    (params
+      (param it Item)
+      (param qty_delta (prim i64))
+      (param price_delta (prim i64)))
+    (returns Item)
+    (pure)
+    (body
+      (record Item
+        (id (field (ref it) "id"))
+        (qty (+ (field (ref it) "qty") (ref qty_delta)))
+        (price (+ (field (ref it) "price") (ref price_delta)))))))

@@ -1,0 +1,1 @@
+Access functions like Front(), Back(), At(), Set() check the bounds before accessing the slice. The internal slice bounds check is then unnecessary and could be eliminated using unsafe access (unsafe.SliceData and unsafe.Add).

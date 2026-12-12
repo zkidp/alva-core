@@ -1,0 +1,71 @@
+{
+  "record": "E5_QUALIFICATION_CHECKER_SLOT_RANGE_AMENDMENT_01_FREEZE_RECORD",
+  "version": 1,
+  "status": "FROZEN_PROSPECTIVE_OVERLAY",
+  "freeze_timestamp": "2026-08-31T07:56:04Z",
+  "amendment": {
+    "path": "QUALIFICATION-CHECKER-SLOT-RANGE-AMENDMENT-01.md",
+    "prospective_amendment_commit": "01cb6d19a0e09b1176fd20282beb3a424271e8ab",
+    "raw_content_sha256": "2df6cadb0e78d1fca50fbe1d6d24e9101de2b57a050045a8dce856d988690fd2",
+    "git_blob_object_id": "fb3a0fe3818faa994d0ed11b90919a7e16c624e3"
+  },
+  "implementation_commit": "c492dd6d3df9aca2778a3c0876299629211da106",
+  "source_identity": {
+    "path": "simulation/qualify_candidate.py",
+    "before": {
+      "raw_content_sha256": "f1b88b8fe9806a073d08a2e27653137377375921bdf9d446de831b74f0e1826a",
+      "git_blob_object_id": "aee9e2605faf5ff0ebfe65a7a859de3d2c90f088"
+    },
+    "after": {
+      "raw_content_sha256": "8b15d6c9d71845973285b5d818791ce9634eaa4186701fd7c13e34ab2b5dd98b",
+      "git_blob_object_id": "dffc5255b5dac2ecee89b4f611017ad7f15d3878"
+    }
+  },
+  "test_identity": {
+    "path": "simulation/test_qualify_candidate.py",
+    "before": {
+      "raw_content_sha256": "49ea3eeacbedbcd31273a83b7ebf23b0e8f8cce08cfc4ad98cadd1fd1ec6f830",
+      "git_blob_object_id": "e607532023b0c094544b1f839789125579d8bf67"
+    },
+    "after": {
+      "raw_content_sha256": "092d2acb4adba3a36f3d21ca13639ed93431f371adfe63aa4ff9978c8f4c97ed",
+      "git_blob_object_id": "1432a0b5e1ed72f115e5c85a892a09ea2665206e"
+    }
+  },
+  "semantic_delta": {
+    "canonical_form": "C001-C216",
+    "canonical_parser": "strict full match (C\\d{3})-(C\\d{3}); inclusive bounds; reversed ranges fail closed",
+    "legacy_compatibility": "strict two-element Cddd list remains accepted for pre-freeze synthetic fixtures",
+    "other_qualification_semantics_changed": false
+  },
+  "test_evidence": {
+    "targeted_qualification_tests": {
+      "result": "PASS",
+      "tests_run": 15,
+      "includes_actual_frozen_author_a_attestation": true,
+      "includes_actual_frozen_author_b_attestation": true
+    },
+    "full_simulation_suite": {
+      "tests_run": 119,
+      "passed": 118,
+      "errors": 1,
+      "error": "pre-existing fail-closed HOLD_E5_POWER_AUTHORIZATION_BINDING_MISMATCH in test_environment_lock_matches_current_runtime because the live Python/numpy/platform do not equal the separately frozen power-simulation environment",
+      "slot_range_or_qualification_regressions": 0
+    }
+  },
+  "unchanged_frozen_artifacts": [
+    "all three PRE_AUTHORING_ROLE_ATTESTATION records and hashes",
+    "C001 TASK-STATEMENT.json",
+    "C001 AUTHOR-A-STAGE-FREEZE.json",
+    "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE-RECORD.json"
+  ],
+  "authorization_boundary": {
+    "c001_author_b": "HOLD_INFRASTRUCTURE_INCOMPLETE",
+    "reviewer_c": "NOT_STARTED",
+    "c002_c216": "PAUSED",
+    "formal_qualification": "NOT_AUTHORIZED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  }
+}

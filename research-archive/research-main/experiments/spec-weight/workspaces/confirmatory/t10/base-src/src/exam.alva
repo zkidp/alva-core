@@ -1,0 +1,127 @@
+(module
+  (name "t10.exam")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Answer score_one main)
+
+  ;; T10 base v1: single-item grading with the rule inline in score_one.
+  ;;   total = q1 + 2*q2 + 4*q3; none/low/mid/full by total
+  ;; The task extracts the rule into shared `level_of` and adds a list
+  ;; API (score_all) that reuses it.
+
+  (type Answer
+    (record
+      (field id (prim string))
+      (field q1 (prim bool))
+      (field q2 (prim bool))
+      (field q3 (prim bool))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; v1: rule inlined
+  (fn score_one
+    (params (param a Answer))
+    (returns (prim string))
+    (pure)
+    (body
+      (let total
+        (+ (if (field (ref a) "q1") (int 1) (int 0))
+          (+ (if (field (ref a) "q2") (int 2) (int 0))
+            (if (field (ref a) "q3") (int 4) (int 0))))
+        (call concat (string "SCORE ")
+          (call concat (field (ref a) "id")
+            (call concat (string " ")
+              (if (== (ref total) (int 0))
+                (string "none")
+                (if (< (ref total) (int 4))
+                  (string "low")
+                  (if (< (ref total) (int 7))
+                    (string "mid")
+                    (string "full"))))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_answer
+    (params (param id (prim string)) (param q1 (prim bool))
+            (param q2 (prim bool)) (param q3 (prim bool)))
+    (returns Answer)
+    (pure)
+    (body
+      (record Answer
+        (id (ref id))
+        (q1 (ref q1))
+        (q2 (ref q2))
+        (q3 (ref q3)))))
+
+  (fn scenario_edge
+    (params)
+    (returns (vec Answer))
+    (pure)
+    (body
+      (vec Answer
+        (call mk_answer (string "e0") (bool false) (bool false) (bool false))
+        (call mk_answer (string "e1") (bool true) (bool false) (bool false))
+        (call mk_answer (string "e3") (bool true) (bool true) (bool false))
+        (call mk_answer (string "e4") (bool false) (bool false) (bool true))
+        (call mk_answer (string "e6") (bool false) (bool true) (bool true))
+        (call mk_answer (string "e7") (bool true) (bool true) (bool true)))))
+
+  (fn scenario_single
+    (params)
+    (returns Answer)
+    (pure)
+    (body
+      (call mk_answer (string "s1") (bool true) (bool false) (bool true))))
+
+  (fn print_lines
+    (params (param lines (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref lines)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call get (ref lines) (ref i)))
+          (ref out)))))
+
+  (fn sc_single
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call io.print (call score_one (call scenario_single)))
+        (ok (nil)))))
+
+  (fn sc_edge
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let items (call scenario_edge)
+        (let lines
+          (fold i (range (int 0) (call len (ref items)))
+            (acc out (vec (prim string)) (vec (prim string)))
+            (call append (ref out) (call score_one (call get (ref items) (ref i)))))
+          (call print_lines (ref lines))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T10_SCENARIO") (string "single"))
+        (if (== (ref scenario) (string "single"))
+          (call sc_single)
+          (if (== (ref scenario) (string "edge"))
+            (call sc_edge)
+            (err (call concat (string "E_T10_UNKNOWN_SCENARIO: ") (ref scenario)))))))))

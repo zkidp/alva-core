@@ -1,0 +1,157 @@
+(module
+  (name "t04.library")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Book mk_book find catalog main)
+
+  ;; T04 base v1: book records without a category.
+  ;; The task evolves the schema: every book gains a derived `category`
+  ;; (pages < 100 -> short; 100..399 -> standard; >= 400 -> long), stored
+  ;; on the record and shown by the catalog projection.
+
+  (type Book
+    (record
+      (field id (prim string))
+      (field title (prim string))
+      (field pages (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn mk_book
+    (params (param id (prim string)) (param title (prim string))
+            (param pages (prim i64)))
+    (returns Book)
+    (pure)
+    (body
+      (record Book
+        (id (ref id))
+        (title (ref title))
+        (pages (ref pages)))))
+
+  (fn find
+    (params (param books (vec Book)) (param id (prim string)))
+    (returns (prim string))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref books)))
+        (acc out (prim string) (call concat (string "MISSING ") (ref id)))
+        (let b (call get (ref books) (ref i))
+          (if (== (field (ref b) "id") (ref id))
+            (call concat (string "FOUND ")
+              (call concat (field (ref b) "id")
+                (call concat (string " ")
+                  (call to-string (field (ref b) "pages")))))
+            (ref out))))))
+
+  ;; v1: catalog lines carry id + pages only.
+  (fn catalog
+    (params (param books (vec Book)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref books)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let b (call get (ref books) (ref i))
+          (call append (ref out)
+            (call concat (string "CAT ")
+              (call concat (field (ref b) "id")
+                (call concat (string " ")
+                  (call to-string (field (ref b) "pages"))))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn scenario_books
+    (params)
+    (returns (vec Book))
+    (pure)
+    (body
+      (vec Book
+        (call mk_book (string "b1") (string "alpha") (int 120))
+        (call mk_book (string "b2") (string "beta") (int 450))
+        ;; inline construction site (must also carry the derived category)
+        (record Book
+          (id (string "b3"))
+          (title (string "gamma"))
+          (pages (int 40)))
+        (call mk_book (string "b4") (string "delta") (int 95))
+        (call mk_book (string "b5") (string "epsilon") (int 100)))))
+
+  (fn scenario_empty
+    (params)
+    (returns (vec Book))
+    (pure)
+    (body
+      (vec Book)))
+
+  (fn print_catalog
+    (params (param books (vec Book)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (fold i (range (int 0) (call len (ref books)))
+          (acc out (result (prim nil) (prim string)) (ok (nil)))
+          (block
+            (call io.print (call get (call catalog (ref books)) (ref i)))
+            (ref out)))
+        (call io.print
+          (call concat (string "TOTAL ")
+            (call to-string (call len (ref books)))))
+        (ok (nil)))))
+
+  (fn sc_find
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call io.print (call find (call scenario_books) (string "b2")))
+        (ok (nil)))))
+
+  (fn sc_find_missing
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call io.print (call find (call scenario_books) (string "zz")))
+        (ok (nil)))))
+
+  (fn sc_catalog
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_catalog (call scenario_books))))
+
+  (fn sc_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_catalog (call scenario_empty))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T04_SCENARIO") (string "find"))
+        (if (== (ref scenario) (string "find"))
+          (call sc_find)
+          (if (== (ref scenario) (string "find_missing"))
+            (call sc_find_missing)
+            (if (== (ref scenario) (string "catalog"))
+              (call sc_catalog)
+              (if (== (ref scenario) (string "empty"))
+                (call sc_empty)
+                (err (call concat (string "E_T04_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

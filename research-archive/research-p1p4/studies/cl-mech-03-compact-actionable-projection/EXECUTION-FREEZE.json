@@ -1,0 +1,207 @@
+{
+  "schema": "alva.cl-mech-03.execution-freeze.v1",
+  "status": "FROZEN_READY_FOR_SIX_RUN_EXECUTION",
+  "freeze_commit": "88172fe937800e9830fc9fb68669641c72428b9f",
+  "research_start_commit": "a0e4a8082cd29eee1b0c61533f16a33f0b0dfce7",
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "limits": {
+    "max_generation_requests": 24,
+    "max_tool_calls": 80,
+    "total_token_budget": 240000,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "wall_seconds": 1800,
+    "request_timeout_seconds": 180,
+    "concurrency": 1,
+    "max_post_edit_check_delivery_utf8_bytes": 16384,
+    "max_outline_utf8_bytes": 8192,
+    "max_outline_provider_tokens": 2000
+  },
+  "tool_surface": [
+    "revision",
+    "read",
+    "search",
+    "edit",
+    "check",
+    "test",
+    "finish"
+  ],
+  "conditions": {
+    "C0": "RAW_SOURCE_PLUS_IMMEDIATE_POST_EDIT_CHECK",
+    "C1": "RAW_SOURCE_PLUS_COMPACT_PROJECT_OUTLINE_PLUS_IMMEDIATE_POST_EDIT_CHECK"
+  },
+  "execution_order": [
+    {
+      "ordinal": 1,
+      "id": "CLM03-W02-1-C0",
+      "task": "W02-1",
+      "language": "ALVA",
+      "condition": "C0"
+    },
+    {
+      "ordinal": 2,
+      "id": "CLM03-W02-1-C1",
+      "task": "W02-1",
+      "language": "ALVA",
+      "condition": "C1"
+    },
+    {
+      "ordinal": 3,
+      "id": "CLM03-W02-2-C1",
+      "task": "W02-2",
+      "language": "ALVA",
+      "condition": "C1"
+    },
+    {
+      "ordinal": 4,
+      "id": "CLM03-W02-2-C0",
+      "task": "W02-2",
+      "language": "ALVA",
+      "condition": "C0"
+    },
+    {
+      "ordinal": 5,
+      "id": "CLM03-W02-3-C0",
+      "task": "W02-3",
+      "language": "ALVA",
+      "condition": "C0"
+    },
+    {
+      "ordinal": 6,
+      "id": "CLM03-W02-3-C1",
+      "task": "W02-3",
+      "language": "ALVA",
+      "condition": "C1"
+    }
+  ],
+  "bindings": {
+    "studies/cl-pilot-01-raw-source/CONFIG.json": {
+      "sha256": "08c3a5b4a9ce0392a11851c93447fe18c413c348944d64c26f812b93ae205c3f",
+      "bytes": 3490
+    },
+    "studies/cl-pilot-01-raw-source/PREPARATION-FREEZE.json": {
+      "sha256": "ae1c8e409c49b0f921107f79b4c231a7b57e093ce7dbce1e14c702708f2588fb",
+      "bytes": 1864
+    },
+    "studies/cl-pilot-01-raw-source/QUALIFICATION.json": {
+      "sha256": "adf64f917a818b6eaf70d1a81b1b91eb75e914a6cfe44b9d9a971fc64a234349",
+      "bytes": 1054
+    },
+    "studies/cl-pilot-01-raw-source/CROSS-LAYER-VALIDATION.json": {
+      "sha256": "d66f5cca2d0c76bef1867eb7648f61e5831b511ecf905d30d7b276a0770054f9",
+      "bytes": 1076
+    },
+    "studies/cl-pilot-01-raw-source/SLICE-AUDIT.json": {
+      "sha256": "2e8d800af8cd5fd832b965cc6b954290bfd6dc6a12f4a09f0ed084caf9b97266",
+      "bytes": 29395
+    },
+    "studies/cl-pilot-01-raw-source/SYSTEM-PROMPT.txt": {
+      "sha256": "cdf04c83dd7dc7c4a2a88810bc72eb14e02e06c6ed66f6b428558674c829af30",
+      "bytes": 893
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-1.md": {
+      "sha256": "ff5a5b2b9354c22d206c8e5e26d436106892954d4f52ab41d064b8ce1d7dce74",
+      "bytes": 673
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-2.md": {
+      "sha256": "9caa7215b6ee01d89d2f79d6664203849228467d47bb73d4b3fd86ce95a27ae7",
+      "bytes": 721
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-3.md": {
+      "sha256": "ec15a4df6855ee62bd4cbd17ac5a4a711f1eb177effb4902a920389483d1d3bb",
+      "bytes": 798
+    },
+    "studies/cl-pilot-01-raw-source/prepare.py": {
+      "sha256": "b22079640df21458c3213ee493525f0fcd0bbb26201e28b6dede06ec00a19784",
+      "bytes": 12650
+    },
+    "studies/cl-pilot-01-raw-source/unified_workbench.py": {
+      "sha256": "91727cb1f174904c3311b97c4e40b8ad4d703418e8c07a82af7a68980eead16a",
+      "bytes": 11023
+    },
+    "studies/cl-pilot-01-host-repair-01/host_repair.py": {
+      "sha256": "2bfd863f5ac0d69f5095bed3bbf029bdfa37102df4bec7c14ec386e37297f49b",
+      "bytes": 3261
+    },
+    "studies/wf-02-common-workflow-repair/budget.py": {
+      "sha256": "69e37d361b1f466d6da41e443ac23812e3073b668b9e0fa97d107d5bd91ab7d8",
+      "bytes": 4789
+    },
+    "studies/wf-02-tool-result-delivery-repair/workflow.py": {
+      "sha256": "ff3eae72cb9e6c94314cfd5d6d735f016b3dba9a243090d9a2e6dd38e8ff8ed4",
+      "bytes": 2244
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/post_edit_check.py": {
+      "sha256": "f0a2872027959163fcf3b54ae8a3e94877ff5cab9fa8c3e4ab5dac9600aacbcb",
+      "bytes": 3353
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/run_slot.py": {
+      "sha256": "3846c5ac93a2598d70b9629d3d7d6e9124aad076be047a2ccb6de70821d6320a",
+      "bytes": 18702
+    },
+    "studies/cl-mech-03-compact-actionable-projection/CONFIG.json": {
+      "sha256": "99e0db5097d7d333a73a95643cd7599bf9955907fef155a006e76e752790e7c9",
+      "bytes": 2194
+    },
+    "studies/cl-mech-03-compact-actionable-projection/PROJECT-OUTLINE.txt": {
+      "sha256": "fdaeed60249e9a1b171649cdb119ef2c2099e770b680c34217724da595c79943",
+      "bytes": 6462
+    },
+    "studies/cl-mech-03-compact-actionable-projection/PROJECTION.json": {
+      "sha256": "1ac33c896fa25e87578352774a94d14d5f37b7026fd478490925ae552879b47a",
+      "bytes": 963
+    },
+    "studies/cl-mech-03-compact-actionable-projection/ZERO-MODEL-VALIDATION.json": {
+      "sha256": "ab65b296400f26cba9e84e3505d1e0f0f34b16d3ea3594d47c18ea33bcdb346b",
+      "bytes": 1202
+    },
+    "studies/cl-mech-03-compact-actionable-projection/generate_outline.py": {
+      "sha256": "b2927e4093e3d5420c1541e2d7823f12a7d42068da6ab3e30ea4be5054a84d0b",
+      "bytes": 4869
+    },
+    "studies/cl-mech-03-compact-actionable-projection/post_edit_check.py": {
+      "sha256": "2207fa038e9fc64a05096c99039e531eb0b7be9dd7474b099896742b8504e2ed",
+      "bytes": 472
+    },
+    "studies/cl-mech-03-compact-actionable-projection/run_slot.py": {
+      "sha256": "d10774f2414950815a900c95d89723dc26921abbcbb21c18ca08672f94e8c9a9",
+      "bytes": 1918
+    }
+  },
+  "paired_earlier_action_rule": "For a task, C1 is earlier only when both first accepted edit request ordinal and provider-reported cumulative tokens before that request are lower than C0; no accepted edit is treated as infinity.",
+  "classification_precedence": [
+    {
+      "classification": "COMPACT_PROJECTION_EARLIER_ACTION_AND_CLOSURE_SIGNAL",
+      "rule": "C1 is paired-earlier on at least two tasks and improves final compiler check or task correctness on at least one task with no paired closure regression."
+    },
+    {
+      "classification": "COMPACT_PROJECTION_EARLIER_ACTION_BUT_NO_CLOSURE_GAIN",
+      "rule": "C1 is paired-earlier on at least two tasks and has no final compiler-check or task-correctness gain."
+    },
+    {
+      "classification": "COMPACT_PROJECTION_EARLIER_ACTION_SIGNAL",
+      "rule": "C1 is paired-earlier on at least two tasks but closure effects are mixed."
+    },
+    {
+      "classification": "COMPACT_PROJECTION_NO_EARLIER_ACTION_SIGNAL",
+      "rule": "C1 is paired-earlier on zero tasks."
+    },
+    {
+      "classification": "MIXED_COMPACT_PROJECTION_EFFECT",
+      "rule": "Every other complete and interpretable six-slot pattern."
+    }
+  ],
+  "interpretation_boundaries": {
+    "developmental_only": true,
+    "significance_test": false,
+    "python_comparison": false,
+    "language_modification": false,
+    "replication": false
+  },
+  "model_generation_calls_before_freeze": 0,
+  "input_token_counter_calls_before_freeze": 1
+}

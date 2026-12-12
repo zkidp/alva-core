@@ -1,0 +1,35 @@
+{
+  "schema_version": "alva-v2-formal-budget-semantics-audit-v1",
+  "status": "PASS",
+  "source_paths": [
+    "studies/alva-substrate-studies-v2/formal-luna-v2/freeze/V2-FORMAL-LUNA-MODEL-CONTRACT.json",
+    "studies/alva-substrate-studies-v2/formal-luna-v2/visible-packages/LUNA-V2-FORMAL-CF1720F24AB0A18AFD29454E.json",
+    "studies/alva-substrate-studies-v2/pilot-luna-v2/run_pilot.py",
+    "studies/alva-substrate-studies-v2/SS1-V2-PREREG.md"
+  ],
+  "frozen_limits": {"session_output_tokens_max": 32768, "session_total_tokens_max": 120000},
+  "provider_accounting_formula": "usage.total_tokens = usage.input_tokens + usage.output_tokens",
+  "successful_historical_responses_checked": 7255,
+  "formula_mismatches": 0,
+  "cached_and_reasoning_double_counted": false,
+  "implementation_binding": {
+    "accumulation": "Counter.update(manifest['usage']); total budget uses totals['total_tokens']",
+    "termination_check": "totals['total_tokens'] >= 120000 or totals['output_tokens'] >= 32768",
+    "old_request_cap": "min(32768, 32768 - totals['output_tokens'], 120000 - totals['total_tokens'])",
+    "prospective_next_input_estimation": "NOT_PRESENT_IN_FROZEN_IMPLEMENTATION"
+  },
+  "interpretation": "Repair 01 preserves the frozen provider-reported, post-response cumulative accounting and the old request-cap calculation. It neither introduces prospective input estimation nor redefines the scientific budget.",
+  "historical_effective_cap_1_to_15_request_states": 1,
+  "matching_states": [
+    {
+      "session_id": "LUNA-V2-FORMAL-CF1720F24AB0A18AFD29454E",
+      "before_request_ordinal": 25,
+      "remaining_output_budget": 25988,
+      "remaining_total_token_budget": 3,
+      "effective_next_request_cap": 3,
+      "historical_http_status": 400
+    }
+  ],
+  "valid_historical_dispositions_changed": 0,
+  "other_historical_fatal_states": 0
+}

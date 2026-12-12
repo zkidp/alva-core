@@ -1,0 +1,126 @@
+(module
+  (name "h10.profile")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Profile resolve_value main)
+
+  ;; H10 v1 base: configuration resolver with NO selective recovery policy.
+  ;; Every non-ok state (and missing keys) silently recovers to "unknown".
+  ;; Correct system; the task introduces a selective recovery policy.
+
+  (type Profile
+    (record
+      (field id (prim string))
+      (field value (prim string))
+      (field state (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn find_profile
+    (params (param profiles (vec Profile)) (param key (prim string)))
+    (returns (result Profile (prim string)))
+    (pure)
+    (body
+      (let found
+        (fold i (range (int 0) (call len (ref profiles)))
+          (acc out (result Profile (prim nil)) (err (nil)))
+          (let p (call get (ref profiles) (ref i))
+            (if (== (field (ref p) "id") (ref key))
+              (ok (ref p))
+              (ref out))))
+        (if (call is-ok (ref found))
+          (ok (call unwrap (ref found)))
+          (err (string "E_H10_MISSING"))))))
+
+  ;; v1: recover with default on EVERY non-ok outcome
+  (fn resolve_value
+    (params (param profiles (vec Profile)) (param key (prim string)))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (let found (call find_profile (ref profiles) (ref key))
+        (if (call is-ok (ref found))
+          (let p (call unwrap (ref found))
+            (if (== (field (ref p) "state") (string "ok"))
+              (ok (field (ref p) "value"))
+              (ok (string "unknown"))))
+          (ok (string "unknown"))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn profiles
+    (params)
+    (returns (vec Profile))
+    (pure)
+    (body
+      (vec Profile
+        (record Profile (id (string "k1")) (value (string "known")) (state (string "ok")))
+        (record Profile (id (string "k2")) (value (string "")) (state (string "malformed")))
+        (record Profile (id (string "k3")) (value (string "")) (state (string "internal"))))))
+
+  (fn print_resolve
+    (params (param r (result (prim string) (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (call is-ok (ref r))
+        (block
+          (call io.print
+            (call concat (string "VALUE=") (call unwrap (ref r))))
+          (ok (nil)))
+        (block
+          (call io.print (err-value (ref r)))
+          (ok (nil))))))
+
+  (fn sc_success
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_resolve (call resolve_value (call profiles) (string "k1")))))
+
+  (fn sc_missing
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_resolve (call resolve_value (call profiles) (string "zz")))))
+
+  (fn sc_invalid
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_resolve (call resolve_value (call profiles) (string "k2")))))
+
+  (fn sc_internal
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_resolve (call resolve_value (call profiles) (string "k3")))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H10_SCENARIO") (string "success"))
+        (if (== (ref scenario) (string "success"))
+          (call sc_success)
+          (if (== (ref scenario) (string "missing"))
+            (call sc_missing)
+            (if (== (ref scenario) (string "invalid"))
+              (call sc_invalid)
+              (if (== (ref scenario) (string "internal"))
+                (call sc_internal)
+                (err (call concat (string "E_H10_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))

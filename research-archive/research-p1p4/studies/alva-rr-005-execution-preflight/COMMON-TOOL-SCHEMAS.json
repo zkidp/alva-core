@@ -1,0 +1,14 @@
+{
+  "schema": "alva.rr01.common-tools.v1",
+  "additional_tools_by_arm": [],
+  "tools": [
+    {"name": "revision", "input_schema": {"type": "object", "additionalProperties": false, "properties": {}}},
+    {"name": "read", "input_schema": {"type": "object", "additionalProperties": false, "required": ["revision", "path", "start", "limit"], "properties": {"revision": {"type": "string"}, "path": {"type": "string"}, "start": {"type": "integer", "minimum": 0}, "limit": {"type": "integer", "minimum": 1}}}},
+    {"name": "search", "input_schema": {"type": "object", "additionalProperties": false, "required": ["revision", "text"], "properties": {"revision": {"type": "string"}, "text": {"type": "string"}}}},
+    {"name": "source_edit", "input_schema": {"type": "object", "additionalProperties": false, "required": ["revision", "path", "old", "new"], "properties": {"revision": {"type": "string"}, "path": {"type": "string"}, "old": {"type": "string"}, "new": {"type": "string"}}}},
+    {"name": "recover_operation", "input_schema": {"type": "object", "additionalProperties": false, "required": ["base_revision", "operation"], "properties": {"base_revision": {"type": "string"}, "operation": {"type": "object"}}}},
+    {"name": "check", "input_schema": {"type": "object", "additionalProperties": false, "required": ["revision"], "properties": {"revision": {"type": "string"}}}},
+    {"name": "public_test", "input_schema": {"type": "object", "additionalProperties": false, "required": ["revision"], "properties": {"revision": {"type": "string"}}}},
+    {"name": "finish", "input_schema": {"type": "object", "additionalProperties": false, "required": ["revision"], "properties": {"revision": {"type": "string"}}}}
+  ]
+}

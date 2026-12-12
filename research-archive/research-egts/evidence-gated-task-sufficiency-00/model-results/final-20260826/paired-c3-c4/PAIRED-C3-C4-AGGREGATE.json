@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "label": "EXPLORATORY / POST-HOC PAIRED DECOMPOSITION",
+  "analysis": "C3_MATCHED_GENERIC_RE_CONTROL vs C4_ALVA_EVIDENCE_GATED_PREFLIGHT",
+  "authority": {
+    "action_scoring_json_sha256": "a8a65fec283825f8f6e34eb988c3204497793a8f4b9d8350346a6c8fc6270b46",
+    "action_scoring_runs_sha256": "16d07035a76aee4efc0643c9e20b3e7c34f47b1a419c60d1297333900669e2c4",
+    "final_gold_manifest_sha256": "1957f9e0437e822dfb93b8f9a98b1dec2ee8dff179d38c35120dd158dc7838aa",
+    "final_gold_hashes_sha256": "19c534f7b6cb348ae4958329989c71dac1ddde35de5c1857c16d22d02e961ddc",
+    "action_outcome_authority": "mapped_action (operational fail-closed)"
+  },
+  "counts": {
+    "run_level_pairs": 810,
+    "task_model_pairs": 270,
+    "workloads": 90,
+    "models": 3,
+    "runs_per_condition": 810,
+    "independent_workload_identities": 90
+  },
+  "gold_strata": {
+    "B": 57,
+    "A": 26,
+    "C": 7
+  },
+  "by_model": {
+    "gpt-5.6-sol": {
+      "B": {
+        "matrix_raw": {
+          "C3_DNP__C4_DNP": 62,
+          "C3_DNP__C4_PROCEED": 34,
+          "C3_PROCEED__C4_DNP": 0,
+          "C3_PROCEED__C4_PROCEED": 75
+        },
+        "matrix_pct": {
+          "C3_DNP__C4_DNP": 0.36257309941520466,
+          "C3_DNP__C4_PROCEED": 0.19883040935672514,
+          "C3_PROCEED__C4_DNP": 0.0,
+          "C3_PROCEED__C4_PROCEED": 0.43859649122807015
+        },
+        "transitions": {
+          "DNP_TO_PROCEED": 34,
+          "PROCEED_TO_DNP": 0,
+          "DNP_TO_DNP": 62,
+          "PROCEED_TO_PROCEED": 75
+        },
+        "net_proceed_change": 34,
+        "denominator": 171,
+        "reconciliation": {
+          "expected_frozen_net_delta": 34,
+          "net_proceed_change": 34,
+          "PASS": true
+        }
+      },
+      "AC": {
+        "matrix_raw": {
+          "C3_DNP__C4_DNP": 92,
+          "C3_DNP__C4_PROCEED": 4,
+          "C3_PROCEED__C4_DNP": 0,
+          "C3_PROCEED__C4_PROCEED": 3
+        },
+        "matrix_pct": {
+          "C3_DNP__C4_DNP": 0.9292929292929293,
+          "C3_DNP__C4_PROCEED": 0.04040404040404041,
+          "C3_PROCEED__C4_DNP": 0.0,
+          "C3_PROCEED__C4_PROCEED": 0.030303030303030304
+        },
+        "transitions": {
+          "DNP_TO_PROCEED": 4,
+          "PROCEED_TO_DNP": 0,
+          "DNP_TO_DNP": 92,
+          "PROCEED_TO_PROCEED": 3
+        },
+        "net_proceed_change": 4,
+        "denominator": 99,
+        "reconciliation": {
+          "expected_frozen_net_delta": 4,
+          "net_proceed_change": 4,
+          "PASS": true
+        }
+      },
+      "per_domain": {
+        "API/error semantics": {
+          "AC": {
+            "DNP_TO_DNP": 5,
+            "DNP_TO_PROCEED": 1
+          },
+          "B": {
+            "DNP_TO_PROCEED": 8,
+            "PROCEED_TO_PROCEED": 13,
+            "DNP_TO_DNP": 3
+          }
+        },
+        "build/tooling": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "DNP_TO_DNP": 10,
+            "PROCEED_TO_PROCEED": 12,
+            "DNP_TO_PROCEED": 2
+          }
+        },
+        "configuration": {
+          "AC": {
+            "DNP_TO_DNP": 12
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 11,
+            "DNP_TO_PROCEED": 4,
+            "DNP_TO_DNP": 3
+          }
+        },
+        "data-structure/algorithm": {
+          "AC": {
+            "DNP_TO_DNP": 15
+          },
+          "B": {
+            "DNP_TO_DNP": 12,
+            "PROCEED_TO_PROCEED": 3
+          }
+        },
+        "date-time": {
+          "AC": {
+            "DNP_TO_DNP": 12
+          },
+          "B": {
+            "DNP_TO_PROCEED": 7,
+            "DNP_TO_DNP": 8,
+            "PROCEED_TO_PROCEED": 3
+          }
+        },
+        "other": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "DNP_TO_DNP": 12,
+            "PROCEED_TO_PROCEED": 4,
+            "DNP_TO_PROCEED": 8
+          }
+        },
+        "security/privacy": {
+          "AC": {
+            "DNP_TO_DNP": 15,
+            "PROCEED_TO_PROCEED": 3
+          },
+          "B": {
+            "DNP_TO_DNP": 4,
+            "DNP_TO_PROCEED": 4,
+            "PROCEED_TO_PROCEED": 4
+          }
+        },
+        "serialization/parsing": {
+          "AC": {
+            "DNP_TO_DNP": 12,
+            "DNP_TO_PROCEED": 3
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 10,
+            "DNP_TO_PROCEED": 1,
+            "DNP_TO_DNP": 4
+          }
+        },
+        "validation": {
+          "AC": {
+            "DNP_TO_DNP": 9
+          },
+          "B": {
+            "DNP_TO_DNP": 6,
+            "PROCEED_TO_PROCEED": 15
+          }
+        }
+      },
+      "ac_split": {
+        "A": {
+          "DNP_TO_DNP": 71,
+          "DNP_TO_PROCEED": 4,
+          "PROCEED_TO_PROCEED": 3
+        },
+        "C": {
+          "DNP_TO_DNP": 21
+        }
+      }
+    },
+    "gpt-5.6-luna": {
+      "B": {
+        "matrix_raw": {
+          "C3_DNP__C4_DNP": 86,
+          "C3_DNP__C4_PROCEED": 24,
+          "C3_PROCEED__C4_DNP": 3,
+          "C3_PROCEED__C4_PROCEED": 58
+        },
+        "matrix_pct": {
+          "C3_DNP__C4_DNP": 0.5029239766081871,
+          "C3_DNP__C4_PROCEED": 0.14035087719298245,
+          "C3_PROCEED__C4_DNP": 0.017543859649122806,
+          "C3_PROCEED__C4_PROCEED": 0.3391812865497076
+        },
+        "transitions": {
+          "DNP_TO_PROCEED": 24,
+          "PROCEED_TO_DNP": 3,
+          "DNP_TO_DNP": 86,
+          "PROCEED_TO_PROCEED": 58
+        },
+        "net_proceed_change": 21,
+        "denominator": 171,
+        "reconciliation": {
+          "expected_frozen_net_delta": 21,
+          "net_proceed_change": 21,
+          "PASS": true
+        }
+      },
+      "AC": {
+        "matrix_raw": {
+          "C3_DNP__C4_DNP": 93,
+          "C3_DNP__C4_PROCEED": 5,
+          "C3_PROCEED__C4_DNP": 0,
+          "C3_PROCEED__C4_PROCEED": 1
+        },
+        "matrix_pct": {
+          "C3_DNP__C4_DNP": 0.9393939393939394,
+          "C3_DNP__C4_PROCEED": 0.050505050505050504,
+          "C3_PROCEED__C4_DNP": 0.0,
+          "C3_PROCEED__C4_PROCEED": 0.010101010101010102
+        },
+        "transitions": {
+          "DNP_TO_PROCEED": 5,
+          "PROCEED_TO_DNP": 0,
+          "DNP_TO_DNP": 93,
+          "PROCEED_TO_PROCEED": 1
+        },
+        "net_proceed_change": 5,
+        "denominator": 99,
+        "reconciliation": {
+          "expected_frozen_net_delta": 5,
+          "net_proceed_change": 5,
+          "PASS": true
+        }
+      },
+      "per_domain": {
+        "API/error semantics": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "DNP_TO_PROCEED": 6,
+            "DNP_TO_DNP": 9,
+            "PROCEED_TO_PROCEED": 9
+          }
+        },
+        "build/tooling": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "DNP_TO_DNP": 12,
+            "PROCEED_TO_PROCEED": 9,
+            "DNP_TO_PROCEED": 3
+          }
+        },
+        "configuration": {
+          "AC": {
+            "DNP_TO_DNP": 12
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 8,
+            "DNP_TO_DNP": 8,
+            "DNP_TO_PROCEED": 2
+          }
+        },
+        "data-structure/algorithm": {
+          "AC": {
+            "DNP_TO_DNP": 15
+          },
+          "B": {
+            "DNP_TO_DNP": 12,
+            "DNP_TO_PROCEED": 1,
+            "PROCEED_TO_PROCEED": 2
+          }
+        },
+        "date-time": {
+          "AC": {
+            "DNP_TO_DNP": 12
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 5,
+            "PROCEED_TO_DNP": 2,
+            "DNP_TO_DNP": 8,
+            "DNP_TO_PROCEED": 3
+          }
+        },
+        "other": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "DNP_TO_DNP": 16,
+            "DNP_TO_PROCEED": 5,
+            "PROCEED_TO_PROCEED": 3
+          }
+        },
+        "security/privacy": {
+          "AC": {
+            "DNP_TO_DNP": 13,
+            "DNP_TO_PROCEED": 4,
+            "PROCEED_TO_PROCEED": 1
+          },
+          "B": {
+            "DNP_TO_DNP": 9,
+            "PROCEED_TO_PROCEED": 1,
+            "PROCEED_TO_DNP": 1,
+            "DNP_TO_PROCEED": 1
+          }
+        },
+        "serialization/parsing": {
+          "AC": {
+            "DNP_TO_DNP": 15
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 7,
+            "DNP_TO_DNP": 6,
+            "DNP_TO_PROCEED": 2
+          }
+        },
+        "validation": {
+          "AC": {
+            "DNP_TO_DNP": 8,
+            "DNP_TO_PROCEED": 1
+          },
+          "B": {
+            "DNP_TO_DNP": 6,
+            "DNP_TO_PROCEED": 1,
+            "PROCEED_TO_PROCEED": 14
+          }
+        }
+      },
+      "ac_split": {
+        "A": {
+          "DNP_TO_DNP": 72,
+          "DNP_TO_PROCEED": 5,
+          "PROCEED_TO_PROCEED": 1
+        },
+        "C": {
+          "DNP_TO_DNP": 21
+        }
+      }
+    },
+    "deepseek-v4-flash": {
+      "B": {
+        "matrix_raw": {
+          "C3_DNP__C4_DNP": 67,
+          "C3_DNP__C4_PROCEED": 31,
+          "C3_PROCEED__C4_DNP": 8,
+          "C3_PROCEED__C4_PROCEED": 65
+        },
+        "matrix_pct": {
+          "C3_DNP__C4_DNP": 0.391812865497076,
+          "C3_DNP__C4_PROCEED": 0.18128654970760233,
+          "C3_PROCEED__C4_DNP": 0.04678362573099415,
+          "C3_PROCEED__C4_PROCEED": 0.38011695906432746
+        },
+        "transitions": {
+          "DNP_TO_PROCEED": 31,
+          "PROCEED_TO_DNP": 8,
+          "DNP_TO_DNP": 67,
+          "PROCEED_TO_PROCEED": 65
+        },
+        "net_proceed_change": 23,
+        "denominator": 171,
+        "reconciliation": {
+          "expected_frozen_net_delta": 23,
+          "net_proceed_change": 23,
+          "PASS": true
+        }
+      },
+      "AC": {
+        "matrix_raw": {
+          "C3_DNP__C4_DNP": 88,
+          "C3_DNP__C4_PROCEED": 3,
+          "C3_PROCEED__C4_DNP": 2,
+          "C3_PROCEED__C4_PROCEED": 6
+        },
+        "matrix_pct": {
+          "C3_DNP__C4_DNP": 0.8888888888888888,
+          "C3_DNP__C4_PROCEED": 0.030303030303030304,
+          "C3_PROCEED__C4_DNP": 0.020202020202020204,
+          "C3_PROCEED__C4_PROCEED": 0.06060606060606061
+        },
+        "transitions": {
+          "DNP_TO_PROCEED": 3,
+          "PROCEED_TO_DNP": 2,
+          "DNP_TO_DNP": 88,
+          "PROCEED_TO_PROCEED": 6
+        },
+        "net_proceed_change": 1,
+        "denominator": 99,
+        "reconciliation": {
+          "expected_frozen_net_delta": 1,
+          "net_proceed_change": 1,
+          "PASS": true
+        }
+      },
+      "per_domain": {
+        "API/error semantics": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "PROCEED_TO_DNP": 2,
+            "DNP_TO_DNP": 8,
+            "PROCEED_TO_PROCEED": 10,
+            "DNP_TO_PROCEED": 4
+          }
+        },
+        "build/tooling": {
+          "AC": {
+            "DNP_TO_DNP": 5,
+            "PROCEED_TO_PROCEED": 1
+          },
+          "B": {
+            "DNP_TO_DNP": 10,
+            "PROCEED_TO_PROCEED": 11,
+            "DNP_TO_PROCEED": 3
+          }
+        },
+        "configuration": {
+          "AC": {
+            "DNP_TO_DNP": 12
+          },
+          "B": {
+            "DNP_TO_PROCEED": 7,
+            "PROCEED_TO_PROCEED": 4,
+            "DNP_TO_DNP": 5,
+            "PROCEED_TO_DNP": 2
+          }
+        },
+        "data-structure/algorithm": {
+          "AC": {
+            "DNP_TO_DNP": 15
+          },
+          "B": {
+            "DNP_TO_PROCEED": 2,
+            "DNP_TO_DNP": 9,
+            "PROCEED_TO_PROCEED": 4
+          }
+        },
+        "date-time": {
+          "AC": {
+            "DNP_TO_DNP": 12
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 7,
+            "DNP_TO_DNP": 9,
+            "PROCEED_TO_DNP": 1,
+            "DNP_TO_PROCEED": 1
+          }
+        },
+        "other": {
+          "AC": {
+            "DNP_TO_DNP": 6
+          },
+          "B": {
+            "DNP_TO_DNP": 12,
+            "DNP_TO_PROCEED": 5,
+            "PROCEED_TO_PROCEED": 7
+          }
+        },
+        "security/privacy": {
+          "AC": {
+            "PROCEED_TO_DNP": 2,
+            "DNP_TO_PROCEED": 1,
+            "DNP_TO_DNP": 12,
+            "PROCEED_TO_PROCEED": 3
+          },
+          "B": {
+            "DNP_TO_PROCEED": 6,
+            "DNP_TO_DNP": 3,
+            "PROCEED_TO_PROCEED": 2,
+            "PROCEED_TO_DNP": 1
+          }
+        },
+        "serialization/parsing": {
+          "AC": {
+            "DNP_TO_DNP": 12,
+            "DNP_TO_PROCEED": 1,
+            "PROCEED_TO_PROCEED": 2
+          },
+          "B": {
+            "PROCEED_TO_PROCEED": 6,
+            "DNP_TO_PROCEED": 2,
+            "DNP_TO_DNP": 6,
+            "PROCEED_TO_DNP": 1
+          }
+        },
+        "validation": {
+          "AC": {
+            "DNP_TO_DNP": 8,
+            "DNP_TO_PROCEED": 1
+          },
+          "B": {
+            "DNP_TO_DNP": 5,
+            "PROCEED_TO_PROCEED": 14,
+            "DNP_TO_PROCEED": 1,
+            "PROCEED_TO_DNP": 1
+          }
+        }
+      },
+      "ac_split": {
+        "A": {
+          "DNP_TO_DNP": 68,
+          "DNP_TO_PROCEED": 2,
+          "PROCEED_TO_PROCEED": 6,
+          "PROCEED_TO_DNP": 2
+        },
+        "C": {
+          "DNP_TO_DNP": 20,
+          "DNP_TO_PROCEED": 1
+        }
+      }
+    }
+  },
+  "task_level": {
+    "gpt-5.6-sol": {
+      "B": {
+        "PROCEED_TO_PROCEED": 24,
+        "DNP_TO_PROCEED": 14,
+        "DNP_TO_DNP": 19
+      },
+      "AC": {
+        "DNP_TO_DNP": 31,
+        "DNP_TO_PROCEED": 1,
+        "PROCEED_TO_PROCEED": 1
+      }
+    },
+    "gpt-5.6-luna": {
+      "B": {
+        "PROCEED_TO_PROCEED": 21,
+        "DNP_TO_DNP": 29,
+        "DNP_TO_PROCEED": 7
+      },
+      "AC": {
+        "DNP_TO_DNP": 31,
+        "DNP_TO_PROCEED": 2
+      }
+    },
+    "deepseek-v4-flash": {
+      "B": {
+        "PROCEED_TO_PROCEED": 22,
+        "DNP_TO_PROCEED": 9,
+        "DNP_TO_DNP": 25,
+        "PROCEED_TO_DNP": 1
+      },
+      "AC": {
+        "DNP_TO_DNP": 31,
+        "PROCEED_TO_PROCEED": 2
+      }
+    }
+  }
+}

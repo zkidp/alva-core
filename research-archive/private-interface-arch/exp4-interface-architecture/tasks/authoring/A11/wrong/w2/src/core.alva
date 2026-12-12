@@ -1,0 +1,16 @@
+(module
+  (name "core")
+  (version "0.1.0")
+  (export Request new_request)
+
+  (type Request
+    (record
+      (field name (prim string))
+      (field timeout (prim i64))))
+
+  (fn new_request
+    (params (param name (prim string)))
+    (returns Request)
+    (pure)
+    (body (record Request (name (ref name)))))
+)

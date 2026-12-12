@@ -1,0 +1,119 @@
+{
+  "adjudication_note": "Canonical resolution: Standalone code generation should use an import statement instead of require when ajv's code.esm option is enabled. (+1 more); class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "5bb2aa785989d800022adbc7a54d55bbc56714c659b727ff4b2170b2162cc740",
+  "authoritative_title_sha256": "8b5a1ae000f617687f5ba3044bfcbd03762d13f8aa98db2f408d08172a6b1c74",
+  "bundle_manifest_sha256": "bba1ceaab144d64edb159d7f7720403864b3483bd59dfdd20303058394173c99",
+  "candidate_id": "B207",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "**Output**\r\n\r\n```javascript\r\n// ...\r\nconst formats0 = require(`ajv-formats/dist/formats`).fullFormats.int32",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Standalone code generation currently emits a require() for ajv-formats even when the esm option is enabled.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "**What results did you expect?**\r\n\r\n```javascript\r\n// this is kinda awkward, but that's the only way to make it work as of now in pure ESM w/o post-processing\r\nimport { fullFormats } from \"ajv-formats/dist/formats\"\r\nconst { int32 } = fullFormats",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O2",
+      "proposition": "Standalone code generation should use an import statement instead of require when ajv's code.esm option is enabled.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: the explicitly expected output asserts a required target-state proposition"
+      ]
+    },
+    {
+      "alternative_solution_note": "Step 2 is tracked separately in issue #65.",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "I believe the resolution should be done in multiple steps:\r\n1. the `import` should be used instead of `require` (this issue)\r\n2. `ajv-formats` should export every function separately, not scoped within `fullFormats`, `fastFormats`, etc.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O3",
+      "proposition": "ajv-formats should export every function separately rather than scoped within fullFormats/fastFormats.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: multi-step resolution proposal preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "validation",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The expected output is specified: an import statement instead of require.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: generated standalone code referencing ajv-formats.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: standalone code generation with ajv code.esm enabled."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The separate-export interface is not specified (deferred to #65).",
+        "MISSING_DOMAIN_BOUNDARY": "The set of functions to export separately and the export shape are not specified in this issue.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: ajv-formats package exports."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 68,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "ajv-validator/ajv-formats",
+  "repository_id": 281084700,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 2,
+  "valid_obligation_ids": [
+    "O2",
+    "O3"
+  ],
+  "workload_id": "B178"
+}

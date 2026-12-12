@@ -1,0 +1,55 @@
+{
+  "record": "E5_AUTHOR_A_IDENTITY_SUPERSESSION_01",
+  "version": 1,
+  "status": "FROZEN_PROSPECTIVE_IDENTITY_SUPERSESSION",
+  "reviewed_baseline_commit": "2c7a42c143fd0c795c970915f1e5ce28f0fe23ae",
+  "reason": "The original AUTHOR_A execution context is unavailable for future candidate construction. Its historical C001 work remains valid, frozen, and authoritative. A fresh isolated AUTHOR_A identity is activated prospectively for C002-C216 only.",
+  "historical_identity": {
+    "execution_identity": "codex-thread:01a05695-e18b-7060-a586-75233b7a71b2",
+    "terminal_for_future_work": "EXECUTION_CONTEXT_UNAVAILABLE",
+    "historical_authority": "C001_ONLY",
+    "original_attestation_path": "PRE-AUTHORING-ROLE-ATTESTATION-AUTHOR-A.json",
+    "c001_provenance_preserved": true,
+    "c001_reauthoring": false,
+    "c001_replay": false
+  },
+  "superseding_identity": {
+    "execution_identity": "CODEX_PRIMARY_AGENT_ROOT_32111640-2a3a-48b6-847d-313bd0acabf6",
+    "prospective_authority": "C002-C216",
+    "environment_kind": "FRESH_PROJECTLESS_CONTEXT",
+    "attestation_path": "PRE-AUTHORING-ROLE-ATTESTATION-AUTHOR-A-SUPERSEDING-002.json",
+    "attestation_commit": "2c7a42c143fd0c795c970915f1e5ce28f0fe23ae",
+    "attestation_raw_content_sha256": "7dbe8fe856aa495c7c9359a9a33080566bbb92015d1ab76d6ee05296b179ee87",
+    "attestation_git_blob_object_id": "90cd4083a748d9683c1f6516daa2b684647f8a82",
+    "allowed_input_manifest_sha256": "b262758cb8354a13369c6a0301d61d14ec05a0870dcea3149113944683e3b307",
+    "candidate_content_authored_before_attestation": false,
+    "forbidden_prior_output_access_attested": false
+  },
+  "authority_partition": {
+    "C001": "ORIGINAL_AUTHOR_A_IDENTITY",
+    "C002-C216": "SUPERSEDING_AUTHOR_A_IDENTITY"
+  },
+  "qualification_provenance_rule": {
+    "C001": "retain original Author-A attestation and frozen C001 stage provenance",
+    "C002-C216": "use PRE-AUTHORING-ROLE-ATTESTATION-AUTHOR-A-SUPERSEDING-002.json as the Author-A attestation supplied to normative qualification"
+  },
+  "unchanged": {
+    "c001": true,
+    "author_b_identity": true,
+    "reviewer_c_identity": true,
+    "scientific_semantics": true,
+    "g1_g8": true,
+    "i1_i8": true,
+    "checker_source": true
+  },
+  "authorization_boundary": {
+    "c002_author_a": "NOT_AUTHORIZED_UNTIL_THIS_SUPERSESSION_COMMIT_IS_REVIEWED",
+    "c003_c216": "AUTHORIZED_PIPELINE_BUT_NOT_STARTED",
+    "author_b_for_c002": "NOT_AUTHORIZED",
+    "reviewer_c_for_c002": "NOT_AUTHORIZED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "formal_admission": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  }
+}

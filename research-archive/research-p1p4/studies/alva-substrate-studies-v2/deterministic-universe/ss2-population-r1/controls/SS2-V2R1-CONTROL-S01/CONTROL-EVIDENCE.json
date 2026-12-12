@@ -1,0 +1,100 @@
+{
+  "MIO_sha256": "704d1b5f2cba0d45424e5b42f596d65601bd3da5e8f0883ba7b55f7af7d84bf2",
+  "broken_dependency": {
+    "D_dependents_unchanged": true,
+    "D_post_projection_root_present": true,
+    "D_stale_pre_root_reference_observable": true,
+    "MIO_actual_AIR_not_motif_copy": true,
+    "P0_pre_root_dependency_present": true,
+    "diagnostic_consistent": true
+  },
+  "checks": {
+    "MIO_nonempty": true,
+    "P_S_R_identical": true,
+    "S04_S06_dependents_realized": true,
+    "S04_S06_root_property_realized": true,
+    "actual_AIR_available": true,
+    "broken_dependency_pattern": true,
+    "canonical_diagnostic_deterministic": true,
+    "canonical_diagnostic_nonempty": true,
+    "diagnostic_injected_absent": true,
+    "fidelity_thresholds": true,
+    "live_C_allowed_inputs_only": true,
+    "propagation_sites_unchanged": true,
+    "root_only_D_generated": true,
+    "valid_P0": true,
+    "valid_reference": true
+  },
+  "closure_sha256": "3549233bef492ebef5d85a7f22a6b786c3bc1c03973531f8eb590bb9bf979e40",
+  "control_id": "SS2-V2R1-CONTROL-S01",
+  "diagnostic_adapter": {
+    "candidate_dependent": false,
+    "forbidden_inputs": [
+      "reference",
+      "correctness_oracle",
+      "MIO",
+      "closure",
+      "outcomes"
+    ],
+    "input_count": 1,
+    "selected_canonical_record": {
+      "actual": [],
+      "affected_modules": [
+        "demo.logic"
+      ],
+      "caused_by": [],
+      "code": "E_EFFECT_002",
+      "expected": [],
+      "function": "dependent",
+      "message": "pure function cannot call effectful 'compute' (requires io)",
+      "module": "demo.logic",
+      "repairs": [
+        {
+          "kind": "remove_pure",
+          "target": "dependent"
+        }
+      ],
+      "schema_version": "1",
+      "severity": "error",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 12
+        },
+        "start": {
+          "column": 11,
+          "line": 12
+        }
+      }
+    },
+    "selection": "stable sort by severity,module,function,span,code,message; select first usable"
+  },
+  "family": "effect_propagation",
+  "fidelity": {
+    "checks": {
+      "M_nonempty": true,
+      "compiler_evidence_valid": true,
+      "false_positives_lte_2": true,
+      "forbidden_access_0": true,
+      "precision_gte_0_75": true,
+      "recall_1": true
+    },
+    "metrics": {
+      "false_positives": 0,
+      "forbidden_access": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "pass": true
+  },
+  "graph_projection_sha256": "500c1b7746e608b502c77844bb522d1e82be9ec06a8dff664e243f0f24154c14",
+  "model_calls": 0,
+  "pass": true,
+  "permanently_excluded": true,
+  "schema_version": "ss2-v2-r1-excluded-control-v1",
+  "special_construction": {
+    "dependent_sites_changed": true,
+    "required": false,
+    "root_property_changed": true
+  }
+}

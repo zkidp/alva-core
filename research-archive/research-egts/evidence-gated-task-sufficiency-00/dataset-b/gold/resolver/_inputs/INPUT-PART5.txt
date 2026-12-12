@@ -1,0 +1,1371 @@
+== B125 | ProtonMail/go-crypto#45 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Add nested signature compatibility
+BODY: Some messages fail to decrypt because of nested signatures, that are not implemented.
+I attach a message and a key with nested signatures for testing.
+
+Password to the private key is: `pass`
+
+[nested_sig_key.txt](https://github.com/ProtonMail/crypto/files/4053097/nested_sig_key.txt)
+[nested_sig_message.txt](https://github.com/ProtonMail/crypto/files/4053098/nested_sig_message.txt)
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Some messages fail to decrypt because of nested signatures, that are not implemented.", "prop": "nested signature support should be added so such messages decrypt", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B125-O1", "span": "Some messages fail to decrypt because of nested signatures, that are not implemented.", "prop": "Messages with nested signatures currently fail to decrypt.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B125-O2", "span": "Add nested signature compatibility", "prop": "Nested signature support should be added so messages with nested signatures decrypt.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B125-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B126 | cloudflare/cfssl#1089 | dims=['candidate_obligations']
+TITLE: tls 1.3 support for scan
+BODY: what is missing to have this feature?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "what is missing to have this feature?", "prop": "add TLS 1.3 support to scan", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B126-O1", "span": "tls 1.3 support for scan", "prop": "The scan feature should support TLS 1.3.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a help request/question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B127 | letsencrypt/pebble#297 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Feature suggestion: allow setting a subset of configuration
+BODY: For my project I had to set a custom value for `httpPort` in `pebble-config.json`.
+
+Currently in my custom JSON I need to specify the rest of the configuration as well:
+
+```json
+{
+  "pebble": {
+    "listenAddress": "0.0.0.0:14000",
+    "managementListenAddress": "0.0.0.0:15000",
+    "certificate": "test/certs/localhost/cert.pem",
+    "privateKey": "test/certs/localhost/key.pem",
+    "httpPort": 80,
+    "tlsPort": 5001,
+    "ocspResponderURL": "",
+    "externalAccountBindingRequired": false
+  }
+}
+```
+
+It would be convenient if I could omit all properties but the ones I need to modify. So my JSON would look like this:
+
+```json
+{
+  "pebble": {
+    "httpPort": 80
+  }
+}
+```
+
+Pebble could pull the default values for the rest.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "It would be convenient if I could omit all properties but the ones I need to modify.", "prop": "pebble should allow partial config overrides with defaults for omitted properties", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B127-O1", "span": "Currently in my custom JSON I need to specify the rest of the configuration as well", "prop": "Pebble currently requires specifying the full configuration even when only one value needs to change.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B127-O2", "span": "Feature suggestion: allow setting a subset of configuration", "prop": "Pebble should allow omitting unspecified configuration properties and use default values for the rest.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'It would be convenient' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B127-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B128 | bettercap/bettercap#747 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Feature Request: WiFi with embedded GPS
+BODY: *Would like to have the WiFi output pcap to have GPS embedded in the file.*
+
+### Environment
+
+Please provide:
+
+* Bettercap version: 2.27.1
+* Kali x86/64 and Arm and Nethunter on phones
+* bettercap -iface wlan0 --caplet https-ui
+* Modified to turn on gps on and set the right tty
+
+### Steps to Reproduce
+Use bettercap as normal will result in the current results and is actual.
+
+**Expected behavior:** *What you expected to happen*
+Would like to tag every packet that is captured and written to a cap/pcap file with the GPS coordinates in a PPI header, similar to how Kismet handles it. This gives users the options to extract the data later with tools that already exists to pull out the SSID/BSSID and put them into a KML file for an additional viewpoint. In theory this could also be done in the position view too but no need to recreate the wheel in the position view. 
+
+Breaking it up into two separate files could work but there needs to be a timestamp in each file along with the SSID/BSSID and if a handshake was collected or not.
+
+Understand that if GPS is off or signal not found, the fields can be left blank in the PPI headers, could be set to a fixed location to show where the bettercap stationary "sensor" is located.
+
+**Actual behavior:** *What actually happened*
+Bettercap is acting as it's currently programmed to do.
+
+-- 
+
+**♥ ANY INCOMPLETE REPORT WILL BE CLOSED RIGHT AWAY ♥**
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Would like to tag every packet that is captured and written to a cap/pcap file with the GPS coordinates in a PPI header, similar to how Kismet handles it.", "prop": "bettercap WiFi capture should embed GPS coordinates in a PPI header in pcap output", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B128-O1", "span": "Bettercap is acting as it's currently programmed to do.", "prop": "Bettercap currently writes captures without embedded GPS data.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B128-O2", "span": "Would like to tag every packet that is captured and written to a cap/pcap file with the GPS coordinates in a PPI header, similar to how Kismet handles it.", "prop": "Every captured packet written to cap/pcap files should be tagged with GPS coordinates in a PPI header, similar to Kismet.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'Would like to' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B128-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B129 | projectdiscovery/nuclei#7673 | dims=['candidate_obligations']
+TITLE: [BUG] The ID parameter in the YAML file is not supported . symbol
+BODY: ### Is there an existing issue for this?
+
+- [x] I have searched the existing issues.
+
+### Current Behavior
+
+In the current YAML file, the format "id: xxxx-xxx.asp-sql" is not supported. Instead, only "xxxx-xxx_asp-sql" is allowed
+
+### Expected Behavior
+
+The format of id: xxxx-xxx.asp-sql should be supported
+
+### Steps To Reproduce
+
+<img width="444" height="47" alt="Image" src="https://github.com/user-attachments/assets/cbe65c5f-911e-4abf-8279-d76f3b195faa" />
+nuclei.exe -validate -t ./xxxx-xxx.asp-sql.yaml
+
+[VER] Started metrics server at localhost:9092
+[ERR] Error occurred loading template G:\nuclei\nuclei-xxxx-xxx.asp-sql.yaml: cause="Could not load template G:\nuclei\\nuclei-xxxx-xxx.asp-sql.yaml: cause=\"template id must match expression %v\" !BADKEY=^([a-zA-Z0-9]+[-_])*[a-zA-Z0-9]+$ tag=invalid_template"
+[FTL] Could not validate templates: errors occurred during template validation
+
+### Relevant log output
+
+```shell
+
+```
+
+### Environment
+
+```markdown
+- OS: 
+- Nuclei: 3.11.1
+- Go:
+```
+
+### Anything else?
+
+_No response_
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The format of id: xxxx-xxx.asp-sql should be supported", "prop": "nuclei template ids containing '.' should be supported", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B129-O1", "span": "In the current YAML file, the format \"id: xxxx-xxx.asp-sql\" is not supported. Instead, only \"xxxx-xxx_asp-sql\" is allowed", "prop": "Template IDs currently reject '.' characters (only hyphen/underscore patterns are allowed).", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B129-O2", "span": "The format of id: xxxx-xxx.asp-sql should be supported", "prop": "Template IDs should support '.' characters (e.g., id: xxxx-xxx.asp-sql).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B129-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B130 | projectdiscovery/httpx#2558 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: DNS issues with VPN usage
+BODY: ### httpx version:
+v1.10.0
+
+### Current Behavior:
+When using a VPN on Linux, httpx becomes unreliable due to intermittent DNS failures. Running the same command a few times will yield different results since the DNS resolution will fail, seemingly at random.
+
+### Expected Behavior:
+A somewhat deterministic output every time I run the command on a given data set.
+
+### Steps To Reproduce:
+1. Connect to VPN (tested with Private Internet Access)
+2. Run httpx with a handful of hosts
+3. Observe failures
+
+### Anything else:
+Here are a few executions with public servers, showing the DNS failures:
+
+```shell
+$ echo "https://perdu.com\nhttps://lapresse.ca/\nhttps://ledevoir.com" | httpx -v 2>&1 | grep -e http -e DBG
+[INF] Current httpx version v1.10.0 (latest)
+https://ledevoir.com
+[DBG] Failed 'https://lapresse.ca/': Get "https://lapresse.ca/": cause="no address found for host"
+https://perdu.com
+
+$ echo "https://perdu.com\nhttps://lapresse.ca/\nhttps://ledevoir.com" | httpx -v 2>&1 | grep -e http -e DBG
+[INF] Current httpx version v1.10.0 (latest)
+https://perdu.com
+[DBG] Failed 'https://lapresse.ca/': Get "https://lapresse.ca/": cause="no address found for host"
+https://ledevoir.com
+
+$ echo "https://perdu.com\nhttps://lapresse.ca/\nhttps://ledevoir.com" | httpx -v 2>&1 | grep -e http -e DBG
+[INF] Current httpx version v1.10.0 (latest)
+https://lapresse.ca/
+[DBG] Failed 'https://ledevoir.com': Get "https://ledevoir.com": cause="no address found for host"
+https://perdu.com
+```
+
+None of these have weird DNS, in fact they all resolve properly:
+```
+$ dig +short perdu.com
+172.64.80.1
+$ dig +short lapresse.ca
+52.70.7.144
+32.195.53.148
+3.82.167.114
+$ dig +short ledevoir.com
+151.101.66.132
+151.101.2.132
+151.101.130.132
+151.101.194.132
+```
+
+Something strange I found is that if I specify a public resolver in httpx, the DNS resolution works fine every time, even if its the same DNS server that I have configured in /etc/resolv.conf:
+
+```shell
+$ cat /etc/resolv.conf
+nameserver 1.1.1.1
+
+$ echo "https://perdu.com\nhttps://lapresse.ca/\nhttps://ledevoir.com" | httpx -v 2>&1 | grep -e http -e DBG
+[INF] Current httpx version v1.10.0 (latest)
+[DBG] Failed 'https://ledevoir.com': Get "https://ledevoir.com": cause="no address found for host"
+https://lapresse.ca/
+https://perdu.com
+
+$ echo "https://perdu.com\nhttps://lapresse.ca/\nhttps://ledevoir.com" | httpx -v -r 1.1.1.1 2>&1 | grep -e http -e DBG
+[INF] Current httpx version v1.10.0 (latest)
+[DBG] Using resolvers: 1.1.1.1
+https://ledevoir.com
+https://lapresse.ca/
+https://perdu.com
+```
+
+This leads me to believe that DNS resolution is broken for whatever reason when using a VPN.
+
+I checked with dnsx and it also fails to do DNS lookups when on VPN:
+
+```shell
+$ dnsx -v
+
+      _             __  __
+   __| | _ __   ___ \ \/ /
+  / _' || '_ \ / __| \  /
+ | (_| || | | |\__ \ /  \
+  \__,_||_| |_||___//_/\_\
+
+                projectdiscovery.io
+
+[INF] Current dnsx version 1.2.3 (outdated)
+$ echo "perdu.com\nlapresse.ca\nledevoir.com" | dnsx -v 2>&1  | grep -e DBG -e write
+[DBG] query error for lapresse.ca: could not resolve, max retries exceeded
+write udp 10.7.18.114:58914->149.112.112.112:53: write: operation not permitted
+[DBG] query error for perdu.com: could not resolve, max retries exceeded
+write udp 10.7.18.114:43895->9.9.9.9:53: write: operation not permitted
+[DBG] query error for ledevoir.com: could not resolve, max retries exceeded
+write udp 10.7.18.114:39107->208.67.222.222:53: write: operation not permitted
+[DBG] incomplete response for perdu.com (all retries exhausted)
+[DBG] incomplete response for ledevoir.com (all retries exhausted)
+[DBG] incomplete response for lapresse.ca (all retries exhausted)
+```
+
+But it works with a hardcoded DNS server flag.
+```shell
+[INF] Current dnsx version 1.2.3 (outdated)
+ledevoir.com
+lapresse.ca
+perdu.com
+```
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "A somewhat deterministic output every time I run the command on a given data set.", "prop": "httpx should not fail DNS resolution intermittently under VPN; output should be deterministic for a given dataset", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B130-O1", "span": "When using a VPN on Linux, httpx becomes unreliable due to intermittent DNS failures. Running the same command a few times will yield different results since the DNS resolution will fail, seemingly at random.", "prop": "httpx currently produces intermittent DNS failures and nondeterministic results when used with a VPN on Linux.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B130-O2", "span": "A somewhat deterministic output every time I run the command on a given data set.", "prop": "httpx should produce deterministic output every time it runs on a given dataset (no intermittent DNS failures).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B130-O2": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B131 | quic-go/quic-go#5772 | dims=['candidate_obligations', 'gate_states']
+TITLE: http3: verify that server didn't accept 0-RTT with incompatible SETTINGS
+BODY: 
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "http3: verify that server didn't accept 0-RTT with incompatible SETTINGS", "prop": "http3 should verify/reject the server accepting 0-RTT with incompatible SETTINGS", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B131-O1", "span": "http3: verify that server didn't accept 0-RTT with incompatible SETTINGS", "prop": "The http3 implementation should verify that a server did not accept 0-RTT when SETTINGS are incompatible.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-task modality preserved", "rule6: the imperative title asserts a proposed target-state proposition"]}]
+ADJ2BLIND gates: {"B131-O1": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B132 | sigstore/sigstore#2352 | dims=['candidate_obligations', 'gate_states']
+TITLE: ML-DSA support for signer/verifier and certificates
+BODY: **Description**
+
+<!--What needs to be improved? What should be done? Has there been any related work
+before? Any relevant links or material?
+-->
+
+Go 1.27 will land support for ML-DSA in crypto/mldsa, along with crypto/x509 to support ML-DSA certificates and PKIX encodings. This issue tracks the changes to add ML-DSA support to sigstore/sigstore.
+
+We'd like to introduce APIs to be used by other Sigstore services and Go SDKs. We can leverage filippo.io/mldsa in the short-term, however it will be a breaking change for any exported APIs that accept or return types defined in filippo.io/mldsa when we switch to crypto/mldsa.
+
+In the short-term, I propose we introduce some duplication within the Go projects - we'll have a PR up with what other Sigstore projects can use, and then we'll commit the changes once 1.27 lands.
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "We'd like to introduce APIs to be used by other Sigstore services and Go SDKs.", "prop": "sigstore should add ML-DSA support for signer/verifier and certificates via new APIs", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B132-O1", "span": "Go 1.27 will land support for ML-DSA in crypto/mldsa, along with crypto/x509 to support ML-DSA certificates and PKIX encodings.", "prop": "Go 1.27 will add ML-DSA support in crypto/mldsa and crypto/x509.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive context does not create a required obligation"]}, {"id": "B132-O2", "span": "ML-DSA support for signer/verifier and certificates", "prop": "ML-DSA support should be added to sigstore/sigstore for signer/verifier and certificates, with APIs usable by other Sigstore services and Go SDKs.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B132-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B133 | sigstore/rekor#2948 | dims=['candidate_obligations']
+TITLE: cannot upload our gpg signed entries anymore
+BODY: **Description**
+
+On Friday, our uploads of gpg signed content stopped with "rekor server: 400 Bad Request (error processing entry: invalid PGP signature: EOF)
+
+The blob we tried to upload:
+
+{"apiVersion":"0.0.1","kind":"rekord","spec":{"data":{"content":"PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4
+KPHJlcG9tZCB4bWxucz0iaHR0cDovL2xpbnV4LmR1a2UuZWR1L21ldGFkYXRhL3JlcG8iIHhtbG5zOnJwbT0iaHR0cDovL2xpbnV4LmR1a2UuZWR1L21ldGFkYXRhL3JwbSI+CiAgPHJldmlzaW9uPjE3ODc1NTk1MzM8L3JldmlzaW9uPgogIDx0YWdzPgogICAgPHJlcG8+b2JzcmVwb3NpdG9yeTovL2J1aWxkLnN1c2UuZGUvU1VTRTpVcGRhdGVzOlNMRS1Na
+WNybzo1LjM6czM5MHgvdXBkYXRlPC9yZXBvPgogICAgPHJlcG8+b2JzYnVpbGRpZDoxNjU0NzYyMzY4PC9yZXBvPgogIDwvdGFncz4KICA8ZGF0YSB0eXBlPSJwcmltYXJ5Ij4KICAgIDxjaGVja3N1bSB0eXBlPSJzaGEyNTYiPmJjMTZlYjA4MzNhNjA1ODUzZDIzOWYyOGE5ZDgxNDQ2ZWIwNjAzZGYyYzE5NjhhN2ViNDhkZGJjMTViYTljMjk8L2NoZWNrc3V
+tPgogICAgPG9wZW4tY2hlY2tzdW0gdHlwZT0ic2hhMjU2Ij5kYWQyODdiMjQxZjMzNzhiNDAwMTQ4NGFiZjFkNzY0YjE0ODllNTFlM2FmNjYwMGQ0NzE2YmY4OWU1NjQ4MjM0PC9vcGVuLWNoZWNrc3VtPgogICAgPGxvY2F0aW9uIGhyZWY9InJlcG9kYXRhL2JjMTZlYjA4MzNhNjA1ODUzZDIzOWYyOGE5ZDgxNDQ2ZWIwNjAzZGYyYzE5NjhhN2ViNDhkZGJjM
+TViYTljMjktcHJpbWFyeS54bWwuZ3oiLz4KICAgIDx0aW1lc3RhbXA+MTc4NzU1OTUzMzwvdGltZXN0YW1wPgogICAgPHNpemU+MTMyNDEwMTQ8L3NpemU+CiAgICA8b3Blbi1zaXplPjEwMTEwNTA5NTwvb3Blbi1zaXplPgogIDwvZGF0YT4KICA8ZGF0YSB0eXBlPSJmaWxlbGlzdHMiPgogICAgPGNoZWNrc3VtIHR5cGU9InNoYTI1NiI+ZTAxY2RjMTRlODA
+zZmVkMDc3MGMwZGJhNTExNDE0MGJmNjg3YWYwNmIwMGEwNWQ4NTY2YTE2ZTQ5NTI1ODQ0ZDwvY2hlY2tzdW0+CiAgICA8b3Blbi1jaGVja3N1bSB0eXBlPSJzaGEyNTYiPjI5N2U0YzY4ZGY5MWJlOThmZWE5NGVhMDAwY2ZlZmJlYTc0NmU1OGUyMTE5MWQ2ZGQ0MDI2YjZhYzM4NWZiMDM8L29wZW4tY2hlY2tzdW0+CiAgICA8bG9jYXRpb24gaHJlZj0icmVwb
+2RhdGEvZTAxY2RjMTRlODAzZmVkMDc3MGMwZGJhNTExNDE0MGJmNjg3YWYwNmIwMGEwNWQ4NTY2YTE2ZTQ5NTI1ODQ0ZC1maWxlbGlzdHMueG1sLmd6Ii8+CiAgICA8dGltZXN0YW1wPjE3ODc1NTk1MzM8L3RpbWVzdGFtcD4KICAgIDxzaXplPjYwNjA0Mjg8L3NpemU+CiAgICA8b3Blbi1zaXplPjkxOTg4MzA0PC9vcGVuLXNpemU+CiAgPC9kYXRhPgogIDx
+kYXRhIHR5cGU9Im90aGVyIj4KICAgIDxjaGVja3N1bSB0eXBlPSJzaGEyNTYiPjE0MTNiMDEwNWUzZWU2ZjExNjc5MzNkZTM4NDE1NTA1ZGE5ZjZlOTU1ZjNhNGNmYjE1ZDc1NDI4NGE2ZWFkOGY8L2NoZWNrc3VtPgogICAgPG9wZW4tY2hlY2tzdW0gdHlwZT0ic2hhMjU2Ij41ZjZhMjA2ZTE2ZTA5OGNlZTIwY2MxYzg0NGEwOTRmZmE0Y2RjZWNhOTc1ZGQ1Y
+2JiOGYwYzA2NzBmMTlmNWRiPC9vcGVuLWNoZWNrc3VtPgogICAgPGxvY2F0aW9uIGhyZWY9InJlcG9kYXRhLzE0MTNiMDEwNWUzZWU2ZjExNjc5MzNkZTM4NDE1NTA1ZGE5ZjZlOTU1ZjNhNGNmYjE1ZDc1NDI4NGE2ZWFkOGYtb3RoZXIueG1sLmd6Ii8+CiAgICA8dGltZXN0YW1wPjE3ODc1NTk1MzM8L3RpbWVzdGFtcD4KICAgIDxzaXplPjU2MjY3OTA8L3N
+pemU+CiAgICA8b3Blbi1zaXplPjU1NjY3NDE5PC9vcGVuLXNpemU+CiAgPC9kYXRhPgogIDxkYXRhIHR5cGU9ImRlbHRhaW5mbyI+CiAgICA8Y2hlY2tzdW0gdHlwZT0ic2hhMjU2Ij43OTJlMTJlMjc1MGYyMmE4NTRhNDcwY2RmZTMzOWViZDc0N2E4MDZmYzRhOWY4MTRhZmNlNWFhOGQyNWMyNDkxPC9jaGVja3N1bT4KICAgIDxvcGVuLWNoZWNrc3VtIHR5c
+GU9InNoYTI1NiI+N2QxZDFjMjUwOTU2ODE2NTI1YjJlMjVkMTVlOGFmOGNhNGQyMzVkYjgxNGEyNjhkNjFmM2RkZGRmNDU5NWJjMzwvb3Blbi1jaGVja3N1bT4KICAgIDxsb2NhdGlvbiBocmVmPSJyZXBvZGF0YS83OTJlMTJlMjc1MGYyMmE4NTRhNDcwY2RmZTMzOWViZDc0N2E4MDZmYzRhOWY4MTRhZmNlNWFhOGQyNWMyNDkxLWRlbHRhaW5mby54bWwuZ3o
+iLz4KICAgIDx0aW1lc3RhbXA+MTc4NzU1OTUzNzwvdGltZXN0YW1wPgogICAgPHNpemU+OTgwMzk8L3NpemU+CiAgICA8b3Blbi1zaXplPjQ1ODMyODwvb3Blbi1zaXplPgogIDwvZGF0YT4KICA8ZGF0YSB0eXBlPSJzdXNlZGF0YSI+CiAgICA8Y2hlY2tzdW0gdHlwZT0ic2hhMjU2Ij5jY2E1MTM4ZTViNTJkNDVkOTNkODY1OWNiN2I2YmY1ZjM0YWFiYzJjZ
+jI3ODVkYzQ2NWIzNDYzODlmYmU2YjVjPC9jaGVja3N1bT4KICAgIDxvcGVuLWNoZWNrc3VtIHR5cGU9InNoYTI1NiI+NjFmNTNiZWQxM2QyMWJhZjU1ODQ2MzljZDMwNGIwYjJhYzE2ZjZhMmFjNDc0ZDg5NmY4NWYyOThlNjcxMjJlOTwvb3Blbi1jaGVja3N1bT4KICAgIDxsb2NhdGlvbiBocmVmPSJyZXBvZGF0YS9jY2E1MTM4ZTViNTJkNDVkOTNkODY1OWN
+iN2I2YmY1ZjM0YWFiYzJjZjI3ODVkYzQ2NWIzNDYzODlmYmU2YjVjLXN1c2VkYXRhLnhtbC5neiIvPgogICAgPHRpbWVzdGFtcD4xNzg3NTU5NTM5PC90aW1lc3RhbXA+CiAgICA8c2l6ZT4xNjM3OTg8L3NpemU+CiAgICA8b3Blbi1zaXplPjc3MjA5Mjwvb3Blbi1zaXplPgogIDwvZGF0YT4KICA8ZGF0YSB0eXBlPSJ1cGRhdGVpbmZvIj4KICAgIDxjaGVja
+3N1bSB0eXBlPSJzaGEyNTYiPjQ4ZTE4ZDk5ZDhjOTQ2Y2RiZWIyODBkMDIxMmZjOGZlYTJjZTUyODAwOGFjZWE1ZjU0YmUxYzc4ODI2NjgzMGQ8L2NoZWNrc3VtPgogICAgPG9wZW4tY2hlY2tzdW0gdHlwZT0ic2hhMjU2Ij42NWU5MjU5NGQzN2MzMTdlMzI3MTVmNDI2MjU1ZThhYWNmMDZkZjU3MzQ2ODA1OWU3ZDhkODY2ZGVlOTFkMTJhPC9vcGVuLWNoZWN
+rc3VtPgogICAgPGxvY2F0aW9uIGhyZWY9InJlcG9kYXRhLzQ4ZTE4ZDk5ZDhjOTQ2Y2RiZWIyODBkMDIxMmZjOGZlYTJjZTUyODAwOGFjZWE1ZjU0YmUxYzc4ODI2NjgzMGQtdXBkYXRlaW5mby54bWwuZ3oiLz4KICAgIDx0aW1lc3RhbXA+MTc4NzU1OTUzNDwvdGltZXN0YW1wPgogICAgPHNpemU+MTA4OTMyNDwvc2l6ZT4KICAgIDxvcGVuLXNpemU+NTk3N
+zU4Mjwvb3Blbi1zaXplPgogIDwvZGF0YT4KPC9yZXBvbWQ+Cg=="},"signature":{"content":"LS0tLS1CRUdJTiBQR1AgU0lHTkFUVVJFLS0tLS0KVmVyc2lvbjogR251UEcgdjIuNC40IChHTlUvTGludXgpCgppUUVWQXdVQWFvditjM0N2bm9FNTIzeUNBUWl6b2dmL1ZZRU40M2NjeWlXOUlCWHNGK3ZSM0N0M3J3R1VCVXFEClF1Y1hmZjhkc2MvNHBp
+N0JWdVMzZ1Q0Zjc2UzRET3ZLK2JMR0VXRjZWeHhDTFdtSXZGRHJPbmo5ZU1EWGEwQm8KWHk0bEk0TUdqRTBWTzNaMUZQRk5rOUExWXR6ZU4vdlVDcElTR2txeGJTZmRyUGFVSSswdnJVWlBuZlQ2dXBPZAo1NTJCUkJRZTBYWUVXelpNWGtKOGY0MCt1ZDU1alpsTFloU090T3l0MFF6b08zeEFuM2F0Q3RjelVGTE1INUk3CkphLzVRaGYvcEUxNU00Y0VVQVNuSV
+AyUVpmL1JwdHlLOFZ2TWM5MmJ4VDhFKzBMdldaZ1Bxb3M1QUVnNURXR0YKUE5DRDlNUDl2SHgxMnB5RkV5Z29EMHMzM2U2Qy94NVdCalFuUXIxZTZEVmthQS9wNDNBMHJRPT0KPUlhYnUKLS0tLS1FTkQgUEdQIFNJR05BVFVSRS0tLS0tCg==","format":"pgp","publicKey":{"content":"LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0
+tCgptUUVOQkZFS2xtc0JDQURicFpaYmJTQzVaaStIeENSL3luWXNWeFU1Sk5OaVNTWmFiTjVHTWdjOVowaHhlWHhwCllXdkZvRS80bjArSVhJc3A4M2lLdnhmMDZFdThqZS9EWHAwbE1xRFp1N1dpVDNYWEFsa09QU05WNGFrSFREb1kKOTFTSmFaQ3BnVUo3SzFRWE9QQUJOYlJFc0FNTjFhN3J4Qm93ak5qQlV5aVRKMll1dlFSTHRHZEsxa0V4c1ZtYQpoaWVoL
+1F4cG9EeVlkNXcvYWt5M3oyM2VyQ29FZCtPUGZBcUVIZDV0UUlhNkxPb3NhNjNCU0NFbDNtaWxKN0o5CnZEbW9HUEFvUzZ1aTdTMlI1WDQvK1BMTjhNbTJrT0JyRmpobUw5M0xYMG1yR0NNeHNOc0tnUDZ6YWJZS1FFYjgKTDAyOFNYdmw3RUdvQStWdzVWZDN3SUdiTTczUGZiZ05yWGpmQUJFQkFBRzBLRk4xVTBVZ1VHRmphMkZuWlNCVAphV2R1YVc1bklFdGx
+lU0E4WW5WcGJHUkFjM1Z6WlM1a1pUNkpBVk1FRXdFSUFEMENHd01HQ3drSUJ3TUNCQlVDCkNBTUVGZ0lEQVFJZUFRSVhnQlloQlA2clVDVTUyRWJiTEFsaHluQ3Zub0U1MjN5Q0JRSm14ZGthQlFrZGVNRXYKQUFvSkVIQ3Zub0U1MjN5Q3N5RUgvMU5aaFh0Z0lhNGtGQ1pkV2hQaFhQdnF6N0lrSW02MnlYcFMzSXNlaXZibQpyeHpRTlhObFFWTG5hT09LWlg0b
+kVVeWgxbHIrdzE4UEdsYjF5SWRNalFxdDA0aHdGZ0NVK3E5OWNUZnJBSEc1Cmp6aXJTcTlJMmlCam4rekFSQ2pMekpzRCtkSDdKR2ZFTW0wbHh0UHlNUm9OSjZicThlRWtqRXRLeERPZzBpVEUKdlE0ZWJvUmxSMGE4aEgwNnRhdVBmZVd4NlJpNmhJb2JOM1ROZENZL1JRZTRXZXlZTDh2RW9nM2M3dVlZYWcvVgppTUZmajhRelJIZ2trY0NFOVczVFRmcjFLL2g
+4QUdaVFcwdUpINFlRaGwySHFVc3NwS21pY1pJYksvVzlNODdsCkhVeU84RWdyZUYxTXVLc2cxR1d4VjJPaWtaQUpLTWNOczZFaHpMV1VXSHM9Cj01aHllCi0tLS0tRU5EIFBHUCBQVUJMSUMgS0VZIEJMT0NLLS0tLS0K"}}}}
+
+
+**Version**
+
+deployed server side issue
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "On Friday, our uploads of gpg signed content stopped with \"rekor server: 400 Bad Request (error processing entry: invalid PGP signature: EOF)", "prop": "rekor should accept our gpg-signed entries again", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B133-O1", "span": "cannot upload our gpg signed entries anymore", "prop": "Uploads of GPG-signed entries currently fail with a 400 'invalid PGP signature: EOF' error.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B134 | sigstore/fulcio#2419 | dims=['candidate_obligations']
+TITLE: Replace archived go-grpc-prometheus with go-grpc-middleware prometheus provider
+BODY: ## Summary
+
+Fulcio still imports the archived, deprecated `github.com/grpc-ecosystem/go-grpc-prometheus` for gRPC server metrics. Upstream declares it deprecated and directs users to
+`github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus`, which Fulcio already pulls in indirectly (via `chainguard.dev/go-grpc-kit`). We should migrate our direct usage over and drop the deprecated dependency.
+
+Ref: https://github.com/grpc-ecosystem/go-grpc-prometheus#deprecated-go-grpc-interceptors-for-prometheus-monitoring
+
+## Current usage
+
+The deprecated package is imported directly in two places:
+
+- `cmd/app/grpc.go` - two-listener mode: `grpc_prometheus.DefaultServerMetrics`, `EnableHandlingTimeHistogram()`, `grpc_prometheus.Register(...)`, and the
+  `grpc_prometheus.UnaryServerInterceptor` in the interceptor chain.
+- `cmd/app/serve.go` - duplex mode: the same registration pattern and interceptor.
+
+Both rely on the deprecated library's *default* server metrics registered on the *default* Prometheus registry.
+
+## Why it wasn't done already
+
+This was attempted in #1968 but closed unmerged. The blocker, per that PR's own findings, was the duplex server: it pulled a conflicting registration path through go-grpc-kit, and Fulcio's code assumed the default server metrics / default registerer, so the deprecated library couldn't be fully removed while duplex
+depended on that path.
+
+That specific blocker has since been reduced: PR #2418 (Work In Progress while this Issue was raised)  changed duplex mode to serve `/metrics` from Fulcio's own `promhttp.Handler()` (default registry) instead of go-grpc-kit's `RegisterListenAndServeMetrics`, so Fulcio no longer depends on go-grpc-kit's metrics registration. The remaining work is swapping our direct interceptor + collector usage to the new provider.
+
+## Proposed change
+
+- Replace `grpc_prometheus.DefaultServerMetrics` / `Register` / `UnaryServerInterceptor` in both `cmd/app/grpc.go` and `cmd/app/serve.go` with the equivalents from `github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus`  (`NewServerMetrics()`, `metrics.UnaryServerInterceptor`, register the collector).
+- Keep serving `/metrics` from the default registry so scrape output stays compatible across two-listener and duplex modes.
+- Remove `github.com/grpc-ecosystem/go-grpc-prometheus` from `go.mod` once no direct references remain.
+
+## Scope / non-goals
+
+- No change to exposed metric names, ports, or the `/metrics` path.
+- Decide explicitly whether to adopt the provider's optional labels (e.g. the `cgclientid` label go-grpc-kit adds); default is to preserve today's label set to avoid dashboard/alert churn.
+- TLS work (#2415 / #2418) is unrelated and but this issue was identified during review (https://github.com/sigstore/fulcio/pull/2418#discussion_r3730901712) 
+
+## Acceptance criteria
+
+- No direct import of `go-grpc-prometheus` remains; it is dropped from `go.mod`.
+- `grpc_server_*` metrics are exposed and increment in both two-listener and duplex modes, with an unchanged label set (unless a label change is explicitly agreed).
+- `go build ./...`, `go vet ./...`, `golangci-lint run ./...`, and `go test ./...`  all pass.
+
+## References
+
+- #1968:  prior (closed) attempt at this migration
+- #974:  Fulcio v2 (maintainers suggested revisiting there)
+- #2418:  removed the duplex metrics-registration blocker
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "We should migrate our direct usage over and drop the deprecated dependency.", "prop": "fulcio should replace deprecated go-grpc-prometheus with the go-grpc-middleware prometheus provider and drop the dependency", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B134-O1", "span": "Fulcio still imports the archived, deprecated `github.com/grpc-ecosystem/go-grpc-prometheus` for gRPC server metrics.", "prop": "Fulcio currently imports the deprecated go-grpc-prometheus package directly.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B134-O2", "span": "We should migrate our direct usage over and drop the deprecated dependency.", "prop": "Fulcio should migrate from go-grpc-prometheus to the go-grpc-middleware prometheus provider, drop the deprecated dependency, and keep grpc_server_* metrics and label sets unchanged.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'We should migrate' plus enumerated acceptance criteria assert required target-state propositions"]}]
+ADJ2BLIND gates: {"B134-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B135 | notaryproject/notation#1365 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Document how to "Use Notation" (not as a publisher)
+BODY: ### Is your feature request related to a problem?
+
+It's currently extremely confusing for people who want to `docker pull` some image to use notation
+
+### What solution do you propose?
+
+The [main page](https://notaryproject.dev/) of notation shouldn't link to a guide for how publishers can use notation to sign their images.
+
+The main page of notation should link to a guide for how *users* can use notation to download and verify some existing image.
+
+Specifically, I'm referring to the big "Get started" CTA button on this page:
+
+ * https://notaryproject.dev/
+
+...that currently links to a guide that tells me to create an OCI-compatible registry. Wut. No.
+
+People who are looking to "get started" with notary shouldn't have to create an OCI-compatible registry. We're looking for just the bare-minimum commands to download and verify an image with notary.
+
+I would recommend picking one very popular container that's signed with notation, and writing a as-few-commands-as-possible guide showing how to download the image.
+
+The guide should show the output of the command when the verification was successful, so the user knows what "good" looks like.
+
+And the guide should show the output of the command when the cryptographic verification of the image failed, so the user knows what "ABORT: DO NOT CONTINUE" looks like.
+
+Of course, this guide should have a infobox that says something like "Are you a developer looking to sign your published image? Click here" -- which would link to the existing documentation. But the *main* link should link to the docs for the *user*, not for the *developer*
+
+### What alternatives have you considered?
+
+not sure there is an alternative
+
+### Any additional context?
+
+I spent a lot of time clicking around the documentation, but it was too confusing. It kept writing to me like I was some sort of person publishing docker images. Sure, that documentation should exist, but it should be in the "advanced" section of the docs.
+
+The main link should demonstrate how notation works for the user, not the developer.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "The main page of notation should link to a guide for how *users* can use notation to download and verify some existing image.", "prop": "notation website should link new users to a download-and-verify guide (not publisher guide)", "modality": "proposed", "validity": "NO", "rules": ["6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B135-O1", "span": "It's currently extremely confusing for people who want to `docker pull` some image to use notation", "prop": "The notation docs are currently confusing for users who want to pull and verify images.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement does not create a required obligation"]}, {"id": "B135-O2", "span": "The main page of notation should link to a guide for how *users* can use notation to download and verify some existing image.", "prop": "The notation main page should link to a user-focused guide covering minimal download-and-verify commands, with success and failure outputs and an infobox pointing developers to the existing docs.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with concrete content requirements"]}]
+ADJ2BLIND gates: {"B135-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B136 | gorilla/securecookie#89 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: [BUG] Silent errors on New()
+BODY: ### Is there an existing issue for this?
+
+- [x] I have searched the existing issues
+
+### Current Behavior
+
+Currently, the `New` function only returns a non-nil pointer to a `SecureCookie` even if an error occured, making it impossible to handle failure if a bad hash/block key is passed.
+
+### Expected Behavior
+
+There should be a way to know if something went wrong
+
+Possible solutions:
+
+1. Expose the `err` property of `SecureCookie`
+2. Have `New` return an error
+3. Return a nil pointer if an error occurs
+
+### Steps To Reproduce
+
+```go
+s := securecookie.New(hashKey, []byte{}) // invalid block key
+```
+
+### Anything else?
+
+_No response_
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "There should be a way to know if something went wrong", "prop": "securecookie.New should surface errors (expose err, return error, or return nil) instead of silently succeeding", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B136-O1", "span": "Currently, the `New` function only returns a non-nil pointer to a `SecureCookie` even if an error occured, making it impossible to handle failure if a bad hash/block key is passed.", "prop": "securecookie.New currently returns a non-nil pointer even when an error occurs, silently hiding failures.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B136-O2", "span": "There should be a way to know if something went wrong", "prop": "There must be a way to know when New fails (silent error handling must be eliminated).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the three listed solutions form a single disjunctive obligation", "rule6: expected behavior asserts a required target-state proposition"]}]
+ADJ2BLIND gates: {"B136-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B137 | alexedwards/argon2id#36 | dims=['candidate_obligations']
+TITLE: ComparePasswordAndHash panics when PHC iterations are zero
+BODY: `ComparePasswordAndHash` can panic instead of returning an error when a PHC string contains `t=0`.
+
+```go
+package main
+
+import "github.com/alexedwards/argon2id"
+
+func main() {
+	_, _ = argon2id.ComparePasswordAndHash(
+		"password",
+		"$argon2id$v=19$m=8,t=0,p=1$c2FsdHNhbHQ$a2V5",
+	)
+}
+```
+
+The call panics with:
+
+```text
+panic: argon2: number of rounds too small
+```
+
+This happens because `DecodeHash` accepts the parameter and `CheckHash` passes it to `argon2.IDKey`.
+
+It would be useful for `CheckHash` and `ComparePasswordAndHash` to return an error for parameters that cannot be passed safely to `argon2.IDKey`. A regression test covering zero iterations and zero parallelism would also help.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "It would be useful for `CheckHash` and `ComparePasswordAndHash` to return an error for parameters that cannot be passed safely to `argon2.IDKey`.", "prop": "argon2id CheckHash/ComparePasswordAndHash should return an error (not panic) for unsafe PHC parameters", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B137-O1", "span": "ComparePasswordAndHash panics when PHC iterations are zero", "prop": "ComparePasswordAndHash currently panics instead of returning an error when a PHC string has zero iterations.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B137-O2", "span": "It would be useful for `CheckHash` and `ComparePasswordAndHash` to return an error for parameters that cannot be passed safely to `argon2.IDKey`. A regression test covering zero iterations and zero parallelism would also help.", "prop": "CheckHash and ComparePasswordAndHash should return an error for parameters that cannot be passed safely to argon2.IDKey (e.g., zero iterations/parallelism), with regression tests.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'would be useful' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B137-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B138 | coreos/go-oidc#496 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Add PKCE to examples, link from README and godoc
+BODY: There was a write up on the Go subreddit and this was something that was a bit confusing
+
+https://www.reddit.com/r/golang/comments/1v7lxmy/implementing_oidc_with_entra_id/
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Add PKCE to examples, link from README and godoc", "prop": "add PKCE examples and link them from README/godoc", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B138-O1", "span": "Add PKCE to examples, link from README and godoc", "prop": "PKCE should be added to the examples and linked from the README and godoc.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted by the imperative title"]}]
+ADJ2BLIND gates: {"B138-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B139 | dexidp/dex#3124 | dims=['candidate_obligations']
+TITLE: Offline sessions stored although not requested
+BODY: ### Preflight Checklist
+
+- [X] I agree to follow the [Code of Conduct](https://github.com/dexidp/dex/blob/master/.github/CODE_OF_CONDUCT.md) that this project adheres to.
+- [X] I have searched the [issue tracker](https://www.github.com/dexidp/dex/issues) for an issue that matches the one I want to file, without success.
+- [X] I am not looking for support or already pursued the available [support channels](https://github.com/dexidp/dex/issues/new/choose) without success.
+
+### Version
+
+2.37.0
+
+### Storage Type
+
+etcd
+
+### Installation Type
+
+Official container image
+
+### Expected Behavior
+
+When initiating a login without the 'offline_access' scope, no offline sessions should be created in any storage.
+
+### Actual Behavior
+
+The 'offline_access' scope is only taken into account when using the password grant or while exchanging the authCode. During the initial login it is currently ignored. Therefore an offline session will be created for every login. In most cases this isn't an issue because the session will only be persisted but never used again.
+
+In our setup we have a scenario where some users are machine accounts which could try to login from multiple hosts at the same time. This results in failing login attempts because our storage (etcd) couldn't finish persisting one offline session before an update of this offline session will be triggered by another instance of dex.
+
+Since there is no reason for creating an offline session if the user didn't request the scope offline_access, I think this is an unintended behavior.
+
+### Steps To Reproduce
+
+_No response_
+
+### Additional Information
+
+_No response_
+
+### Configuration
+
+_No response_
+
+### Logs
+
+_No response_
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "When initiating a login without the 'offline_access' scope, no offline sessions should be created in any storage.", "prop": "dex should not create offline sessions when offline_access scope was not requested", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B139-O1", "span": "The 'offline_access' scope is only taken into account when using the password grant or while exchanging the authCode. During the initial login it is currently ignored. Therefore an offline session will be created for every login.", "prop": "Dex currently creates an offline session for every login, even when offline_access is not requested.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B139-O2", "span": "When initiating a login without the 'offline_access' scope, no offline sessions should be created in any storage.", "prop": "When a login is initiated without the offline_access scope, no offline sessions should be created in any storage.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B139-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B140 | keycloak/keycloak#52001 | dims=['candidate_obligations']
+TITLE: Selected Organization is not preserved across SPA page refresh with login-required
+BODY: ### Before reporting an issue
+
+- [x] I have read and understood the above terms for submitting issues, and I understand that my issue may be closed without action if I do not follow them.
+
+### Area
+
+organizations
+
+### Describe the bug
+
+A user belongs to multiple Organizations.
+
+During the initial login flow, Keycloak correctly prompts the user to select an Organization. After selecting an Organization, authentication succeeds and the SPA loads correctly.
+
+However, after refreshing the SPA page (F5), the Organization selection is lost and Keycloak prompts the user to select an Organization again, even though the SSO session is still active.
+
+## Environment
+
+- Keycloak: 26.6.4
+- Angular: 19
+- keycloak-angular
+- keycloak-js (used through keycloak-angular)
+- SPA application
+- Authorization Code Flow with PKCE
+
+
+
+### Version
+
+26.6.4
+
+### Regression
+
+- [ ] The issue is a regression
+
+### Expected behavior
+
+The selected Organization should be preserved for the duration of the existing SSO session.
+
+After a page refresh, Keycloak should be able to reuse the previously selected Organization without prompting the user again.
+
+### Actual behavior
+
+After refreshing the page:
+
+1. The SPA is reloaded.
+2. `keycloak.init()` runs again with `onLoad: 'login-required'`.
+3. Keycloak detects an active SSO session.
+4. Username and password are NOT requested again.
+5. Keycloak asks the user to select an Organization again.
+6. Only after selecting the Organization does authentication continue.
+
+The SSO session is preserved, but the selected Organization context appears to be lost.
+
+
+### How to Reproduce?
+
+1. Enable Organizations in a realm.
+2. Create at least two Organizations (e.g. `org-a` and `org-b`).
+3. Create a user and make the user a member of both Organizations.
+4. Create a SPA client using Authorization Code Flow with PKCE.
+5. Configure the client application to initialize Keycloak with:
+
+```typescript
+initOptions: {
+  onLoad: 'login-required',
+  checkLoginIframe: false,
+  scope: 'organization'
+}
+```
+
+6. Open the SPA.
+7. Authenticate with the user created in step 3.
+8. When prompted, select `org-a`.
+9. Verify that the application loads successfully.
+10. Refresh the page (F5).
+11. Observe that:
+    - the existing SSO session is still active;
+    - username/password are not requested again;
+    - Keycloak prompts the user to select an Organization again.
+
+The authorization request generated after pressing F5 is similar to:
+
+```text
+/realms/my-realm/protocol/openid-connect/auth
+?client_id=my-client
+&redirect_uri=https://<app-url>/
+&response_mode=fragment
+&response_type=code
+&scope=openid organization
+&nonce=...
+&code_challenge=...
+&code_challenge_method=S256
+```
+
+No organization identifier appears in the request.
+
+
+### Anything else?
+
+## Additional findings
+
+If I explicitly specify the organization alias in the requested scope, the flow behaves as expected.
+
+For example:
+
+```text
+scope=openid organization:my-org-alias
+```
+
+In this case Keycloak directly authenticates the user within the specified Organization and does not display the Organization selection screen.
+
+The issue only occurs when requesting:
+
+```text
+scope=openid organization
+```
+
+and relying on the Organization previously selected by the user during the same SSO session.
+
+Because the user has already selected an Organization and the SSO session is still active, I would expect Keycloak to automatically reuse the previously selected Organization instead of prompting the user again.
+
+## Questions
+
+1. Is this the expected behavior when using Organizations?
+2. Is the selected Organization expected to be preserved in the existing SSO session?
+3. Given that `scope=organization:<alias>` works correctly, should Keycloak automatically reuse the previously selected Organization when only `scope=organization` is requested?
+4. Is this a bug in the Organizations feature or is additional client configuration required?
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The selected Organization should be preserved for the duration of the existing SSO session.", "prop": "keycloak should preserve the selected Organization across SPA refreshes within the SSO session", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B140-O1", "span": "However, after refreshing the SPA page (F5), the Organization selection is lost and Keycloak prompts the user to select an Organization again, even though the SSO session is still active.", "prop": "Keycloak currently loses the selected Organization on SPA refresh and re-prompts, despite an active SSO session.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B140-O2", "span": "The selected Organization should be preserved for the duration of the existing SSO session.\n\nAfter a page refresh, Keycloak should be able to reuse the previously selected Organization without prompting the user again.", "prop": "The selected Organization should be preserved for the SSO session, and Keycloak should reuse it after a page refresh without re-prompting.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}, {"id": "B140-O3", "span": "1. Is this the expected behavior when using Organizations?\n2. Is the selected Organization expected to be preserved in the existing SSO session?\n3. Given that `scope=organization:<alias>` works correctly, should Keycloak automatically reuse the previously selected Organization when only `scope=organization` is requested?\n4. Is this a bug in the Organizations feature or is additional client configuration required?", "prop": "The maintainers should answer whether the current Organization-selection behavior is expected and how preservation should work.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: questions do not by themselves create correctness-relevant semantic obligations"]}]
+ADJ2BLIND gates: {"B140-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B141 | ory/hydra#4113 | dims=['candidate_obligations']
+TITLE: SetClientAssertionJWT inline DELETE on hydra_oauth2_jti_blacklist causes lock contention and latency spikes under concurrent load
+BODY: ### Preflight checklist
+
+- [x] I could not find a solution in the existing issues, docs, nor discussions.
+- [x] I agree to follow this project's [Code of Conduct](https://github.com/ory/hydra/blob/master/CODE_OF_CONDUCT.md).
+- [x] I have read and am following this repository's [Contribution Guidelines](https://github.com/ory/hydra/blob/master/CONTRIBUTING.md).
+- [ ] I have joined the [Ory Community Slack](https://slack.ory.com).
+- [ ] I am signed up to the [Ory Security Patch Newsletter](https://www.ory.com/l/sign-up-newsletter).
+
+### Ory Network Project
+
+_No response_
+
+### Describe the bug
+
+Every call to `/oauth2/token` with `grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer` triggers an inline cleanup DELETE before inserting the new JTI:
+
+```go
+// persistence/sql/persister_oauth2.go
+if err := p.QueryWithNetwork(ctx).Where("expires_at < CURRENT_TIMESTAMP").Delete(&oauth2.BlacklistedJTI{}); err != nil {
+    return sqlcon.HandleError(err)
+}
+```
+
+Under concurrent load, multiple goroutines simultaneously issue this DELETE targeting the same expired rows. PostgreSQL acquires row-level locks on the matching rows; subsequent transactions block waiting for the first to commit. This manifests as latency spikes of 100–400ms on the /oauth2/token endpoint.
+
+**Observed behaviour**
+
+- p50/p95/p99 latencies are normal (~18ms / ~23ms / ~26ms)
+- Isolated spikes of 100–400ms appear 1–3 times per hour under moderate load (~550 req/hour across 3 pods)
+- APM traces show the spike time entirely within the DB span
+- Database server metrics show no slow queries — the query executes in <1ms on the server side, but the application waits for the lock
+
+The comment in the source (// this cleanup spares us the need for a background worker) suggests this is intentional, but the approach is unsafe under concurrency.
+
+**Root cause**
+
+The inline DELETE with no SKIP LOCKED means N concurrent requests all contend for locks on the same expired rows. The first acquires the lock and deletes; the rest wait. Wait time grows with row count and concurrency.
+
+**Suggested fixes**
+
+Option 1 (minimal): Use SKIP LOCKED to avoid blocking if another transaction already holds the lock on expired rows:
+
+```sql
+DELETE FROM hydra_oauth2_jti_blacklist
+WHERE nid = ? AND expires_at < CURRENT_TIMESTAMP
+  AND id IN (
+    SELECT id FROM hydra_oauth2_jti_blacklist
+    WHERE nid = ? AND expires_at < CURRENT_TIMESTAMP
+    LIMIT 100
+    FOR UPDATE SKIP LOCKED
+  )
+```
+
+Option 2 (config flag): Add a config option to disable inline cleanup, delegating to hydra janitor. Users running a janitor CronJob are double-paying — the janitor runs AND every request also attempts cleanup.
+
+Option 3 (async): Fire the cleanup in a goroutine rather than blocking the request path.
+
+**Workaround**
+
+Run `hydra janitor --tokens` on a frequent schedule (e.g. every 5 minutes) to keep the table near-empty, minimising the number of rows contested. This reduces spike frequency but does not eliminate it — lock contention can still occur between janitor runs.
+
+### Reproducing the bug
+
+1. Deploy Hydra with grant_type=jwt-bearer and ttl.access_token=15m
+2. Run 3+ replicas receiving concurrent token requests (~100+ req/min total)
+3. Allow expired JTI rows to accumulate (no janitor running)
+4. Observe latency spikes in APM correlated with DELETE FROM hydra_oauth2_jti_blacklist WHERE expires_at < CURRENT_TIMESTAMP
+
+### Relevant log output
+
+```shell
+
+```
+
+### Relevant configuration
+
+```yml
+
+```
+
+### Version
+
+2.2.0 (observed with 26.2.0 as well)
+
+### On which operating system are you observing this issue?
+
+Linux
+
+### In which environment are you deploying?
+
+Kubernetes with Helm
+
+### Additional Context
+
+_No response_
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Under concurrent load, multiple goroutines simultaneously issue this DELETE targeting the same expired rows.", "prop": "JTI blacklist cleanup should not cause lock contention/latency spikes under concurrency", "modality": "descriptive", "validity": "NO", "rules": ["1", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B141-O1", "span": "SetClientAssertionJWT inline DELETE on hydra_oauth2_jti_blacklist causes lock contention and latency spikes under concurrent load", "prop": "The inline JTI-blacklist cleanup DELETE currently causes lock contention and latency spikes under concurrent load.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B142 | ory/fosite#853 | dims=['candidate_obligations']
+TITLE: Max JWT duration for `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type is validated against (exp - iat) and not (exp - now)
+BODY: ### Preflight checklist
+
+- [x] I could not find a solution in the existing issues, docs, nor discussions.
+- [x] I agree to follow this project's [Code of Conduct](https://github.com/ory/fosite/blob/master/CODE_OF_CONDUCT.md).
+- [x] I have read and am following this repository's [Contribution Guidelines](https://github.com/ory/fosite/blob/master/CONTRIBUTING.md).
+- [ ] I have joined the [Ory Community Slack](https://slack.ory.sh).
+- [ ] I am signed up to the [Ory Security Patch Newsletter](https://www.ory.sh/l/sign-up-newsletter).
+
+### Ory Network Project
+
+_No response_
+
+### Describe the bug
+
+The validation behavior for JWT claims is inconsistent in fosite:
+
+1. https://github.com/ory/fosite/blob/master/token/jwt/map_claims.go#L110
+2. https://github.com/ory/fosite/blob/8052806a6efe52832867d24cd41b17463190903d/handler/rfc7523/handler.go#L226
+
+
+The first one checks that:
+
+- nbf <= now (if present)
+- iat <= now (if present)
+- exp >= now (if present)
+- whether these claims are required is hardcoded to false
+
+The second one checks that:
+
+- nbf <= now (if present)
+- iat is present (configurable)
+- (exp - now) <= JWT Max Duration (if iat is not present)
+- (exp - iat) <= JWT Max Duration (if iat is present)
+
+The consequence of this is that you can issue JWT for `urn:ietf:params:oauth:grant-type:jwt-bearer` that is issued in future. So the JWT with following claims will be considered valid:
+
+- nbf = now (or absent)
+- iat = now + 9000000
+- exp = now + 9000001
+
+And that doesn't look right. And the first JWT claims validation procedure will reject this token.
+
+### Reproducing the bug
+
+- Create JWT for `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type with following parameteres
+  - set nbf to current time in seconds
+  - set iat to current time in seconds plus 92500000
+  - set exp to current time in seconds plus 95000000
+- Submit JWT to token endpoint, set `grant_type` to `urn:ietf:params:oauth:grant-type:jwt-bearer` and `assertion` to the value of JWT
+- In response you'll receive an access token
+
+If you change iat to the current time then you'll be denied because JWT duration exceeded max duration.
+
+### Relevant log output
+
+```shell
+
+```
+
+### Relevant configuration
+
+```yml
+
+```
+
+### Version
+
+v0.49.0
+
+### On which operating system are you observing this issue?
+
+None
+
+### In which environment are you deploying?
+
+None
+
+### Additional Context
+
+The security implications doesn't look severe here:
+
+- The JWT for `urn:ietf:params:oauth:grant-type:jwt-bearer` can only be used once. But they still live long. If an attacker may trick some system to generate a lot of these JWTs in advance she may use them long after.
+- JTIs of these long living JWTs will probably live in storage until their expiration time, so the loudy DOS attack to exhaust storage is possible.
+
+The naive solution looks quite simple: replace [this](https://github.com/ory/fosite/blob/8052806a6efe52832867d24cd41b17463190903d/handler/rfc7523/handler.go#L268) conditional operator with just `issuedDate = time.Now()`. To avoid breaking things one might consider adding configurable clock skew for both validators (https://github.com/ory/fosite/issues/651) :)
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The naive solution looks quite simple: replace [this](https://github.com/ory/fosite/blob/8052806a6efe52832867d24cd41b17463190903d/handler/rfc7523/handler.go#L268) conditional operator with just `issuedDate = time.Now()`.", "prop": "JWT max-duration validation for jwt-bearer should use (exp - now), not (exp - iat), so future-issued tokens are rejected", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B142-O1", "span": "Max JWT duration for `urn:ietf:params:oauth:grant-type:jwt-bearer` grant type is validated against (exp - iat) and not (exp - now)", "prop": "The jwt-bearer grant currently validates max JWT duration against (exp - iat), allowing future-issued tokens.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B142-O2", "span": "The naive solution looks quite simple: replace [this](https://github.com/ory/fosite/blob/8052806a6efe52832867d24cd41b17463190903d/handler/rfc7523/handler.go#L268) conditional operator with just `issuedDate = time.Now()`.", "prop": "The max JWT duration for the jwt-bearer grant should be validated against (exp - now), so future-issued JWTs beyond the max duration are rejected.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts a required target-state proposition (the current acceptance of future-issued JWTs is wrong; validation must use now)"]}]
+ADJ2BLIND gates: {"B142-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B143 | google/certificate-transparency-go#1056 | dims=['candidate_obligations']
+TITLE: KMS/HSM support
+BODY: My team is interested in running a Trillian-based CT Log with a signer in Azure Key Vault using an HSM. It doesn't look like this project has support for KMS systems like Azure Key Vault or GCP/AWS KMS. Is there any plan or prior effort to build KMS support into this project?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Is there any plan or prior effort to build KMS support into this project?", "prop": "add KMS/HSM signer support", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B143-O1", "span": "Is there any plan or prior effort to build KMS support into this project?", "prop": "KMS/HSM signer support should be built into the project.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question about plans does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B144 | auth0/go-jwt-middleware#406 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Upgrade github.com/lestrrat-go/jwx from v3 to v4
+BODY: https://github.com/auth0/go-jwt-middleware/blob/ccef9dad16868d7e6f4e513ace29e8eb2f4ba761/go.mod#L7
+
+Version `v3.0.13` is from [`Jan 12, 2026`](https://github.com/lestrrat-go/jwx/releases#release-v3.0.13)
+
+`v4.0.0` was published on [`Apr 19, 2026`](https://github.com/lestrrat-go/jwx/releases#release-v4.0.0), and the most recent one, `v4.1.0`, was on [`July 1, 2026`](https://github.com/lestrrat-go/jwx/releases#release-v4.1.0)
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Upgrade github.com/lestrrat-go/jwx from v3 to v4", "prop": "upgrade the jwx dependency from v3 to v4", "modality": "conditional", "validity": "NO", "rules": ["6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B144-O1", "span": "Upgrade github.com/lestrrat-go/jwx from v3 to v4", "prop": "The github.com/lestrrat-go/jwx dependency should be upgraded from v3 to v4.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: the imperative title asserts a proposed target-state proposition"]}]
+ADJ2BLIND gates: {"B144-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B145 | zalando/go-keyring#81 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Support secret transfer via dh-ietf1024-sha256-aes128-cbc-pkcs7
+BODY: As of now, go-keyring only supports "plain" to transfer secrets.
+It would be nice if go-keyring would support dh-ietf1024-sha256-aes128-cbc-pkcs7 as well as defined in here:
+https://specifications.freedesktop.org/secret-service/latest/ch07s03.html
+
+Further context: https://github.com/zalando/go-keyring/pull/66#issuecomment-1227051625
+> > Kwallet recently [added](https://invent.kde.org/frameworks/kwallet/-/merge_requests/11) support for Secret Service API.
+> 
+> Looks like this does not work as "plain" Algorithm is not supported. Trying to use it, I get: `Algorithm plain is not supported. (only dh-ietf1024-sha256-aes128-cbc-pkcs7 is supported)` See: https://invent.kde.org/frameworks/kwallet/-/blob/master/src/runtime/kwalletd/kwalletfreedesktopservice.cpp#L265
+> 
+> Probably either kwallet should add support for plain, or maybe
+> 
+> https://github.com/zalando/go-keyring/blob/2a119601fb0034fffe89c0af1f6e7be2ac16f6ab/secret_service/secret_service.go#L66
+> could be changed to use other algorithms as well.
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "It would be nice if go-keyring would support dh-ietf1024-sha256-aes128-cbc-pkcs7 as well as defined in here:", "prop": "go-keyring should support the dh-ietf1024-sha256-aes128-cbc-pkcs7 secret-transfer algorithm", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B145-O1", "span": "As of now, go-keyring only supports \"plain\" to transfer secrets.", "prop": "go-keyring currently only supports the plain algorithm for secret transfer.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B145-O2", "span": "Support secret transfer via dh-ietf1024-sha256-aes128-cbc-pkcs7", "prop": "go-keyring should support the dh-ietf1024-sha256-aes128-cbc-pkcs7 secret-transfer algorithm per the freedesktop Secret Service spec.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'It would be nice' proposal modality preserved", "rule6: proposed target-state proposition asserted with a referenced specification"]}]
+ADJ2BLIND gates: {"B145-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B146 | dsnet/compress#62 | dims=['candidate_obligations']
+TITLE: bzip2: slow compression performance
+BODY: I'm currently converting a python tool that uses bzip2 for compression to go.
+
+I stumbled upon missing bzip2 compression in golang and found your package (thanks for implementing it!).
+
+Yet, bzip2 compression speed seems to be way lower than with my python variant.
+It seems that the speed is independent of the compression level that I apply.
+According to pprof most of the time is spent in `computeSA_byte` which in turn spends most of its time in `sortLMS2_int` and `induceSA_int`.
+
+My python implementation is at least 3x faster.
+
+Do you have any hints how I can speed it up? 
+
+My application feeds lines of (json) data to the bzip2.Writer, i.e., basically a loop over the lines (actually they are streamed from somewhere else (so I don't know when this end)) calling the Write method for each line.
+In contrast to my python implementation in which I can manually call a flush method when I expect no more data (basically after a timeout not receiving further lines), it seems that the go implementation calls flush after each call to write automatically (I have only briefly looked at the code but the above mentioned functions seem to originate from flush). Also I found that your implementation causes larger files compared to my python equivalent (which I suppose might also come from prematurely flushing data?!).
+
+
+Thanks for any help
+ Jan
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Do you have any hints how I can speed it up?", "prop": "bzip2 writer should be faster / avoid premature flushing", "modality": "question", "validity": "NO", "rules": ["2", "1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B146-O1", "span": "bzip2: slow compression performance", "prop": "bzip2 compression is currently slower than the user's Python variant, and the user asks for hints to speed it up.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule1: descriptive performance observation does not create a required obligation", "rule2: a question/help request does not create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B147 | mikefarah/yq#2819 | dims=['candidate_obligations']
+TITLE: Single-quoted multi-line flow scalar ending with a blank line loses indentation level on output
+BODY: **Describe the bug**
+When the source YAML below is run through `yq .` it ends up with the last single-quote at the wrong/unexpected indentation level.
+
+Version of yq: 4.53.2 4.53.3
+Operating system: Ubuntu Linux
+Installed via: mise
+
+**Input Yaml**
+Concise yaml document(s) (as simple as possible to show the bug, please keep it to 10 lines or less)
+source.yml:
+```yaml
+paths:
+  /v1/quack:
+    get:
+      description: '
+        Get quacked.
+
+        - Duck
+
+        '
+```
+
+**Command**
+The command you ran:
+```
+yq . source.yml
+```
+
+**Actual behaviour**
+
+```yaml
+paths:
+  /v1/quack:
+    get:
+      description: ' Get quacked.
+
+        - Duck
+
+'
+```
+
+**Expected behaviour**
+
+```yaml
+paths:
+  /v1/quack:
+    get:
+      description: '
+        Get quacked.
+
+        - Duck
+
+        '
+```
+
+**Additional context**
+Oddly, yq treats the output as valid and parsable even though some other tools flag is as incorrect. Also, using double-quoting does not exhibit this behaviour.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Single-quoted multi-line flow scalar ending with a blank line loses indentation level on output", "prop": "yq should preserve indentation level when outputting single-quoted multi-line flow scalars ending with a blank line", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B147-O1", "span": "When the source YAML below is run through `yq .` it ends up with the last single-quote at the wrong/unexpected indentation level.", "prop": "yq currently outputs single-quoted multi-line flow scalars ending with a blank line at the wrong indentation level.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B147-O2", "span": "**Expected behaviour**\n\n```yaml\npaths:\n  /v1/quack:\n    get:\n      description: '\n        Get quacked.\n\n        - Duck\n\n        '\n```", "prop": "yq should preserve the indentation level of single-quoted multi-line flow scalars ending with a blank line.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B147-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B148 | itchyny/gojq#301 | dims=['candidate_obligations']
+TITLE: `go test` fails with golang v1.27
+BODY: golang v1.27 seems to have changed the error that gets returned for unterminated input, so the `stream_option_with_unterminated_input` test fails:
+
+```sh
+$ go version
+
+go version go1.27rc3 linux/amd64
+
+$ go test ./...
+
+ok      github.com/itchyny/gojq (cached)
+--- FAIL: TestCliRun (0.48s)
+    --- FAIL: TestCliRun/stream_option_with_unterminated_input (0.00s)
+        cli_test.go:139: standard error output:
+              (
+                """
+                invalid json: <stdin>
+                    {"a":1,
+            -              ^  unexpected EOF
+            +             ^  unexpected end of JSON input
+                """
+              )
+            
+FAIL
+FAIL    github.com/itchyny/gojq/cli     0.554s
+?       github.com/itchyny/gojq/cmd/gojq        [no test files]
+FAIL
+```
+
+golang v1.26 has no problem.
+
+---
+
+https://go.dev/doc/go1.27#jsonv2
+
+>The [encoding/json](https://go.dev/pkg/encoding/json) package is now backed by the v2 implementation. Marshaling and unmarshaling behavior is preserved, but the exact text of error messages may differ.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "golang v1.27 seems to have changed the error that gets returned for unterminated input, so the `stream_option_with_unterminated_input` test fails", "prop": "gojq tests should pass under Go 1.27", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B148-O1", "span": "`go test` fails with golang v1.27", "prop": "go test currently fails on Go 1.27 because the unterminated-input error message changed.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B149 | tdewolff/minify#1017 | dims=['candidate_obligations']
+TITLE: Unable to run minify 2.24.15 on DHI Docker images (permission denied on cpu)
+BODY: With the last version 2.24.15, I have a different behavior when running minify in a non-privileged DHI image:
+
+```bash
+docker run -it --rm dhi.io/python:3.13-debian13-dev bash -c 'apt update > /dev/null 2> /dev/null && apt install --yes strace curl gzip > /dev/null 2> /dev/null && curl -LO https://github.com/tdewolff/minify/releases/download/v2.24.15/minify_linux_arm64.tar.gz > /dev/null 2> /dev/null && tar xf minify_linux_arm64.tar.gz && setpriv --reuid=65532 --regid=65532 --init-groups ./minify --version'
+2026/08/05 22:23:28 open cpu: permission denied
+
+docker run -it --rm dhi.io/python:3.13-debian13-dev bash -c 'apt update > /dev/null 2> /dev/null && apt install --yes strace curl gzip > /dev/null 2> /dev/null && curl -LO https://github.com/tdewolff/minify/releases/download/v2.24.14/minify_linux_arm64.tar.gz > /dev/null 2> /dev/null && tar xf minify_linux_arm64.tar.gz && setpriv --reuid=65532 --regid=65532 --init-groups ./minify --version'
+minify v2.24.14
+```
+
+More info is available with strace:
+
+```bash
+strace -f -e openat,setuid,setgid ./minify --version
+openat(AT_FDCWD, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3
+openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3
+strace: Process 414 attached
+strace: Process 415 attached
+strace: Process 416 attached
+strace: Process 417 attached
+[pid   413] openat(AT_FDCWD, "cpu", O_RDWR|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 4
+minify v2.24.15
+[pid   416] openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 7
+[pid   416] openat(AT_FDCWD, "/minify", O_RDONLY|O_CLOEXEC) = 7
+[pid   416] openat(AT_FDCWD, "[vdso]", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+[pid   417] +++ exited with 0 +++
+[pid   416] +++ exited with 0 +++
+[pid   415] +++ exited with 0 +++
+[pid   414] +++ exited with 0 +++
++++ exited with 0 +++
+
+setpriv --reuid=65532 --regid=65532 --init-groups strace -f -e openat ./minify --version
+openat(AT_FDCWD, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3
+openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3
+strace: Process 422 attached
+strace: Process 423 attached
+strace: Process 424 attached
+strace: Process 425 attached
+strace: Process 426 attached
+[pid   421] openat(AT_FDCWD, "cpu", O_RDWR|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = -1 EACCES (Permission denied)
+[pid   421] openat(AT_FDCWD, "/etc/localtime", O_RDONLY) = -1 ENOENT (No such file or directory)
+2026/08/05 22:33:00 open cpu: permission denied
+[pid   426] +++ exited with 1 +++
+[pid   425] +++ exited with 1 +++
+[pid   424] +++ exited with 1 +++
+[pid   423] +++ exited with 1 +++
+[pid   422] +++ exited with 1 +++
++++ exited with 1 +++
+```
+
+It seems that the 2.24.14 is trying to create a "cpu" file for no reason.
+
+It looks like the bug is in `cmd/minify/main.go`, starting from commit d956d5f  at line 193.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "It seems that the 2.24.14 is trying to create a \"cpu\" file for no reason.", "prop": "minify should not try to open a 'cpu' file and fail with permission denied", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B149-O1", "span": "Unable to run minify 2.24.15 on DHI Docker images (permission denied on cpu)", "prop": "minify currently tries to open/create a 'cpu' file, failing with permission denied in non-privileged images.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B150 | tdewolff/parse#107 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: CSS parser ignoring comments within rulesets
+BODY: Hello there, I've noticed some interesting behavior with the CSS parser. It doesn't seem to return comment grammar for comments in rulesets. It works fine for comments defined outside of rulesets however. As an example:
+```css
+/* test */ 
+h1 {
+    color: red; 
+    /* test */ 
+}
+```
+Iterating over the above stylesheet leads to only one `Comment` instead of the expected two. Is this a bug in the parser?
+[Reproduction Link](https://go.dev/play/p/Y9f9fiTUkD8)
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Iterating over the above stylesheet leads to only one `Comment` instead of the expected two.", "prop": "CSS parser should return comment grammar for comments inside rulesets", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B150-O1", "span": "CSS parser ignoring comments within rulesets", "prop": "The CSS parser currently omits comments inside rulesets, and the user asks whether this is a bug.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule1: descriptive observation does not create a required obligation", "rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B151 | yuin/goldmark#571 | dims=['candidate_obligations']
+TITLE: Linkify may incorrectly include trailing parenthesis in URL
+BODY: goldmark version: 1.8.5
+Go version: 1.26.5
+OS: Linux/amd64
+
+---
+
+There seems to be a bug in the Linkify extension when parsing URLs in parenthesis, but only if the closing parenthesis is followed by a punctuation character.
+
+For example, when parsing  `(https://example.org/).` then the trailing parenthesis becomes part of the URL. The same is true when replacing `.` with another punctuation character like `:`.
+
+```go
+package main
+
+import (
+	"bytes"
+	"fmt"
+
+	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/extension"
+)
+
+func main() {
+	md := goldmark.New(
+		goldmark.WithExtensions(
+			extension.Linkify,
+		),
+	)
+
+	source := `(https://example.org/).`
+
+	var buf bytes.Buffer
+	if err := md.Convert([]byte(source), &buf); err != nil {
+		panic(err)
+	}
+
+	fmt.Println(buf.String())
+}
+```
+
+Output:
+```html
+<p>(<a href="https://example.org/)">https://example.org/)</a>.</p>
+```
+
+Note that Github does not include the parenthesis in the URL. I think this behavior is supported by the spec:
+
+1. Trailing punctuation characters are not considered part of the URL, so `https://example.org/).` becomes `https://example.org/)`
+
+    > Trailing punctuation (specifically, `?`, `!`, `.`, `,`, `:`, `*`, `_`, and `~`) will not be considered part of the autolink [...]
+    > – https://github.github.com/gfm/#extended-autolink-path-validation
+
+2. Afterwards, the trailing parenthesis should be dropped as well, because there are more closing parentheses than opening ones. Thus, `https://example.org/)` should become `https://example.org/`
+
+   > When an autolink ends in `)`, we scan the entire autolink for the total number of parentheses. If there is a greater number of closing parentheses than opening ones, we don’t consider the unmatched trailing parentheses part of the autolink
+   > – https://github.github.com/gfm/#extended-autolink-path-validation
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Trailing punctuation characters are not considered part of the URL", "prop": "goldmark Linkify should exclude trailing punctuation and unmatched closing parens from autolink URLs per GFM spec", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B151-O1", "span": "There seems to be a bug in the Linkify extension when parsing URLs in parenthesis, but only if the closing parenthesis is followed by a punctuation character.\n\nFor example, when parsing  `(https://example.org/).` then the trailing parenthesis becomes part of the URL.", "prop": "Linkify currently includes a trailing parenthesis in the URL when followed by punctuation.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B151-O2", "span": "Trailing punctuation characters are not considered part of the URL", "prop": "Linkify should exclude trailing punctuation and unmatched closing parentheses from autolink URLs per the GFM extended-autolink rules.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts the required target-state URL handling with spec citations"]}]
+ADJ2BLIND gates: {"B151-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B152 | russross/blackfriday#440 | dims=['candidate_obligations']
+TITLE: markdown link definition does not support angle brackets
+BODY: The following "classic" markdown [1]
+
+    my [link][id]
+    [id]: <http://example.com/>  "Optional Title Here"
+
+fails to be properly converted in Hugo which uses Blackfriday to convert markdown.
+
+It results in
+
+    <p>my <a href="http://example.com/&gt;" title="Optional Title Here">link</a></p>
+
+rather than
+
+    <p>my <a href="http://example.com/" title="Optional Title Here">link</a></p>
+
+
+[1] https://daringfireball.net/projects/markdown/syntax#link
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "rather than\r\n\r\n    <p>my <a href=\"http://example.com/\" title=\"Optional Title Here\">link</a></p>", "prop": "markdown link definitions with angle brackets should strip the brackets from the href", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B152-O1", "span": "The following \"classic\" markdown [1]\r\n\r\n    my [link][id]\r\n    [id]: <http://example.com/>  \"Optional Title Here\"\r\n\r\nfails to be properly converted in Hugo which uses Blackfriday to convert markdown.\r\n\r\nIt results in\r\n\r\n    <p>my <a href=\"http://example.com/&gt;\" title=\"Optional Title Here\">link</a></p>", "prop": "Link definitions with angle-bracketed URLs currently produce an href that includes the trailing '&gt;'.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B152-O2", "span": "<p>my <a href=\"http://example.com/\" title=\"Optional Title Here\">link</a></p>", "prop": "Link definitions with angle-bracketed URLs should be converted with the correct href (without the '&gt;' suffix).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the expected conversion output asserts a required target-state proposition"]}]
+ADJ2BLIND gates: {"B152-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B153 | sergi/go-diff#69 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Implement a line-by-line diff output
+BODY: At the moment it is only easy to output inline diff outputs but something like this https://github.com/sergi/go-diff/pull/67/files?diff=unified would be a nice addition for the output functions.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "At the moment it is only easy to output inline diff outputs but something like this https://github.com/sergi/go-diff/pull/67/files?diff=unified would be a nice addition for the output functions.", "prop": "go-diff should add a line-by-line (unified-style) diff output mode", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B153-O1", "span": "At the moment it is only easy to output inline diff outputs but something like this https://github.com/sergi/go-diff/pull/67/files?diff=unified would be a nice addition for the output functions.", "prop": "Line-by-line (unified) diff output should be added to the output functions.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'would be a nice addition' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B153-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B154 | andybalholm/cascadia#43 | dims=['candidate_obligations']
+TITLE: Fails with has and direct child selector
+BODY: ## Problem
+Cascadia seems to fail with the `has` psudo-class and a direct child selector
+
+## [From MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/:has)
+>The following selector matches only <a> elements that directly contain an <img> child:
+> `a:has(> img)`
+
+## Cascadia test
+```go
+var selectorTests = []selectorTest{
+	{
+		`<html><a><img></img></a></html>`,
+		"a:has(> img)",
+		[]string{
+			"<a><img></img></a>",
+		},
+	},
+        ...
+}
+```
+### Result
+`selector_test.go:651: error compiling "a:has(> img)": expected identifier, found > instead`
+
+Is there any chance to get this implemented?
+Thanks!
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Is there any chance to get this implemented?", "prop": "cascadia should support the :has() pseudo-class with a direct child combinator (a:has(> img))", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B154-O1", "span": "Fails with has and direct child selector", "prop": "Cascadia currently fails to compile :has() selectors containing a direct child combinator.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B154-O2", "span": "The following selector matches only <a> elements that directly contain an <img> child:\r\n> `a:has(> img)`", "prop": "Cascadia should support :has() selectors with a direct child combinator (e.g., a:has(> img)).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: request preserved as a proposal", "rule6: proposed target-state proposition asserted with a test example"]}]
+ADJ2BLIND gates: {"B154-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B155 | antchfx/htmlquery#40 | dims=['candidate_obligations']
+TITLE: Xpath position function not working properly
+BODY: Hi there,
+
+First of all, thank you for the packages, they're very useful 🚀 
+
+I've been having issues with the `position` function and I'm not sure if it's an issue with the htmlquery package or the xpath package, here's an example:
+
+```
+const htmlSample = `<!DOCTYPE html><html lang="en-US">
+<head>
+<title>Hello,World!</title>
+</head>
+<body>
+<div class="test">
+	<a href="/test1">Test 1</a>
+</div>
+<div class="test">
+	<a href="/test2">Test 1</a>
+</div>
+<div class="test">
+	<a href="/test3">Test 1</a>
+</div>
+</body>
+</html>
+`
+
+func TestXPath(t *testing.T) {
+	list := Find(testDoc, "//div[@class=\"test\" and position()=1]//a/@href")
+	for _, n := range list {
+		fmt.Println(InnerText(n))
+	}
+}
+```
+
+I would expect this to filter all the nodes that have the class `test` *and* have a position == 1, so only the first `<a />` element. But instead, I get all the nodes. If I try `position()=2` I get nothing back.
+
+If I instead use this xpath, it gives me the correct element:
+
+```
+//div[@class=\"test\"][2]//a/@href
+```
+
+If I try this on the browser it works, so I'm not sure if it is expected that it works this way here 🤔.
+
+What could be the problem?
+Thank you again!
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I would expect this to filter all the nodes that have the class `test` *and* have a position == 1, so only the first `<a />` element.", "prop": "htmlquery XPath position() should filter per XPath semantics", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B155-O1", "span": "I've been having issues with the `position` function", "prop": "The position() XPath function currently does not filter as expected in htmlquery.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B155-O2", "span": "I would expect this to filter all the nodes that have the class `test` *and* have a position == 1, so only the first `<a />` element.", "prop": "XPath position() should work per XPath semantics (e.g., //div[@class=\"test\" and position()=1] returns only the first matching node).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the explicit expectation asserts a required target-state semantic proposition"]}, {"id": "B155-O3", "span": "What could be the problem?", "prop": "The maintainers should identify the cause of the position() issue.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {"B155-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}

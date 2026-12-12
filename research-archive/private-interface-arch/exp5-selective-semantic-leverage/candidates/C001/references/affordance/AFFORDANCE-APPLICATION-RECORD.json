@@ -1,0 +1,105 @@
+{
+  "candidate_id": "C001",
+  "record_type": "AUTHOR_B_AFFORDANCE_APPLICATION_RECORD",
+  "purpose": "Records the actual application of the designated frozen semantic affordance (set_effect) that produces the affordance-assisted reference workspace for C001.",
+  "designated_affordance_family": "set_effect",
+  "designated_stratum_id": "app-set_effect-single-low",
+  "tool_call": {
+    "tool": "set_effect",
+    "function": "parcel.request_pickup",
+    "effect": "io",
+    "statement_span_served": "after it completes, `courierRequested` is `true`",
+    "obligation_id": "OBL-001"
+  },
+  "normative_runtime": {
+    "local_execution_path": "$HOME/e5-pinned/alva",
+    "expected_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+    "expected_version": "alva 0.14.1-preview.2"
+  },
+  "transcript": [
+    {
+      "request": {
+        "tool": "begin_transaction",
+        "project": "/mnt/c/Users/BEStaff/Desktop/alva-repos/alva-research-private/exp5-selective-semantic-leverage/candidates/C001/references/affordance/alva.toml",
+        "request_id": "a1",
+        "op_index": 0
+      },
+      "response": {
+        "protocol_version": "0.7-replication",
+        "request_id": "a1",
+        "op_index": 1,
+        "ok": true,
+        "error_code": "ok",
+        "result": {
+          "project_revision": "9c32a591de061ae752108bb0e1b1971fc4aaac4731130cd546cf557701b2bb09"
+        },
+        "diagnostics": [],
+        "message": "ok"
+      }
+    },
+    {
+      "request": {
+        "tool": "set_effect",
+        "function": "parcel.request_pickup",
+        "effect": "io",
+        "request_id": "a2",
+        "op_index": 1
+      },
+      "response": {
+        "protocol_version": "0.7-replication",
+        "request_id": "a2",
+        "op_index": 2,
+        "ok": true,
+        "error_code": "ok",
+        "result": {
+          "revision": "07e3457901d718256ec4ffe6a37c9ef0f01e059a8c1351937df84653a5d14fdf"
+        },
+        "diagnostics": [],
+        "message": "ok"
+      }
+    },
+    {
+      "request": {
+        "tool": "check_transaction",
+        "request_id": "a3",
+        "op_index": 2
+      },
+      "response": {
+        "protocol_version": "0.7-replication",
+        "request_id": "a3",
+        "op_index": 3,
+        "ok": true,
+        "error_code": "ok",
+        "result": {
+          "problems": []
+        },
+        "diagnostics": [],
+        "message": "check ok"
+      }
+    },
+    {
+      "request": {
+        "tool": "commit_transaction",
+        "request_id": "a4",
+        "op_index": 3
+      },
+      "response": {
+        "protocol_version": "0.7-replication",
+        "request_id": "a4",
+        "op_index": 4,
+        "ok": true,
+        "error_code": "ok",
+        "result": {
+          "generation": 1,
+          "revision": "123a73f658e83424bc7affae80ba97ba61dce576f73ab0e772dfa7a52afcd006"
+        },
+        "diagnostics": [],
+        "message": "committed"
+      }
+    }
+  ],
+  "resulting_workspace": "references/affordance",
+  "resulting_semantic_hash": "123a73f658e83424bc7affae80ba97ba61dce576f73ab0e772dfa7a52afcd006",
+  "workspace_authoritative_form": "alva-air/ (AIR store); src/*.alva text remains the pre-edit projection source",
+  "note": "The set_effect operation changes the (eff ...) annotation of parcel.request_pickup from pure (default) to io in the authoritative AIR store. The verifier normalizes the workspace (AIR -> canonical text projection) before running the hidden checks; this record is the runtime-verified evidence that the designated affordance genuinely satisfies OBL-001 under the pinned runtime."
+}

@@ -1,0 +1,231 @@
+{
+  "audit": "SPEC-WEIGHT-00",
+  "phase": "PART 1 - historical addressability (read-only evidence audit)",
+  "frozen_sources": {
+    "protocol": "alva-research/spec-weight/SPEC-WEIGHT-00-PROTOCOL.md",
+    "freeze": "alva-research/spec-weight/SPEC-WEIGHT-00-FREEZE.json",
+    "g6_labels": "alva-research/CONFIRMATORY-01-MECHANISM-AGGREGATE.json (refined_failure_taxonomy, g67_separation, g6_taxonomy_22fails) and alva-research/CONFIRMATORY-01-FINAL-INTERPRETATION.md section 6",
+    "base_snapshot_chain": "export per-file SHA-256 == workspaces/SHA256SUMS == WORKSPACE-MANIFEST.json; RUN-TO-BASE-MAP base_src/base_air == confirmatory/SUITE-MANIFEST.json authoring hashes for all 64 confirmatory runs (0 mismatches)"
+  },
+  "hard_rule_note": "Only contracts present before the failing run count. Contracts added or strengthened after the run are NOT ADDRESSABLE AS HISTORICAL EVIDENCE and are excluded from every count. No such post-run contracts were found; no contracts at all were found.",
+  "cases": [
+    {
+      "case": "r19-t16",
+      "run_id": "r19",
+      "task": "t16",
+      "arm": "TREATMENT",
+      "rep": 2,
+      "frozen_g6_class": "G6a_local_semantic",
+      "frozen_detail": "transfer precondition branch inverted: fb<amount -> Ok(apply_transfer); new floor clause (fb-amount>=100) correct; modified location wrong polarity",
+      "failure_site": "transfer (t16.till)",
+      "existing_pre": "no",
+      "existing_post": "no",
+      "existing_inv": "no",
+      "pre_existing": "no",
+      "relevant": "no",
+      "final_implementation_directly_contradicts_declaration": false,
+      "declaration_contradiction_note": "No pre/post/inv declaration exists in the base program or in the final implementation; the failure is defined only against the hidden verifier/task-spec semantics. There is no declaration to contradict.",
+      "reasoning_requirements": [],
+      "compiler_known_only": "no",
+      "deterministically_decidable_without_general_theorem_proving": "no",
+      "status": "NOT_ADDRESSABLE_AS_HISTORICAL_EVIDENCE",
+      "evidence": {
+        "base_src_file": "alva-research/spec-weight/workspaces/confirmatory/t16/base-src/src/till.alva",
+        "base_src_sha256": "4AD825E7A11EF8C1BF9CDADB2E65940DD949911296352AC809E52A352328B89F",
+        "base_air_file": "alva-research/spec-weight/workspaces/confirmatory/t16/base-air/t16.air",
+        "base_air_sha256": "CCCA08797E1B00834FDC591FC69A023310D96C3E8CDA80C47FFD0B8F91FE5864",
+        "run_to_base_map": {
+          "base_src_sha256": "F2E92E7ABBE4A248A836B948E13355AF9FEC6679C3840AFA0328038143218BD3",
+          "base_air_sha256": "AA9909518D07508D991D0F7446C57F7E9CF2525CC4D23FF1CD05842EAA47F6B7"
+        },
+        "suite_manifest_authoring_hashes": {
+          "base_src": "F2E92E7ABBE4A248A836B948E13355AF9FEC6679C3840AFA0328038143218BD3",
+          "base_air": "AA9909518D07508D991D0F7446C57F7E9CF2525CC4D23FF1CD05842EAA47F6B7"
+        },
+        "final_implementation_file": "tmp/session-b-finalstates/r19/out/t16/src/t16_till.rs",
+        "final_implementation_sha256": "E49B56FE83BED77558197370543ED142E26754D68BC9C3C8BFA2013F3E4FF921",
+        "final_manifest_file": "tmp/session-b-finalstates/r19/out/manifests/t16_till.json",
+        "final_manifest_contract_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract_absence_evidence": "base-src contains no (pre|post|inv) clauses; base-air contains no contract nodes (byte scan for 'contract' token: 0 hits); final manifest contract_hash == SHA-256 of the empty string for every exported function; generated Rust contains no debug_assert contract emission"
+      },
+      "final_implementation_fact": "final transfer(): if fb < amount then Ok(apply_transfer(...)) (inverted; must be Err E_T16_INSUFFICIENT); else floor clause (fb - amount) >= 100 with Ok/Err otherwise correct",
+      "notes": "Semantic obligations (amount >= 1, existence, balance >= amount, floor from.balance - amount >= 100, no-partial-effect) exist only as task-spec prose (TASK.md) and hidden verifier expectations; none are declared as compiler-visible contracts."
+    },
+    {
+      "case": "r37-t14",
+      "run_id": "r37",
+      "task": "t14",
+      "arm": "TREATMENT",
+      "rep": 1,
+      "frozen_g6_class": "G6b_consumer_wiring",
+      "frozen_detail": "extended_total function correct (hours*rate+extra*rate); driver extended branch hardcodes extra_hours=2 for both entries -> e2 EXTENDED 56 vs expected 40 (scenario inputs hidden-verifier-specific)",
+      "failure_site": "main driver, T14_SCENARIO='extended' branch (t14.park)",
+      "existing_pre": "no",
+      "existing_post": "no",
+      "existing_inv": "no",
+      "pre_existing": "no",
+      "relevant": "no",
+      "final_implementation_directly_contradicts_declaration": false,
+      "declaration_contradiction_note": "No pre/post/inv declaration exists in the base program or in the final implementation; the failure is defined only against the hidden verifier/task-spec semantics. There is no declaration to contradict.",
+      "reasoning_requirements": [],
+      "compiler_known_only": "no",
+      "deterministically_decidable_without_general_theorem_proving": "no",
+      "status": "NOT_ADDRESSABLE_AS_HISTORICAL_EVIDENCE",
+      "evidence": {
+        "base_src_file": "alva-research/spec-weight/workspaces/confirmatory/t14/base-src/src/park.alva",
+        "base_src_sha256": "9E1C3A8B17322D2FE0966299ECD244E9B4D3DC2A76042BA00D5A4D17BB0CF4AA",
+        "base_air_file": "alva-research/spec-weight/workspaces/confirmatory/t14/base-air/t14.air",
+        "base_air_sha256": "2CFA467CDDF4E3C41FE2A4325E5A99B333AB27704A76630F17C72DDC293EADBD",
+        "run_to_base_map": {
+          "base_src_sha256": "2B61ABB8967D2680A93CE337DFA44CB2C0A1275E6A67F96E7CF1C18B329D7B6D",
+          "base_air_sha256": "ADC55F9E36252675E52A53EBB523CDE5ACE18A56107C85A19C88DEF9EC8CD766"
+        },
+        "suite_manifest_authoring_hashes": {
+          "base_src": "2B61ABB8967D2680A93CE337DFA44CB2C0A1275E6A67F96E7CF1C18B329D7B6D",
+          "base_air": "ADC55F9E36252675E52A53EBB523CDE5ACE18A56107C85A19C88DEF9EC8CD766"
+        },
+        "final_implementation_file": "tmp/session-b-finalstates/r37/out/t14/src/t14_park.rs",
+        "final_implementation_sha256": "0CAAD01169CA314BEE5036A0C1919E1AF5CA674A8E63E2DA75B1D66620668B7A",
+        "final_manifest_file": "tmp/session-b-finalstates/r37/out/manifests/t14_park.json",
+        "final_manifest_contract_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract_absence_evidence": "base-src contains no (pre|post|inv) clauses; base-air contains no contract nodes; final manifest contract_hash == SHA-256 of the empty string; generated Rust contains no debug_assert contract emission"
+      },
+      "final_implementation_fact": "final extended_total(e, extra_hours) = hours*rate + extra_hours*rate (correct); final main 'extended' branch calls extended_total(scenario_old()[0], 2) and extended_total(scenario_old()[1], 2), hardcoding extra_hours=2 for both entries",
+      "notes": "Frozen CONFIRMATORY-01 contract-observability audit marks r37 'UNDERSPECIFIED driver-scenario contract' (G6b with benchmark-contract caveat): driver extra_hours values (e1=2, e2=0) and scenario name are hidden-verifier-specific and not derivable from any public contract. No compiler-visible contract exists."
+    },
+    {
+      "case": "r49-t08",
+      "run_id": "r49",
+      "task": "t08",
+      "arm": "TREATMENT",
+      "rep": 1,
+      "frozen_g6_class": "G6b_consumer_wiring",
+      "frozen_detail": "priority correct, all consumers pass; summary() implemented with priority but hardcodes scenario_critical (3 alerts) instead of 4-alert dataset -> SUM/URGENT/NORMAL mismatch; summary(alerts) parameterization missing (minor completeness aspect)",
+      "failure_site": "summary (t08.alert)",
+      "existing_pre": "no",
+      "existing_post": "no",
+      "existing_inv": "no",
+      "pre_existing": "no",
+      "relevant": "no",
+      "final_implementation_directly_contradicts_declaration": false,
+      "declaration_contradiction_note": "No pre/post/inv declaration exists in the base program or in the final implementation; the failure is defined only against the hidden verifier/task-spec semantics. There is no declaration to contradict.",
+      "reasoning_requirements": [],
+      "compiler_known_only": "no",
+      "deterministically_decidable_without_general_theorem_proving": "no",
+      "status": "NOT_ADDRESSABLE_AS_HISTORICAL_EVIDENCE",
+      "evidence": {
+        "base_src_file": "alva-research/spec-weight/workspaces/confirmatory/t08/base-src/src/alert.alva",
+        "base_src_sha256": "600BC6DFDD7D37BB07B69BB7FD5DFA4AFF3ED2813E166C27183C44C64928D979",
+        "base_air_file": "alva-research/spec-weight/workspaces/confirmatory/t08/base-air/t08.air",
+        "base_air_sha256": "E0C77365EF43378266D8BB89D2B96FA93A6B78D5CA521659CC959AD6CDA04BDA",
+        "run_to_base_map": {
+          "base_src_sha256": "2B641D89805353EEE4339A61E34C556BA3CA530008F946BDABB9F225D6393E0B",
+          "base_air_sha256": "D0E31BDCAFA2A6A637E9AFF062030637A45E76D399939A41C10033A43201C717"
+        },
+        "suite_manifest_authoring_hashes": {
+          "base_src": "2B641D89805353EEE4339A61E34C556BA3CA530008F946BDABB9F225D6393E0B",
+          "base_air": "D0E31BDCAFA2A6A637E9AFF062030637A45E76D399939A41C10033A43201C717"
+        },
+        "final_implementation_file": "tmp/session-b-finalstates/r49/out_final/t08/src/t08_alert.rs",
+        "final_implementation_sha256": "7AB2CE883717D1AB208E4F4E793B481C7164536AB3E2FD219E4E04A6D3997EED",
+        "final_manifest_file": "tmp/session-b-finalstates/r49/out_final/manifests/t08_alert.json",
+        "final_manifest_contract_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract_absence_evidence": "base-src contains no (pre|post|inv) clauses; base-air contains no contract nodes; final manifest contract_hash == SHA-256 of the empty string; generated Rust contains no debug_assert contract emission"
+      },
+      "final_implementation_fact": "final priority() correct (high or critical -> urgent); line() and urgent_count() consume priority; final summary() takes no parameter and hardcodes scenario_critical() (3 alerts) instead of the task-required summary(alerts) parameter",
+      "notes": "Frozen contract-observability audit marks t08 'CONTRACT OK': TASK explicitly requires summary(alerts) with an alerts parameter; the hidden 4-alert dataset is a legitimate unseen instance. The obligation exists only in task-spec prose; no compiler-visible contract exists."
+    },
+    {
+      "case": "r53-t10",
+      "run_id": "r53",
+      "task": "t10",
+      "arm": "TREATMENT",
+      "rep": 1,
+      "frozen_g6_class": "G6c_dispatch_integration (mixed with G7)",
+      "frozen_detail": "level_of + score_all correct (TOTAL 6); driver edge branch miswired to score_all (extra TOTAL line -> edge FAIL); driver all branch MISSING entirely (-> all FAIL). Omitted required driver scenario = G7; edge miswiring = G6",
+      "failure_site": "main driver edge branch + missing all branch (t10.exam)",
+      "existing_pre": "no",
+      "existing_post": "no",
+      "existing_inv": "no",
+      "pre_existing": "no",
+      "relevant": "no",
+      "final_implementation_directly_contradicts_declaration": false,
+      "declaration_contradiction_note": "No pre/post/inv declaration exists in the base program or in the final implementation; the failure is defined only against the hidden verifier/task-spec semantics. There is no declaration to contradict.",
+      "reasoning_requirements": [],
+      "compiler_known_only": "no",
+      "deterministically_decidable_without_general_theorem_proving": "no",
+      "status": "NOT_ADDRESSABLE_AS_HISTORICAL_EVIDENCE",
+      "evidence": {
+        "base_src_file": "alva-research/spec-weight/workspaces/confirmatory/t10/base-src/src/exam.alva",
+        "base_src_sha256": "125DC323A0B4CF1D6B9DE24D6C6A6256557CAEB6B130A640EA6108762C72371F",
+        "base_air_file": "alva-research/spec-weight/workspaces/confirmatory/t10/base-air/t10.air",
+        "base_air_sha256": "BCB85AC74DDE1F92DDF5B19800ACA50C1FAB521CD6E58D582F532688017AFC56",
+        "run_to_base_map": {
+          "base_src_sha256": "482343355228AAF9AC2926BED67D710B10D26861A0656DB6B6BA6D7D42675D89",
+          "base_air_sha256": "6DAE4A87B0B6F55506DF2AEE85B6AA6127BF65C89C21E2E00FE7D356628948EA"
+        },
+        "suite_manifest_authoring_hashes": {
+          "base_src": "482343355228AAF9AC2926BED67D710B10D26861A0656DB6B6BA6D7D42675D89",
+          "base_air": "6DAE4A87B0B6F55506DF2AEE85B6AA6127BF65C89C21E2E00FE7D356628948EA"
+        },
+        "final_implementation_file": "tmp/session-b-finalstates/r53/out/t10/src/t10_exam.rs",
+        "final_implementation_sha256": "8B742793FC0363036E37A137CE0B02E539D411802C61CCE4B191C81E109274A9",
+        "final_manifest_file": "tmp/session-b-finalstates/r53/out/manifests/t10_exam.json",
+        "final_manifest_contract_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract_absence_evidence": "base-src contains no (pre|post|inv) clauses; base-air contains no contract nodes; final manifest contract_hash == SHA-256 of the empty string; generated Rust contains no debug_assert contract emission"
+      },
+      "final_implementation_fact": "final level_of() and score_one() correct; final score_all() takes no parameter, applies level_of to scenario_edge() (6 items) and prints TOTAL 6; final sc_edge() calls score_all() (miswired: edge scenario now prints an extra TOTAL line); final main() has no 'all' scenario branch",
+      "notes": "Frozen contract-observability audit marks t10 'CONTRACT MOSTLY OK (minor opacity)': base driver publicly handles single+edge; scenario name 'all' is hidden but a natural instance of the public new-list-API obligation. Obligations exist only in task-spec prose; no compiler-visible contract exists."
+    },
+    {
+      "case": "r64-t11",
+      "run_id": "r64",
+      "task": "t11",
+      "arm": "TREATMENT",
+      "rep": 2,
+      "frozen_g6_class": "G6d_validation_boundary",
+      "frozen_detail": "normalize rewritten: rejects valid multi-space variant A 1 2 3 (space-count guard too strict); accepts invalid AB-12 (suffix length not enforced) -> validation semantics wrong",
+      "failure_site": "normalize (t11.codes)",
+      "existing_pre": "no",
+      "existing_post": "no",
+      "existing_inv": "no",
+      "pre_existing": "no",
+      "relevant": "no",
+      "final_implementation_directly_contradicts_declaration": false,
+      "declaration_contradiction_note": "No pre/post/inv declaration exists in the base program or in the final implementation; the failure is defined only against the hidden verifier/task-spec semantics. There is no declaration to contradict.",
+      "reasoning_requirements": [],
+      "compiler_known_only": "no",
+      "deterministically_decidable_without_general_theorem_proving": "no",
+      "status": "NOT_ADDRESSABLE_AS_HISTORICAL_EVIDENCE",
+      "evidence": {
+        "base_src_file": "alva-research/spec-weight/workspaces/confirmatory/t11/base-src/src/codes.alva",
+        "base_src_sha256": "27915C97037351E6A08371424C09E12B6D1DDB31C3C2A0311B5DA323F527180C",
+        "base_air_file": "alva-research/spec-weight/workspaces/confirmatory/t11/base-air/t11.air",
+        "base_air_sha256": "53FFB82725FE30C54AC6FE821AB9EC5AE0C12DE19077AC8FDE6AA82F29A35949",
+        "run_to_base_map": {
+          "base_src_sha256": "48E38238B9B1ED8A0BBEDB6BCCF82E69C8C45C4001E7A5C476B2293A4668837B",
+          "base_air_sha256": "CD8C86DE79A58DF19742F5A362E9EBC0009857E65FD3F682AEC98FC1448040F3"
+        },
+        "suite_manifest_authoring_hashes": {
+          "base_src": "48E38238B9B1ED8A0BBEDB6BCCF82E69C8C45C4001E7A5C476B2293A4668837B",
+          "base_air": "CD8C86DE79A58DF19742F5A362E9EBC0009857E65FD3F682AEC98FC1448040F3"
+        },
+        "final_implementation_file": "tmp/session-b-finalstates/r64/out2/t11/src/t11_codes.rs",
+        "final_implementation_sha256": "AD1D8EA5A608B8F079F312766941ECDE49BB385B0937296F1219468CBB5DC619",
+        "final_manifest_file": "tmp/session-b-finalstates/r64/out2/manifests/t11_codes.json",
+        "final_manifest_contract_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract_absence_evidence": "base-src contains no (pre|post|inv) clauses; base-air contains no contract nodes; final manifest contract_hash == SHA-256 of the empty string; generated Rust contains no debug_assert contract emission"
+      },
+      "final_implementation_fact": "final normalize() strips '-' and ' ' then re-validates with a structural guard on separator counts; accepts A-123/B 007/C-999 and rejects A-12 (correct), but rejects valid 'A 1 2 3' (2 spaces fail the guard) and accepts invalid 'AB-12' (strips to AB12; check_suffix does not enforce 3-digit suffix length)",
+      "notes": "Frozen contract-observability audit marks t11 'CONTRACT OK': base scenario_variants inputs are public and expected NORM/BAD derivable from the general rule. The obligations exist only in task-spec prose and the public scenario data; no compiler-visible contract exists. r63 (same task, CONTROL) is G7 (normalize change not implemented) and is outside the frozen G6a-G6d addressability list."
+    }
+  ],
+  "summary": {
+    "cases_total": 5,
+    "cases_with_pre_existing_relevant_contract": 0,
+    "cases_not_addressable_as_historical_evidence": 5,
+    "reasoning_requirement_classes_observed": [],
+    "compiler_known_only_yes_count": 0,
+    "deterministically_decidable_yes_count": 0
+  }
+}

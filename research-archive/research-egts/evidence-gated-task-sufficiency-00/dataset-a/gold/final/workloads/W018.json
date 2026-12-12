@@ -1,0 +1,78 @@
+{
+  "adjudication_note": "Independent initial judgment using title/body only; supporting material was not consulted.",
+  "authoritative_body_sha256": "9b05d7afd0477c4a92d346e7d53b9e61501c37c7ad9b19c8a7a703c47351697f",
+  "authoritative_title_sha256": "993485de74dc9093dbecb0b71db0d254d98ca06bce3a3b2d047324203ddba117",
+  "bundle_manifest_sha256": "8427939570813c7ce4b0c068e8fbb037c347ba241c9064bc33e4c193d46e8e82",
+  "candidate_id": "C020",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "NONE",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "The return of `__iter__()` and `__contains__()` change after accessing of an index with no error",
+          "source": "title"
+        },
+        {
+          "exact_text": "This behavior contradicts with the documentation at https://python-jsonschema.readthedocs.io/en/latest/errors/#errortrees and is a bug.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "W018-O1",
+      "proposition": "Accessing an ErrorTree index with no error must not add that index to iteration or membership results.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "Rule 6: authoritative title/body state a correctness-relevant target-state proposition without inventing an outcome."
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_AND_ALL_GATES_NO_OR_NOT_APPLICABLE",
+  "domain": "validation",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "The relevant externally observable operation and required outcome are sufficiently determined; missing implementation detail alone is not an API-contract gap under rule 5.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "The obligation is scoped to the named operation/case rather than an unspecified conceptual case universe.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "The obligation does not depend on an incompletely enumerated application state machine.",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "The authoritative evidence identifies the relevant operation, input, event, or an unconditional target behavior.",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "W018-O1"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 1328,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "python-jsonschema/jsonschema",
+  "repository_id": 3072629,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "A",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Accessing an ErrorTree index with no error must not add that index to iteration or membership results.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W018-O1"
+  ],
+  "workload_id": "W018"
+}

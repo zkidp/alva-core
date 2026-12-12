@@ -1,0 +1,65 @@
+{
+  "build_test": false,
+  "allowed_touched": [
+    "core.emit",
+    "core.publish",
+    "app.run1",
+    "app.run2",
+    "app.run3",
+    "app.run4"
+  ],
+  "structural": [
+    {
+      "kind": "entity_absent",
+      "entity": "core.emit"
+    },
+    {
+      "kind": "entity_exists",
+      "entity": "core.publish"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "app.run1",
+      "call_name": "core.emit",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "app.run1",
+      "call_name": "core.publish"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "app.run2",
+      "call_name": "core.emit",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "app.run2",
+      "call_name": "core.publish"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "app.run3",
+      "call_name": "core.emit",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "app.run3",
+      "call_name": "core.publish"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "app.run4",
+      "call_name": "core.emit",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "app.run4",
+      "call_name": "core.publish"
+    }
+  ]
+}

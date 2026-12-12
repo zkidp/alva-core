@@ -1,0 +1,382 @@
+{
+ "suite_commit": "6648e8194c69697b2e1a15fe76a06a480b183a51",
+ "draft": "draft2020-12",
+ "level": "JSV-L5b",
+ "inclusion_rule": "patternProperties groups from patternProperties.json + the 6 patternProperties interaction groups excluded from L5a; root + transitive resources within L1..L5a U {patternProperties} U {$schema} U annotations; custom metaschema excluded. Primary expectation: BLOCKED_LIBRARY (ECMA-262 regex unavailable in pure baseline)",
+ "l5b_keywords": [
+  "patternProperties"
+ ],
+ "files": [
+  {
+   "file": "patternProperties.json",
+   "groups": [
+    {
+     "description": "patternProperties validates properties matching a regex",
+     "family": [
+      "regex",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 7,
+     "tests": [
+      {
+       "description": "a single valid match is valid",
+       "valid": true
+      },
+      {
+       "description": "multiple valid matches is valid",
+       "valid": true
+      },
+      {
+       "description": "a single invalid match is invalid",
+       "valid": false
+      },
+      {
+       "description": "multiple invalid matches is invalid",
+       "valid": false
+      },
+      {
+       "description": "ignores arrays",
+       "valid": true
+      },
+      {
+       "description": "ignores strings",
+       "valid": true
+      },
+      {
+       "description": "ignores other non-objects",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "multiple simultaneous patternProperties are validated",
+     "family": [
+      "numeric",
+      "regex",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 6,
+     "tests": [
+      {
+       "description": "a single valid match is valid",
+       "valid": true
+      },
+      {
+       "description": "a simultaneous match is valid",
+       "valid": true
+      },
+      {
+       "description": "multiple matches is valid",
+       "valid": true
+      },
+      {
+       "description": "an invalid due to one is invalid",
+       "valid": false
+      },
+      {
+       "description": "an invalid due to the other is invalid",
+       "valid": false
+      },
+      {
+       "description": "an invalid due to both is invalid",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "regexes are not anchored by default and are case sensitive",
+     "family": [
+      "regex",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 4,
+     "tests": [
+      {
+       "description": "non recognized members are ignored",
+       "valid": true
+      },
+      {
+       "description": "recognized members are accounted for",
+       "valid": false
+      },
+      {
+       "description": "regexes are case sensitive",
+       "valid": true
+      },
+      {
+       "description": "regexes are case sensitive, 2",
+       "valid": false
+      }
+     ]
+    },
+    {
+     "description": "patternProperties with boolean schemas",
+     "family": [
+      "regex"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 5,
+     "tests": [
+      {
+       "description": "object with property matching schema true is valid",
+       "valid": true
+      },
+      {
+       "description": "object with property matching schema false is invalid",
+       "valid": false
+      },
+      {
+       "description": "object with both properties is invalid",
+       "valid": false
+      },
+      {
+       "description": "object with a property matching both true and false is invalid",
+       "valid": false
+      },
+      {
+       "description": "empty object is valid",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "patternProperties with null valued instance properties",
+     "family": [
+      "regex",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 1,
+     "tests": [
+      {
+       "description": "allows null values",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "patternProperties with Unicode property escape",
+     "family": [
+      "regex",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "Unicode letter property name matches",
+       "valid": true
+      },
+      {
+       "description": "Non-letter property name does not match pattern",
+       "valid": true
+      }
+     ]
+    },
+    {
+     "description": "unevaluatedProperties with adjacent patternProperties",
+     "family": [
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no unevaluated properties",
+       "valid": true
+      },
+      {
+       "description": "with unevaluated properties",
+       "valid": false
+      }
+     ],
+     "excluded_from_l5a_reason": "keywords outside JSV-L5a: patternProperties"
+    },
+    {
+     "description": "unevaluatedProperties with nested patternProperties",
+     "family": [
+      "composition",
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with no additional properties",
+       "valid": true
+      },
+      {
+       "description": "with additional properties",
+       "valid": false
+      }
+     ],
+     "excluded_from_l5a_reason": "keywords outside JSV-L5a: patternProperties"
+    },
+    {
+     "description": "dynamic evalation inside nested refs",
+     "family": [
+      "composition",
+      "objects",
+      "refs",
+      "required",
+      "state"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 21,
+     "tests": [
+      {
+       "description": "Empty is invalid",
+       "valid": false
+      },
+      {
+       "description": "a is valid",
+       "valid": true
+      },
+      {
+       "description": "b is valid",
+       "valid": true
+      },
+      {
+       "description": "c is valid",
+       "valid": true
+      },
+      {
+       "description": "d is valid",
+       "valid": true
+      },
+      {
+       "description": "a + b is invalid",
+       "valid": false
+      },
+      {
+       "description": "a + c is invalid",
+       "valid": false
+      },
+      {
+       "description": "a + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "b + c is invalid",
+       "valid": false
+      },
+      {
+       "description": "b + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "c + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx is valid",
+       "valid": true
+      },
+      {
+       "description": "xx + foox is valid",
+       "valid": true
+      },
+      {
+       "description": "xx + foo is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + a is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + b is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + c is invalid",
+       "valid": false
+      },
+      {
+       "description": "xx + d is invalid",
+       "valid": false
+      },
+      {
+       "description": "all is valid",
+       "valid": true
+      },
+      {
+       "description": "all + foo is valid",
+       "valid": true
+      },
+      {
+       "description": "all + a is invalid",
+       "valid": false
+      }
+     ],
+     "excluded_from_l5a_reason": "keywords outside JSV-L5a: patternProperties"
+    },
+    {
+     "description": "unevaluatedProperties can see annotations from if without then and else",
+     "family": [
+      "composition",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "valid in case if is evaluated",
+       "valid": true
+      },
+      {
+       "description": "invalid in case if is evaluated",
+       "valid": false
+      }
+     ],
+     "excluded_from_l5a_reason": "keywords outside JSV-L5a: patternProperties"
+    },
+    {
+     "description": "Evaluated properties collection needs to consider instance location with patternProperties",
+     "family": [
+      "objects",
+      "state",
+      "type"
+     ],
+     "included": true,
+     "exclusion_reason": "",
+     "test_count": 2,
+     "tests": [
+      {
+       "description": "with only the nested evaluated property",
+       "valid": true
+      },
+      {
+       "description": "with an unevaluated property that exists at another location",
+       "valid": false
+      }
+     ],
+     "excluded_from_l5a_reason": "keywords outside JSV-L5a: patternProperties"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "included_tests": 54,
+  "excluded_tests": 0,
+  "included_groups": 11,
+  "excluded_groups": 0
+ }
+}

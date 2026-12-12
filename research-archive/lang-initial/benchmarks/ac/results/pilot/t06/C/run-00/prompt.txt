@@ -1,0 +1,22 @@
+你在一个隔离的 alva 项目中完成一个编程任务。
+工作目录：%USERPROFILE%\Desktop\Code Language for ai\benchmarks\ac\results\pilot\t06\C\run-00\workspace
+请阅读工作目录中的 TASK.md 并完成其中描述的任务。
+除工作目录内的项目文件外，不要读取或修改任何其他文件；不要修改 TASK.md。
+hidden verifier 会在结束后运行（包含 alva project check 与 build --test）。
+请直接用工具/命令迭代，直到满足任务要求。不要向用户提问。
+模式 C（source-less，禁止 .alva 文本编辑）：
+- alva 编译器：%USERPROFILE%\Desktop\Code Language for ai\alva\target\debug\alva.exe
+- 项目配置：%USERPROFILE%\Desktop\Code Language for ai\benchmarks\ac\results\pilot\t06\C\run-00\workspace\alva.toml
+- 工作区中没有 .alva 源文件，程序权威表示是 AIR store（workspace/alva-air）。
+- 请先阅读工作目录中的 AEP_TOOLS.md（完整工具文档与流程）。
+- 你只能通过 AEP 工具修改程序。工具调用（key=value 形式，无需 JSON 引号）：
+    python %USERPROFILE%\Desktop\Code Language for ai\benchmarks\ac\aep.py --port 49851 <tool> key=value ...
+- 流程：先 begin_transaction project=<alva.toml 绝对路径>；每次写操作返回
+  revision；commit 前必须 check_transaction，ok=false 时修复后重试；
+  最后 commit_transaction。
+- 只读反馈：
+    %USERPROFILE%\Desktop\Code Language for ai\alva\target\debug\alva.exe project check %USERPROFILE%\Desktop\Code Language for ai\benchmarks\ac\results\pilot\t06\C\run-00\workspace\alva.toml
+- 不要创建或修改任何 .alva 文件；不要读取 alva-air 目录下的二进制文件。
+注意：append_step 追加到函数 body block 末尾，而 block 最后一个表达式
+就是函数返回值——追加步骤后必须恢复返回表达式，否则测试会失败（详见
+AEP_TOOLS.md 的「重要语义」）。

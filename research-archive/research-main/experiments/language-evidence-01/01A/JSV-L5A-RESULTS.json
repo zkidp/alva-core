@@ -1,0 +1,181 @@
+{
+  "level": "JSV-L5a",
+  "denominator": 185,
+  "status_counts": {
+    "PASS": 185
+  },
+  "per_file": {
+    "dependentSchemas.json": {
+      "PASS": 20
+    },
+    "unevaluatedItems.json": {
+      "PASS": 67
+    },
+    "unevaluatedProperties.json": {
+      "PASS": 98
+    }
+  },
+  "failures": [],
+  "representation_burden": {
+    "json_values_instantiated": 2575,
+    "values_by_kind": {
+      "obj": 1105,
+      "str": 781,
+      "number": 103,
+      "arr": 282,
+      "bool": 300,
+      "null": 4
+    },
+    "irrelevant_field_initializations": 10201,
+    "irrelevant_per_value": 3.962
+  },
+  "language_pressure": {
+    "validator_functions": [
+      "json_kind",
+      "json_bool",
+      "json_num",
+      "json_str",
+      "json_arr",
+      "json_obj",
+      "json_eq",
+      "json_arr_eq",
+      "json_obj_eq",
+      "num_is_int",
+      "str_len_cp",
+      "vok",
+      "vprops",
+      "vitems",
+      "vmk",
+      "vpass",
+      "vfail",
+      "union_str",
+      "union_i64",
+      "vand",
+      "has_scheme",
+      "uri_dir",
+      "uri_authority",
+      "resolve_uri",
+      "pointer_decode",
+      "deref_step",
+      "deref",
+      "resource_of",
+      "collect_map",
+      "collect_arr",
+      "collect_key",
+      "collect",
+      "enter",
+      "is_plain_name",
+      "dyn_scan",
+      "apply_uri",
+      "apply_pointer",
+      "apply_anchor",
+      "apply_frag",
+      "apply_ref",
+      "apply_dref",
+      "type_matches",
+      "kw_type",
+      "kw_enum",
+      "kw_const",
+      "is_num",
+      "kw_min",
+      "kw_max",
+      "kw_excl_min",
+      "kw_excl_max",
+      "kw_multiple_of",
+      "kw_min_length",
+      "kw_max_length",
+      "kw_min_items",
+      "kw_max_items",
+      "kw_required",
+      "kw_properties",
+      "extra_check",
+      "kw_additional_properties",
+      "items_check",
+      "kw_items",
+      "kw_prefix_items",
+      "kw_contains",
+      "unique_check",
+      "kw_unique_items",
+      "kw_min_properties",
+      "kw_max_properties",
+      "kw_all_of",
+      "kw_any_of",
+      "count_ok",
+      "union_success",
+      "kw_one_of",
+      "kw_not",
+      "kw_if",
+      "kw_dependent_schemas",
+      "kw_unevaluated_properties",
+      "kw_unevaluated_items",
+      "valid",
+      "validate",
+      "run_case",
+      "jsv_registry"
+    ],
+    "validation_return_delta": {
+      "before": "Result<bool,string>",
+      "after": "Result<VRes,string>",
+      "vres_fields": 3,
+      "vres_helpers": [
+        "vok",
+        "vprops",
+        "vitems",
+        "vmk",
+        "vpass",
+        "vfail",
+        "vand"
+      ],
+      "new_records": [
+        "VRes"
+      ]
+    },
+    "annotation_carrier": {
+      "evaluated_props_type": "vec (prim string)",
+      "evaluated_items_type": "vec (prim i64)",
+      "carrier_types": 2
+    },
+    "merge_burden": {
+      "vand_sites": 33,
+      "union_str_fns": 1,
+      "union_i64_fns": 1,
+      "manual_union_folds": 2
+    },
+    "record_update_burden": {
+      "context_record_updates": 13,
+      "evaluation_state_updates": 0,
+      "annotation_merge_updates": 33,
+      "full_record_reconstruction": 40
+    },
+    "success_gating": {
+      "gated_append_sites": 10,
+      "gated_union_sites": 10
+    },
+    "short_circuit_delta": {
+      "contains_no_early_exit": 1,
+      "anyOf_no_early_exit": 1,
+      "oneOf_double_evaluation": 1,
+      "disabled_early_exit_sites": 3
+    },
+    "cross_ref_propagation": {
+      "apply_ref_returns_vres": 1,
+      "apply_dref_returns_vres": 1,
+      "annotation_through_refs": true
+    },
+    "vocabulary_growth": {
+      "helper_fns": 81,
+      "let_bindings": 122,
+      "fold_sites": 21,
+      "max_if_depth_l4b": 7,
+      "max_if_depth_l5a": 8
+    },
+    "generics_pressure": {
+      "union_str": 1,
+      "union_i64": 1,
+      "duplicated_semantic_nodes": 2,
+      "shape": "identical union(Vec<T>,Vec<T>) logic, T = string | i64"
+    },
+    "adt_domain_count": 1,
+    "adt_note": "VRes is a plain record; evaluated state = vec string + vec i64; no tag+parallel-fields sum type; Result<T,string> unchanged"
+  }
+}

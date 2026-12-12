@@ -1,0 +1,157 @@
+{
+  "agent_role": null,
+  "arm": "V",
+  "arm_payload": {
+    "profile": "verbose-v1",
+    "semantic_atoms": [
+      "source",
+      "diagnostics",
+      "text_patch",
+      "project_check"
+    ]
+  },
+  "budget": {
+    "output_tokens": 32768,
+    "total_provider_tokens": 120000,
+    "wallclock_seconds": 1200
+  },
+  "candidate_id": "SS1-V2-S08-C019",
+  "common_instructions": "You are an autonomous coding agent participating in a controlled\nsoftware-modification benchmark.\n\nComplete the provided software task using only the repository state,\ninformation, and tools exposed in this session.\n\nInspect relevant program state before editing. Make the smallest correct\nchange needed to satisfy the task. Use the available checks and verification\ntools when appropriate.\n\nDo not use external network access. Do not assume access to hidden reference\nsolutions, hidden evaluators, experiment-arm identities, or information not\nprovided in the session.\n\nContinue until the task is complete, a frozen execution budget is exhausted,\nor the task cannot be completed with the available tools.\n\nWhen finished, return a concise completion status.\n",
+  "execution_ordinal": 131,
+  "interleaving": null,
+  "model_contract_sha256": "b48d7521f25d4c8034abebafbff0691da2eff35f3043a2118f0eca0eaa080414",
+  "replicate": 1,
+  "session_id": "LUNA-V2-71A1C3B26D54995B0DD7ED1B",
+  "stratum": 8,
+  "study": "SS1-V2",
+  "task_statement": "Complete this ALVA software task:\n\n- Update public function demo.logic.evolve so its final signature has exactly 2 parameter(s), its declared effect is io, and its x precondition is x >= 0.\n- Make its result equal x + step and update every affected caller to pass the deterministic step value 27.\n- Complete the public rename to demo.logic.evolve and update every affected export, reference, and dependent.\n- Propagate the io effect and required capabilities through every affected caller and dependent.\n- The final project must pass the compiler/project check with all callers and dependents consistent.\n",
+  "termination": [
+    "COMPLETED",
+    "MODEL_DECLARED_COMPLETE",
+    "SESSION_BUDGET_EXHAUSTED",
+    "SESSION_WALLCLOCK_EXHAUSTED",
+    "PROVIDER_FATAL_ERROR",
+    "HARNESS_FATAL_ERROR"
+  ],
+  "tools": [
+    {
+      "description": "Resolve the current project revision.",
+      "name": "resolve",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Inspect all ALVA files and public diagnostics.",
+      "name": "inspect",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "List the common text mutation operation.",
+      "name": "applicable_operations",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Describe the common text mutation operation.",
+      "name": "describe_operation",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "operation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Replace one UTF-8 text file.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Run the common ALVA project check.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Commit the staged session workspace state.",
+      "name": "commit",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    },
+    {
+      "description": "Declare the session complete.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function"
+    }
+  ],
+  "writer_subtask": null
+}

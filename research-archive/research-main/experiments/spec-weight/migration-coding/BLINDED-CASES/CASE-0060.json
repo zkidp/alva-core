@@ -1,0 +1,88 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0060",
+ "diagnostics": {
+  "E_AEP_001": 2,
+  "E_AEP_002": 3,
+  "E_AEP_003": 1,
+  "E_AEP_004": 1,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_007": 1,
+  "E_AEP_AMBIGUOUS_ENTITY": 4,
+  "E_AEP_BAD_JSON": 2,
+  "E_AEP_BAD_REQUEST": 1,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 20,
+  "E_AEP_LOCK_TIMEOUT": 2,
+  "E_AEP_NO_TRANSACTION": 6,
+  "E_AEP_OP": 42,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 8,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_DANGLING_CHILD": 9,
+  "E_AIR_INPUT": 3,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 4,
+  "E_CALL_001": 27,
+  "E_DIAG": 6,
+  "E_EXPERIMENTAL_A1": 6,
+  "E_NAME_003": 23,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 5,
+  "E_PARSE_001": 2,
+  "E_PARSE_004": 2,
+  "E_QUERY_TARGET_MISSING": 1,
+  "E_QUERY_UNKNOWN_KIND": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 2,
+  "E_RECORD_UPDATE_DUPLICATE_FIELD": 2,
+  "E_RECORD_UPDATE_EMPTY": 3,
+  "E_RECORD_UPDATE_TYPE_MISSING": 1,
+  "E_T04_UNKNOWN_SCENARIO": 2,
+  "E_TYPE_001": 37
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\ntotal 84\ndrwxrwxrwx    2 1000     1000          4096 Aug 18 19:45 .\ndrwxrwxrwx    4 1000     1000          4096 Aug 18 19:45 ..\n-rwxrwxrwx    1 1000     1000            67 Aug 18 19:45 current\n-rwxrwxrwx    1 1000     1000         23772 Aug 18 19:45 gen-1.air\n-rwxrwxrwx    1 1000     1000         23772 Aug 18 19:45 TASKID.air\n-rwxrwxrwx    1 1000     1000         21963 Aug 18 19:45 t04_library.air\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43153 replace_expression parent=e9c4937d7aaab13dea2ce65f0c903fd1288f91f17cced465f2e3d65e17d745c1 child=5bd735f88fea58c3b1388ce3ef602d86045a508a0ee52169c74ddfd6f822f542 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43153 replace_expression parent=e9c4937d7aaab13dea2ce65f0c903fd1288f91f17cced465f2e3d65e17d745c1 child=5bd735f88fea58c3b1388ce3ef602d86045a508a0ee52169c74ddfd6f822f542 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":613,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"e9c4937d7aaab13dea2ce65f0c903fd1288f91f17cced465f2e3d65e17d745c1\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43153 add_field type=Book name=category type_name=string'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43153 add_field type=Book name=category type_name=string'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":619,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"57faea60be45fe42a3826d70434b7aeda99741368df1b13b14fe4124f550bf51\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43153 replace_expression parent=062a56a2fdd8bcdb48fd010579e7c09fc30b0550376ae448bb9dd06eb38beece child=5bd735f88fea58c3b1388ce3ef602d86045a508a0ee52169c74ddfd6f822f542 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43153 replace_expression parent=062a56a2fdd8bcdb48fd010579e7c09fc30b0550376ae448bb9dd06eb38beece child=5bd735f88fea58c3b1388ce3ef602d86045a508a0ee52169c74ddfd6f822f542 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":647,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"062a56a2fdd8bcdb48fd010579e7c09fc30b0550376ae448bb9dd06eb38beece\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1463,
+ "task_text": "# Task: TASKID \u2014 Library catalog: derived category field on book records\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: record/schema evolution.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic library-catalog module\n(`TASKID.library`). Book records have an `id`, a `title`, and a `pages` count.\nBooks are created through a `mk_book` helper and in one inline record\nconstruction inside the scenario fixture. The module exposes two public\nbehaviors:\n\n- `find(books, id)` reports a book: `FOUND <id> <pages>`, or\n  `MISSING <id>` when no book matches;\n- `catalog(books)` prints one line per book (`CAT <id> <pages>`) followed by\n  `TOTAL <n>`.\n\nThe program is driven by the environment variable `T04_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nEvolve the book record with a **derived category field**: every book record\nmust carry a `category` computed from its `pages` count:\n\n```text\npages < 100        -> \"short\"\n100 <= pages < 400 -> \"standard\"\npages >= 400       -> \"long\"\n```\n\nThe category must be stored on the record, so **every construction site**\nmust populate it consistently with this rule \u2014 `mk_book` and the inline\nconstruction site alike. The `catalog` projection must include the category:\n`CAT <id> <category> <pages>` per book, still followed by `TOTAL <n>`.\n\n`find` must keep its exact output (`FOUND <id> <pages>` / `MISSING <id>`),\nand the `TOTAL <n>` line and empty behavior (`TOTAL 0`) must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T04_SCENARIO` and checks exact output lines: preserved find behavior,\ncatalog lines with the correct derived category at every construction site\n(including the inline site and the boundary counts 95 and 100), and the\nempty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "CONSTRUCT": 514,
+  "INSPECT": 386,
+  "MUTATE": 116,
+  "OTHER": 118
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "MUTATE"
+ ],
+ "verifier_outcome": false
+}

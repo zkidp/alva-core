@@ -1,0 +1,91 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0077",
+ "diagnostics": {
+  "E_002": 1,
+  "E_AEP": 10,
+  "E_AEP_": 13,
+  "E_AEP_002": 9,
+  "E_AEP_004": 45,
+  "E_AEP_BAD_JSON": 6,
+  "E_AEP_BAD_REQUEST": 6,
+  "E_AEP_CONFLICT": 2,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 18,
+  "E_AEP_LOCK_TIMEOUT": 1,
+  "E_AEP_NO_TRANSACTION": 8,
+  "E_AEP_OP": 79,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TO": 11,
+  "E_AEP_UNKNOWN_TOOL": 37,
+  "E_AIR_CYCLE": 3,
+  "E_AIR_DANGLING_CHILD": 4,
+  "E_AIR_INPUT": 2,
+  "E_CALL_002": 69,
+  "E_CALL_003": 1,
+  "E_DIAG": 3,
+  "E_EXPERIMENTAL_A1": 2,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H04_UNKNOWN_SCENARIO": 3,
+  "E_MODULE_004": 5,
+  "E_NAME_001": 3,
+  "E_QUERY_TARGET_MISSING": 2,
+  "E_RECOR": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 17,
+  "E_RECORD_UPDATE_TYPE_MISSING": 2,
+  "E_STORAGE_002": 20,
+  "E_STORAGE_003": 6,
+  "E_STORAGE_004": 1,
+  "E_TYPE_001": 3,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 4 modules checked (project TASKID)\nexit=0\n",
+  "last_commit_output": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":492,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":null,\"diagnostics\":[],\"message\":\"check failed: 0:0: error: E_CALL_002: rust function 'catalog.model.f1' must be declared via (extern ...)\"}\n",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37791 add_param function=catalog.model.decouple name=qty_delta type=i64'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37791 add_param function=catalog.model.decouple name=qty_delta type=i64'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":693,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"2aa7152ef1575056c1176a20fe5905a5188627d79f76f3174156215b6fd7310f\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37791 replace_expression parent=28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2 child=e02e6ca3abe152ae2f41f16e925b863ebfe91a32bea840481f1b28ab20c20b35 position=step'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37791 replace_expression parent=28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2 child=e02e6ca3abe152ae2f41f16e925b863ebfe91a32bea840481f1b28ab20c20b35 position=step'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":694,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"28748b7968a59a0e48611320c0d5f41ae000750a4931282f55a999f736fbcdd2\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37791 replace_expression parent=60cb02caf4335572247783039da0789324d3edb31b6553bdee29a0690ea2eadc child=eb08ea883ebb041086c9634ea254f8742032e289933c668a73ab0dd530a53b0e position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37791 replace_expression parent=60cb02caf4335572247783039da0789324d3edb31b6553bdee29a0690ea2eadc child=eb08ea883ebb041086c9634ea254f8742032e289933c668a73ab0dd530a53b0e position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":698,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"60cb02caf4335572247783039da0789324d3edb31b6553bdee29a0690ea2eadc\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1476,
+ "task_text": "# Task: TASKID \u2014 Cross-module public interface split\n\n> Held-out RFC suite \u00b7 Shape: Cross-module refactor (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic catalog program with three\nmodules:\n\n- `catalog.model` \u2014 defines the public `Item` type, its constructor, and one\n  **combined** public helper `adjust(item, qty_delta, price_delta)` that\n  returns an item with both quantity and price adjusted;\n- `orders.build` \u2014 calls the combined helper with a quantity delta (price\n  delta 0) to reserve stock;\n- `invoice.render` \u2014 calls the combined helper with a price delta (quantity\n  delta 0) to render a line.\n\nThe program is driven by the environment variable `H04_SCENARIO` and prints\ndeterministic lines. There is **no persistence** (no serialization, no version\nmarker, no restart, no old-state migration), no wall-clock dependency, and no\nstate machine.\n\n## Required change\n\nSplit the combined public helper in `catalog.model` into **two explicit\npublic operations**:\n\n1. `adjust_qty(item, qty_delta)` \u2014 adjusts only the quantity;\n2. `adjust_price(item, price_delta)` \u2014 adjusts only the price.\n\nAdditionally:\n\n- both new operations become official public exports of `catalog.model`;\n- `orders.build` migrates to `adjust_qty`;\n- `invoice.render` migrates to `adjust_price`;\n- the old combined `adjust` is **no longer a valid public API**;\n- the `Item` type and its constructor contract stay unchanged (no new fields,\n  no field renames);\n- behavior must remain **exactly identical** (same outputs for the same\n  inputs).\n\n## Verification\n\nThe hidden verifier rebuilds the project, drives the compiled program through\nscenarios, and additionally checks **external integration consumers**:\n\n- consumers calling `adjust_qty` and `adjust_price` must compile and behave\n  correctly;\n- a consumer still calling the old combined `adjust` must fail to compile\n  against the new public surface;\n- order / invoice behavior must be unchanged.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "COMMIT": 2,
+  "CONSTRUCT": 140,
+  "INSPECT": 354,
+  "MUTATE": 340,
+  "OTHER": 152
+ },
+ "trajectory_first_last": [
+  "OTHER",
+  "INSPECT"
+ ],
+ "verifier_outcome": false
+}

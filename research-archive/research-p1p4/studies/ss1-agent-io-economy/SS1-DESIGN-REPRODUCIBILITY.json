@@ -1,0 +1,28 @@
+{
+  "schema_version": "ss1-design-reproducibility-v1",
+  "validated_commit": "13164fe56e1e3ad884191813375cae4e2f2f8ad6",
+  "commit_archive_sha256": "6b3bf21fef0e7cf248985b62c91ef2c3423a5c3082a3e6d03e54ed3771eef13a",
+  "environment": {
+    "class": "independent Linux Docker execution",
+    "python_image": "python:3.12-slim",
+    "python": "3.12",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2"
+  },
+  "command": "python SS1-POWER-SIMULATION.py --output-dir <replay> --simulations 5000",
+  "replayed_output_sha256": {
+    "SS1-POWER-CORRECTNESS.csv": "568e150f342b1d8af0732b7483570a06e1897bc1168792a00283308fcfd1251a",
+    "SS1-POWER-TOKENS.csv": "d4b44d59127053f332d04d4309d0d95d6a2f3238ecd771514c8f4466bd0f17f5",
+    "SS1-POWER-JOINT.csv": "321ccae3e97056242f2b7665acfdabc0ae72f2abf9b7212831feaf7b7535c57c"
+  },
+  "byte_identical_to_committed_outputs": true,
+  "design_validator": {
+    "status": "PASS",
+    "checks_passed": 13,
+    "checks_total": 13
+  },
+  "model_calls": 0,
+  "formal_model_execution": "NOT_AUTHORIZED",
+  "ss2_design": "NOT_STARTED",
+  "disposition": "SS1_DESIGN_REPRODUCED_ON_INDEPENDENT_LINUX_ENVIRONMENT"
+}

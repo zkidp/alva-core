@@ -1,0 +1,71 @@
+{
+  "behavior_source": "demo.logic.dependent",
+  "behavior_sources": [
+    "demo.logic.compute",
+    "demo.logic.dependent"
+  ],
+  "candidate_id": "SS2-V2R1-S02-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "c62e4bcdccfe1826403ed54c1f2acf9114192989d7af5aa0abeed8304ca85258",
+  "dependent_entities": [
+    "demo.app.run"
+  ],
+  "entry_function": "demo.logic.compute",
+  "expected_increment": 16,
+  "family": "signature_evolution",
+  "family_contract": {
+    "cross_module": false,
+    "definition": "demo.logic.compute",
+    "effect": "pure",
+    "implemented_operations": [
+      "change_signature",
+      "update_callers"
+    ],
+    "module_count": 2,
+    "operation_family": "operator_repair",
+    "signature_arity": 2
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.compute",
+    "edges": [
+      [
+        "demo.app.run",
+        "demo.logic.dependent"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.logic.compute",
+      "demo.app.run"
+    ],
+    "nodes": [
+      "demo.logic.compute",
+      "demo.app.run"
+    ]
+  },
+  "index": 0,
+  "motif": "signature and caller evolution",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "change_signature",
+    "post_entity": "demo.logic.compute",
+    "pre_entity": "demo.logic.compute"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 2,
+  "structural_required": {
+    "arity": 2,
+    "effect": "pure",
+    "function": "demo.logic.compute",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 16,
+  "toy_permanently_excluded": true
+}

@@ -1,0 +1,15 @@
+(module
+  (name "orders.build")
+  (version "0.1.0")
+  (dep "catalog.model" "0.1.0")
+  (export reserve)
+
+  ;; consumer A: only quantity changes
+  (fn reserve
+    (params
+      (param it catalog.model.Item)
+      (param qty_delta (prim i64)))
+    (returns catalog.model.Item)
+    (pure)
+    (body
+      (call catalog.model.adjust (ref it) (ref qty_delta) (int 0)))))

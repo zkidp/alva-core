@@ -1,0 +1,23 @@
+--- a/core/build_system/src/engine.alva
++++ b/core/build_system/src/engine.alva
+@@ -8,3 +8,19 @@
+ fn load_manifests(root: string) -> result<vec<build.model.Package>, string> eff io { let names = list_manifest_names(root)?; ok(for i in range(0, len(names)) with out: vec<build.model.Package> = vec<build.model.Package>[] { let name = get(names, i); let text = build.fs.read_string(concat(build.store.manifest_dir(root), concat("/", name)))?; let deps = build.model.deps_from_string(text); let p = build.model.Package { name: name, source_hash: "", deps: deps, state: build.model.BuildState::pending, output_hash: "", prev_source_hash: "", dep_outputs: map<string, string>{} }; append(out, p) }) }
+-fn merge_state(root: string, pkgs: vec<build.model.Package>) -> result<vec<build.model.Package>, string> eff io { let saved = build.store.list_package_names(root)?; ok(for i in range(0, len(saved)) with out: vec<build.model.Package> = pkgs { let name = get(saved, i); let loaded = build.store.load_package(root, name)?; let found = build.model.find_package(out, name); if is_ok(found) { for j in range(0, len(out)) with rebuilt: vec<build.model.Package> = vec<build.model.Package>[] { let p = get(out, j); if p.name == name { append(rebuilt, loaded) } else { append(rebuilt, p) } } } else { append(out, loaded) } }) }
++fn merge_state(root: string, pkgs: vec<build.model.Package>) -> result<vec<build.model.Package>, string> eff io {
++  let saved = build.store.list_package_names(root)?;
++  ok(for i in range(0, len(saved)) with out: vec<build.model.Package> = pkgs {
++    let name = get(saved, i);
++    let loaded = build.store.load_package(root, name)?;
++    let found = build.model.find_package(out, name);
++    if is_ok(found) {
++      for j in range(0, len(out)) with rebuilt: vec<build.model.Package> = vec<build.model.Package>[] {
++        let p = get(out, j);
++        if p.name == name {
++          let restored = build.model.Package { name: loaded.name, source_hash: loaded.source_hash, deps: p.deps, state: loaded.state, output_hash: loaded.output_hash, prev_source_hash: loaded.prev_source_hash, dep_outputs: loaded.dep_outputs };
++          append(rebuilt, restored)
++        } else { append(rebuilt, p) }
++      }
++    } else { append(out, loaded) }
++  })
++}
+ fn read_source_hash(root: string, name: string) -> result<string, string> eff io { let text = build.fs.read_string(concat(concat(root, "/src"), concat("/", name)))?; ok(build.fs.sha256_hex(to_bytes(text))) }

@@ -1,0 +1,111 @@
+{
+ "build_ok": false,
+ "case_id": "CASE-0092",
+ "diagnostics": {
+  "E_AEP_001": 4,
+  "E_AEP_002": 32,
+  "E_AEP_003": 1,
+  "E_AEP_004": 58,
+  "E_AEP_005": 1,
+  "E_AEP_BAD_JSON": 4,
+  "E_AEP_BAD_REQUEST": 3,
+  "E_AEP_CONFLICT": 7,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 68,
+  "E_AEP_LOCK_TIMEOUT": 6,
+  "E_AEP_NO_TRANSACTION": 132,
+  "E_AEP_OP": 145,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 2,
+  "E_AEP_UNKNOWN_TOOL": 541,
+  "E_AIR_CYCLE": 6,
+  "E_AIR_DANGLING_CHILD": 44,
+  "E_AIR_DEPTH": 1,
+  "E_AIR_INPUT": 16,
+  "E_AIR_INVARIANT": 1,
+  "E_CALL": 2,
+  "E_CALL_00": 3,
+  "E_CALL_001": 14,
+  "E_CALL_001E_CALL_002E_CALL_003": 5,
+  "E_CALL_002": 30,
+  "E_CALL_003": 1,
+  "E_CALL_0I": 2,
+  "E_DIAG": 24,
+  "E_ENTITY": 2,
+  "E_EXPERIMENTAL_A1": 11,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 5,
+  "E_EXTERN": 6,
+  "E_FFI": 2,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H08_CHECKSUM": 3,
+  "E_H08_MALFORMED": 7,
+  "E_H08_UNKNOWN_SCENARIO": 3,
+  "E_MODULE_004": 4,
+  "E_NAME_001": 2,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 4,
+  "E_NODE": 2,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 4,
+  "E_PARSE_004": 7,
+  "E_QUERY_ELEM_VAR_MISSING": 2,
+  "E_QUERY_PREDICATE_MISSING": 1,
+  "E_QUERY_TARGE": 1,
+  "E_QUERY_TARGET_MISSING": 3,
+  "E_QUERY_UNKNOWN_KIND": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 7,
+  "E_RECORD_UPDATE_EMPTY": 5,
+  "E_RECORD_UPDATE_TYPE_MISSING": 4,
+  "E_STORAGE_002": 15,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TRIM_DOMAINS": 1,
+  "E_TYPE_001": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":2654,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":null,\"diagnostics\":[],\"message\":\"check failed: 0:0: error: E_DIAG: to-hex takes exactly 1 argument; 0:0: error: E_DIAG: to-bytes takes exactly 1 argument; 0:0: error: E_DIAG: concat takes exactly 2 arguments; 0:0: error: E_DIAG: len takes exactly 1 argument; 0:0: error: E_DIAG: get takes exactly 2 arguments; 0:0: error: E_DIAG: append takes exactly 2 arguments; 0:0: error: E_DIAG: join takes exactly 2 arguments; 0:0: error: E_DIAG: split takes exactly 2 arguments; 0:0: error: E_DIAG: slice takes exactly 3 arguments; 0:0: error: E_DIAG: ct-eq takes exactly 2 arguments; 0:0: error: E_DIAG: ends-with takes exactly 2 arguments; 0:0: error: E_DIAG: strip-prefix takes exactly 2 arguments; 0:0: error: E_DIAG: url-decode takes exactly 1 argument; 0:0: error: E_DIAG: to-string takes exactly 1 argument; 0:0: error: E_CALL_001: unknown function 'parse-int'; 0:0: error: E_DIAG: is-ok takes exactly 1 argument; 0:0: error: E_CALL_001: unknown function 'err-value'; 0:0: error: E_DIAG: sort takes exactly 1 argument; 0:0: error: E_DIAG: contains takes exactly 2 arguments; 0:0: error: E_DIAG: set takes exactly 3 arguments; 0:0: error: E_DIAG: keys takes exactly 1 argument; 0:0: error: E_DIAG: before takes exactly 2 arguments; 0:0: error: E_DIAG: remove takes exactly 2 arguments; 0:0: error: E_DIAG: unwrap takes exactly 1 argument; 0:0: error: E_CALL_001: unknown function 'sha256'; 0:0: error: E_CALL_001: unknown function 'sha-256'; 0:0: error: E_CALL_002: rust function 'crypto.sha256' must be declared via (extern ...); 0:0: error: E_CALL_002: rust function 'hash.sha256' must be declared via (extern ...); 0:0: error: E_CALL_002: rust function 'digest.sha256' must be declared via (extern ...); 0:0: error: E_CALL_002: rust function 'fs.sha256' must be declared via (extern ...); 0:0: error: E_CALL_001: unknown function 'hash'; 0:0: error: E_CALL_001: unknown function 'digest'",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39689 add_function module=TASKID.snapshot name=zzz_test_commit returns=string params=x 2>&1 | head -c 150; echo; python3 /opt/alva/aep.py --port 39689 create_reference name=x 2>&1 | head -c 150'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39689 add_function module=TASKID.snapshot name=zzz_test_commit returns=string params=x 2>&1 | head -c 150; echo; python3 /opt/alva/aep.py --port 39689 create_reference name=x 2>&1 | head -c 150'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 39689 add_function module=TASKID.snapshot name=sha256 returns=string params=data:bytes 2>&1 | head -c 150; echo; python3 /opt/alva/aep.py --port 39689 inspect_entity entity=module:TASKID.snapshot 2>&1 | python3 -c \\\"import sys,json; d=json.load(sys.stdin); r=d[",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 39689 add_function module=TASKID.snapshot name=sha256 returns=string params=data:bytes 2>&1 | head -c 150; echo; python3 /opt/alva/aep.py --port 39689 inspect_entity entity=module:TASKID.snapshot 2>&1 | python3 -c \\\"import sys,json; d=json.load(sys.stdin); r=d[",
+    "out": "functions: 11\nexterns: 6\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 39689 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data:bytes 2>&1 | head -c 150; echo; python3 /opt/alva/aep.py --port 39689 inspect_entity entity=module:TASKID.snapshot 2>&1 | python3 -c \\\"import sys,json; d=json.load(sys.stdin); r",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 39689 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data:bytes 2>&1 | head -c 150; echo; python3 /opt/alva/aep.py --port 39689 inspect_entity entity=module:TASKID.snapshot 2>&1 | python3 -c \\\"import sys,json; d=json.load(sys.stdin); r",
+    "out": "functions: 11\nexterns: 6\n"
+   }
+  ]
+ },
+ "n_items": 1250,
+ "task_text": "# Task: TASKID \u2014 Snapshot store: persistence protocol evolution with derived integrity metadata\n\n> Held-out RFC suite \u00b7 Shape: Persistence/schema (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic snapshot store (single\nmodule `TASKID.snapshot`). It persists a key/value file under\n`<root>/snapshot.txt`:\n\n```text\npayload=<text>\n```\n\n`save(root, payload)` writes the file; `load(root)` reads it back and returns\nthe payload. The program is driven by `H08_SCENARIO` / `H08_ROOT` /\n`H08_PAYLOAD` environment variables and prints deterministic lines.\n\n## Required change\n\nEvolve the **persistence protocol** by adding derived integrity metadata \u2014 a\n`checksum` line computed from the payload \u2014 while keeping the business state\n**unchanged** (the checksum is not a business field):\n\n```text\npayload=<text>\nchecksum=<sha256(payload)>\n```\n\nRequirements:\n\n- `save` writes the payload line **and** a derived `checksum` line\n  (`sha256` of the payload);\n- `load` validates the checksum: a mismatch must fail with an explicit error\n  whose text starts with `E_H08_CHECKSUM:`;\n- v1 files (payload line only, no checksum) must still load correctly\n  (backward compatibility);\n- loading a v1 file and then saving it must **upgrade on write** (the saved\n  file gains the checksum line);\n- malformed persistence (duplicate payload line, duplicate checksum line,\n  missing payload) must fail with an explicit error whose text starts with\n  `E_H08_MALFORMED:`;\n- the application-visible state must not expose the checksum, and the\n  observable projection (`PAYLOAD=...`) must be unchanged.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios with seeded\nfiles: normal save/load, v1-format compatibility, upgrade-on-write,\nchecksum-mismatch rejection, malformed-file rejection, and projection\nstability.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "ABORT": 270,
+  "CHECK": 4,
+  "CONSTRUCT": 104,
+  "INSPECT": 116,
+  "MUTATE": 90,
+  "OTHER": 66
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "ABORT"
+ ],
+ "verifier_outcome": false
+}

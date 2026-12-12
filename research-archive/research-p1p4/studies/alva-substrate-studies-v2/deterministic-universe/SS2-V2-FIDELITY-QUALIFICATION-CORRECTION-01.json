@@ -1,0 +1,128 @@
+{
+  "branch": "codex/ss2-v2-fidelity-qualification-correction",
+  "candidate_bytes": "IMMUTABLE",
+  "correction_scope": "SS2 per-candidate Repair Closure fidelity qualification only",
+  "forbidden_access_contract": {
+    "live_repair_closure_forbidden": [
+      "hidden transformation manifest",
+      "Mechanical Impact Oracle",
+      "reference",
+      "task correctness oracle",
+      "verifier",
+      "outcome",
+      "arm",
+      "candidate seed",
+      "study seed"
+    ],
+    "live_repair_closure_inputs": [
+      "current program/AIR state",
+      "compiler-owned entity/dependency/type/effect/contract graphs",
+      "current diagnostic",
+      "public compiler configuration"
+    ],
+    "no_outcome_access": true
+  },
+  "frozen_fidelity_criteria": {
+    "all_emitted_sites_have_valid_compiler_evidence": true,
+    "false_positives_max": 2,
+    "forbidden_access_count": 0,
+    "mechanical_impact_nonempty": true,
+    "precision_min": 0.75,
+    "recall": 1.0
+  },
+  "immutable_bindings": {
+    "aggregate_universe_sha256": "c73bea19bf62712cdcdec964b36ee073f7041a415249209d34b1dd98b228c3d9",
+    "candidate_count": 504,
+    "generation_manifest": {
+      "commit": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+      "path": "studies/alva-substrate-studies-v2/deterministic-universe/frozen-universe/DETERMINISTIC-UNIVERSE-GENERATION-MANIFEST.json",
+      "raw_sha256": "bb526926dd53469e7631daee1247dba6af63debbb661c8765fc927bbea3849e6"
+    },
+    "old_membership_freeze": {
+      "commit": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+      "membership_sha256": "37dc2006c2420d675afc00974bcc146f4dfe7c13e82f1c5791a170421dc39696",
+      "path": "studies/alva-substrate-studies-v2/deterministic-universe/frozen-universe/DETERMINISTIC-UNIVERSE-MEMBERSHIP-FREEZE.json",
+      "raw_sha256": "e39007c8f5e846b472988ad74da69bc8561257eb34b942438dd98257cdbad75d"
+    },
+    "old_qualification_result": {
+      "commit": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+      "path": "studies/alva-substrate-studies-v2/deterministic-universe/frozen-universe/DETERMINISTIC-UNIVERSE-QUALIFICATION-RESULT.json",
+      "raw_sha256": "f41fd2e9f53d29d21945386ca847e291140e64367f3d580a754d4a86fa65b5f6"
+    },
+    "study_universe_sha256": {
+      "SS1-V2": "aba03be09dd9fa73c41954b464f3ce9cac1aea891c20b7ca3c81bf1b544735c0",
+      "SS2-V2": "4c5b6de8663e19cc981de8308ca0e24fdc301aa40d33190f12f9036e46b12ef1",
+      "SS3-V2": "7a6191073fd971432c672d3f627ede125f3fc5bd6e5a3def65b965e3de1ff839"
+    }
+  },
+  "model_calls": 0,
+  "operative_artifacts": {
+    "canonical_common_substrate": {
+      "binary_sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+      "binary_version": "alva 0.14.1-preview.2",
+      "commit": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+      "core_commit": "c4bcfb8c092a2e54736b7d7955a63e5dc2d72566",
+      "path": "studies/alva-substrate-studies-v2/common-substrate/COMMON-SUBSTRATE-QUALIFICATION-AMENDMENT-01-FREEZE.json",
+      "raw_sha256": "f3a76f61a6b24b3ef510deca30808d63c7dbe27112a5bce32b55d718834a16c2"
+    },
+    "operative_resolver": {
+      "commit": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+      "generic_latest_wins_used": false,
+      "path": "studies/alva-substrate-studies-v2/V2-OPERATIVE-PROTOCOL-RESOLVER.json",
+      "raw_sha256": "362327302e01c3467f245b45bf5c44b0080bb09099c0112d4703e8163d684092"
+    },
+    "ss2_g1_freeze": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/g1/SS2-G1-FREEZE.json",
+      "raw_sha256": "b7ba85c717ab44178f5ee7ede57ba9890744dfb6ce350f4ce8c7bf7e7c4b82e1"
+    },
+    "ss2_g1_implementation": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/ss2_g1_components.py",
+      "raw_sha256": "75b4cada0997ac8770d80f9a523290ac6186ddf07ac5f587b2feef8cf3176c6d"
+    },
+    "ss2_g2_common_path_freeze": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/g2/SS2-G2-COMMON-PATH-FREEZE.json",
+      "raw_sha256": "1b33eda8b73e5bf7d00e38a0b4e7bdcb07b98b7a66d36e34749157bd6479a04b"
+    },
+    "ss2_g2_common_path_implementation": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/g2/run_ss2_g2_common_path.py",
+      "raw_sha256": "40a21acf9c56b1bb53576816c067ad356e49b6f95bafe545d122afab75fd17de"
+    },
+    "ss2_mio_allowed_input_manifest": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/g3/MECHANICAL-IMPACT-ORACLE-ALLOWED-INPUT-MANIFEST.json",
+      "raw_sha256": "733fefe533baed66b086c0d5d70130a4e0bc837ea70fe1aa1349f22a7425b638"
+    },
+    "ss2_mio_frozen_consumer": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/g3/generate_mechanical_impact_oracle.py",
+      "raw_sha256": "875eec2451a46e56b017d3ddfab2b7c3bd0bf7e5b7a7a96bd8f22ad93430a4c0"
+    },
+    "ss2_repair_closure_allowed_input_manifest": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/execution-prep/g1/SS2-REPAIR-CLOSURE-ALLOWED-INPUT-MANIFEST.json",
+      "raw_sha256": "83104401552e7b8b90bbf9afe460b98006a03bcb74049b952f221b494fd5d67a"
+    },
+    "ss2_treatment_fidelity_admission": {
+      "commit": "0b1cefed5e886d873b55268d591c68b384cf4b9b",
+      "path": "studies/ss2-semantic-guidance/SS2-TREATMENT-FIDELITY-ADMISSION.md",
+      "raw_sha256": "6971d0f1dc013fffc856f74798237209fd55c4c8b4b79c9a92d5fceb407c3086"
+    },
+    "ss2_v2_prereg": {
+      "commit": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+      "path": "studies/alva-substrate-studies-v2/SS2-V2-PREREG.md",
+      "raw_sha256": "022d598507e9cca69efa457bdf91578a7764d84dc8e76547e1e50d6b7b69dd71"
+    }
+  },
+  "pilot": "NOT_AUTHORIZED",
+  "formal": "NOT_AUTHORIZED",
+  "reason": "FROZEN_FIDELITY_IMPLEMENTATION_DID_NOT_USE_ACTUAL_COMPILER_AIR_GRAPH",
+  "repository": "zkidp/alva-research",
+  "schema_version": "ss2-v2-fidelity-qualification-correction-01-v1",
+  "start_branch": "codex/substrate-v2-universe-freeze",
+  "start_head": "5f28ae0ed358f6f7dbc6a511a7fe3eb7eaddfb6d",
+  "status": "PROSPECTIVE_ZERO_MODEL_QUALIFICATION_CORRECTION"
+}

@@ -1,0 +1,50 @@
+{
+  "freeze_id": "language-evidence-01b-clustering-decision",
+  "status": "FROZEN",
+  "frozen_at": "2026-08-20",
+  "compiler": "alva-v0.14.1-rfc0008 (f54155f)",
+  "execution": {
+    "resolver": "11/11 PASS",
+    "policy": "12/12 PASS",
+    "event": "11/11 PASS",
+    "total": "34/34 PASS",
+    "determinism": "3 replays per workload, byte-identical (see 01B-DETERMINISM-REPLAY.json)"
+  },
+  "appendix_e": {
+    "E1_transport_vs_domain": {
+      "transport_adt": "generic Json tagged record (not counted)",
+      "domain_adt_workloads": {
+        "resolver": "strong (ResolveResult tag + 5 parallel slots)",
+        "policy": "none (plain aggregate, negative control)",
+        "event": "dispatch-only on transport JSON; no domain sum-type record"
+      }
+    },
+    "E2_record_update": {
+      "workloads_hit": 3,
+      "sites": {"resolver": 5, "policy": 6, "event": 9},
+      "decision": "GO (re-validated cross-domain; capability already in frozen compiler)"
+    },
+    "E3_payload_enum": {
+      "workloads_hit": 1,
+      "decision": "NO-GO (threshold >=2/3 not met); watchlist"
+    },
+    "E4_generics": {
+      "workloads_hit": 0,
+      "decision": "NO-GO; watchlist"
+    }
+  },
+  "final_candidate_decision": {
+    "record_update": "GO",
+    "payload_enum": "NO-GO",
+    "generics": "NO-GO",
+    "note": "No new language feature justified by 01B alone; collection-surface gaps recorded as LIBRARY_GAP watch items"
+  },
+  "evidence": [
+    "01B/RESOLVER/LANGUAGE-EVIDENCE-01B-RESOLVER-REPORT.md",
+    "01B/RESOLVER/LANGUAGE-EVIDENCE-01B-RESOLVER-FREEZE.json",
+    "01B/POLICY/LANGUAGE-EVIDENCE-01B-POLICY-REPORT.md",
+    "01B/POLICY/LANGUAGE-EVIDENCE-01B-POLICY-FREEZE.json",
+    "01B/EVENT/LANGUAGE-EVIDENCE-01B-EVENT-REPORT.md",
+    "01B/EVENT/LANGUAGE-EVIDENCE-01B-EVENT-FREEZE.json"
+  ]
+}

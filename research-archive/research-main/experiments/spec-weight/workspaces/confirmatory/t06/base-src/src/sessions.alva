@@ -1,0 +1,266 @@
+(module
+  (name "t06.sessions")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Session fill select main)
+
+  ;; T06 base v1: session prioritization by raw booking count.
+  ;;   filter: booked > 0
+  ;;   order : booked descending, ties keep input order (stable)
+  ;; The task changes selection/ordering to the fill ratio and adds a
+  ;; required min_fill parameter.
+
+  (type Session
+    (record
+      (field id (prim string))
+      (field track (prim string))
+      (field seats (prim i64))
+      (field booked (prim i64))))
+
+  (type SortState
+    (record
+      (field out (vec Session))
+      (field inserted (prim bool))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn fill
+    (params (param s Session))
+    (returns (prim i64))
+    (pure)
+    (body
+      (/ (* (field (ref s) "booked") (int 100)) (field (ref s) "seats"))))
+
+  (fn filter_booked
+    (params (param items (vec Session)))
+    (returns (vec Session))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref items)))
+        (acc out (vec Session) (vec Session))
+        (let s (call get (ref items) (ref i))
+          (if (> (field (ref s) "booked") (int 0))
+            (call append (ref out) (ref s))
+            (ref out))))))
+
+  ;; v1 comparator: booked descending
+  (fn better
+    (params (param a Session) (param b Session))
+    (returns (prim bool))
+    (pure)
+    (body
+      (> (field (ref a) "booked") (field (ref b) "booked"))))
+
+  ;; stable insertion sort (best-first) via fold
+  (fn insert_one
+    (params (param st SortState) (param item Session))
+    (returns SortState)
+    (pure)
+    (body
+      (let n (call len (field (ref st) "out"))
+        (let res
+          (fold i (range (int 0) (ref n))
+            (acc s SortState
+              (record SortState
+                (out (vec Session))
+                (inserted (bool false))))
+            (let cur (call get (field (ref st) "out") (ref i))
+              (if (field (ref s) "inserted")
+                (record-update SortState (ref s)
+                  (out (call append (field (ref s) "out") (ref cur))))
+                (if (call better (ref item) (ref cur))
+                  (record-update SortState (ref s)
+                    (out (call append
+                          (call append (field (ref s) "out") (ref item))
+                          (ref cur)))
+                    (inserted (bool true)))
+                  (record-update SortState (ref s)
+                    (out (call append (field (ref s) "out") (ref cur))))))))
+          (if (field (ref res) "inserted")
+            (ref res)
+            (record-update SortState (ref res)
+              (out (call append (field (ref res) "out") (ref item)))))))))
+
+  (fn sort_by_booked
+    (params (param items (vec Session)))
+    (returns (vec Session))
+    (pure)
+    (body
+      (let st
+        (fold i (range (int 0) (call len (ref items)))
+          (acc s SortState
+            (record SortState
+              (out (vec Session))
+              (inserted (bool false))))
+          (call insert_one (ref s) (call get (ref items) (ref i))))
+        (field (ref st) "out"))))
+
+  ;; v1: single-argument select (booked-based)
+  (fn select
+    (params (param sessions (vec Session)))
+    (returns (vec Session))
+    (pure)
+    (body
+      (call sort_by_booked (call filter_booked (ref sessions)))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_session
+    (params (param id (prim string)) (param track (prim string))
+            (param seats (prim i64)) (param booked (prim i64)))
+    (returns Session)
+    (pure)
+    (body
+      (record Session
+        (id (ref id))
+        (track (ref track))
+        (seats (ref seats))
+        (booked (ref booked)))))
+
+  (fn scenario_simple
+    (params)
+    (returns (vec Session))
+    (pure)
+    (body
+      (vec Session
+        (call mk_session (string "s1") (string "core") (int 100) (int 30))
+        (call mk_session (string "s2") (string "core") (int 100) (int 50))
+        (call mk_session (string "s3") (string "core") (int 100) (int 70)))))
+
+  (fn scenario_empty
+    (params)
+    (returns (vec Session))
+    (pure)
+    (body
+      (vec Session)))
+
+  (fn scenario_mixed
+    (params)
+    (returns (vec Session))
+    (pure)
+    (body
+      (vec Session
+        (call mk_session (string "s1") (string "core") (int 100) (int 50))
+        (call mk_session (string "s2") (string "core") (int 200) (int 80))
+        (call mk_session (string "s3") (string "pro") (int 50) (int 30))
+        (call mk_session (string "s4") (string "core") (int 100) (int 0))
+        (call mk_session (string "s5") (string "core") (int 100) (int 50)))))
+
+  (fn scenario_boundary
+    (params)
+    (returns (vec Session))
+    (pure)
+    (body
+      (vec Session
+        (call mk_session (string "s1") (string "core") (int 100) (int 50))
+        (call mk_session (string "s2") (string "core") (int 100) (int 50))
+        (call mk_session (string "s3") (string "core") (int 100) (int 49)))))
+
+  (fn scenario_single
+    (params)
+    (returns (vec Session))
+    (pure)
+    (body
+      (vec Session
+        (call mk_session (string "s1") (string "core") (int 100) (int 60)))))
+
+  (fn sum_booked
+    (params (param items (vec Session)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref items)))
+        (acc out (prim i64) (int 0))
+        (+ (ref out) (field (call get (ref items) (ref i)) "booked")))))
+
+  (fn print_selected
+    (params (param items (vec Session)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (== (call len (ref items)) (int 0))
+        (block
+          (call io.print (string "EMPTY"))
+          (ok (nil)))
+        (block
+          (fold i (range (int 0) (call len (ref items)))
+            (acc out (result (prim nil) (prim string)) (ok (nil)))
+            (let s (call get (ref items) (ref i))
+              (block
+                (call io.print
+                  (call concat (string "SESSION ")
+                    (call concat (field (ref s) "id")
+                      (call concat (string " ")
+                        (call concat (call to-string (call fill (ref s)))
+                          (call concat (string " ")
+                            (call to-string (field (ref s) "booked"))))))))
+                (ref out))))
+          (call io.print
+            (call concat (string "TOTAL ")
+              (call to-string (call len (ref items)))))
+          (call io.print
+            (call concat (string "BOOKED ")
+              (call to-string (call sum_booked (ref items)))))
+          (ok (nil))))))
+
+  (fn sc_simple
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_selected (call select (call scenario_simple)))))
+
+  (fn sc_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_selected (call select (call scenario_empty)))))
+
+  (fn sc_mixed
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_selected (call select (call scenario_mixed)))))
+
+  (fn sc_boundary
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_selected (call select (call scenario_boundary)))))
+
+  (fn sc_single
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_selected (call select (call scenario_single)))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T06_SCENARIO") (string "simple"))
+        (if (== (ref scenario) (string "simple"))
+          (call sc_simple)
+          (if (== (ref scenario) (string "empty"))
+            (call sc_empty)
+            (if (== (ref scenario) (string "mixed"))
+              (call sc_mixed)
+              (if (== (ref scenario) (string "boundary"))
+                (call sc_boundary)
+                (if (== (ref scenario) (string "single"))
+                  (call sc_single)
+                  (err (call concat (string "E_T06_UNKNOWN_SCENARIO: ") (ref scenario))))))))))))

@@ -1,0 +1,22 @@
+{
+  "schema_version": "alva-substrate-v2-common-qualification-amendment-v1",
+  "status": "AUTHORIZED_INSTRUMENTATION_ONLY",
+  "preserves": "COMMON-SUBSTRATE-QUALIFICATION-RUN-02.json",
+  "canonical_binary_sha256": "d21a8fb384067bdb6285fd8fefc6a1e4e5eab9f9deccf84aff4ff03cbc68c4ad",
+  "canonical_core_commit": "c4bcfb8c092a2e54736b7d7955a63e5dc2d72566",
+  "fact": "authoritative_commit_failpoint is compiled only under #[cfg(debug_assertions)] and is unavailable by design in the canonical release binary",
+  "authorized": [
+    "external Linux crash injector for the four frozen M5 durability boundaries",
+    "disabled-injector equivalence control",
+    "separate M4 and M5 reporting",
+    "complete SS3 M1-M12 replay on the unchanged canonical binary"
+  ],
+  "prohibited": [
+    "modify alva-core",
+    "rebuild or replace the canonical binary",
+    "rerun SS1 or SS2",
+    "model calls or candidate content",
+    "pilot or formal execution"
+  ],
+  "model_calls": 0
+}

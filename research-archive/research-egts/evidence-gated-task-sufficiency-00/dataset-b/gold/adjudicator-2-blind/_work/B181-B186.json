@@ -1,0 +1,458 @@
+{
+  "B181": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B181-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "oneOf matches more than one #ref or Property"
+          },
+          {
+            "source": "body",
+            "exact_text": "when i try to test oneOf under reference object, it matches single individual input data with all the schemas under oneOf and giving error as below."
+          },
+          {
+            "source": "body",
+            "exact_text": "request body has an error: doesn't match the schema: input matches more than one oneOf schemas"
+          }
+        ],
+        "proposition": "kin-openapi currently reports 'input matches more than one oneOf schemas' for inputs that appear to match a single oneOf branch.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug report with reproduction but no explicit expected-behavior statement or asserted obligation."
+  },
+  "B182": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B182-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "User variables and functions will shadow these standard ones, so new additions to the standard won't change the meaning of user programs. However, it means that some users will not be able to access new functionality without potentially changing their user environment to rename things out of the way - which can be burdensome if they have a large library of expressions for that environment."
+          }
+        ],
+        "proposition": "Adding standard definitions can be blocked for users whose environments shadow the names.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive context does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B182-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Annex the cel.* namespace for language extensions"
+          },
+          {
+            "source": "body",
+            "exact_text": "Proposed that the `cel.*` namespace be reserved for the standard CEL language."
+          }
+        ],
+        "proposition": "The cel.* namespace should be reserved for the standard CEL language.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B182-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Perhaps also add new entires to the unqualified namespace for more streamlined use when there is no collision."
+          }
+        ],
+        "proposition": "New standard entries should also be added to the unqualified namespace for streamlined use when there is no collision.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'Perhaps' provisional proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B182-O4",
+        "evidence_order": 4,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Perhaps also copy all existing standard definitions into the `cel.*` namespace for uniformity, and to allow full use of unqualified names."
+          }
+        ],
+        "proposition": "All existing standard definitions should be copied into the cel.* namespace for uniformity.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'Perhaps' provisional proposal preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B182-O5",
+        "evidence_order": 5,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Perhaps use a modification of the container mechanism to implement the previous two properties."
+          }
+        ],
+        "proposition": "A modification of the container mechanism should implement the namespace properties.",
+        "modality": "SPECULATIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule4: speculative implementation sketch preserved as non-obligatory",
+          "rule6: no distinct target-state proposition beyond the earlier proposals"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B182-O2",
+      "B182-O3",
+      "B182-O4"
+    ],
+    "valid_obligation_count": 3,
+    "gate_traces": [
+      {
+        "obligation_id": "B182-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: CEL language namespace design."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The exact set of names/definitions reserved under cel.* is not enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The namespace reservation semantics (shadowing, access rules, migration) are not specified."
+        }
+      },
+      {
+        "obligation_id": "B182-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: adding new standard entries when no collision exists."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of entries to add to the unqualified namespace is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The resolution rules between unqualified and cel.* entries are not specified."
+        }
+      },
+      {
+        "obligation_id": "B182-O4",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the standard library definition set."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of standard definitions to copy is not enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The uniformity/duplication semantics for cel.* definitions are not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Namespace-annexation proposal with multiple provisional sub-proposals, all under-specified."
+  },
+  "B183": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B183-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "This is a FR to locally pull in 2.4.0, and commit fixes to the issues so the new error prone is clean."
+          }
+        ],
+        "proposition": "The repository should pull in errorprone 2.4.0 locally and commit fixes so the new errorprone is clean.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: FR proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B183-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B183-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: building with errorprone 2.4.0 with warnings-as-errors."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the java-json-tools repos' builds."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: errorprone 2.4.0 is used and builds pass cleanly after committed fixes."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Dependency/toolchain FR with a clear objective."
+  },
+  "B184": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B184-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "When I tried to update past 0.16 I now have a \"Duplicate field `length`\" bug when I try to use duplicate fields like so"
+          },
+          {
+            "source": "body",
+            "exact_text": "where I intentionally use two different length checks to create two different messages."
+          }
+        ],
+        "proposition": "The validator currently rejects duplicate length attributes used to produce different messages.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B184-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Is there a way to still create two different messages or will I have to just combine them into one message like: \"string was empty or had more than 32 characters\"?"
+          }
+        ],
+        "proposition": "There should be a way to create different messages for too-short and too-long lengths.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Bug description plus a question; no obligation asserted."
+  },
+  "B185": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B185-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "It seems check-jsonschema currently does not support any setting to explicitly parse input as YAML 1.1."
+          },
+          {
+            "source": "body",
+            "exact_text": "This directive seems not to be respected by check-jsonschema."
+          }
+        ],
+        "proposition": "check-jsonschema currently does not respect YAML version directives or offer a YAML 1.1 parsing setting.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B185-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Support YAML 1.1"
+          },
+          {
+            "source": "body",
+            "exact_text": "I would be grateful, if it could also be supported by check-jsonschema."
+          }
+        ],
+        "proposition": "check-jsonschema should support parsing input as YAML 1.1 (e.g., respecting the %YAML directive).",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: polite request preserved as a proposal",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B185-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B185-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing YAML input, including files with YAML version directives."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The supported YAML versions/options and the exact parsing behavior (ruamel typ/pure selection) are not determined."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The setting/interface for YAML 1.1 parsing is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "YAML-version support request with unspecified options and behavior."
+  },
+  "B186": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B186-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "However, `transform` does not export the transform variable - https://github.com/epoberezkin/ajv-keywords/blob/master/keywords/transform.js#L4 - and so there's literally no way for users to add custom transformations."
+          }
+        ],
+        "proposition": "The transform keyword currently provides no way for users to add custom transformations.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B186-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Allow adding custom transform filters"
+          },
+          {
+            "source": "body",
+            "exact_text": "I think you should export the `transform` variable like you do in `dynamicDefaults` and allow people to add their own transformations"
+          }
+        ],
+        "proposition": "The transform keyword should export its transform variable (like dynamicDefaults exports DEFAULTS) so users can add custom transformations.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with a concrete pattern reference"
+        ],
+        "alternative_solution_note": "Adding built-in transformations (issues #95/#66) is rejected in favor of the extension point."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B186-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B186-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: users registering custom transforms for the transform keyword."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the transform keyword's extension point."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The extension contract is specified by reference to the dynamicDefaults DEFAULTS pattern: export the transform variable for user additions."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Extension-point proposal with a concrete existing pattern defining the contract."
+  }
+}

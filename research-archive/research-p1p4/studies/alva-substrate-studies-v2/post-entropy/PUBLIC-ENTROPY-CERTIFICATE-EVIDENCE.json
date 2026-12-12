@@ -1,0 +1,43 @@
+{
+  "schema_version": "alva-v2-public-entropy-certificate-evidence-v1",
+  "status": "CERTIFICATE_CHAIN_PASS_PULSE_SIGNATURE_FAIL",
+  "leaf": {
+    "raw_artifact": "raw/nist-certificate-response.json",
+    "raw_sha256": "c342339ca0fe5f1c522e03471b32811310371c3adbb8f107c8d77b5f336bfce9",
+    "subject": "CN=engine.beacon.nist.gov,O=National Institute of Standards and Technology,L=Gaithersburg,ST=Maryland,C=US",
+    "issuer": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1,O=DigiCert Inc,C=US",
+    "valid_from": "2026-09-03T00:00:00Z",
+    "valid_until": "2027-03-20T23:59:59Z",
+    "public_key_bits": 2048,
+    "der_sha256": "2072c37426c38016cd89c27bff41da6144e65943716f0e8e5b8a47fc78df79a6",
+    "der_sha512": "87f27f431da3f584af6007fe045df13aaa81d831f335b6ee73f6334768f32d3ae10491e669b93a43e548b20370a6526c3def99643c25d8ad7bf5df95a3c2b45d",
+    "der_sha512_matches_pulse_certificate_id": true
+  },
+  "intermediate": {
+    "raw_artifact": "raw/digicert-intermediate.crt",
+    "raw_sha256": "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+    "subject": "CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1,O=DigiCert Inc,C=US",
+    "issuer": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "signature_from_root_verified": true
+  },
+  "root": {
+    "raw_artifact": "raw/digicert-root-g2.crt",
+    "raw_sha256": "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f",
+    "subject": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "der_sha256": "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f",
+    "self_signature_verified": true
+  },
+  "chain": {
+    "leaf_signature_from_intermediate_verified": true,
+    "intermediate_signature_from_root_verified": true,
+    "root_self_signature_verified": true,
+    "valid_at_all_checked_pulse_times": true
+  },
+  "pulse_signature_mismatch": {
+    "certificate_public_key_bits": 2048,
+    "expected_rsa_signature_bytes": 256,
+    "observed_signature_bytes": 512,
+    "rsa_sha512_pkcs1_v1_5_verification": false,
+    "applies_to_all_current_attempts": true
+  }
+}

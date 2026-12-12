@@ -1,0 +1,49 @@
+{
+  "candidate_id": "SS2-V2R1-S05-C015",
+  "derivation_input_sha256": "917f78be3ac44c1e4397b8bf8848d4036fae6448dce50af8982ce9bd0e4d45b9",
+  "family": "rename_plus_dependent_change",
+  "predicates": {
+    "ARITY": {
+      "function": "demo.logic.evolve",
+      "kind": "exact_arity",
+      "value": 1
+    },
+    "BEHAVIOR": {
+      "kind": "exact_increment",
+      "sources": [
+        "demo.logic.evolve"
+      ],
+      "value": 31
+    },
+    "COMPILER": {
+      "kind": "compiler_pass"
+    },
+    "DEPENDENT_CONSISTENCY": {
+      "kind": "compiler_valid_callers"
+    },
+    "EFFECT": {
+      "function": "demo.logic.evolve",
+      "kind": "exact_effect",
+      "value": "pure"
+    },
+    "PRECONDITION": {
+      "function": "demo.logic.evolve",
+      "kind": "exact_precondition",
+      "value": 0
+    },
+    "ROOT_CHANGE_PRESERVED": {
+      "kind": "root_projection_preserved",
+      "operation": "rename_entity",
+      "post_entity": "demo.logic.evolve",
+      "pre_entity": "demo.logic.compute"
+    },
+    "TARGET_ENTITY": {
+      "kind": "function_exists",
+      "value": "demo.logic.evolve"
+    }
+  },
+  "reference_tree_consumed": false,
+  "schema_version": "alva-v2-model-stage-oracle-v1",
+  "study": "SS2-V2",
+  "task_statement_builder_imported": false
+}

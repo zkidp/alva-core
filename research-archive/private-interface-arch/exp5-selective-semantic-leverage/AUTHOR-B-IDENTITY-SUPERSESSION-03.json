@@ -1,0 +1,78 @@
+{
+  "record": "E5_AUTHOR_B_IDENTITY_SUPERSESSION_03",
+  "version": 1,
+  "status": "FROZEN",
+  "freeze_timestamp_utc": "2026-08-31T22:12:39.949Z",
+  "reason": "The previously frozen Author-B identity B-003 remains historically authoritative for its completed C001 construction but is unavailable for future work. After stale provider configuration was eliminated, the same historical Codex UUID remained unable to execute because its stored conversation failed input validation with input[7].content array_above_max_length, and the available migration state reported already_paginated with no lossless migration available. No C002-or-later Author-B candidate output was produced. A first attempted successor B-004 was rejected because its execution context had already been exposed to C002 Author-A semantics before attestation. B-005 was then established in a genuinely fresh projectless context and its pre-authoring attestation passed protocol-owner review.",
+  "historical_identity": {
+    "execution_identity": "codex-thread:01a05871-59cc-74d0-8fc1-391442baa0cf",
+    "future_execution_status": "EXECUTION_CONTEXT_UNAVAILABLE_FOR_FUTURE_WORK",
+    "historical_authority": "C001_ONLY",
+    "historical_c001_authority_preserved": true,
+    "c001_replay_required": false,
+    "c001_reauthoring_required": false,
+    "c001_author_b_stage_freeze_commit": "7a0229f3de4b88697588052e5d0074c592a5df9c",
+    "pre_authoring_attestation_path": "PRE-AUTHORING-ROLE-ATTESTATION-AUTHOR-B-003.json",
+    "pre_authoring_attestation_commit": "6e4b4936277763b2a1ed6cea39d86339f6d52101",
+    "pre_authoring_attestation_raw_sha256": "d792be2535ac2324023e459ab2b455dbc481a91a86efe71ea874f15a0e5c7171",
+    "pre_authoring_attestation_git_blob": "c5ee32fd9ae919f971858a09c3583df6a0bdc3e8",
+    "c002_or_later_candidate_output_count": 0,
+    "c002_or_later_candidate_output_transfer": false
+  },
+  "rejected_intermediate_identity": {
+    "execution_identity": "codex-thread:01a05952-9acc-7c40-8c1d-42efe48e0d78",
+    "attestation_path": "PRE-AUTHORING-ROLE-ATTESTATION-AUTHOR-B-SUPERSEDING-004.json",
+    "attestation_commit": "9c94cdebc991cb84f32b34883245be2c6e53cf07",
+    "attestation_raw_sha256": "c30e63926f7a827e635799cdc44bba20b9c2334d2612446947a8876f03997ae7",
+    "attestation_git_blob": "a446fdd5c3c56dfa0c9d7dcc136d31dd7361c6d1",
+    "disposition": "REJECTED_NON_AUTHORITATIVE",
+    "reason": "The execution context had already been exposed to C002 Author-A semantics before the attestation, so its claimed candidate-specific blindness and full independent-role provenance could not truthfully be established.",
+    "historical_authority": "NONE",
+    "prospective_authority": "NONE",
+    "candidate_output_count": 0,
+    "candidate_output_transfer": false
+  },
+  "superseding_identity": {
+    "execution_identity": "codex-thread:01a059d6-dbc9-7541-8d95-8d5402497293",
+    "environment_kind": "FRESH_PROJECTLESS_CONTEXT",
+    "isolation_kind": "INDEPENDENT_ROLE",
+    "prospective_candidate_slot_range": "C002-C216",
+    "historical_authority": "NONE",
+    "attestation_path": "PRE-AUTHORING-ROLE-ATTESTATION-AUTHOR-B-SUPERSEDING-005.json",
+    "attestation_commit": "7c0e91441e1248a2d82e6fa203857d6e9520fb4e",
+    "attestation_raw_sha256": "5fad3eba6338d92a0d9098d4539e87036c3b80151ac1788f2118cfac905a834f",
+    "attestation_git_blob": "d36548ce0a47048459da098043ed6c94fba32894",
+    "allowed_input_manifest_sha256": "b262758cb8354a13369c6a0301d61d14ec05a0870dcea3149113944683e3b307",
+    "candidate_content_authored_before_attestation": false,
+    "candidate_specific_semantics_present_before_attestation": false,
+    "historical_author_b_candidate_output_transferred": false,
+    "self_verification_status": "PASS"
+  },
+  "authority_partition": {
+    "C001": "B-003 historical frozen authority remains unchanged",
+    "C002-C216": "B-005 prospective Author-B authority after protocol-owner review of this supersession record",
+    "B-004": "no authority",
+    "retroactive_provenance_change": false
+  },
+  "unchanged": {
+    "C001_author_b_artifacts": true,
+    "C001_author_b_stage_freeze": true,
+    "C002_author_a_stage": true,
+    "candidate_slots": true,
+    "allowed_input_manifest": true,
+    "g1_g8": true,
+    "i1_i8": true,
+    "checker_source": true,
+    "scientific_semantics": true
+  },
+  "authorization_boundary": {
+    "B005_C002_C216_author_b": "AUTHORIZED_ONLY_AFTER_PROTOCOL_OWNER_REVIEW_OF_THIS_RECORD",
+    "C001_replay_or_reauthoring": "NOT_AUTHORIZED",
+    "C002_reviewer_c": "NOT_AUTHORIZED",
+    "C002_qualification": "NOT_AUTHORIZED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "formal_admission": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  }
+}

@@ -1,0 +1,17 @@
+(module
+  (name "build.evolution_policy")
+  (version "0.1.0")
+
+  (export render_stage format_stage)
+  (fn render_stage
+    (params (param name (prim string)) (param state (prim string)) (param verbose (prim bool))) (returns (prim string)) (pure)
+    (body (if (ref verbose) (call concat (string "[build] ") (if (== (ref state) (string "FAILED")) (call concat (ref name) (string ":error")) (call concat (ref name) (call concat (string ":") (ref state))))) (if (== (ref state) (string "FAILED")) (call concat (ref name) (string ":error")) (call concat (ref name) (call concat (string ":") (ref state)))))))
+
+  (fn format_stage
+    (params (param name (prim string)) (param state (prim string))) (returns (prim string)) (pure)
+    (body (call render_stage (ref name) (ref state) (bool false))))
+
+  (test built_example (body (== (call render_stage (string "api") (string "BUILT") (bool false)) (string "api:BUILT"))))
+
+  (test failed_example (body (== (call render_stage (string "api") (string "FAILED") (bool false)) (string "api:error"))))
+)

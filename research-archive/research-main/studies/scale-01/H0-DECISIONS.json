@@ -1,0 +1,53 @@
+{
+  "study": "SCALE-01",
+  "decision": "H0",
+  "date": "2026-11-29",
+  "status": "DECIDED_BEFORE_MODEL_RUNS",
+  "pilot": {
+    "tasks": 3,
+    "scales": [
+      "S1",
+      "S4"
+    ],
+    "arms": [
+      "T0",
+      "T1",
+      "N"
+    ],
+    "repetitions_per_cell": 2,
+    "runs": 36
+  },
+  "budget": {
+    "scope": "All SCALE-01 experimental provider calls, including pilot, formal, conditional Python comparison, authorized replication and failed/infrastructure calls with reported usage. No phase resets.",
+    "reported_total_tokens_cap": 100000000,
+    "cached_input_included": true,
+    "reasoning_is_subset_not_added_again": true,
+    "prior_syntax_studies_included": false,
+    "automatic_increase_allowed": false,
+    "before_request": "Persist a shared cumulative ledger; reserve a conservative bound for the next complete request including input and frozen output limit; do not dispatch if remaining budget is insufficient or the bound is unknown.",
+    "unknown_usage": "Keep usage unknown, retain request/response hashes and stop new scheduling; never substitute zero.",
+    "limit_outcome": "An interrupted started slot is a budget failure; unstarted slots remain NOT_RUN in the frozen schedule. An incomplete batch cannot support its complete confirmatory analysis.",
+    "implementation_status": "Required and must be tested before H8; this decision does not claim existing controllers enforce the global cap."
+  },
+  "per_run_initial_limits": {
+    "tool_observations": 150,
+    "reported_tokens": 2000000,
+    "active_seconds": 900
+  },
+  "gates": {
+    "no_experimental_provider_calls_now": true,
+    "H7_required_before_H8": true,
+    "H7_must_record_actual_cumulative_usage_and_remaining_budget": true
+  },
+  "independence": {
+    "current_context_has_seen_task_material": true,
+    "H3_H4_H5_require_task_unexposed_sessions": true
+  },
+  "unchanged": [
+    "O1",
+    "WP5 scoring and thresholds",
+    "sealed tasks and draw",
+    "existing outcomes",
+    "per-run limit calibration rule"
+  ]
+}

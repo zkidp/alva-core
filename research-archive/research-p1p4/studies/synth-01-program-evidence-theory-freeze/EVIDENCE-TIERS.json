@@ -1,0 +1,206 @@
+{
+  "schema": "alva.synth-01.evidence-tiers.v1",
+  "research_start": "b0cc778d8ea9e5ee647030ea5f1ca6d5c3cbfb0d",
+  "model_generation_calls": 0,
+  "input_token_calls": 0,
+  "pooling_rule": "HETEROGENEOUS_DEVELOPMENTAL_RUNS_MUST_NOT_BE_POOLED_INTO_A_FORMAL_EFFECT_ESTIMATE",
+  "tiers": {
+    "CONFIRMATORY_FROZEN": "Prespecified formal analysis over frozen tasks and outcomes; wording remains bounded by the operative disposition.",
+    "DEVELOPMENTAL_REPLICATED": "A developmental signal was tested again under a separately frozen replication; no confirmatory significance or generalization claim.",
+    "DEVELOPMENTAL_SINGLE_STUDY": "One bounded developmental study or pilot; descriptive within its exact population and treatment.",
+    "EXPLORATORY_SYNTHESIS": "Post-study descriptive synthesis that preserves study boundaries and makes no pooled effect claim.",
+    "UNSUPPORTED": "Not established by the frozen evidence; prohibited as a program conclusion."
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "The tested compact interface was correctness-noninferior to the verbose equivalent and reduced the paired geometric token estimand by 46.607%.",
+      "tier": "CONFIRMATORY_FROZEN",
+      "studies": ["SS1-V2"],
+      "result_artifacts": [{"path": "reports/v2/formal-confirmatory-analysis/SS1-FORMAL-CONFIRMATORY-ANALYSIS.json", "sha256": "19ea4df8c8c0fef264504557852c1317e53703563ff44f995c35e32c5443a662"}],
+      "allowed_wording": "The frozen SS1 co-primary tests passed in the tested population; C and V had equal task correctness and C reduced the paired geometric token estimand by 46.607%.",
+      "prohibited_wording": "SS1 passed overall, compact interfaces are always better, or token savings imply safety.",
+      "limitations": ["Final disposition is HOLD_SS1_SAFETY_RATE_NOT_EVALUABLE.", "One model snapshot and controlled generated programs.", "The interface bundle, not one serialization feature, is identified."]
+    },
+    {
+      "id": "C02",
+      "claim": "Structured and plain equivalent diagnostics produced identical task-level correctness in SS2.",
+      "tier": "CONFIRMATORY_FROZEN",
+      "studies": ["SS2-V2 representation S-P"],
+      "result_artifacts": [{"path": "reports/v2/formal-confirmatory-analysis/SS2-FORMAL-CONFIRMATORY-ANALYSIS.json", "sha256": "487ba59714188fe70bbf21e7585a5bd138399d6f1fe4fdabcb4f8c4f8e164818"}],
+      "allowed_wording": "S-P task-level mean was 0 with the interval wholly inside the frozen ±0.05 equivalence bounds.",
+      "prohibited_wording": "Representation never matters or the structured diagnostic was intrinsically useless.",
+      "limitations": ["Both P and S were at 100% session correctness, creating a ceiling.", "This comparison does not isolate other semantic representations."]
+    },
+    {
+      "id": "C03",
+      "claim": "The tested compiler-derived repair-closure bundle failed its primary hypothesis and underperformed structured diagnostics by 17.014 percentage points.",
+      "tier": "CONFIRMATORY_FROZEN",
+      "studies": ["SS2-V2"],
+      "result_artifacts": [{"path": "reports/v2/formal-confirmatory-analysis/SS2-FORMAL-CONFIRMATORY-ANALYSIS.json", "sha256": "487ba59714188fe70bbf21e7585a5bd138399d6f1fe4fdabcb4f8c4f8e164818"}],
+      "allowed_wording": "R-S was -0.170139 and the frozen SS2 primary failed.",
+      "prohibited_wording": "Compiler feedback is generally harmful or every repair hint reduces correctness.",
+      "limitations": ["Failures concentrated in two of eight strata.", "The repair-closure bundle, not each component, is identified.", "Unnecessary-site safety was not evaluable from the frozen schema."]
+    },
+    {
+      "id": "C04",
+      "claim": "The tested authoritative transactional coordination bundle failed its primary hypothesis and underperformed source-plus-Git coordination by 18.519 percentage points.",
+      "tier": "CONFIRMATORY_FROZEN",
+      "studies": ["SS3-V2"],
+      "result_artifacts": [{"path": "reports/v2/formal-confirmatory-analysis/SS3-FORMAL-CONFIRMATORY-ANALYSIS.json", "sha256": "cd07e8a56a9b613dcc138185fb2f0cb8dd8487a43734e0b8e144ff5a500b956a"}],
+      "allowed_wording": "A-G was -0.185185 and the frozen SS3 primary failed; no targeted Arm-A fail-closed event was observed.",
+      "prohibited_wording": "Transactions are intrinsically harmful, Git is universally superior, or no safety risk exists.",
+      "limitations": ["One model and generated task population.", "Authority-and-recovery bundle is identified, not transactions in general.", "Absence of observed targeted events is not proof of universal safety."]
+    },
+    {
+      "id": "C05",
+      "claim": "A large semantic program map was delivered but did not unlock an edit in the single W02-1 run.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["WF02-COMMON-DEV-04"],
+      "result_artifacts": [{"path": "studies/wf-02-common-dev-04/results/RESULT.json", "sha256": "eda95bc37bd1473e4737860a1cdd15b3b659a40faa02d9f825fb82307023bcb9"}, {"path": "studies/wf-02-common-dev-04/results/REPORT.md", "sha256": "b4fb7ea69c345f56efbd3d31bd5e8ba2ef7596d34cc3a8840aa1a6c2260c7754"}],
+      "allowed_wording": "In one prospective run, the repeated map added 10,031 measured input tokens per request and the run ended unchanged.",
+      "prohibited_wording": "Semantic maps cannot help agents.",
+      "limitations": ["One task and one run.", "No semantic observation call.", "No causal attribution among map size, model familiarity, and workflow."]
+    },
+    {
+      "id": "C06",
+      "claim": "Immediate post-edit compiler feedback was faithfully delivered but did not close construction in the tested developmental slots.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["CL-MECH-02"],
+      "result_artifacts": [{"path": "studies/cl-mech-02-immediate-post-edit-check/results/RESULTS.json", "sha256": "85e417fc724b4e895304fb211e0b1c4ca51620cf182a38a5fdc73b3ffa49ff40"}, {"path": "studies/cl-mech-02-immediate-post-edit-check/results/REPORT.md", "sha256": "3469d50ba0a42dd18c45ac79b74c326b74665e5184666488c9c0c35d46f4ac1d"}],
+      "allowed_wording": "Automatic diagnostics were byte-faithful where a following request existed, but the tested C1 slots did not gain final construction closure.",
+      "prohibited_wording": "Compiler feedback is ineffective in general or late action caused every failure.",
+      "limitations": ["Six developmental slots.", "All final sources compile-failed.", "Late action is descriptive, not a proven cause."]
+    },
+    {
+      "id": "C07",
+      "claim": "Static compact projection produced an earlier-action and closure signal in its discovery study.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["CL-MECH-03"],
+      "result_artifacts": [{"path": "studies/cl-mech-03-compact-actionable-projection/results/RESULTS.json", "sha256": "a8ccf3720dd3609445a191f4bbd2d16d6d7fb649c0aae9e5da95aeb914c0de4f"}, {"path": "studies/cl-mech-03-compact-actionable-projection/results/REPORT.md", "sha256": "60b7749da942368608ac4504dcbcb71c828d8f2855d7acf559f060b2610f1ac2"}],
+      "allowed_wording": "C1 was paired-earlier on two of three discovery tasks and one C1 run reached full task closure.",
+      "prohibited_wording": "Compact projection improves correctness.",
+      "limitations": ["Discovery evidence only.", "Three tasks.", "Repeated projection itself had a material token footprint."]
+    },
+    {
+      "id": "C08",
+      "claim": "The earlier-action signal from static compact projection was partially replicated, but closure gain was not established.",
+      "tier": "DEVELOPMENTAL_REPLICATED",
+      "studies": ["CL-MECH-03", "CL-REP-01"],
+      "result_artifacts": [{"path": "studies/cl-rep-01-compact-projection-replication/results/RESULTS.json", "sha256": "c411602c5710ba67838c1d8df1d6be4f068bc4e8d7407666064c2c5b8db6bba2"}, {"path": "studies/cl-rep-01-compact-projection-replication/results/REPORT.md", "sha256": "2540a368d9b290b499621456ab221b50ccf07adc21a8c2d4aa9c1f6b19f860b8"}],
+      "allowed_wording": "The exact replication was paired-earlier in 3/6 pairs and is classified PARTIALLY_REPLICATED; it did not establish a closure gain.",
+      "prohibited_wording": "The compact projection effect replicated fully or was statistically confirmed.",
+      "limitations": ["Small developmental replication.", "Task-specific heterogeneity.", "One full task PASS occurred in the replication and it was in C0."]
+    },
+    {
+      "id": "C09",
+      "claim": "On-demand navigation was consumed in one treatment task but produced no net-economy success.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["CL-MECH-05"],
+      "result_artifacts": [{"path": "studies/cl-mech-05-on-demand-navigation/results/RESULTS.json", "sha256": "60c41324363df4ff2f96b9818f8364c3078420b43c4d4990b2f0af17ec1980e4"}, {"path": "studies/cl-mech-05-on-demand-navigation/results/REPORT.md", "sha256": "c19a6ac0aa2b7e8e9bd0b237fb82d456224562d9c2725e0e32c01f2270126a7b"}],
+      "allowed_wording": "Successful navigation consumption was 1/3 and the strict net-economy conjunction held in 0/3 pairs; the mechanism is stopped for this scope.",
+      "prohibited_wording": "On-demand semantic navigation never helps.",
+      "limitations": ["Three paired tasks.", "No replication or significance test.", "Specific tool and task population only."]
+    },
+    {
+      "id": "C10",
+      "claim": "The explicit transactional substrate imposed observed call/token cost without utility in P3-01.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["P3-01", "P3-02 audit"],
+      "result_artifacts": [{"path": "studies/p3-01-python-transactional-substrate/RESULTS.json", "sha256": "963826d3007cb298e141b29d33982c6eab0eeb144c32859ea2f4bbd920c289c8"}, {"path": "studies/p3-01-python-transactional-substrate/SAFETY-RESULTS.json", "sha256": "1816fedac029df7ac1250f58760bd5c05835934cc9eeb531f5bfd7236cfbc749"}, {"path": "studies/p3-01-python-transactional-substrate/REPORT.md", "sha256": "5c9e7cca53ce46cce3ef13b96d7fe38dc3221e54f9d4cf849fa2311a2a1bc77c"}, {"path": "studies/p3-02-explicit-transaction-lifecycle-burden-audit/LIFECYCLE-ACCOUNTING.json", "sha256": "cee1d0f57ef77b2a9a0fd9f7e7df84163ff951694fcd9854b3649d3ee87b47e2"}],
+      "allowed_wording": "Within P3-01, S1 passed 1/6 tasks versus S0 5/6, used more provider tokens, and spent 49/144 tool calls on lifecycle operations.",
+      "prohibited_wording": "Transaction ceremony caused failure or Python proves ALVA transaction behavior.",
+      "limitations": ["Small Python developmental pilot.", "The audit is descriptive over the same study, not independent replication.", "Safety events were absent in both arms."]
+    },
+    {
+      "id": "C11",
+      "claim": "Transparent transaction execution removed visible lifecycle calls but produced a mixed utility result.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["P3-03"],
+      "result_artifacts": [{"path": "studies/p3-03-transparent-transactional-substrate/RESULTS.json", "sha256": "62f21ec5f79d84471bbc3c3dbac42fdd3b18de705d2258cc74ca46b991d75161"}, {"path": "studies/p3-03-transparent-transactional-substrate/CONCURRENT-RESULTS.json", "sha256": "27c6c285f1d67e1076bb8adb185b2e6d5d5b9656c849d75bbf231c179372a5de"}, {"path": "studies/p3-03-transparent-transactional-substrate/REPORT.md", "sha256": "47f85eb2f4b4565f6d04b1f76e147cfb0f092f737a05d8f7d0b8271d03be036f"}],
+      "allowed_wording": "S1 matched S0 on five pairs, was worse on one, used fewer total tokens, and had equal 1/3 concurrent recovery.",
+      "prohibited_wording": "Transparent transactions improve efficiency or eliminate transaction costs.",
+      "limitations": ["Six fresh developmental tasks.", "No significance test.", "Mixed outcomes do not identify a causal mechanism."]
+    },
+    {
+      "id": "C12",
+      "claim": "Validity or atomic publication did not imply behavioral closure across the bounded P3 inventories.",
+      "tier": "EXPLORATORY_SYNTHESIS",
+      "studies": ["P3-01", "P3-03", "P3-04"],
+      "result_artifacts": [{"path": "studies/p3-04-cross-study-behavioral-closure-synthesis/CROSS-STUDY-SYNTHESIS.json", "sha256": "cfc6dfad7e6f2a02427db7edfaab648736925fd222ef5d8476850dcee2e96188"}, {"path": "studies/p3-04-cross-study-behavioral-closure-synthesis/BEHAVIORAL-FAILURE-TAXONOMY.json", "sha256": "9fbdc45a84781e2d2f1b8fd1f9dc67991170c4c7d7a953cca499cf5a2dbdbe5c"}, {"path": "studies/p3-04-cross-study-behavioral-closure-synthesis/REPORT.md", "sha256": "75b5c753ea5fca5add648e4ef8ecd438e8465a1385edb177e76f6d1495a75f35"}],
+      "allowed_wording": "The bounded descriptive inventories contained 24 check-valid/task-failing trajectories; this motivates separating validity, safety, and closure.",
+      "prohibited_wording": "A pooled 24-case effect, a causal estimate, or proof that feedback/recovery complexity caused failure.",
+      "limitations": ["Heterogeneous source studies.", "Counts are not exchangeable formal observations.", "Post-study synthesis."]
+    },
+    {
+      "id": "C13",
+      "claim": "Compact behavioral feedback showed no incremental correctness utility under a 6/6 ordinary baseline, while automatic timing differed.",
+      "tier": "DEVELOPMENTAL_SINGLE_STUDY",
+      "studies": ["P3-05"],
+      "result_artifacts": [{"path": "studies/p3-05-compact-behavioral-closure-feedback/RESULTS.json", "sha256": "ced9dc43891a73a0b4c02ff66a82f4110dd4500f20f5741765aa871bd6d5fe28"}, {"path": "studies/p3-05-compact-behavioral-closure-feedback/VALIDATION.json", "sha256": "8dd234d00532dea2feae1b6bcc1d02056452a4b802a4a80e9a9d3c7d2f3bcc35"}, {"path": "studies/p3-05-compact-behavioral-closure-feedback/REPORT.md", "sha256": "743d53c7c2ed946a02f0601cf33f4dbf99a005ab3e847169bb2202f9a848c400"}],
+      "allowed_wording": "All arms passed 6/6; B1 feedback was earlier than B0 in 4/6 pairs, supporting a timing signal only; STOP_BEHAVIORAL_FEEDBACK_MECHANISM.",
+      "prohibited_wording": "Feedback is ineffective, timing caused success, or harder tuned tasks should rescue the result.",
+      "limitations": ["Correctness ceiling.", "Six tasks and no significance test.", "Raw feedback was small, so no large compactness claim."]
+    },
+    {
+      "id": "C14",
+      "claim": "Mechanical validity, faithful delivery, and observable action reachability are separate prerequisites and none alone guarantees end-to-end utility.",
+      "tier": "EXPLORATORY_SYNTHESIS",
+      "studies": ["SS1-V2", "SS2-V2", "SS3-V2", "CL-MECH-02/03/05", "P3-01/03/04/05"],
+      "result_artifacts": [{"path": "reports/v2/formal-confirmatory-analysis/FORMAL-CONFIRMATORY-EVIDENCE-FREEZE.json", "sha256": "3e6c04963a66139a971756fe7f0f8d85056f298466c5491c7852cc5e09794ba7"}, {"path": "studies/p3-04-cross-study-behavioral-closure-synthesis/CROSS-STUDY-SYNTHESIS.json", "sha256": "cfc6dfad7e6f2a02427db7edfaab648736925fd222ef5d8476850dcee2e96188"}],
+      "allowed_wording": "Use the three conditions as a mechanism-evaluation criterion supported by multiple bounded observations.",
+      "prohibited_wording": "The studies prove a universal causal law or guarantee improvement when all three conditions hold.",
+      "limitations": ["Cross-study conceptual synthesis.", "Necessity is a design criterion, not empirically proven for every system."]
+    },
+    {
+      "id": "C15",
+      "claim": "Support must target an active bottleneck with sufficient remaining repair opportunity to change end-to-end behavior.",
+      "tier": "UNSUPPORTED",
+      "studies": ["Candidate synthesis only"],
+      "result_artifacts": [],
+      "allowed_wording": "T4 is a theory candidate consistent with the frozen evidence.",
+      "prohibited_wording": "T4 is established, causal, or the unique explanation of observed outcomes.",
+      "limitations": ["No study isolates active bottleneck targeting and repair opportunity jointly.", "Several alternative explanations remain."]
+    },
+    {
+      "id": "C16",
+      "claim": "More semantic support universally improves coding-agent correctness.",
+      "tier": "UNSUPPORTED",
+      "studies": [],
+      "result_artifacts": [],
+      "allowed_wording": "No such program-level claim is supported.",
+      "prohibited_wording": "ALVA has proven a general correctness benefit from more semantics.",
+      "limitations": ["Mechanisms and endpoints differ; formal repair and authority primaries failed."]
+    },
+    {
+      "id": "C17",
+      "claim": "Transactional control is intrinsically harmful to agents.",
+      "tier": "UNSUPPORTED",
+      "studies": [],
+      "result_artifacts": [],
+      "allowed_wording": "The tested explicit, transparent, and formal authority bundles did not establish utility in their scopes.",
+      "prohibited_wording": "Transactions should not be used or always reduce task success.",
+      "limitations": ["Bundle, task, model, language, and recovery-protocol dependence."]
+    },
+    {
+      "id": "C18",
+      "claim": "P3-05 shows behavioral feedback is ineffective.",
+      "tier": "UNSUPPORTED",
+      "studies": ["P3-05"],
+      "result_artifacts": [],
+      "allowed_wording": "P3-05 found no incremental correctness utility because B0 was already 6/6 and stops this mechanism in the tested scope.",
+      "prohibited_wording": "Feedback cannot help on tasks with genuine headroom.",
+      "limitations": ["Ceiling blocks incremental-correctness interpretation."]
+    },
+    {
+      "id": "C19",
+      "claim": "The heterogeneous CL/P3 runs yield one formal pooled ALVA effect.",
+      "tier": "UNSUPPORTED",
+      "studies": ["CL and P3 program"],
+      "result_artifacts": [],
+      "allowed_wording": "Report each study and cross-study pattern with its own denominator and tier.",
+      "prohibited_wording": "Any pooled correctness, token, recovery, or effect estimate across CL/P3.",
+      "limitations": ["Different populations, arms, languages, endpoints, and protocols."]
+    }
+  ]
+}

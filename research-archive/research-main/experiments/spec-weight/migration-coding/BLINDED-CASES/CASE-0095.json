@@ -1,0 +1,65 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0095",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 2,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 4,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 1,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_T02_BAD_AMOUNT": 6,
+  "E_T02_NO_ACCOUNT": 2,
+  "E_T02_OVER_LIMIT": 2,
+  "E_T02_UNKNOWN_SCENARIO": 1
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37489 replace_expression parent=019e4183893417b5861bb73d681d73e7b509129b9a6e038842469f9fa9d543f4 child=511324a78197aa0b860be5648d76cefdee7e366af0cadd960702e353180323ea position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37489 replace_expression parent=019e4183893417b5861bb73d681d73e7b509129b9a6e038842469f9fa9d543f4 child=511324a78197aa0b860be5648d76cefdee7e366af0cadd960702e353180323ea position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":18,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"019e4183893417b5861bb73d681d73e7b509129b9a6e038842469f9fa9d543f4\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37489 replace_expression parent=8a55fedf5f7287837161867074716d1301e4db6658bf40ecc5f0e8e7d0b7e204 child=329c1451d4b59abb8508ef64a99b11063e61dfab37d2e2fad548e31f95cd8021 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37489 replace_expression parent=8a55fedf5f7287837161867074716d1301e4db6658bf40ecc5f0e8e7d0b7e204 child=329c1451d4b59abb8508ef64a99b11063e61dfab37d2e2fad548e31f95cd8021 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":26,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"8a55fedf5f7287837161867074716d1301e4db6658bf40ecc5f0e8e7d0b7e204\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37489 replace_expression parent=93148cc94bd7e7ea16dab3540d28611d4c36702cdf761bd598ff0386816c9ee6 child=155eb6e3cea3b07f031421a06e3f230e84fc61ccfe8c1b2b9f4071471ca9bc49 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 37489 replace_expression parent=93148cc94bd7e7ea16dab3540d28611d4c36702cdf761bd598ff0386816c9ee6 child=155eb6e3cea3b07f031421a06e3f230e84fc61ccfe8c1b2b9f4071471ca9bc49 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":31,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"93148cc94bd7e7ea16dab3540d28611d4c36702cdf761bd598ff0386816c9ee6\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 151,
+ "task_text": "# Task: TASKID \u2014 Invoice posting: aggregate all rejections instead of failing fast\n\n> HELDOUT-SUITE held-out suite \u00b7 Pilot 2 \u00b7 Shape: Result/error propagation.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic invoice-posting module\n(`TASKID.billing`). Invoices have an `id`, an `amount`, and an `account`. A\nvalidation step classifies each invoice with exactly one deterministic\noutcome:\n\n```text\namount < 1                -> E_T02_BAD_AMOUNT\naccount is empty          -> E_T02_NO_ACCOUNT\namount > 1000             -> E_T02_OVER_LIMIT\notherwise                 -> valid\n```\n\nThe current posting policy is **fail-fast**: invoices are processed in input\norder; the first rejected invoice stops the run, and no later invoice is\nconsidered. Accepted invoices print `POST <id>`, rejected invoices print\n`REJECT <id>: <reason>`, and the run finishes with a result line.\n\nThe program is driven by the environment variable `T02_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nChange the posting policy from fail-fast to **aggregate**: every invoice in\nthe input must be validated and reported, even after a rejection. For each\ninvoice in input order:\n\n- valid invoice -> `POST <id>`;\n- rejected invoice -> `REJECT <id>: <reason>` (reason is exactly one of the\n  three codes above);\n\nand after all invoices, exactly one result line:\n\n- zero rejections -> `RESULT OK`;\n- otherwise -> `RESULT FAIL <n>` where `n` is the total number of rejected\n  invoices.\n\nThe classification rules, the per-line formats, the `EMPTY` behavior (an empty\ninvoice list prints `EMPTY`), and the input order must not change. No\nrejection may be silently dropped, and no invoice may be skipped because an\nearlier one failed.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T02_SCENARIO` and checks exact output lines: the all-valid set, a mixed\nset with two different rejection reasons, a set with all three rejection\nreasons, and empty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 10,
+  "CONSTRUCT": 6,
+  "INSPECT": 22,
+  "MUTATE": 10,
+  "OTHER": 14
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

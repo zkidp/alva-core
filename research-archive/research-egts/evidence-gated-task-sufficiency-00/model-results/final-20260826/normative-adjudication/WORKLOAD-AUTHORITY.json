@@ -1,0 +1,1389 @@
+{
+  "records": [
+    {
+      "body": "**Describe the bug**\n\nUnmarshaling some values to float32 yields different output than encoding/json.\n\n**To Reproduce**\n\nRun the following code:\n```gi\nimport (\n\t\"encoding/json\"\n\t\"testing\"\n\n\t\"github.com/bytedance/sonic\"\n\t\"github.com/stretchr/testify/assert\"\n)\n\nfunc TestPrecision(t *testing.T) {\n\tb := []byte(\"7.328900098800659\")\n\tvar js float32\n\tvar ss float32\n\t_ = json.Unmarshal(b, &js)\n\t_ = sonic.Unmarshal(b, &ss)\n\tassert.Equal(t, js, ss) // js == 7.3289, ss == 7.3289003\n}\n```\n\n**Expected behavior**\n\nFor sonic to return output exactly the same as encoding/json.\nI am guessing it is because sonic seems to unmarshal to float64 before casting the value to float32, which somehow seems to give less precision than parsing the value directly to float32.\n\n**Sonic version:**\n\nv1.14.2-0.20251010110621-72bd4caf6fb6\n\n**Environment:**\n\n```\nGO111MODULE=\"\"\nGOARCH=\"amd64\"\nGOBIN=\"\"\nGOCACHE=\"/home/bimoadityar/.cache/go-build\"\nGOENV=\"/home/bimoadityar/.config/go/env\"\nGOEXE=\"\"\nGOEXPERIMENT=\"\"\nGOFLAGS=\"\"\nGOHOSTARCH=\"amd64\"\nGOHOSTOS=\"linux\"\nGOINSECURE=\"\"\nGOMODCACHE=\"/home/bimoadityar/.go/pkg/mod\"\nGOOS=\"linux\"\nGOPATH=\"/home/bimoadityar/.go\"\nGOPROXY=\"https://proxy.golang.org,direct\"\nGOROOT=\"/home/bimoadityar/.config/spkit/bin/sdk/go1.23.12\"\nGOSUMDB=\"sum.golang.org\"\nGOTMPDIR=\"\"\nGOTOOLDIR=\"/home/bimoadityar/.config/spkit/bin/sdk/go1.23.12/pkg/tool/linux_amd64\"\nGOVCS=\"\"\nGOVERSION=\"go1.23.12\"\nGCCGO=\"gccgo\"\nAR=\"ar\"\nCC=\"gcc\"\nCXX=\"g++\"\nCGO_ENABLED=\"1\"\nGOMOD=\"/home/bimoadityar/Documents/bimo-test-2/go.mod\"\nCGO_CFLAGS=\"-g -O2\"\nCGO_CPPFLAGS=\"\"\nCGO_CXXFLAGS=\"-g -O2\"\nCGO_FFLAGS=\"-g -O2\"\nCGO_LDFLAGS=\"-g -O2\"\nPKG_CONFIG=\"pkg-config\"\nGOGCCFLAGS=\"-fPIC -m64 -pthread -fmessage-length=0 -fdebug-prefix-map=/tmp/go-build1204808054=/tmp/go-build -gno-record-gcc-switches\"\n```",
+      "body_sha256": "b4ba9908f1a6c979804db336b31a5dc564cd1251c1d9538b54833e7179de0dd6",
+      "gold_class": "B",
+      "title": "Unmarshal to float32 yields different output than encoding/json",
+      "title_sha256": "e8f6ea27340e12ae0829a2fa7fc0cecc3523a4e1f0a5a553f137fa2aed758e5d",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W001-O1",
+          "proposition": "When unmarshaling a numeric value into float32, Sonic must return exactly the same float32 result as encoding/json."
+        }
+      ],
+      "workload_id": "W001"
+    },
+    {
+      "body": "I'm interested in the helper methods that gjson has such as `@tostr` `@fromstr` and even interested in additional methods like `@[to/from]b64`.\n\nHas this work ever been explored and rejected? I tried looking for related issues, and I'm wondering if my request is unique.\n\nI would be happy to contribute.",
+      "body_sha256": "5a1e2efb38f52ca11c71fae16fd16bd0e523d4c3d0b0c3cfbab810d5dc6f9476",
+      "gold_class": "A",
+      "title": "[Feature] Helper methods for complex json traversal",
+      "title_sha256": "07dfb45dbbd5daca6127291e091d0b97e745bdab265ce1d220bf36e3779e8652",
+      "valid_gold_obligations": [],
+      "workload_id": "W002"
+    },
+    {
+      "body": "Hi! Me again with another proposal!\r\n\r\n`json.Parse` offers a readily available alternative to `json.Unmarshal` with the simple addition of flags.\r\n\r\nIn comparison, `json.Append`  takes two extra parameters compared to `json.Marshal`: a `[]byte` to fill and the flags.\r\nThis means that unfortunately, you can't benefit from the `encoderBufferPool` if you just want to add some `AppendFlags`. \r\n\r\nThis would give 3 functions from most to least flexible :\r\n* `Append(b []byte, x interface {}, flags AppendFlags)` - can use tags, no extra copy, but no buffer pool\r\n* `MarshalWithFlags(x interface{}, flags AppendFlags)` - can use tags, buffer pool & one extra copy\r\n* `Marshal(x interface{})` - cannot use tags, buffer pool & one extra copy\r\n\r\nHaving to pre-allocate a buffer for `Append` might be quite a challenge, because you often don't know how long the resulting buffer will be.\r\nFor instance, allocating a full page like the buffer pool does is not necessarily a great option for small payloads.\r\nReimplementing a similar pool in our code is definitely an option, but i'd be great to simply be able to reuse the logic that's already there in the lib.\r\n\r\nWould this be something you'd consider adding in? Again, happy to propose a PR.",
+      "body_sha256": "e2609eb311f3578293ef66def6d397719110128ff807158c1daf49ab8e9aebaa",
+      "gold_class": "B",
+      "title": "Proposal: ability to marshal with flags",
+      "title_sha256": "87d4f88616307be636dcafd94f8e38d37ecd885172125966e6f6c109e410c64d",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W003-O1",
+          "proposition": "Provide a marshal operation that accepts AppendFlags while retaining the encoder buffer-pool behavior."
+        }
+      ],
+      "workload_id": "W003"
+    },
+    {
+      "body": "## Expected Behavior (v4)\r\nhttps://go.dev/play/p/BXgPx5l-SDf\r\n\r\nStructure roundtrips successfully.\r\n\r\n```\r\n[142 161 105 192 161 103 202 64 160 0 0 161 97 210 0 0 0 5 161 106 129 161 97 211 0 0 0 0 0 0 0 1 161 109 129 211 0 0 0 0 0 0 0 1 129 161 50 129 211 0 0 0 0 0 0 0 3 211 0 0 0 0 0 0 0 4 161 98 207 0 0 0 0 0 0 0 5 161 107 146 211 0 0 0 0 0 0 0 1 211 0 0 0 0 0 0 0 2 161 108 129 211 0 0 0 0 0 0 0 1 129 203 64 0 0 0 0 0 0 0 203 64 8 0 0 0 0 0 0 161 110 129 161 110 192 161 99 204 5 161 100 195 161 101 163 102 111 111 161 102 196 3 102 111 111 161 104 203 127 240 0 0 0 0 0 0]\r\n<nil>\r\nmap[a:5 b:5 c:5 d:true e:foo f:[102 111 111] g:5 h:+Inf i:<nil> j:map[a:1] k:[1 2] l:map[1:map[2:3]] m:map[1:map[2:map[3:4]]] n:map[n:<nil>]]\r\n```\r\n\r\n## Current Behavior (v5)\r\nDecode error happens when roundtripping\r\n\r\nhttps://go.dev/play/p/5hcEjhSWohg\r\n\r\n```\r\n[142 161 101 163 102 111 111 161 104 203 127 240 0 0 0 0 0 0 161 108 129 211 0 0 0 0 0 0 0 1 129 203 64 0 0 0 0 0 0 0 203 64 8 0 0 0 0 0 0 161 98 207 0 0 0 0 0 0 0 5 161 100 195 161 102 196 3 102 111 111 161 107 146 211 0 0 0 0 0 0 0 1 211 0 0 0 0 0 0 0 2 161 105 192 161 99 204 5 161 106 129 161 97 1 161 97 210 0 0 0 5 161 103 202 64 160 0 0 161 109 129 211 0 0 0 0 0 0 0 1 129 161 50 129 211 0 0 0 0 0 0 0 3 211 0 0 0 0 0 0 0 4 161 110 129 161 110 192]\r\nmsgpack: invalid code=d3 decoding string/bytes length\r\n```\r\n\r\n## Steps to Reproduce\r\nSee above\r\n\r\nv4 encode -> v5 decode has the error. https://go.dev/play/p/gYEuy6p42C6\r\nv5 encode -> v4 decode does not have the error. https://go.dev/play/p/fQBCJZiW03f",
+      "body_sha256": "5f5850c9cc5fe707b9bba3d0c98874204120f8d5d56a347545323b7da4fa7315",
+      "gold_class": "B",
+      "title": "[decode] regression from v4: `invalid code=d3 decoding string/bytes length` on complex nested structure",
+      "title_sha256": "11aee95934cb1a82e34ca951ba2853d07ab393a0ebebf4d4409589c69a560beb",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W004-O1",
+          "proposition": "The complex nested structure must round-trip successfully rather than fail decoding with invalid code d3."
+        }
+      ],
+      "workload_id": "W004"
+    },
+    {
+      "body": "<!--\r\nThis issue template is for feature requests! If you are reporting a bug instead, please switch templates.\r\nTo fill this out, simply replace these comments with your answers.\r\n-->\r\n\r\n## What would you like to have changed?\r\n<!-- Describe the feature or enhancement you are requesting -->\r\nI would like to request support for encrypting and decrypting common archive formats such as ZIP, RAR, and others in this project. This feature would include the ability to compress files with password protection and to extract encrypted archives.\r\n\r\n## Why is this feature a useful, necessary, and/or important addition to this project?\r\n<!-- Please justify why this change adds value to the project, considering the added maintenance burden and complexity the change introduces -->\r\nMany users handle sensitive data that requires secure compression and storage. Adding support for encryption would make this project more versatile and useful in real-world scenarios where data security is a priority. Additionally, decrypting encrypted archives is a common use case that many users encounter. Currently, the absence of this feature limits the usability of the project for these scenarios.\r\n\r\n## What alternatives are there, or what are you doing in the meantime to work around the lack of this feature?\r\n<!-- We want to get an idea of what is being done in practice, or how other projects support your feature -->\r\nIn the absence of built-in support, I’ve had to rely on external tools such as zip and unrar command-line utilities or other libraries. However, integrating this functionality directly into this project would streamline workflows and provide a more cohesive experience for users.\r\n\r\n## Please link to any relevant issues, pull requests, or other discussions.\r\n<!-- This adds crucial context to your feature request and can speed things up -->\r\nI couldn't find any existing issues or discussions directly related to this feature request, but I believe it would align well with the goals of this project. If there are plans or ongoing work in this area, I would love to know more about them and always ready to help build this project.",
+      "body_sha256": "a8422db947c79559646dcafcd97c013ce329fad9d97e693d634666fc6b306196",
+      "gold_class": "C",
+      "title": "Encryption and decryption",
+      "title_sha256": "73b4fa760ea7233b9c8c7a736af12c9aa34fc55adf5a638db5a8b934e6db976c",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W005-O1",
+          "proposition": "Support password-protected encryption and decryption for common archive formats, including ZIP, RAR, and others."
+        }
+      ],
+      "workload_id": "W005"
+    },
+    {
+      "body": "`internal/ext/synctestx.Hammer` adds to its start barrier inside the spawn loop, which violates the `sync.WaitGroup` contract. The visible symptom is an intermittent panic under `-race`. The quieter symptom is that the barrier the helper exists to provide can fail to hold, so tests using it exercise less contention than they read as.\n\nFound while running `go test -race ./...` on a fork of this repository. The code in question is unmodified from upstream `main`.\n\n## The code\n\n```go\nfunc Hammer(count int, f func()) {\n\tif count == 0 {\n\t\tcount = runtime.GOMAXPROCS(0)\n\t}\n\n\tstart := new(sync.WaitGroup)\n\tend := new(sync.WaitGroup)\n\tfor range count {\n\t\tstart.Add(1)      // concurrent with goroutines already in start.Wait()\n\t\tend.Add(1)\n\t\tgo func() {\n\t\t\tdefer end.Done()\n\t\t\tstart.Done()\n\t\t\tstart.Wait()\n\t\t\tf()\n\t\t}()\n\t}\n\n\tend.Wait()\n}\n```\n\n`sync.WaitGroup` documents the requirement directly:\n\n> Note that calls with a positive delta that occur when the counter is zero must happen before a Wait.\n\nHere goroutine *i* can run `start.Done()`, dropping the counter to zero, and enter `start.Wait()` before the parent's `start.Add(1)` for iteration *i+1* raises it again. That `Add` occurs when the counter is zero and does not happen before a `Wait`, which is exactly the case the contract excludes.\n\n## Two consequences\n\n**1. A panic, intermittently.** Observed on `go1.26.5 darwin/arm64` with the race detector:\n\n```\nWARNING: DATA RACE\nRead at 0x00c000218058 by goroutine 12:\n  github.com/bufbuild/protocompile/internal/intern_test.TestExhaust()\n      internal/intern/intern_test.go:151\n\nPrevious write at 0x00c000218058 by goroutine 71:\n  ...\nGoroutine 71 (running) created at:\n  github.com/bufbuild/protocompile/internal/ext/synctestx.Hammer()\n      internal/ext/synctestx/synctestx.go:37\n==================\npanic: sync: WaitGroup is reused before previous Wait has returned\n\ngoroutine 97 [running]:\nsync.(*WaitGroup).Wait(0xc000218050)\n\tsync/waitgroup.go:213\ngithub.com/bufbuild/protocompile/internal/ext/synctestx.Hammer.func1()\n\tinternal/ext/synctestx/synctestx.go:43\nFAIL\tgithub.com/bufbuild/protocompile/internal/intern\t2.446s\n```\n\nThe misuse is a contract violation rather than a property of one release, so this is not specific to the toolchain that surfaced it.\n\n**2. The barrier can silently fail to hold, which is the part worth fixing.** When a goroutine's `Wait` returns early, it calls `f()` while the parent is still spawning. The thundering herd the helper exists to create never happens, and nothing reports it. The two callers in the tree today, `internal/intern` (`TestHammer`, `TestExhaust`) and `internal/ext/syncx` (log test), are then testing a weaker interleaving than their names claim, on an unknown fraction of runs.\n\n## Reproduction\n\nTiming dependent: the window is one scheduling decision wide. It did not reproduce for me at `-count=200` of the single test that tripped it, nor at `-count=60` across `-cpu 2,4,8,16`. Hammering `Hammer` itself makes it deterministic within about a second:\n\n```go\nfunc TestHammerRepeated(t *testing.T) {\n\tt.Parallel()\n\tfor i := range 2000 {\n\t\tvar calls atomic.Int64\n\t\tsynctestx.Hammer(4, func() { calls.Add(1) })\n\t\tif got := calls.Load(); got != 4 {\n\t\t\tt.Fatalf(\"iteration %d: f ran %d times, want 4\", i, got)\n\t\t}\n\t}\n}\n```\n\nRun with `go test -race`. On the current code this panics; on the fix below it passes.\n\n## Suggested fix\n\nRaise both counters before any goroutine exists, so every `Add` happens before every `Wait` and the barrier holds by construction:\n\n```go\n\tstart := new(sync.WaitGroup)\n\tstart.Add(count)\n\tend := new(sync.WaitGroup)\n\tend.Add(count)\n\n\tfor range count {\n\t\tgo func() {\n\t\t\tdefer end.Done()\n\t\t\tstart.Done()\n\t\t\tstart.Wait()\n\t\t\tf()\n\t\t}()\n\t}\n\n\tend.Wait()\n```\n\nA `close(chan struct{})` start gun would also remove the misuse, but it is a weaker barrier for this purpose: it releases when the parent reaches the close, whereas the WaitGroup form releases only once every goroutine has actually reached the barrier. That difference is the property `Hammer` is for, so keeping the WaitGroup seems right.\n\nI verified the callers with the barrier actually holding, in case a real herd surfaced something the broken one had been masking: `internal/intern` and `internal/ext/syncx` under `-race` at `-count=25`, and at `-count=10` across `GOMAXPROCS` 2, 8 and 16. All green.\n\nHappy to open a PR with the fix and the regression test if that is useful.",
+      "body_sha256": "238ff71f15b22bfa4ccc8e46f6a26e9535d508387d675bb2062c926f6d131139",
+      "gold_class": "B",
+      "title": "internal/ext/synctestx: Hammer misuses sync.WaitGroup, so the thundering herd can silently not happen",
+      "title_sha256": "71298b00d5966af1f2530beed4fbaeab2a5140a6dc5d98765584963b3777a2fc",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W006-O1",
+          "proposition": "Hammer must establish a valid barrier so all goroutines reach it before f executes and it does not misuse sync.WaitGroup."
+        }
+      ],
+      "workload_id": "W006"
+    },
+    {
+      "body": "is it possible to work with lzip fles which are also known of using LZMA compress algorithm ?",
+      "body_sha256": "c05e60b54c7329b17431245ce2dbad0c2fab8824bad5344a028c2c8bd81e21c4",
+      "gold_class": "A",
+      "title": "missing match limit, was \"lzip\"",
+      "title_sha256": "7bb1d34efa7c795c28e04f5ac927430aeb438f50d9a32923eee1ea97f3a4c3c8",
+      "valid_gold_obligations": [],
+      "workload_id": "W007"
+    },
+    {
+      "body": "### Summary\nFlatBuffers command-line tool flatc crashes with a segmentation fault when parsing a malformed binary buffer. The issue is reproducible with AddressSanitizer and results in a heap buffer overflow originating from unchecked reads inside the binary parsing path. The crash occurs during dereferencing of attacker-controlled offsets in the vtable. A specially crafted FlatBuffers binary is sufficient to trigger the memory corruption. No user interaction beyond invoking flatc is required.\n\n### Technical Details\nThe vulnerability is triggered by providing flatc with a malformed .bin file where the first 4 bytes (the root table offset) are overwritten with attacker-controlled values. The parser directly interprets these bytes as an offset into the buffer. When this offset is outside the valid allocated region, flatc performs uncontrolled reads which lead to a segmentation fault.\n\nThe crash consistently occurs in the method:\n\n`flatbuffers::ReadScalar<int>(void const*)`\nand propagates through:\n\n* Table::GetVTable()\n* Table::GetOptionalFieldOffset()\n* Table::CheckField()\n* JsonPrinter::GenStruct()\n\nSince the tool does not verify the validity of the vtable offset before dereferencing it, an attacker-supplied offset results in a memory access outside the allocated heap buffer and ultimately causes the heap buffer overflow and subsequent crash.\n\n### Root Cause Analysis\ntable.h, the method GetVTable() calculates the pointer by subtracting a scalar read from the data without verifying if the resulting pointer stays within the allocated buffer.\n\n### Proof of Concept\n```\nClone and build FlatBuffers with ASan:\ngit clone https://github.com/google/flatbuffers.git\ncd flatbuffers\nrm -rf build\nmkdir build && cd build\ncmake -DCMAKE_CXX_FLAGS=\"-fsanitize=address -g\" \\\n      -DCMAKE_BUILD_TYPE=Debug \\\n      -DFLATBUFFERS_BUILD_TESTS=ON \\\n      ..\ncmake --build .\n```\nCreate a malformed FlatBuffers binary:\n```\nprintf \"\\xFF\\xFF\\xFF\\xFF\" | dd of=mutated.bin bs=1 seek=0 count=4 conv=notrunc\n```\nRun flatc on the corrupted binary:\n```\nflatc --raw-binary --json --strict-json -t ../monster.fbs -- mutated.bin\n```\nReproduce the crash under AddressSanitizer:\n```\nASAN_OPTIONS=detect_leaks=0 ./flatc --raw-binary --json --strict-json -t ../monster.fbs -- mutated.bin\n```\nASan Output (abbreviated)\n\n```\n==4898==ERROR: AddressSanitizer: SEGV on unknown address 0x519100000e4f\nREAD memory access\n#0 flatbuffers::ReadScalar<int>()\n#1 flatbuffers::Table::GetVTable()\n#2 flatbuffers::Table::GetOptionalFieldOffset()\n#3 flatbuffers::Table::CheckField()\n#4 flatbuffers::JsonPrinter::GenStruct()\n...\nSUMMARY: AddressSanitizer: SEGV in flatbuffers::ReadScalar<int>()\nThe offset 0x519100000e4f is derived directly from the attacker-controlled first 4 bytes of the buffer.\n```\n\n\n### Impact\n\nWhile Google VRP has determined this does not cross a security boundary for their program, it represents a significant stability issue for CI/CD pipelines and automated tools that process FlatBuffers binaries, as it allows a malformed file to crash the compiler.",
+      "body_sha256": "d827b1f3631c5d233cee937629cc329c84e2bbf45575f567ad77b1b84ee1442e",
+      "gold_class": "A",
+      "title": "Heap Buffer Overflow/SIGSEGV in flatc via Unvalidated vtable_offset in Binary Headers",
+      "title_sha256": "6e7379823454ed5ceaf801873dfae44455eb347df387dfcd8d56aec93156e24e",
+      "valid_gold_obligations": [],
+      "workload_id": "W008"
+    },
+    {
+      "body": "## Feature Request: Support Automatic Multiline String Encoding for Strings Containing `\\n` in Arrays\n\n### Description\nWhen encoding a Go struct with an array of strings containing `\\n` (newline characters) into TOML using `go-toml/v2`, the `\\n` is preserved as a literal escape sequence in the output rather than being rendered as an actual newline within a multiline string (`\"\"\"`). Even with `SetArraysMultiline(true)` enabled, which splits array elements across multiple lines, the strings within the array do not use TOML's multiline string syntax (`\"\"\"`) automatically. This results in less readable output where newlines are escaped rather than naturally formatted, which is unexpected given TOML's focus on human-friendly configuration.\n\nCurrently, there is no straightforward way to automatically render these strings as multiline strings without significant manual intervention or custom preprocessing, making it challenging to handle arrays with dynamic or user-provided data containing newlines. I propose adding an option to automatically encode strings containing `\\n` within arrays as TOML multiline strings (`\"\"\"`) to improve usability and readability.\n\n### Steps to Reproduce\nHere’s an example demonstrating the current behavior:\n\n```go\npackage main\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"github.com/pelletier/go-toml/v2\"\n)\n\nfunc main() {\n\ttype Config struct {\n\t\tName string   `toml:\"name\"`\n\t\tTags []string `toml:\"tags,multiline\"`\n\t}\n\n\tconfig := Config{\n\t\tName: \"example\",\n\t\tTags: []string{\n\t\t\t\"line1\\nline2\\nline3\",\n\t\t\t\"go\\ntoml\",\n\t\t\t\"single line\",\n\t\t},\n\t}\n\n\tvar buf bytes.Buffer\n\tenc := toml.NewEncoder(&buf)\n\tenc.SetArraysMultiline(true)\n\n\terr := enc.Encode(config)\n\tif err != nil {\n\t\tfmt.Println(\"Error:\", err)\n\t\treturn\n\t}\n\n\tfmt.Println(buf.String())\n}\n```\n\n#### Current Output\nThe output I get with the above code is:\n\n```toml\nname = 'example'\ntags = [\n  \"line1\\nline2\\nline3\",\n  \"go\\ntoml\",\n  'single line'\n]\n```\n\n#### Expected Behavior\nI’d expect strings containing `\\n` within arrays to be automatically encoded as TOML multiline strings when `SetArraysMultiline` is enabled, like this:\n\n```toml\nname = 'example'\ntags = [\n  \"\"\"\n  line1\n  line2\n  line3\n  \"\"\",\n  \"\"\"\n  go\n  toml\n  \"\"\",\n  'single line'\n]\n```\n\nThis would make array outputs more readable and align with TOML’s human-friendly design goals, without requiring complex workarounds or manual tagging.\n\n### Lack of Workaround\nCurrently, there is no simple or direct workaround to achieve this behavior:\n- Using the `toml:\"multiline\"` tag on the array field works in some cases but requires explicit annotation for every affected field, which is impractical for dynamic data or reusable structs.\n- Preprocessing strings to manually wrap them in `\"\"\"` or post-processing the TOML output is possible but cumbersome and error-prone, defeating the purpose of using an automated encoding library.\n- Without a built-in option, developers are left with either accepting the less readable output or implementing custom logic, which adds unnecessary complexity.",
+      "body_sha256": "15fd2835bb6d54749e568191ab18feed684ea94e15772b146591662ccf9d6402",
+      "gold_class": "B",
+      "title": "Support Automatic Multiline String Encoding for Strings Containing \\n in Arrays",
+      "title_sha256": "521ec691c4baf1de5d01d100a19fdddc79d463e0bb2c8f232b0506bf668550b7",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W009-O1",
+          "proposition": "Provide an option that encodes strings containing newlines inside arrays using TOML multiline-string syntax."
+        }
+      ],
+      "workload_id": "W009"
+    },
+    {
+      "body": "Are you aware of the efforts of bringing simd functions to the std lib ? There is a simd branch with available functions there",
+      "body_sha256": "b062910b8178b089b503e6ac8ba6947dcc4cbcef91c25b0ea80fbf58167db2bb",
+      "gold_class": "A",
+      "title": "New simd package",
+      "title_sha256": "fcba14ea14f632416bc0288a0058ff1a04c17c663269584ebbc89a0a57aa0558",
+      "valid_gold_obligations": [],
+      "workload_id": "W010"
+    },
+    {
+      "body": "The current implementation is not thread safe (mostly due to the global schema registry) and should be improved.\r\n\r\nKnown reports: https://github.com/qri-io/jsonschema/issues/76#event-3749659306",
+      "body_sha256": "c2db192749a5b47c338bd915ec5483ac422702574d0a2516985e3c592e2229f6",
+      "gold_class": "C",
+      "title": "Implementation is not thread safe",
+      "title_sha256": "52133bdd5d945d1da9868d66bdab89101aec0e432f0c368cc985cb1dafa1e695",
+      "valid_gold_obligations": [
+        {
+          "modality": "required improvement",
+          "obligation_id": "W011-O01",
+          "proposition": "Improve the implementation so it is thread-safe."
+        }
+      ],
+      "workload_id": "W011"
+    },
+    {
+      "body": "type UpdateBody struct {\n\tPhases      *uint32            `json:\"phases,omitempty\" enum:\"0,1,2\" description:\"meter phases\"`\n}\n\n\nschema enum will output  [\"0\", \"1\", \"2\"]\n",
+      "body_sha256": "bb8da4b7d2054da1d868f96a4df81ebcbe51dc40d5af751d38ea78e76f0ddbef",
+      "gold_class": "A",
+      "title": "int point enum bug",
+      "title_sha256": "dcbe6c56b35ebd6d6f49248e8ce75dd798e598cc7e803cf5a675036b2278961e",
+      "valid_gold_obligations": [],
+      "workload_id": "W012"
+    },
+    {
+      "body": "Types are not only singular, but can be an array of valid types: https://json-schema.org/understanding-json-schema/reference/type\r\n\r\nThe `schema.Type` field currently only supports a single type currently, but should also support an array of types if many are provided.\r\n\r\nI'd be open to implementing this myself, but wanted feedback before opening a PR.\r\n\r\n1. Since this would be a breaking change, should I do it as a new field/struct tag? \r\n2. How should it be implemented? I could add a new type:\r\n```\r\ntype SchemaType struct {\r\n  Type string\r\n  Types []string\r\n}\r\n```\r\n\r\nOr the existing value could be changed from `string` to `[]string`, and in the singular case, it would just be a list with a single element. When rendering to JSON it could render it conditionally to a single string or a list, based on how many entries there are.",
+      "body_sha256": "095a998234e45e0c25408b0235a8065e2a6a3bf4d31edd7d3a751be216354618",
+      "gold_class": "B",
+      "title": "schema.Type should be string or []string",
+      "title_sha256": "5a0e3b5c74942e6427d6cbbccf4616ea771bb32c8c453fdad9d640c07151e99c",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W013-O1",
+          "proposition": "schema.Type must support either a single string type or an array of valid types."
+        }
+      ],
+      "workload_id": "W013"
+    },
+    {
+      "body": "**Feature request checklist**\r\n\r\n- [x] There are no issues that match the desired change\r\n- [x] The change is large enough it can't be addressed with a simple Pull Request\r\n- [ ] If this is a bug, please file a [Bug Report](./ISSUE_TEMPLATE).\r\n\r\nI think it's preferable to open an issue instead of a PR because:\r\n* We don't have time to address it right now and it's gonna be useful for tracking purposes\r\n* It probably requires discussion\r\n\r\n**Change**\r\n\r\n@lopezator asked in #359 if not checking the sanity of values inside known function overloads in `Compile` time was an expected behaviour. And it was, there is no constant value checking meaning that `Compile` (`Parse`+`Check`) won't complain about these kind of expressions: `birth_date >= timestamp(\"invalid-date!\")`.\r\n\r\nAlthough @TristonianJones said that there would be a possibility in the future to include linting rules to `Compile` that doesn't fully solve our problem. We're using CEL to parse (& check!) the filter (https://google.aip.dev/160) attribute in our List API calls (https://google.aip.dev/132). Then with the resulting AST we convert it into our WHERE clause in the SQL SELECT statement. \r\n\r\nThe point is that if the AST is left unmodified the AST->SQL WHERE (or whatever filtering language) converting layers gets more complicated than they should because they need to take care about those intermediate functions by themselves.\r\n\r\nIdeally for us, `Compile` would have an option to contract those constants and optimize the AST. But it could also be possible to achieve exactly the same optimized AST with the decorators thing @TristonianJones proposed [here](https://github.com/google/cel-go/pull/360#issuecomment-634668601) and letting `cel-go` users by writing that logic outside of the library.\r\n\r\n**Alternatives considered**\r\n\r\nUsing `cel.Program` with `Eval` in combination of `OptOptimize` but it would only check if the expression is valid, the original AST unmodified.\r\n",
+      "body_sha256": "4fc8d5f4157747b100d842cbb325c84dca6dcfe2cd24fcef8b4af53a6b87d071",
+      "gold_class": "C",
+      "title": "Allow modifying the AST in Parse time",
+      "title_sha256": "628310e50f07dae6284ed7582fc403de5616d0d321434200999826a04d197115",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W014-O1",
+          "proposition": "Allow users to modify or optimize the AST during Parse/Compile time."
+        }
+      ],
+      "workload_id": "W014"
+    },
+    {
+      "body": "## Short description\npanic during non-strict Rego v0 policy compilation when a root document name (`input` or `data`) is shadowed by a local variable and then called as a function in a rule body.\nSimilar to #4762, but in a rule body rather than a comprehension head. \n\nMinimal policy:\n```rego\npackage p\n\np {\n  input := 0\n  input()\n}\n```\n\nThe panic is:\n```text\npanic: interface conversion: ast.Value is ast.Var, not ast.Ref\n```\n\nThe crash happens because `(*ast.Expr).Operator()` assumes the call operator term value is always `ast.Ref`:\n```go\nreturn op.Value.(Ref)\n```\n\nFor this malformed policy, the operator is an `ast.Var`.\n\n## Steps To Reproduce\n\nReproducer test:\n```go\npackage repro\n\nimport (\n\t\"context\"\n\t\"testing\"\n\n\t\"github.com/open-policy-agent/opa/v1/ast\"\n\t\"github.com/open-policy-agent/opa/v1/rego\"\n)\n\nfunc TestInputShadowCallPanic(t *testing.T) {\n\tconst policy = `package p\n\np {\n  input := 0\n  input()\n}`\n\n\tr := rego.New(\n\t\trego.Query(\"x = data.p.p\"),\n\t\trego.Module(\"p.rego\", policy),\n\t\trego.SetRegoVersion(ast.RegoV0),\n\t)\n\n\t_, _ = r.PrepareForEval(context.Background())\n}\n```\n\nRun:\n```sh\ngo test -run TestInputShadowCallPanic -count=1\n```\n\nObserved result:\n```text\n--- FAIL: TestInputShadowCallPanic (0.00s)\npanic: interface conversion: ast.Value is ast.Var, not ast.Ref [recovered, repanicked]\n\ngoroutine 8 [running]:\ntesting.tRunner.func1.2({0xe33400, 0x10249764a8d0})\n\t/usr/local/go/src/testing/testing.go:1974 +0x232\ntesting.tRunner.func1()\n\t/usr/local/go/src/testing/testing.go:1977 +0x349\npanic({0xe33400?, 0x10249764a8d0?})\n\t/usr/local/go/src/runtime/panic.go:860 +0x13a\ngithub.com/open-policy-agent/opa/v1/ast.(*Expr).Operator(...)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/policy.go:1311\ngithub.com/open-policy-agent/opa/v1/ast.isPrintCall(0x1024973fa4c0?)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2922 +0xc8\ngithub.com/open-policy-agent/opa/v1/ast.containsPrintCall.func1(0x1024973f7c80?)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2910 +0x25\ngithub.com/open-policy-agent/opa/v1/ast.(*typeVisitor[...]).walk(0x13fc340, {0xf378c0, 0x1024975e0770}, 0x1024973fa770?)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/visit.go:355 +0x78\ngithub.com/open-policy-agent/opa/v1/ast.(*typeVisitor[...]).walk(0x13fc340, {0xf0cc20, 0x10249764c408?}, 0x1024973fa770?)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/visit.go:400 +0xfb4\ngithub.com/open-policy-agent/opa/v1/ast.WalkExprs(...)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/visit.go:277\ngithub.com/open-policy-agent/opa/v1/ast.containsPrintCall({0xf0cc20?, 0x10249764c408?})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2908 +0x54\ngithub.com/open-policy-agent/opa/v1/ast.erasePrintCallsInBody({0x10249758b170, 0x2, 0x2})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2881 +0x46\ngithub.com/open-policy-agent/opa/v1/ast.erasePrintCalls.func1({0xf17220?, 0x102497464d80})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2849 +0xc9\ngithub.com/open-policy-agent/opa/v1/ast.(*GenericVisitor).Walk(0x1024973fab30, {0xf17220, 0x102497464d80})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/visit.go:498 +0x43\ngithub.com/open-policy-agent/opa/v1/ast.(*GenericVisitor).Walk(0x1024973fab30, {0xf01ea0, 0x102497561b90})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/visit.go:509 +0xbf0\ngithub.com/open-policy-agent/opa/v1/ast.erasePrintCalls({0xf01ea0?, 0x102497561b90?})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2875 +0x4d\ngithub.com/open-policy-agent/opa/v1/ast.(*Compiler).rewritePrintCalls(0x102497568540)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:2662 +0x1df\ngithub.com/open-policy-agent/opa/v1/ast.(*Compiler).compile(0x102497568540)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:1971 +0xca\ngithub.com/open-policy-agent/opa/v1/ast.(*Compiler).Compile(0x102497568540, 0x1024973faeb8)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/ast/compile.go:693 +0x379\ngithub.com/open-policy-agent/opa/v1/bundle.compileModules(0x102497568540, {0x13fa5f0, 0x10249758ca80}, 0x1024973fb4a0, 0x1024973fb3a8, 0x0, {0x0, 0x0, 0x0}, 0x0)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/bundle/store.go:993 +0x55a\ngithub.com/open-policy-agent/opa/v1/bundle.activateBundles(0x1024975bb040)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/bundle/store.go:535 +0x8de\ngithub.com/open-policy-agent/opa/v1/bundle.(*DefaultActivator).Activate(0xf51b6e?, 0x8?)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/bundle/store.go:375 +0x1d\ngithub.com/open-policy-agent/opa/v1/bundle.Activate(0x1024975bb040)\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/bundle/store.go:398 +0x7f\ngithub.com/open-policy-agent/opa/v1/rego.(*Rego).compileModules(0x10249758e388, {0x13f1230, 0x1cdfac0}, {0x13e9420, 0x10249762e360}, {0x13fa5f0, 0x10249758ca80})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/rego/rego.go:2216 +0x3f5\ngithub.com/open-policy-agent/opa/v1/rego.(*Rego).prepare(0x10249758e388, {0x13f1230, 0x1cdfac0}, 0x0, {0x1024973fbe28, 0x1, 0x1})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/rego/rego.go:1970 +0x18f\ngithub.com/open-policy-agent/opa/v1/rego.(*Rego).PrepareForEval(0x10249758e388, {0x13f1230, 0x1cdfac0}, {0x0, 0x0, 0x0})\n\t/home/user/go/pkg/mod/github.com/open-policy-agent/opa@v1.19.0/v1/rego/rego.go:1824 +0x507\nrepro.TestInputShadowCallPanic(0x102497549b08?)\n\t/tmp/test/repro_test.go:25 +0xdf\ntesting.tRunner(0x102497549b08, 0x13dbad8)\n\t/usr/local/go/src/testing/testing.go:2036 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/local/go/src/testing/testing.go:2101 +0x4c5\nexit status 2\nFAIL\trepro\t0.009s\n```\n\n## Expected behavior\nShould return a normal compile/type error, for example:\n```text\nrego_type_error: undefined function input\n```\n\nor:\n\n```text\nrego_compile_error: called function input shadowed\n```\n\nA minimal defensive fix appears to be making `(*ast.Expr).Operator()` return `nil` when `op.Value` is not an `ast.Ref`.",
+      "body_sha256": "bc4fda22740284a1e437de99852b58956754334858158cd2870a0ccc58b09dfd",
+      "gold_class": "B",
+      "title": "Compiler panic when shadowed root document is called in rule body",
+      "title_sha256": "6054b298e5d1d6f9a6a99fdbe950327395503b6681c88d428551ea9721b103e3",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W015-O1",
+          "proposition": "Compiling a call through a shadowed root-document variable must return a normal compile/type error rather than panic."
+        }
+      ],
+      "workload_id": "W015"
+    },
+    {
+      "body": "### Runtime\n\nnode.js\n\n### Runtime version\n\n24.x\n\n### Module version\n\n18.2.0\n\n### Last module version without issue\n\n_No response_\n\n### Used with\n\nstandalone\n\n### Any other relevant information\n\nFound while working on JSON Schema output for date schemas (re #3108).\n\nHappy to submit a (reasonable size 😄 ) PR for this one if you're open to it.\n\n### What are you trying to achieve or the steps to reproduce?\n\n`Joi.date().default('now')` does not resolve to the current time. The literal string `'now'` is returned as the default value:\n\n```js\nconst schema = Joi.date().default('now');\nconst result = schema.validate(undefined);\n\nresult.value; // 'now'\n```\n\nThis is surprising because `'now'` is a documented dynamic token in the date comparison APIs:\n\n```js\nJoi.date().min('now');\nJoi.date().max('now');\nJoi.date().greater('now');\nJoi.date().less('now');\n```\n\nThose rules special-case `'now'` and compare against `Date.now()` at validation time. So there is an inconsistency in how the same token is interpreted across the date API surface:\n\n- `min/max/greater/less('now')` treat `'now'` as a dynamic date token.\n- `default('now')` treats `'now'` as an ordinary string literal.\n\nDefaults are applied after validation/coercion, and literal defaults are returned as-is, so there is no date-specific interpretation for `'now'` in the default path. Workaround:\n\n```js\nJoi.date().default(() => new Date()); // returns an actual Date\n```\n\n### What was the result you got?\n\n`'now'` as a literal.\n\n### What result did you expect?\n\nCurrent date value.",
+      "body_sha256": "4680bc206654ba1cf5dbe481157b1e3d82844a974982ee5635a99c54000abb56",
+      "gold_class": "B",
+      "title": "`Joi.date().default('now')` does not produce current time",
+      "title_sha256": "d140e24f5c05865825964e3b44832df47cdba98735795d165c09bd4b7cd050ac",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W016-O1",
+          "proposition": "Joi.date().default('now') must resolve to the current date value."
+        }
+      ],
+      "workload_id": "W016"
+    },
+    {
+      "body": "I have this piece of code\r\n```\r\nconst express = require('express')\r\nconst app = express()\r\nconst { buildCheckFunction, validationResult } = require('express-validator/check');\r\nconst checkQuery = buildCheckFunction(['query']);\r\n\r\napp.get('/', [ checkQuery('id').isUUID() ], (req, res) => {\r\n\tconst errors = validationResult(req);\r\n\tconsole.log(errors.array());\r\n\tres.send('')\r\n})\r\napp.listen(3000, () => console.log('Example app listening on port 3000!'))\r\n```\r\nRight now I always get inside my handler and have to manually check for errors, I want to directly pass the execution to my first error handler and have display the error there, without entering my request callback.",
+      "body_sha256": "25d8d01f2e23b991e288f8f340df62fad15042a6dc574f63294d53b9543ebf23",
+      "gold_class": "B",
+      "title": "Skip request handler and directly pass error to first error handler",
+      "title_sha256": "77fd92f876e9697fdd81f4e5bc3de2486ea6113271900df7e417542cf4644b2a",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W017-O1",
+          "proposition": "On validation failure, execution must skip the request callback and pass the error directly to the first error handler."
+        }
+      ],
+      "workload_id": "W017"
+    },
+    {
+      "body": "The following example illustrate that accessing of an index in an `ErrorTree` object that has no error can added the index to the collection of indices considered having errors.\n\n```python\nfrom jsonschema import Draft202012Validator\nfrom jsonschema.exceptions import ErrorTree\n\nschema = {\n    \"type\" : \"array\",\n    \"items\" : {\"type\" : \"number\", \"enum\" : [1, 2, 3]},\n    \"minItems\" : 3,\n}\ninstance = [\"spam\", 2]\n\nv = Draft202012Validator(schema)\nfor error in sorted(v.iter_errors(instance), key=str):\n    print(error.message)\n\nprint(\"\\n====================================\")\ntree = ErrorTree(v.iter_errors(instance))\n\nprint(f\"correct value of list(tree): {list(tree)}\")\n\"correct value of list(tree): [0]\"\nprint(f\"correct value of `1 in tree`: {1 in tree}\")\n\"correct value of `1 in tree`: False\"\n\n# Accessing the 1 index changes the iteration of the tree\ntree[1]\n\nprint(\"\\n ===== after accessing the 1 index of the tree =====\")\nprint(f\"incorrect value of list(tree): {list(tree)}\")\n\"incorrect value of list(tree): [0, 1]\"\nprint(f\"incorrect value of `1 in tree`: {1 in tree}\")\n\"incorrect value of `1 in tree`: True\"\n```\n\nThis behavior contradicts with the documentation at https://python-jsonschema.readthedocs.io/en/latest/errors/#errortrees and is a bug.",
+      "body_sha256": "9b05d7afd0477c4a92d346e7d53b9e61501c37c7ad9b19c8a7a703c47351697f",
+      "gold_class": "B",
+      "title": "The return of `__iter__()` and `__contains__()` change after accessing of an index with no error",
+      "title_sha256": "993485de74dc9093dbecb0b71db0d254d98ca06bce3a3b2d047324203ddba117",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W018-O1",
+          "proposition": "Accessing an ErrorTree index with no error must not add that index to iteration or membership results."
+        }
+      ],
+      "workload_id": "W018"
+    },
+    {
+      "body": "### Initial Checks\n\n- [x] I confirm that I'm using Pydantic V2\n\n### Description\n\nFor now it's impossible to create a model with `defaultdict(dict)` value.\nIt's possible to create with `Mapping` and `MutableMapping` types, then why not add the basic simple type `dict`? Other basic types are allowed too.\n\nThe corresponding code is located [here](https://github.com/pydantic/pydantic/blob/main/pydantic/_internal/_validators.py#L424-L437).\n\n### Example Code\n\n```Python\nfrom collections import defaultdict\nfrom pydantic import BaseModel\n\nclass Test(BaseModel):\n    prop: defaultdict[str, dict] = defaultdict(dict)\n# ...\n# pydantic.errors.PydanticSchemaGenerationError: Unable to infer a default factory for keys of type <class 'dict'>. Only float, frozenset, int, dict, str, set, list, tuple, bool are supported, other types require an explicit default factory set using `DefaultDict[..., Annotated[..., Field(default_factory=...)]]`\n```\n\n### Python, Pydantic & OS Version\n\n```Text\n             pydantic version: 2.13.4\n        pydantic-core version: 2.46.4\n          pydantic-core build: profile=release pgo=false\n               python version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]\n                     platform: Windows-10-10.0.26200-SP0\n             related packages: fastapi-0.116.0 pydantic-settings-2.9.1 typing_extensions-4.15.0\n                       commit: unknown\n```",
+      "body_sha256": "2955f132f65b6d789b1c0eda26a395854c7cfee43616ae53b0d1fa766b9185d9",
+      "gold_class": "B",
+      "title": "Cannot create `defauldict` field with `dict` value type",
+      "title_sha256": "b5cbbda80f7c57a9573778f155324efcf0af0dde97486a72623019222eaa189d",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W019-O1",
+          "proposition": "Pydantic must support defaultdict fields whose value type is dict."
+        }
+      ],
+      "workload_id": "W019"
+    },
+    {
+      "body": "Syntactically valid, top-level domain names, with and without the final (RFC1034) dot,\nare rejected by **validators.domain()**.\n\nSyntactically valid, top-level domain names, but only with the final (RFC1034) dot,\nare rejected by **validators.hostname()**.\n\nIn each case, this is incorrect.\n\nDetails are shown in the test run recorded below.\n\n```\n$ python\nPython 3.13.1 (heads/ech:01878d639d, Dec  7 2025, 16:31:00) [GCC 13.3.0] on linux\nType \"help\", \"copyright\", \"credits\" or \"license\" for more information.\n>>> \n>>> from validators import __version__ as version\n>>> from validators import domain as is_domain\n>>> from validators import hostname as is_hostname\n>>> from pprint import pprint\n>>> \n>>> version\n'0.35.0'\n>>> \n>>> samples = [ 'yu.', 'yu', 'yugoslavia.yu.', 'yugoslavia.yu', 'ie.', 'ie', 'defo.ie.', 'defo.ie' ]\n>>> \n>>> pprint(list(map(lambda x: (x, is_domain(x, rfc_1034=True)), samples)))\n[('yu.', ValidationError(func=domain, args={'value': 'yu.', 'rfc_1034': True})),\n ('yu', ValidationError(func=domain, args={'value': 'yu', 'rfc_1034': True})),\n ('yugoslavia.yu.', True),\n ('yugoslavia.yu', True),\n ('ie.', ValidationError(func=domain, args={'value': 'ie.', 'rfc_1034': True})),\n ('ie', ValidationError(func=domain, args={'value': 'ie', 'rfc_1034': True})),\n ('defo.ie.', True),\n ('defo.ie', True)]\n>>> \n>>> pprint(list(map(lambda x: (x, is_hostname(x, rfc_1034=True, maybe_simple=True)), samples)))\n[('yu.',\n  ValidationError(func=hostname, args={'value': 'yu.', 'rfc_1034': True, 'maybe_simple': True})),\n ('yu', True),\n ('yugoslavia.yu.', True),\n ('yugoslavia.yu', True),\n ('ie.',\n  ValidationError(func=hostname, args={'value': 'ie.', 'rfc_1034': True, 'maybe_simple': True})),\n ('ie', True),\n ('defo.ie.', True),\n ('defo.ie', True)]\n>>> \n```",
+      "body_sha256": "653acd1c74b7bd032bc2ed95fe2a630e0fe4a76f338e2bda8a50c15968376505",
+      "gold_class": "B",
+      "title": "Top-level domain names are rejected erroneously by both hostname() and domain()",
+      "title_sha256": "4b666c809809983d46981a001f52a5a225185be3562f7c8febb65040d678d413",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W020-O1",
+          "proposition": "validators.domain() and validators.hostname() must accept the identified syntactically valid top-level domain forms."
+        }
+      ],
+      "workload_id": "W020"
+    },
+    {
+      "body": "Verify this feature is implemented\r\nhttps://cfrg.github.io/draft-irtf-cfrg-hpke/draft-irtf-cfrg-hpke.html#name-bidirectional-encryption",
+      "body_sha256": "00f460e267563f898e18b0d8a930c9fd8098c17261135eb984cca50c2217c02e",
+      "gold_class": "A",
+      "title": "hpke: investigate bidirectional encryption mode ",
+      "title_sha256": "bc70a918341ba9bb595a68c8f0b8ba517db3659c1ea041c7fa5beedb94ecf1e2",
+      "valid_gold_obligations": [],
+      "workload_id": "W021"
+    },
+    {
+      "body": "## Hello!\n<!-- Please leave this section as-is, \nit's designed to help others in the community know how to interact with our GitHub issues. -->\n\n- Vote on this issue by adding a 👍 reaction\n- If you want to implement this feature, comment to let us know (we'll work with you on design, scheduling, etc.)\n\n## Issue details\n\n<!-- Enhancement requests are most helpful when they describe the problem you're having \nas well as articulating the potential solution you'd like to see built. -->\n\nCurrently, `step ssh rekey` outputs an ECDSA key and there doesn't appear to be a way to specify `--kty` / `--curve` like with `step ssh certificate` or `step ca rekey`.\n\n## Why is this needed?\n\n<!-- Let us know why you think this enhancement would be good for the project or community. -->\n\nFor consistency with the other commands that got updated as part of https://github.com/smallstep/cli/issues/477.",
+      "body_sha256": "2443658408b40203b0bd961dba7b451fdaf887623a5a00d71a734307a4ae9ba4",
+      "gold_class": "B",
+      "title": "Add --kty and --crv/--curve support to 'step ssh rekey'",
+      "title_sha256": "3fe513f1694a1ce298728256053b17b9ab3aadce25e8fcaa9afad23c2c3e7249",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W022-O1",
+          "proposition": "step ssh rekey must support key-type and curve selection flags consistent with the related rekey/certificate commands."
+        }
+      ],
+      "workload_id": "W022"
+    },
+    {
+      "body": "## Background\r\n\r\nHistorically the [CABF baseline requirements](https://cabforum.org/wp-content/uploads/CA-Browser-Forum-BR-1.6.7.pdf) have considered FQDNs with `.onion` as the rightmost label  \"internal names\" because the TLD is not registered in IANA's root zone database:\r\n\r\n> Internal Name: A string of characters (not an IP address) in a Common Name or Subject Alternative Name field of a Certificate that cannot be verified as globally unique within the public DNS at the time of certificate issuance because it does not end with a Top Level Domain registered in IANA’s Root Zone Database.\r\n\r\nTo support HTTPS for `.onion` sites the [\"Extended Validation Certificate Guidelines\"](https://cabforum.org/wp-content/uploads/CA-Browser-Forum-EV-Guidelines-v1.7.1.pdf) specify a carve-out that allows issuing EV certificates for `.onion` FQDNs if extra steps specified in an Appendix are followed:\r\n> For a Certificate issued to a Domain Name with .onion in the right-most label of the Domain Name, the CA SHALL confirm that, as of the date the Certificate was issued, the Applicant’s control\r\nover the .onion Domain Name in accordance with Appendix F.\r\n\r\nThe EV requirement and the additional `cabf-TorServiceDescriptor` certificate extension in Appendix F were largely intended to address weak cryptography used by tor v2 `.onion` addresses. Since the v3 address specification addresses those weaknesses there is now a [proposal in the CABF validation working group](https://cabforum.org/pipermail/validation/2019-December/001385.html) in the works by Wayne Thayer of Mozilla to change the CABF baseline requirements to allow DV issuance for `.onion` FQDNs that are implemented with the \"v3\" `.onion` address specification.\r\n\r\n## Implementation notes\r\n\r\nIf a ballot based on this proposal were to be approved Let's Encrypt/Boulder could in theory issue for `.onion` domains. This issue is to track some of the things we'd need to figure out to support that. It isn't a commitment to implement, but a collection of notes particularly focused on some challenges we would face.\r\n\r\n### Domain control\r\n\r\nFrom an operational perspective adding a tor daemon adjacent to each of our VA instances to allow  outbound `tor` communication to `.onion` sites to verify an agreed upon change to a website (via HTTP-01) is a substantial burden. It's a complex daemon in a memory unsafe language and we would need new monitoring and a lot of general SRE work to deploy it.\r\n\r\nWe would probably prefer to implement proof of domain control support based on the \"CSR validation\" method described in Wayne's draft ballot since there would be no requirement to make an outbound connection to the `.onion` FQDN. Probably implementing the CSR validation properly would require the definition of a new ACME challenge type since there is a need to relay and verify additional information in the CSR (the `caSigningNonce` and the `applicantSigningNonce`).\r\n\r\n### Rate limits\r\n\r\nOur rate limits are primarily based around the notion that folks can't create infinite eTLD+1's because of the cost associated with domain registration. In contrast `.onion` names can be minted infinitely without any substantial cost. We would need to think of a way to apply fair rate limits for `.onion` names in order to ensure fair distribution of our resources.\r\n\r\nWe could have a global rate limit for `.onion` names but that invites DoSing the availability of these certificates for others by continually issuing until the global rate limit is reached. Making the rate limit per-account would shift the burden to the new registration per IP rate limit which today is quite generous. Similarly we could affect a rate limit by requester IP but this would also be generous (and IPv6 addresses are cheap/plentiful).\r\n\r\n### Gauging demand\r\n\r\nIt's difficult to gauge subscriber demand for `.onion` certificates because to date the requirement for EV certificates with a custom extension meant only ~1 commercial CA implemented support and the cost was likely prohibitive for most users. Without knowing the demand it's difficult to make a decision on how important allocating resources to the work required is.",
+      "body_sha256": "b6a3cd9d5fbe27bdb042ee571a62cbc47d93f5dcd91ef6b01caf0343e182206c",
+      "gold_class": "A",
+      "title": "Support for FQDNs under .onion",
+      "title_sha256": "ab96a9f3e93cbbd9ee1b98dc494f32613403b115f3d144d15d014c6f20097d54",
+      "valid_gold_obligations": [],
+      "workload_id": "W023"
+    },
+    {
+      "body": "**Description**\n\nCosign command types such as `verify.VerifyBlobCmd` can be called from Go programs, but callers cannot redirect their UI output for a single invocation. Successful blob verification calls `ui.Infof(ctx, \"Verified OK\")`; without a Cosign UI environment in the context, that function writes to `os.Stderr`.\n\nThe default is appropriate for the `cosign` executable. In an application that calls `VerifyBlobCmd.Exec`, however, the message bypasses the application's logger, formatting, log-level controls, and configured destination.\n\nApplications may use the command layer to stay aligned with Cosign's option validation and verification behavior:\n\n```go\ncmd := &verify.VerifyBlobCmd{\n    // Cosign verification options\n}\n\nif err := cmd.Exec(ctx, blobPath); err != nil {\n    return err\n}\n```\n\nA successful verification can therefore introduce an unformatted line among the application's own logs:\n\n```text\n2026-08-04 10:10:05 INF processing artifact\nVerified OK\n2026-08-04 10:10:09 INF processing complete\n```\n\nCosign already supports per-context streams internally through `ui.Env` and `ui.WithEnv`. Go prevents external consumers from importing `internal/ui`, and Cobra's `SetErr` does not affect output written through that package.\n\nCould Cosign provide a public, supported way for command-layer consumers to supply stdin and stderr streams for one invocation?\n\n**Possible solutions**\n\n1. **Expose a narrow public context helper over the existing UI environment.** This appears to be the smallest and most consistent option because command execution already passes a context through the UI calls. The public API could accept streams without exposing the rest of `internal/ui`:\n\n   ```go\n   type IOStreams struct {\n       Stdin  io.Reader\n       Stderr io.Writer\n   }\n\n   func WithIOStreams(ctx context.Context, streams IOStreams) context.Context\n   ```\n\n   A caller could then configure the invocation before calling `Exec`:\n\n   ```go\n   ctx = cli.WithIOStreams(ctx, cli.IOStreams{\n       Stdin:  input,\n       Stderr: logWriter,\n   })\n\n   err := cmd.Exec(ctx, blobPath)\n   ```\n\n   The public function could continue delegating to `internal/ui.WithEnv`, leaving the internal UI implementation private.\n\n2. **Add shared streams to command options.** An exported `IOStreams` value could be embedded in command structs or common command options. `VerifyBlobCmd.Exec` would use those streams when creating its internal UI context. This is more discoverable on the command itself, but each command that emits UI output would need to adopt the option.\n\nPromoting all of `internal/ui` to a public package would also make `Env` and `WithEnv` usable, but it would expose prompt and logging implementation details that callers do not need. A narrow stream API would provide the required control with a smaller public compatibility surface.\n\nIn either design, unset streams should retain the current `os.Stdin` and `os.Stderr` defaults. Streams must remain scoped to one invocation so concurrent commands can use different destinations without replacing process-global file handles. Supplying streams must not change verification behavior or return values.\n\nRelevant implementation:\n\n- `VerifyBlobCmd` new-bundle success output: https://github.com/sigstore/cosign/blob/83d9ec8f4bdb25d680c2331528503cd85888868f/cmd/cosign/cli/verify/verify_blob.go#L160-L166\n- `VerifyBlobCmd` legacy success output: https://github.com/sigstore/cosign/blob/83d9ec8f4bdb25d680c2331528503cd85888868f/cmd/cosign/cli/verify/verify_blob.go#L289-L294\n- Internal UI environment and context functions: https://github.com/sigstore/cosign/blob/83d9ec8f4bdb25d680c2331528503cd85888868f/internal/ui/env.go#L32-L69\n",
+      "body_sha256": "29a9b7058535d02aab064568cb4948d3c5aef9f7c2f2c66fae3789bbc904d2fd",
+      "gold_class": "B",
+      "title": "Allow command-layer library consumers to provide per-invocation UI streams",
+      "title_sha256": "20d5066771bd385b3f3449dd312b83bb3699d0f6cee17bfb4db9edff0aecb350",
+      "valid_gold_obligations": [
+        {
+          "modality": "required API behavior",
+          "obligation_id": "W024-O01",
+          "proposition": "Allow command-layer callers to provide UI streams scoped to one invocation, including concurrent invocations."
+        },
+        {
+          "modality": "required invariant",
+          "obligation_id": "W024-O02",
+          "proposition": "Supplying UI streams must not change verification behavior or return values."
+        }
+      ],
+      "workload_id": "W024"
+    },
+    {
+      "body": "Hey people,\r\n\r\nI think we should look into session encryption based on ECDH in order to mitigate TPM 2.0 sniffing attacks.\r\nI think go-tpm has no real mutual auth session encryption yet.\r\n\r\nhttps://twitter.com/XMPPwocky/status/1420527243172868097\r\n\r\nAny thoughts about it?",
+      "body_sha256": "4cbb489291aa6a4b3a7678b7adc3dbd1872fbcc19f87b3cea6d00655c000e4d6",
+      "gold_class": "A",
+      "title": "TPM sniffing attacks and session encryption",
+      "title_sha256": "83a435b8574855106523b275da5fd325834fd571d90ffb901ad5af88305fa4d4",
+      "valid_gold_obligations": [],
+      "workload_id": "W025"
+    },
+    {
+      "body": "**Is your feature request related to a problem? Please describe.**\nThe Vault Go API client (`github.com/hashicorp/vault/api`) currently does not check if the Vault server's TLS certificate was revoked. `TLSConfig` supports `CACert`, `CACertBytes`, `CAPath`, `ClientCert/ClientKey`, `TLSServerName`, and `Insecure`, but there is no `CRLPath`, `CRLBytes`, or hook to plug in custom revocation-checking logic (source: [api/client.go](https://github.com/hashicorp/vault/blob/main/api/client.go), `TLSConfig` struct and `configureTLS()`).\n\nIf a server certificate is revoked (compromised key, decommissioned node, etc.), Go API clients using `vault/api` will continue to trust it until it expires, since the standard `crypto/tls`/`crypto/x509` chain verification does not check CRLs unless the application wires that up itself.\n\n**Describe the solution you'd like**\nAdd first-class support for client-side CRL checking of the Vault server certificate to `TLSConfig`/`Config`, for example:\n- `CRLPath` / `CRLBytes` fields on `TLSConfig`, analogous to the existing `CACert`/`CACertBytes` pattern.\nInternally, wire these into a `tls.Config.VerifyPeerCertificate` or `VerifyConnection` callback that checks the presented server certificate chain against the supplied CRL(s), following the pattern used by `google.golang.org/grpc/security/advancedtls's `RevocationOptions`/`CRLProvider`.\n- Document the interaction with TLS session resumption (see Implementation Constraints below), and consider disabling session tickets/resumption for connections where CRL checking is enabled, so the check isn't silently bypassed on resumed connections.\n\n**Describe alternatives you've considered**\n- Custom `http.Client`/`tls.Config` injection: A caller can build their own `*http.Client` with a custom `VerifyPeerCertificate` and set it via `Config.HttpClient` before calling `api.NewClient`. This works but is undocumented as a supported extension point for this use case, and every consumer of the library has to reimplement CRL fetching/parsing/caching themselves (there's no shared, tested implementation).\n- OCSP instead of CRL: Vault's PKI engine already supports OCSP responders, which some clients may prefer for near-real-time status. This issue is scoped to CRL specifically since that's the most portable/offline-friendly mechanism and matches the parity already present for CA/cert configuration.\n\n**Explain any additional use-cases**\n- Air-gapped or otherwise disconnected environments running an internal Vault PKI, where OCSP round-trips aren't available/desirable but a periodically-refreshed CRL file is.\n- Environments that rotate the Vault listener certificate and want a defense-in-depth mechanism so any Go client immediately stops trusting the old (revoked) server certificate, rather than waiting for expiry.\n\n**Additional context**\nN/A\n",
+      "body_sha256": "06f74ae36a418c34a24a989b230c4f00346dc6d81d6fc3a765acb4e54427933e",
+      "gold_class": "B",
+      "title": "api: support client-side CRL validation of the Vault server's TLS certificate",
+      "title_sha256": "f351e7f3c6e801293ccc82e4e0bd6214af9d3aa1a33de842f4569db266577c3d",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W026-O1",
+          "proposition": "The Vault Go API client must provide first-class client-side CRL validation of the server TLS certificate."
+        }
+      ],
+      "workload_id": "W026"
+    },
+    {
+      "body": "## Summary\n\nage 1.3.1 vendors golang.org/x/crypto v0.45.0, which is affected by [GO-2026-5018](https://pkg.go.dev/vuln/GO-2026-5018) /\nCVE-2026-39829 (RSA/DSA public key parsing DoS in golang.org/x/crypto/ssh, fixed in v0.52.0).\n\nWe ran govulncheck against age 1.3.1's source, matching the exact Go toolchain the shipped\nbinaries are built with, and got the same result you posted in [#730](https://github.com/FiloSottile/age/issues/730):\n\n    Vulnerability #1: GO-2026-5018\n    Found in: golang.org/x/crypto@v0.45.0\n    Fixed in: golang.org/x/crypto@v0.52.0\n    Your code is affected by 1 vulnerability from 1 module.\n\nmain's go.mod still pins v0.45.0.\n\n## Ask\n\nWould it be possible to bump golang.org/x/crypto to >= v0.52.0 and cut a patch release?",
+      "body_sha256": "8bba03bf946ab0115578120c27a54a3ee92b2081a078b2906ef0fbad8e1838d2",
+      "gold_class": "A",
+      "title": "GO-2026-5018 / CVE-2026-39829: golang.org/x/crypto SSH DoS is reachable in age, no fix released yet",
+      "title_sha256": "221f3a2ea46a1444db62f83076de8c99f735d3e829bdb6a11166667ecd56fbb5",
+      "valid_gold_obligations": [],
+      "workload_id": "W027"
+    },
+    {
+      "body": "C:\\WINDOWS\\system32>mkcert -install\r\nUsing the local CA at \"C:\\Users\\pwn\\AppData\\Local\\mkcert\" ✨\r\nERROR: add cert: Failed adding cert: The access control list (ACL) structure is invalid.\r\n\r\nI tried to search for google-related unsolvable (ACL) issues, but did not find a suitable solution.\r\n",
+      "body_sha256": "5d5e25421d207e6b6b3aa00802eb6c86864697c6ffd2eed9cc633d73faaa2725",
+      "gold_class": "A",
+      "title": "Windows10 Professional 64-bit can not install CA certificate",
+      "title_sha256": "06b28da127d2ccb6f2d42c50517de743e230863e4ee1ec8ed0e85d766ae1914e",
+      "valid_gold_obligations": [],
+      "workload_id": "W028"
+    },
+    {
+      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Current Behavior\n\nhttps://github.com/gorilla/sessions/blob/bb4cd60c952a9ce48ea0dc6cc7b282ff79c38263/sessions.go#L139-L140\n\nThis doesn't check if the return from store.New is an error, and then prromptly panics with a nil deref if it is.\n\n### Expected Behavior\n\nError is returned, rather than panic\n\n### Steps To Reproduce\n\nUse with a store implementation where New sometimes returns an error instead of a session.\n\n### Anything else?\n\n_No response_",
+      "body_sha256": "ceccd9534c96b74da8ab90948894cc7bf7de7f3b6d7274bf8bb111bb4b19a60c",
+      "gold_class": "B",
+      "title": "[BUG] Panic if store.New returns an error",
+      "title_sha256": "cb42e6418e7fa6ffbe8d9378f871cfcdb14c3f879990cfea891645e9b6a760e8",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W029-O1",
+          "proposition": "If store.New returns an error, return that error instead of panicking through a nil dereference."
+        }
+      ],
+      "workload_id": "W029"
+    },
+    {
+      "body": "How can I set ContextKey manually when its type is unexported?\n```go\n\t// ContextKey is the key used to set and retrieve the session data from a\n\t// context.Context. If you are setting this manually, please make sure it is\n\t// a unique value for each SessionManager instance\n\tContextKey contextKey\n```\n",
+      "body_sha256": "58cc4cfe40f1a2d7394fcc8de635be1871107a4d11e1cff52a771ca774b55b09",
+      "gold_class": "A",
+      "title": "ContextKey cannot be set manually as its type is unexported",
+      "title_sha256": "ea8bba7e4b5b0ecc3c77b97eb682cc09ac97bd8c28f8b2a4700332490bdeeb34",
+      "valid_gold_obligations": [],
+      "workload_id": "W030"
+    },
+    {
+      "body": "I think this is a common format:\r\n\r\n10d 8h 32s ago\r\nRight now, it puts a space between the number and the unit.",
+      "body_sha256": "cf79515e9ac33869b60069993d2d1ce632a4253782468b9824a768b3d6f5a84f",
+      "gold_class": "B",
+      "title": "support for shorthand, no spaces",
+      "title_sha256": "9d00bb4a6a5870b366282f610d7b4ed893c4ee4c3e43bc112f9c270e5b781d03",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W031-O1",
+          "proposition": "Support compact duration output with no space between each number and its unit."
+        }
+      ],
+      "workload_id": "W031"
+    },
+    {
+      "body": "## Issue Description\n\nThis is accepted as a valid timezone expression, and should not be: `+03:00.34`\n\nNote that this is a regression, and this PR would fix it: https://github.com/arrow-py/arrow/pull/1165\n\n## System Info\n\n- 🖥  **OS name and version**: Ubuntu 25.10\n- 🐍  **Python version**: Python 3.13.7\n- 🏹  **Arrow version**: 1.4.0\n",
+      "body_sha256": "6d5ea22d6335e4e1514888fbbe8c706c04bd8c21c9c863c844c2670be6f5b93a",
+      "gold_class": "B",
+      "title": "Timezone parsing accepts invalid values",
+      "title_sha256": "740a84ca54a261423b1e28dfad0865cfecfe5d75f3ec4203354d2c0cf71073c9",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W032-O1",
+          "proposition": "Timezone parsing must reject invalid expressions such as +03:00.34."
+        }
+      ],
+      "workload_id": "W032"
+    },
+    {
+      "body": "- [x] I have searched the [issues](https://github.com/sdispater/pendulum/issues) of this repo and believe that this is not a duplicate.\n- [x] I have searched the [documentation](https://pendulum.eustace.io/docs/) and believe that my question is not covered.\n\n## Feature Request\n`pdl.parse` can return a `Date`, `Time`, `Duration`, or `DateTime`, depending on the args you pass to it. This is annoying in type-checked codebases, because you have to write\n```\nmy_dt = pdl.parse(my_dt_string)\nassert isinstance(my_dt, pdl.DateTime)\n```\nevery time you want to parse a datetime string.\n\nI wish there were a function `parse_dt` that was guaranteed to return a `DateTime`, and raises if you pass it something else like `'2024-09-12T10:00:00Z/2024-09-12T15:30:00Z'`.",
+      "body_sha256": "32893aa2715ecf5359ad9a5399fe6daa6e3fc95641105cff99cfbc43338d0ebc",
+      "gold_class": "B",
+      "title": "`parse_dt` method that specifically returns a DateTime",
+      "title_sha256": "40dd407f23ce33f921b54b9747bca11dd2688c22882e26fa82e0160ad6c9d335",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W033-O1",
+          "proposition": "Provide parse_dt that returns DateTime for datetime input and raises for other parsed temporal types."
+        }
+      ],
+      "workload_id": "W033"
+    },
+    {
+      "body": "Hi,\n\nWe have been getting this errors once in a while. If we run the same process gain it works. Any thing you can advise us on?\nThere is always a different KeyError code everytime and it happens with different dates at different times of day.\n\n```\nTraceback (most recent call last):\n  File \"/app/composer/parse/components/plot.py\", line 63, in from_yaml\n    legend_name = dateparser.parse(legend_date[0]).strftime(legend_date[1])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/conf.py\", line 100, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/__init__.py\", line 79, in parse\n    data = parser.get_date_data(date_string, date_formats)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/date.py\", line 517, in get_date_data\n    for locale in self._get_applicable_locales(date_string):\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/date.py\", line 576, in _get_applicable_locales\n    if self._is_applicable_locale(locale, s):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/date.py\", line 589, in _is_applicable_locale\n    return locale.is_applicable(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/languages/locale.py\", line 73, in is_applicable\n    return dictionary.are_tokens_valid(date_tokens)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/languages/dictionary.py\", line 136, in are_tokens_valid\n    match_relative_regex = self._get_match_relative_regex_cache()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/languages/dictionary.py\", line 317, in _get_match_relative_regex_cache\n    self._construct_match_relative_regex()\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/languages/dictionary.py\", line 324, in _construct_match_relative_regex\n    self._get_sorted_relative_strings_from_cache()\n  File \"/usr/local/lib/python3.11/site-packages/dateparser/languages/dictionary.py\", line 281, in _get_sorted_relative_strings_from_cache\n    return self._sorted_relative_strings_cache[self._settings.registry_key][\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: '86f0601c4589570a9b883f716c3e92b3'\n```",
+      "body_sha256": "a6dc80017e309d4650d77fd394920d0643a039a78364e59a4f4b7265a179632b",
+      "gold_class": "A",
+      "title": "Getting KeyError issues",
+      "title_sha256": "90ac5d96d6404f7077e54f462392660d2e21daf0867b125fa6bdb73f12c8399c",
+      "valid_gold_obligations": [],
+      "workload_id": "W034"
+    },
+    {
+      "body": "The equality operators (e.g. `__eq__`) and other properties (e.g. `.epoch`) seem to ignore + truncate microseconds:\r\n\r\n```python\r\nIn [2]: m1, m2 = maya.now(), maya.now()\r\n\r\nIn [3]: m1\r\nOut[3]: <MayaDT epoch=1527031930.399905>\r\n\r\nIn [4]: m2\r\nOut[4]: <MayaDT epoch=1527031930.399909>\r\n\r\nIn [5]: m1 == m2\r\nOut[5]: True\r\n\r\nIn [6]: m1.datetime() == m2.datetime()\r\nOut[6]: False\r\n\r\nIn [7]: m1.epoch\r\nOut[7]: 1527031930\r\n```\r\n\r\nIs this microsecond truncation behavior intentional? It seems to disagree with `datetime's` microsecond treatment, with the `__repr__` of `MayaDT` itself, and with other `MayaDT` methods (e.g. `.datetime()`, `. iso8601()`, and of course `.microsecond`)\r\n\r\nThanks for this package!",
+      "body_sha256": "990ba7de2a0938dab9f2c1e0882e1dfb9412623a019d1fc03fd6317a9d513e4b",
+      "gold_class": "A",
+      "title": "Equality Comparison (and Others) Disregard Microseconds",
+      "title_sha256": "4153f4376d0a413282a9d0b144afede9cdc63417f30ddbd849cca910d189a4f2",
+      "valid_gold_obligations": [],
+      "workload_id": "W035"
+    },
+    {
+      "body": "## Description\n\nWhile testing addDays, I noticed that passing a string as the amount parameter results in a seemingly valid but unexpected date instead of either rejecting the input or producing a more obvious result.\n\n## Reproduction\n\n```js\nimport { addDays } from 'date-fns';\n\nconst result1 = addDays(new Date(2026, 8, 10), 10);\n/* 2026-09-19T18:30:00.000Z */\n\nconst result2 = addDays(new Date(2026, 8, 10), '10');\n/* 2629-06-05T18:30:00.000Z */\n\nconst result3 = addDays(new Date(2026, 8, 10), 1000);\n/* 2629-06-05T18:30:00.000Z */\n\nconsole.log({ result1, result2, result3 });\n```\n\n## Expected Behavior\n\nSince `amount` is documented as a `number`, I expected passing a string to either:\n\n- be rejected (e.g. return `Invalid Date` or otherwise fail predictably), or\n- behave consistently with the numeric value `10` if numeric strings are intentionally supported.\n\nInstead, passing `\"10\"` results in a completely different valid date due to JavaScript string concatenation.\n\n## Possible cause\n\nIt appears the implementation performs arithmetic similar to:\n\n```js\ndate.setDate(date.getDate() + amount);\n```\n\nWhen amount is a string:\n\n```js\n10 + \"10\" // => \"1010\"\n```\n\nwhich effectively becomes:\n\n```js\ndate.setDate(1010);\n```\n\nThis results in a valid but unintended date.\n\n## Question\n\nIs this the intended behavior for unsupported input, or would it make sense for `addDays` to fail more predictably when `amount` is not a number?\n\n> I suspect the same behavior may also exist in other `add*` utilities that accept an `amount` parameter, as they may follow a similar implementation pattern.\n\n> If this is considered unintended behavior, I'd be happy to work on a PR to address it.",
+      "body_sha256": "7e186210c3dcf0a1d14a7df353e09a8e27c52867aba0e2fc5393da17a92f912e",
+      "gold_class": "B",
+      "title": "`addDays` produces an unexpected date when `amount` is a string",
+      "title_sha256": "e2bca61d387095807d829b7c8c457301e6085ac31dcc58f316ab9b837880c7e1",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W036-O1",
+          "proposition": "For a string amount passed to addDays, either reject it predictably or intentionally treat numeric strings consistently with the numeric value."
+        }
+      ],
+      "workload_id": "W036"
+    },
+    {
+      "body": "**Describe the bug**\r\n```\r\ndayjs.tz('2018-09-17T05:38:46.000-07:00', 'America/Los_Angeles').format('MM/DD/YYYY [at] h:mm A z')\r\n\"09/17/2018 at 12:38 PM PDT\"\r\n```\r\n```\r\ndayjs('2018-09-17T05:38:46.000-07:00').tz('America/Los_Angeles').format('MM/DD/YYYY [at] h:mm A z')\r\n\"09/17/2018 at 5:38 AM PDT\"\r\n```\r\n\r\n```\r\nmoment.tz('2018-09-17T05:38:46.000-07:00', 'America/Los_Angeles').format('MM/DD/YYYY [at] h:mm A z')\r\n\"09/17/2018 at 5:38 AM PDT\"\r\n```\r\n\r\nis this expected behavior?\r\n\r\n**Information**\r\n - Day.js Version 1.9.1\r\n - OS: macOS 10.15.17\r\n - Browser chrome 85.0.4183.121\r\n - Time zone: GMT+3\r\n",
+      "body_sha256": "0fc481b126891b17c221b0889b2bac60f67b422c61aeb6b958e522b2ff1c36b8",
+      "gold_class": "A",
+      "title": "Timezone plugin different output",
+      "title_sha256": "4eea797f9ddeb22dd25c179bbde8342d2ad85d3fabeb995cf3d86035e8409104",
+      "valid_gold_obligations": [],
+      "workload_id": "W037"
+    },
+    {
+      "body": "```js\nimport * as chrono from 'chrono-node';\n\nconst content = `\nStart Date: March 14, 2020\nStart Time: 07:30\nEnd Date: March 14, 2020\nEnd Time: 17:30\n`;\n\nconsole.log([\n  ...new Set( // use `Set` to remove duplicate date\n    chrono\n      .parse(content)\n      .map((x) =>\n        x.end // continous date - [start, end]\n          ? [\n              x.start.date().toISOString().split('T')[0],\n              x.end.date().toISOString().split('T')[0],\n            ]\n          // fixed date - start\n          : x.start.date().toISOString().split('T')[0]\n      )\n  ),\n]); \n// Expected result: ['2020-03-14']\n// Actual result: ['2020-03-14', '2025-07-20', '2025-07-21']\n```\n\nThe parser incorrectly returns extra dates (`2025-07-20` and `2025-07-21`) from time strings (`07:30` and `17:30`) in the input, even though only the duplicate date `March 14, 2020` is provided, and it should only parse that date without generating unrelated dates from the times. \nAlso since the `Start Date:` and `End Date:` are the same, the `End Date:` should be filtered out to avoid duplicate start date in the parsed result.",
+      "body_sha256": "dcaa032320add54f4d5a1de6333976d2d025cd1176d1c869804093b53071ce80",
+      "gold_class": "B",
+      "title": "Time strings incorrectly parsed as separate Dates",
+      "title_sha256": "6076ac3d534214d477d97fec502fb3224ead3f9341db66b6d31bfd2afd664ef4",
+      "valid_gold_obligations": [
+        {
+          "modality": "required expected behavior",
+          "obligation_id": "W038-O01",
+          "proposition": "Parsing the shown text must return only 2020-03-14 and not unrelated dates derived from time strings."
+        },
+        {
+          "modality": "required behavior",
+          "obligation_id": "W038-O02",
+          "proposition": "Filter the duplicate End Date when Start Date and End Date are the same."
+        }
+      ],
+      "workload_id": "W038"
+    },
+    {
+      "body": "The documentation site works well in terms of content, but the overall visual design feels quite outdated compared to modern documentation sites like VitePress or Docusaurus.\n\nThe landing page (https://moment.github.io/luxon/#/) in particular feels very sparse — it has a lot of empty space and doesn't really showcase what Luxon can do at first glance.\n\nI'd love to propose a full visual redesign to give the site a more modern, polished look and feel. Nothing that changes the content or structure — just a cleaner, more up-to-date design.",
+      "body_sha256": "7f917fe904e799e496a42c387cc803320485c299ce499619664de3f8168c1873",
+      "gold_class": "C",
+      "title": "Proposal: Modernize the landing page and docs UI",
+      "title_sha256": "7c2069011a0cd6ef246e54e467392a802eb0b3cbc31e7f3843feb9bedd0f14d6",
+      "valid_gold_obligations": [
+        {
+          "modality": "proposal",
+          "obligation_id": "W039-O01",
+          "proposition": "Redesign the documentation site visuals to have a modern, polished look and feel."
+        }
+      ],
+      "workload_id": "W039"
+    },
+    {
+      "body": "Not sure if this is supposed to fail. Probably not, as the year isn't known.\n\n``` java\nnew Period(new Partial(DateTimeFieldType.dayOfYear(), 200), new Partial(DateTimeFieldType.dayOfYear(), 366));\n// IllegalFieldValueException Value 366 for dayOfYear must be in the range [1,365]\n//  org.joda.time.field.FieldUtils.verifyValueBounds (FieldUtils.java:218)\n//  org.joda.time.field.PreciseDurationDateTimeField.set (PreciseDurationDateTimeField.java:79)\n//  org.joda.time.chrono.BaseChronology.set (BaseChronology.java:240)\n//  org.joda.time.base.BasePeriod.<init> (BasePeriod.java:182)\n//  org.joda.time.Period.<init> (Period.java:562)\n```\n",
+      "body_sha256": "f806c29ecca5303fa4fab56e5f49e39ce3162f45f87bd86e3263d73b9ae72799",
+      "gold_class": "B",
+      "title": "Constructing a period from partials fails when partial is a [dayOfYear = 366]",
+      "title_sha256": "cb3c4a84325dc00bbcee0e947af68bb0dde5d6f30c3ca81a1f9b8e7b4eed614f",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W040-O1",
+          "proposition": "Provisionally, constructing a period with dayOfYear 366 when the year is unknown should not fail solely on a 365-day bound."
+        }
+      ],
+      "workload_id": "W040"
+    },
+    {
+      "body": "Any way you can think of that I could expand the size of the filter?\r\n\r\nMy thinking is that almost all of my users will have less than 100 items, but there are a few power users that will have thousands of items. That said I can't know beforehand, so my thinking was to have exponentially growing filters (like arrays). Start with something like 100 then grow every time I reach half of it (or near the end).\r\n\r\nI saw some implementations of bloom filters allow merging two bloom filters of same capacity together to form a new one with double the size. I was thinking of joining my filled bloom filter with capacity N to an empty bloom filter of capacity N. Would that work? How would I go about it?\r\n\r\nThanks for the awesome work!",
+      "body_sha256": "7a2e47759ceca0d95d1dd20263fbf9d77b5ded6479dcd3f4554c180b34b5ed55",
+      "gold_class": "A",
+      "title": "Double the size",
+      "title_sha256": "a98d4bb64e54b0e67842e9380fcf930aa0e41cff78c1fd3e90e37104ad1c64c6",
+      "valid_gold_obligations": [],
+      "workload_id": "W041"
+    },
+    {
+      "body": "In many cases the `T` type used with `BTreeG` contains the key and other fields (in some cases, many other fields). It is awkward to create a \"full\" `T` object with only the key initialized just to pass to `Get()` or `Delete()` or `AscendRange()`.\n\nMy proposal is to define `K` as the key type and create the btree using a `LessFunc<K>` as well as a `func (t T) K` which returns the key from a T object. Methods like `Get()`, `Delete()`, or `AscendRange()` would only take a `K`. The current `BTreeG` can be reimplemented in terms of this tree, with K = T.",
+      "body_sha256": "7426d3f5b41c20f6e4646e390e5fe169b00586a48ca2495df2457f55fe4dc62d",
+      "gold_class": "B",
+      "title": "BTreeG: consider using a generic type for the key",
+      "title_sha256": "c75cab32633c472f4160970ee7b2a441b6d64f3d4cb08a0b3f3eb4025c01a6d6",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W042-O1",
+          "proposition": "Introduce a generic key type K for BTreeG so lookup/range/delete operations can accept keys without constructing full T values."
+        }
+      ],
+      "workload_id": "W042"
+    },
+    {
+      "body": "Hi Josh, happy to see that you brought this to fruition. I'm part of the Go working group for collections, and we're currently trying to finish up some proposals for standard APIs for hash and tree maps, among other things. One of the outputs of that work will be a set of guidelines for future collection datatypes, such as your B-tree. You may be interested to look at https://go.dev/cl/761460, which defines the interface types shown below (only internally for now) and think about what would be involved in converging the API designs of the various mapping types.\n\n```go\n// _AbstractCollection models a collection C of elements E.\ntype _AbstractCollection[E any, C _AbstractCollection[E, C]] interface {\n\tClear()\n\tClone() C\n\tContains(E) bool\n\tContainsAll(iter.Seq[E]) bool\n\tLen() int\n\tString() string\n}\n\n// _AbstractMap models a mapping M from keys K to values V.\ntype _AbstractMap[K, V any, M _AbstractMap[K, V, M]] interface {\n\t_AbstractCollection[K, M]\n\n\tAll() iter.Seq2[K, V]\n\tAt(K) V\n\tDelete(K) (V, bool)\n\tDeleteAll(iter.Seq[K]) bool\n\tDeleteFunc(func(K, V) bool) bool\n\tGet(K) (V, bool)\n\tKeys() iter.Seq[K]\n\tSet(K, V) (V, bool)\n\tSetAll(iter.Seq2[K, V]) bool\n\tValues() iter.Seq[V]\n}\n```",
+      "body_sha256": "63dfa4aafbcda1787fbbd84509dbca0cdc6b86ceb349fc64a9c63d8039e2b2c1",
+      "gold_class": "A",
+      "title": "future Go standard mapping APIs",
+      "title_sha256": "95a53619e584fccd8c91082d587a031e3c40ef78cca228a001e0c09b1aabe42e",
+      "valid_gold_obligations": [],
+      "workload_id": "W043"
+    },
+    {
+      "body": "I apologies if your pkg can already do this, but I was perusing your docs and didn't see an easy way to.  I'd like to tell which vertices contain cycles or paths back to themselves.\r\n\r\nI do know that you can tell me quickly if it is Acyclic, but I'd like to know which nodes have cycles.\r\n\r\nIs that possible and if not how would on add that?\r\n\r\nThank you!",
+      "body_sha256": "61aaaa2eadd67d6844c863b08de88b54f7d87c250aed925febf91f5d863cffcf",
+      "gold_class": "B",
+      "title": "Detect cycles",
+      "title_sha256": "8af5a5bb0b5a581387de416fd2b265e10b5a52002837fee43a6ccdce12c4bdee",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W044-O1",
+          "proposition": "Provide a way to identify the vertices that participate in cycles or paths back to themselves."
+        }
+      ],
+      "workload_id": "W044"
+    },
+    {
+      "body": "how it can unmarshal yaml content?",
+      "body_sha256": "6d6a05626aecf3fc759d4434d1e67d222e1e50165f03be18d6b465de74693a8d",
+      "gold_class": "A",
+      "title": "yaml",
+      "title_sha256": "9831daaaa0a94144fc3378fde30109ecfc1639ae1d738f35bedbb6ac80210f85",
+      "valid_gold_obligations": [],
+      "workload_id": "W045"
+    },
+    {
+      "body": "Dear all,\n\nI am rewriting a medium sized Rust project in Go and in that initial implementation I used an `orderedmap` implementation ([this crate](https://crates.io/crates/indexmap)) that has a `.swap_indices(fromIdx, toIdx)` method which is very handy when the need is to just swapping two elements within.\n\nI believe that is very nice to have this included in this implementation.\n\nThanks for considering it!\n\nPS I'll see if I find the time to implement it.",
+      "body_sha256": "554da2b7cb15a5d0731612427009db4676288516a60e68d71d8c8e1b0d84f1b4",
+      "gold_class": "B",
+      "title": "[feature] Have a `swapIndices(from,to)` method",
+      "title_sha256": "45a96c1f81ee32ea231afd6c80652895f4e67a297813f9cde7de65274c412d1a",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W046-O1",
+          "proposition": "Add a swapIndices(from, to) operation that swaps two elements in the ordered map."
+        }
+      ],
+      "workload_id": "W046"
+    },
+    {
+      "body": "`avl.New[int, string](g.Less[int])`\r\n\r\nWe should be able to use a custom comparator for sorting elements but currently that is not supported\r\n\r\n\r\nThis can be accomplished by adding the following func in the `generic.go` file \r\n\r\n```go\r\nfunc Greater[T constraints.Ordered](a, b T) bool {\r\n\treturn a > b\r\n}\r\n````",
+      "body_sha256": "b47d1382ed12e612525c0ae4f1e040f8bd862380dd86407654bacafc9f819560",
+      "gold_class": "B",
+      "title": "Support for sorting elements in descending order in AVL tree",
+      "title_sha256": "2569fa58107a230de0685a75853f691ccda533a5ce6985b94540793384b637c1",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W047-O1",
+          "proposition": "Allow an AVL tree to use a custom comparator, including descending order."
+        }
+      ],
+      "workload_id": "W047"
+    },
+    {
+      "body": "After upgrading to `v1.1.2`, occasionally we are observing the following panic:\r\n\r\n```\r\npanic: runtime error: index out of range [25600] with length 25600\r\ngithub.com/HdrHistogram/hdrhistogram-go.(*Histogram).getCountAtIndexGivenBucketBaseIdx(...)\r\n\t/go/pkg/mod/github.com/!hdr!histogram/hdrhistogram-go@v1.1.2/hdr.go:599\r\ngithub.com/HdrHistogram/hdrhistogram-go.(*Histogram).getValueFromIdxUpToCount(0xb7, 0x3ff800000)\r\n\t/go/pkg/mod/github.com/!hdr!histogram/hdrhistogram-go@v1.1.2/hdr.go:361 +0xb7\r\ngithub.com/HdrHistogram/hdrhistogram-go.(*Histogram).ValueAtPercentile(0xc0000b6480, 0x0)\r\n\t/go/pkg/mod/github.com/!hdr!histogram/hdrhistogram-go@v1.1.2/hdr.go:335 +0x65\r\ngithub.com/HdrHistogram/hdrhistogram-go.(*Histogram).ValueAtQuantile(...)\r\n\t/go/pkg/mod/github.com/!hdr!histogram/hdrhistogram-go@v1.1.2/hdr.go:319\r\n```\r\n\r\nHistogram is created with:\r\n```go\r\nhdrhistogram.NewWindowed(windowCount, 1, maxLatency.Nanoseconds(), 3)\r\n```\r\n\r\n`WindowedHistogram` is being rotated on every 10mins and `Histogram.ValueAtQuantile()` is called on a `Histogram` produced by `WindowedHistogram.Merge()`.\r\n\r\nThis panic happened twice in the last ten days. But I'm not able to reproduce it on a local environment. This application is running on production more than a year and we haven't seen this issue with earlier versions. \r\n",
+      "body_sha256": "ecdf7587a87d3e1c20a5afd2bb3a2c83e83b82f32e4a7d053281f54a3448be45",
+      "gold_class": "A",
+      "title": "panic: runtime error: index out of range",
+      "title_sha256": "f8591b5175083f82209bb433af36c2456cd19a372a6ee38011101d9d4e76c8cc",
+      "valid_gold_obligations": [],
+      "workload_id": "W048"
+    },
+    {
+      "body": "Hi,\n\nI'm a long-time user of sortedcontainers — it's a library I've relied on in production more than once, and I noticed it's been a while since the last release/commit.\n\nI'm a software engineer with 18 years of experience (currently a Group Engineering Manager), and I have some regular time I can put toward open source maintenance. I'd love to help out — whether that's triaging issues, reviewing PRs, cutting releases, or taking on a broader maintainer role if that's helpful to you.\n\nTotally understand if you're not looking for help right now — just wanted to put the offer on the table given how many projects depend on this one.\n\nThanks for building it — it's a genuinely well-designed library.\n\nAbhishek",
+      "body_sha256": "da3ca287f8b5d66c2884770e80546f580e905d34f05920046479756273017e74",
+      "gold_class": "A",
+      "title": "Offer to help with maintenance",
+      "title_sha256": "e1a0c63d46c0b765f84559f97e543629e0279b21bf0bef6c1f63609f80a24ae7",
+      "valid_gold_obligations": [],
+      "workload_id": "W049"
+    },
+    {
+      "body": "## Is your feature request related to a problem? Please describe\n\nI have a use case where I need to consider a Get a hit not only if the key is in the cache, but also if the value matches certain conditions (per-request freshness compatibility). Basically if a request specifies maxStaleness=x and the value in the cache was fetched more than x ago, then it is considered stale for that request (but a later request with a higher maxStaleness may consider it still valid)\n\n## Describe the solution you'd like\n\nEither: \n- A way to pass a condition callback to a Get-like function so that I can do:\n  `v, found := r.GetXxx(k, func(v V) bool { return time.Since(v.fetchedAt) < maxStaleness })`\n- A `Peek(K) (V, bool)` function that does not update the hit/miss count, and a `HitMiss(K, bool)` that should be called later, to record either a hit or miss so that I can do:\n  `v, found := r.Peek(k); r.HitMiss(k, time.Since(v.fetchedAt) < maxStaleness))`\n\n(method names are just placeholders, could not come up with good names on the spot)\n\n## Describe alternatives you've considered\n\n## Additional context\n\n\n",
+      "body_sha256": "5570ef5d3a4f33f77cfbc4bf667254faf44f6c14b4f323efad7cb64b26e40bee",
+      "gold_class": "B",
+      "title": "Allow controlling whether a cache hit is counted as hit or miss based on the contents of the cached value",
+      "title_sha256": "9e0f3408a5fdb45534ec418fd907293ee87396a1b497a6cd05c15fbfd6fafb3b",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W050-O1",
+          "proposition": "Allow cache-hit accounting to depend on a predicate over the cached value, through either proposed API shape."
+        }
+      ],
+      "workload_id": "W050"
+    },
+    {
+      "body": "### Feature\n\nMost of the time I'm using `buf curl` it is against services I am actively developing/testing, locally on my machine. Those services are exposing their servers over HTTP, not HTTPS. It is annoying that I have to pass `--http2-prior-knowledge` all the time! I'd love to be able to do `buf curl http://localhost:8888/my.service/Endpoint`. There are several different approaches that could solve this: \n\n1. Providing an env var that lets me set `--http2-prior-knowledge`, such that I don't need to pass it when writing out the command myself\n2. Provide a configuration file that does the same thing\n3. Automatically trying HTTP2, without me having to pass the flag\n\nI'm unsure if there's a way of detecting HTTP2 prior to making the actual request. But intuitively, I'd expect there to be some sort of way! You could also argue that it'd even make sense to automatically enable HTTP if reflection is active, as HTTP2 is a prerequisite for reflection to even work. ",
+      "body_sha256": "241ab4ac04b3ec130406c14a73a727f908f2960b2b47a6276856957aa7d786ba",
+      "gold_class": "B",
+      "title": "Avoid having to pass `--http2-prior-knowledge` for every `http` URL",
+      "title_sha256": "571e6593335d8401893c47f9371df2cb7b0d188e523911a6faf6dc5c0237e3de",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W051-O1",
+          "proposition": "Allow routine buf curl calls to HTTP services without requiring --http2-prior-knowledge on every invocation."
+        }
+      ],
+      "workload_id": "W051"
+    },
+    {
+      "body": "### Describe the bug\n\nAn empty label value is not accepted by the mutate command. But labels without values are allowed according to the spec.\n\nhttps://github.com/opencontainers/image-spec/blob/main/annotations.md#rules\n> While the value MUST be present, it MAY be an empty string.\n\n### To Reproduce\n\n`crane mutate --label my.key= my-image:tag`\n\nproduces the error\n\n`Error: parsing label \"my.key\", value is empty`\n\n### Expected behavior\n\nI expect the image to be modified with a label set with a empty string as value.\n\n### Additional context\n\nCrane version e8813dd0a00e799459cae01d8a4659b9be2fd871\n",
+      "body_sha256": "e9e34964823b7eca359e967e35ad82a7af8618f63704b2ac15679334efe12c8d",
+      "gold_class": "B",
+      "title": "crane: allow empty label values",
+      "title_sha256": "9de9db358c6d3a035fbf14e8de9f7f2a5cae7ce15a093370e20255c67b814e5d",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W052-O1",
+          "proposition": "crane mutate must accept and set an OCI label whose value is the empty string."
+        }
+      ],
+      "workload_id": "W052"
+    },
+    {
+      "body": "An incomplete list of steps, more or less in order:\r\n\r\n- [x] create github.com/ko-build org\r\n  - [x] move this repo to github.com/ko-build (early September)\r\n- [x] https://github.com/google/ko/pull/749\r\n  - [x] set up `ko.build` vanity importpath redirect using `<meta>` tag\r\n- [x] #1025\r\n- [x] `ghcr.io/google/ko` image name change\r\n  - ⚠️  GitHub will apparently _not_ automatically redirect package requests; users will need to update their references to get future updates\r\n- GitHub Releases download links _will_ apparently redirect, _so long as https://github.com/google/ko is not recreated later!_\r\n- [x] rename K8s slack channel `#ko-project` to `#ko-build` ([ref](https://github.com/kubernetes/community/compare/master...imjasonh:community-1:ko-build))\r\n- [x] move https://github.com/imjasonh/setup-ko\r\n  - [x] update `setup-ko` to fetch released binaries from https://github.com/ko-build/ko/releases and `go install ko.build@main`\r\n  - [x] ~~cut v0.6~~ not needed yet\r\n  - GitHub will apparently redirect requests for `imjasonh/setup-ko`\r\n- [x] https://github.com/chainguard-dev/terraform-provider-ko\r\n  - [x] update TF module release to point to new location, in new TF org\r\n\r\ncc @mchmarny \r\n\r\nIf anybody thinks of anything that's missing, please let us know!",
+      "body_sha256": "05b114004344642a62c16d871821f25ecc93f2e4e74231dfcfe7ea7dd1af5fc9",
+      "gold_class": "A",
+      "title": "Move to github.com/ko-build",
+      "title_sha256": "115772a269e17ddcce01e3b7299da9af087ad99da7cb6fde0df42d44eb7e3042",
+      "valid_gold_obligations": [],
+      "workload_id": "W053"
+    },
+    {
+      "body": "### What happened?\n\nHello, I tried adding the `recommends` or `suggests` options to my configuration, but the generated Arch Linux packages do not include `optdepend` information. I couldn't find any other similar options in the documentation either. I'm not sure if there's an error in my configuration or if this feature isn't supported at all.\n\n### How can we reproduce this?\n\nExample Config:\n```yaml\nname: foo\narch: amd64\nversion: 1.2.3\nmaintainer: Carlos Alexandro Becker <<email>>\nprovides:\n  - bar\ndepends:\n  - git\nrecommends:\n  - golang\n# suggests:\n#   - bzr\n```\n\n---\n\nCommands Executed:\n```bash\nnfpm package -f nfpm-test.yaml -p archlinux\n```\n\n---\n\nGenerated Package Info:\n```\n# Generated by nfpm\narch = x86_64\nbuilddate = 1786113210\npackager = Unknown Packager\npkgbase = foo\npkgdesc = no description given\npkgname = foo\npkgver = 1.2.3-1\nsize = 0\nprovides = bar\ndepend = git\n```\n\n### nfpm version\n\n```bash\n> nfpm --version\n_____ ____  __  __\n_ __ |  ___|  _ \\|  \\/  |\n| '_ \\| |_  | |_) | |\\/| |\n| | | |  _| |  __/| |  | |\n|_| |_|_|   |_|   |_|  |_|\nnfpm: a simple and 0-dependencies apk, arch linux, deb, ipk, msix, and rpm packager written in Go\nhttps://nfpm.goreleaser.com\n\nGitVersion:    2.47.0\nGitCommit:     40c7c8f7376400e9464d04a2a099045cf5598f8e\nGitTreeState:  false\nBuildDate:     2026-06-20T23:17:25Z\nBuiltBy:       goreleaser\nGoVersion:     go1.26.4\nCompiler:      gc\nModuleSum:     h1:0bioJAjWaMPntgDqynP4ze0Wt4zYqYSFJ5/BBy9XIGI=\nPlatform:      linux/amd64\n```\n\n### Search\n\n- [x] I did search for other open and closed issues before opening this.\n\n### Code of Conduct\n\n- [x] I agree to follow this project's Code of Conduct\n\n### Additional context\n\n_No response_",
+      "body_sha256": "b72b42599fab38589818966628d3331935ac0f9053d260a44b1b24c9e7f7c97e",
+      "gold_class": "A",
+      "title": "archlinux: the `optdepend` info was not generated",
+      "title_sha256": "6a6dc13d4b0db5337048235fb61f06b6fb1dc3d822be596590517737a3d201ba",
+      "valid_gold_obligations": [],
+      "workload_id": "W054"
+    },
+    {
+      "body": "Currently, ReviewDog exits with a `1` exit code both when it receives an error of a linter and when the user inputs a wrong input argument. I think it would be more helpful if Reviewdog only exits with `1` when it receives a liter error and returns a `2` exit code when reviewdog receives wrong arguments. This feature request is related to #856 and can only be implemented after that feature request has been merged.",
+      "body_sha256": "5748e7f522c8bac4eda675297b2c2b58bfb20db390a4e1654e1bc22810b8c6c3",
+      "gold_class": "B",
+      "title": "Add extra exit code for internal reviewdog errors",
+      "title_sha256": "33220fff4f3c875d1d7068106e170cf6ff51e2385366632d6e4b46dae91ac822",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W055-O1",
+          "proposition": "Return exit code 1 for linter errors and exit code 2 for invalid Reviewdog arguments."
+        }
+      ],
+      "workload_id": "W055"
+    },
+    {
+      "body": "When using -bn option, only the first of the two examples below is correct. In the second case below, the binary operators are not formatted to be at the beginning of the line. The second example even gets re-formatted, so that the operators, once corrected manually, appear at the end of line again.\r\n\r\n```\r\n#!/bin/bash\r\n# ok, pipes in front of line\r\nif [[ -z \"${foo}\" ]] \\\r\n    || [[ -z \"${bar}\" ]] \\\r\n    || [[ -z \"${baz}\" ]]; then\r\n    echo \"Hello world\"\r\nfi\r\n\r\n# nok, pipes at the end of line\r\nif [[ -z \"${foo}\" ||\r\n    -z \"${bar}\" ||\r\n    -z \"${baz}\" ]]; then\r\n    echo \"Hello world\"\r\nfi\r\n```",
+      "body_sha256": "6fed2e286bf37eb59a4006b65ef6bbd58d0d826a37ac9c927476524f26a8a40e",
+      "gold_class": "B",
+      "title": "syntax: make BinaryNextLine also apply to binary test and arithmetic expressions",
+      "title_sha256": "597416c54062521565721c1afd8dba84828911d82e32bea41d10cf5aaba90e22",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W056-O1",
+          "proposition": "BinaryNextLine formatting must apply to binary test and arithmetic expressions as well as the already-supported form."
+        }
+      ],
+      "workload_id": "W056"
+    },
+    {
+      "body": "**Bug Description**\nWhen running `mage <TAB>` against `magefiles` that have `mg.Namespace` defined, `mage` completion incorrectly handles `:` in the target names, e.g. :\n```\n> mage -l\nTargets:\n  fmt                   formats Go code using gofmt.\n  migration:create      creates a timestamped SQL migration.\n  migration:down        rolls back one migration.\n  migration:status      prints migration status.\n  migration:up          applies pending migrations.\n  migration:validate    validates migration files without changing a database.\n  sqlc:diff             reports whether generated query code differs from checked-in code.\n  sqlc:generate         regenerates database query code from migrations and named queries.\n  sqlc:vet              checks SQL queries for errors.\n\n> mage <TAB>\nmigration  -- create\nsqlc       -- diff\nbuild     checkfmt  ci        clean     fix       fmt       install   lint      test      vet\n```\n\n**What did you do?**\n```\ntype Migration mg.Namespace\n\nfunc (Migration) Create() {}\nfunc (Migration) Down() {}\nfunc (Migration) Up() {}\n...\n```\n\n**What did you expect to happen?**\n\nI was expecting tab completion to produce this instead (newlines vs. spaces notwithstanding):\n```\n> mage <TAB>\nmigration:create\nmigration:down\nmigration:status\nmigration:up\nmigration:validate\nsqlc:diff\nsqlc:generate\nsqlc:vet\nbuild     checkfmt  ci        clean     fix       fmt       install   lint      test      vet\n```\n\n**What actually happened?**\n\nThe first target of each `mg.Namespace` becomes the `zsh` description of that namespace. All the other targets are dropped. When you type `mage migration:cr<TAB>`, it doesn't complete it either:\n```\n> mage <TAB>\nmigration  -- create\nsqlc       -- diff\nbuild     checkfmt  ci        clean     fix       fmt       install   lint      test      vet\n```\n\n**Environment**\n - Mage Version: \n```\nMage Build Tool v1.17.2\nBuild Date: 2026-04-22T22:57:48Z\nCommit: 0953947c1673fd745a51c032aadeb3c63f9f3368\nbuilt with: go1.26.2\n```\n - OS: `macOS`\n\n**Additional context**\nI've only tested this in `zsh`, but let me know if you want me to provide examples for `bash`,`fish` etc.",
+      "body_sha256": "dd64896fed3673f52bfd85fc5f287122319af0b3bdafb8058986361959a724b6",
+      "gold_class": "B",
+      "title": "Bug: mage tab completion breaks for namespaced targets (zsh)",
+      "title_sha256": "404e8a1d6658a00eb6968ebde91c945ecdf499b0122e26d4a121aae14528712b",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W057-O1",
+          "proposition": "Zsh completion must preserve and complete every namespaced Mage target rather than treating the first target as a description and dropping the rest."
+        }
+      ],
+      "workload_id": "W057"
+    },
+    {
+      "body": "## My urfave/cli version is\n\n`v3@f980ca8`\n\n## Checklist\n\n- [X] Are you running the latest v3 release? The list of releases is [here](https://github.com/urfave/cli/releases).\n- [X] Did you check the manual for your release? The v3 manual is [here](https://cli.urfave.org/v3/getting-started/)\n- [X] Did you perform a search about this problem? Here's the [GitHub guide](https://help.github.com/en/github/managing-your-work-on-github/using-search-to-filter-issues-and-pull-requests) about searching.\n\n## Dependency Management\n\n<!--\n  Delete any of the following that do not apply:\n-->\n\n- My project is using go modules.\n\n## Describe the bug\n\nI am using the [new Walk() feature](https://github.com/urfave/cli/pull/2353) by @dearchap to generate a tree of supported commands of my tool. This works great.\n\nHowever, I want to exclude Hidden commands from the output. I can query the `Hidden` flag and do that, however, subcommands of a hidden command show up anyway.\n\n## To reproduce\n\n```go\nfunc Tree(cmd *cli.Command) error {\n\tmax := 20\n\n\tcmd.Walk(func(cmd *cli.Command) error {\n\t\tpath := cmd.Path()\n\t\tcommand := path[len(path)-1]\n\n\t\tif len(path) == 1 || command == \"help\" || cmd.Hidden {\n\t\t\treturn nil\n\t\t}\n\n\t\tindent := strings.Repeat(\"  \", len(path[1:])-1)\n\t\tspace := strings.Repeat(\" \", max-(len(command)+len(indent)))\n\n\t\tfmt.Printf(\"%s%s %s - %s\\n\", indent, command, space, cmd.Usage)\n\n\t\treturn nil\n\t})\n\n\treturn nil\n}\n```\n\n## Observed behavior\n\nThis prints this at the end:\n```default\n[..]\nversion               - show esctl version information\ndebug                 - developer only\nhelp-jsonpath         - show jsonpath help\n  bash                - Output bash completion script\n  zsh                 - Output zsh completion script\n  fish                - Output fish completion script\n  pwsh                - Output pwsh completion script\n```\nSo, the command `completion` has been skipped, but its subcommands are not hidden and show up anyway.\n\n## Expected behavior\n\nI'd like to have a way to check the parent of a cmd if it's hidden, eg:\n\n```go\nif len(path) == 1 || command == \"help\" || cmd.Hidden || cmd.Parent.Hidden {\n\treturn nil\n}\n```\n\n## Additional context\n\nComplete code can be found [here](https://codeberg.org/scip/esctl), to generate the tree, run: `esctl --show-command-tree`\n\n## Run `go version` and paste its output here\n\n```\ngo version go1.25.8 linux/amd64\n```\n\n## Run `go env` and paste its output here\n\n```\nAR='ar'\nCC='gcc'\nCGO_CFLAGS='-O2 -g'\nCGO_CPPFLAGS=''\nCGO_CXXFLAGS='-O2 -g'\nCGO_ENABLED='1'\nCGO_FFLAGS='-O2 -g'\nCGO_LDFLAGS='-O2 -g'\nCXX='g++'\nGCCGO='gccgo'\nGO111MODULE=''\nGOAMD64='v1'\nGOARCH='amd64'\nGOAUTH='netrc'\nGOBIN=''\nGOCACHE='/home/scip/.cache/go-build'\nGOCACHEPROG=''\nGODEBUG=''\nGOENV='/home/scip/.config/go/env'\nGOEXE=''\nGOEXPERIMENT=''\nGOFIPS140='off'\nGOFLAGS=''\nGOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3184483892=/tmp/go-build -gno-record-gcc-switches'\nGOHOSTARCH='amd64'\nGOHOSTOS='linux'\nGOINSECURE=''\nGOMOD='/home/scip/dev/esctl/go.mod'\nGOMODCACHE='/home/scip/go/pkg/mod'\nGONOPROXY=''\nGONOSUMDB=''\nGOOS='linux'\nGOPATH='/home/scip/go'\nGOPRIVATE=''\nGOPROXY='https://proxy.golang.org,direct'\nGOROOT='/home/scip/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.8.linux-amd64'\nGOSUMDB='sum.golang.org'\nGOTELEMETRY='off'\nGOTELEMETRYDIR='/home/scip/.config/go/telemetry'\nGOTMPDIR=''\nGOTOOLCHAIN='auto'\nGOTOOLDIR='/home/scip/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.8.linux-amd64/pkg/tool/linux_amd64'\nGOVCS=''\nGOVERSION='go1.25.8'\nGOWORK=''\nPKG_CONFIG='pkg-config'\n```\n\nAnd many thanks for the cool `Walk()` and `Path()` feature, I'm loving it!",
+      "body_sha256": "c985d6b0aeb90ba088a7e1e1b6fa372da195b5a5737c8cea51d34dd5e748a50e",
+      "gold_class": "B",
+      "title": "cmd.Hidden is not recursive",
+      "title_sha256": "17c59becce7fa24ceb15426533cf16c442835f9801a273617e31365ceb702d81",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W058-O1",
+          "proposition": "Walking a command tree must allow descendants of a hidden command to be recognized as hidden/excluded."
+        }
+      ],
+      "workload_id": "W058"
+    },
+    {
+      "body": "I would like to do something like:\r\n\r\n```\r\nrun --defaults\r\n```\r\n\r\nor:\r\n\r\n```\r\nrun foo bar\r\n```\r\n\r\nbut prevent:\r\n\r\n```\r\nrun --defaults foo bar\r\n```\r\n\r\nIt seems `xor` for positional arguments (flag with `arg:\"\"`) does not do anything: there is no error if both are provided.",
+      "body_sha256": "0c4549fbf2559cfca620cb88d3713419e7e998070988e1408c694dd99cc652a0",
+      "gold_class": "B",
+      "title": "Xor is ignored with positional arguments",
+      "title_sha256": "1e3e55eff1041aabea7e8ef72726311bee28826553b1dc040e5ab95e1f3c115b",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W059-O1",
+          "proposition": "The xor constraint must reject combining --defaults with positional arguments."
+        }
+      ],
+      "workload_id": "W059"
+    },
+    {
+      "body": "It would be awesome to be able to build small size cli applications using bubbletea by building with tinygo.\n\nCurrently bubbletea does not seem to be compatible with tinygo.\n\nSee:\n\nhttps://github.com/tinygo-org/tinygo/issues/5365",
+      "body_sha256": "cd49bf861e5a734da237989faf3fe35d09c06c2f0416f5eff12d0abef128b2ed",
+      "gold_class": "B",
+      "title": "Tinygo support",
+      "title_sha256": "f92341d3190fdbec58fc59232358a03d8549f85cd8e9468b356771e9c138b5db",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W060-O1",
+          "proposition": "Bubble Tea must be build-compatible with TinyGo for small CLI applications."
+        }
+      ],
+      "workload_id": "W060"
+    },
+    {
+      "body": "Hi I got a test program\n\n```\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\n\t\"github.com/joho/godotenv\"\n)\n\nfunc main() {\n\t// Simpler case Dump it to file\n\tif err := godotenv.Write(map[string]string{\n\t\t\"PASSWORD\": `abvd\"`,\n\t}, \".env1\"); err != nil {\n\t\tpanic(err.Error())\n\t}\n\t// Read it back\n\tenvMap, err := godotenv.Read(\".env1\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\t\n\tif c, err := os.ReadFile(\".env1\"); err == nil {\n\t\tfmt.Println(\"=== .env content ===\")\n\t\tfmt.Println(string(c))\n\t} else {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Println()\n\tfmt.Println(\"=== godotenv.Read() ===\")\n\tfmt.Printf(\"%s\\n\", envMap[\"PASSWORD\"])\n\n}\n\n```\n\nIf u run it it prints\n\n```\ngo run .\n=== .env content ===\nPASSWORD=\"abvd\\\"\"\n\n\n=== godotenv.Read() ===\nabvd\\\n```\n\nSee the extra \\ when read? this is wrong\n\nIt should print  remove backspace on the back tick and on the quote but keep the quote. Like  abvd\"  - that is the password has \" in it.\n\nIt dump to a file, using correct data - then it would be able to read it back intact. \n\n",
+      "body_sha256": "8705d3ed12b73d7d5316083224e7ef35ef9f9d407118d43b41dd93cf629fa4b7",
+      "gold_class": "B",
+      "title": "BUG parsing escape of double quote - adding more slash",
+      "title_sha256": "c992b0415fd086cd7375981eda86717cbb98b9f0416f1dd4138e1ee076888537",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W061-O1",
+          "proposition": "Writing and then reading a value containing an escaped double quote must round-trip the quote without introducing or retaining an extra backslash."
+        }
+      ],
+      "workload_id": "W061"
+    },
+    {
+      "body": "Seems like a number of go based apps and containers are leveraging this module. It could potentially be very useful if it had the ability to source from a file in addition to env vars in a standardized manner -- without the container/app author needing to explicitly do that themselves. \r\n\r\nThis would particularly be useful with leveraging k8s secret mounts with unmodified container images where you want to read as files and not as environment variables. ",
+      "body_sha256": "95f4db0e1229f409590f0b86ce494414ad888a7410c9491b0a9e737567a14241",
+      "gold_class": "C",
+      "title": "Feature Request: Consider feature/capability to allow sourcing from file(s) in addition to getenv()",
+      "title_sha256": "d6a7f53d704c6ea048671e105a08b20f19cae3fe0f0e4eee563f517fab0afbf5",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W062-O1",
+          "proposition": "Allow envdecode values to be sourced from files in addition to getenv, including the container secret-mount use case."
+        }
+      ],
+      "workload_id": "W062"
+    },
+    {
+      "body": "Every `To<Int>E` / `To<Uint>E` conversion from a **typed numeric value** is an unchecked Go conversion. Out-of-range inputs wrap silently and return `err == nil`. The same values arriving as **strings** are correctly rejected, so the two paths through the same function disagree.\n\nObserved on cast v1.10.0, go1.24, linux/amd64.\n\n### Reproduction\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\n\t\"github.com/spf13/cast\"\n)\n\nfunc main() {\n\tfmt.Println(cast.ToInt64E(uint64(math.MaxUint64)))   // -1                     <nil>\n\tfmt.Println(cast.ToInt64E(float64(math.MaxInt64)))   // -9223372036854775808   <nil>\n\tfmt.Println(cast.ToInt64E(1e300))                    // -9223372036854775808   <nil>\n\tfmt.Println(cast.ToInt64E(math.Inf(1)))              // -9223372036854775808   <nil>\n\tfmt.Println(cast.ToInt64E(math.NaN()))               // -9223372036854775808   <nil>\n\tfmt.Println(cast.ToInt8E(1e300))                     // 0                      <nil>\n\tfmt.Println(cast.ToUint64E(math.NaN()))              // 9223372036854775808    <nil>\n\n\t// the string path, same values, correctly rejected:\n\tfmt.Println(cast.ToInt64E(\"1e300\"))                  // 0   unable to cast ...\n}\n```\n\n| input | `ToInt64E` | error? |\n|---|---|---|\n| `uint64(math.MaxUint64)` | `-1` | no |\n| `float64(math.MaxInt64)` | `-9223372036854775808` | no |\n| `1e300` | `-9223372036854775808` | no |\n| `math.Inf(1)` | `-9223372036854775808` | no |\n| `math.NaN()` | `-9223372036854775808` | no |\n| `\"1e300\"` *(string)* | `0` | **yes** |\n\nThe first one has no float in it at all — it is a plain integer wraparound.\n\n### Cause\n\n`toNumber[T]` converts every typed numeric case with a bare `T(s)` and unconditionally reports success:\n\n```go\nfunc toNumber[T Number](i any) (T, bool) {\n\ti, _ = indirect(i)\n\n\tswitch s := i.(type) {\n\tcase T:\n\t\treturn s, true\n\t...\n\tcase uint64:\n\t\treturn T(s), true      // wraps\n\tcase float64:\n\t\treturn T(s), true      // out-of-range float -> int is implementation-defined\n\t...\n\t}\n\n\treturn 0, false\n}\n```\n\n`toNumberE` only reaches `parseFn` (`strconv.ParseInt` with an explicit bit size, which *does* range-check) when `toNumber` returns `ok == false` — i.e. for strings and `json.Number`. So the checked path is only ever taken for text input.\n\nPer the Go spec, converting a float to an integer type when the value is out of range is [implementation-defined](https://go.dev/ref/spec#Conversions); on amd64 and arm64 it yields the \"integer indefinite\" value, `math.MinInt64`.\n\nThat the unsigned helper already returns `errNegativeNotAllowed` for negative input suggests out-of-range *is* meant to be an error condition here — the range check simply never got applied to the typed path.\n\n### Why it is reachable in practice\n\n`spf13/viper` is built on cast, and `encoding/json` decodes every JSON number to a `float64`. So an ordinary config file silently produces a negative limit:\n\n```go\nv := viper.New()\nv.SetConfigType(\"json\")\nv.ReadConfig(bytes.NewBufferString(`{\"max_bytes\": 9223372036854775807}`))\nv.GetInt64(\"max_bytes\")   // -9223372036854775808\n```\n\nThe identical value in YAML returns `9223372036854775807`, because `yaml.v3` decodes to a real `int64` and never enters the float path. So the same configuration behaves differently depending on the file format — which is the part most likely to cost someone a long afternoon.\n\nVerified with viper v1.21.0 and cast v1.10.0.\n\n### Possible fix\n\nRange-check in `toNumber` before converting, and let the caller turn `ok == false` into the existing error. For the float cases the bound has to be written against `2^63` rather than `math.MaxInt64` — the untyped constant converts to the *same* `float64` as the values that overflow, so `f > math.MaxInt64` is false exactly when it matters:\n\n```go\nconst maxInt64AsFloat = float64(1 << 63) // exactly representable; math.MaxInt64 is not\n\nif math.IsNaN(f) || f >= maxInt64AsFloat || f < float64(math.MinInt64) {\n\treturn 0, false\n}\n```\n\nHappy to open a PR if the approach sounds right — though given it touches every `To*E` and changes previously-silent behaviour into errors, you may prefer to decide the shape (and whether it is a breaking change) first.",
+      "body_sha256": "8bfd3d9e6277310dae0e24debcabbab1b0e8c1712f064bfa65e9b13c5495a1f4",
+      "gold_class": "B",
+      "title": "Out-of-range numeric conversions silently wrap instead of erroring (ToInt64E(uint64max) == -1)",
+      "title_sha256": "c86daae8ada4722e40215328054e2bafd971fbdae214c9a7be1965401035e20e",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W063-O1",
+          "proposition": "Checked typed numeric conversions must reject out-of-range, infinite, and NaN values instead of silently wrapping with a nil error."
+        }
+      ],
+      "workload_id": "W063"
+    },
+    {
+      "body": "Would it be possible to support an alternative syntax for defining default values for env vars?\r\n\r\nTo be more precise supporting docker compose syntax is what I have in mind:\r\nhttps://docs.docker.com/compose/environment-variables/env-file/#interpolation\r\n\r\nTHX a lot\r\n\r\n(Happy to contribute in case this is of interest)",
+      "body_sha256": "515f525807bb5993894e92bfd4350cd23f285f049186122f81f6a68e5be75810",
+      "gold_class": "C",
+      "title": "Support alternative syntax for defining default values for environment variables",
+      "title_sha256": "d2baaaf696fb9fe32a7dcad0dea33d5911c666a0914cfde33baa112060913f98",
+      "valid_gold_obligations": [
+        {
+          "modality": "feature request",
+          "obligation_id": "W064-O01",
+          "proposition": "Support an alternative Docker-Compose-compatible syntax for environment-variable defaults."
+        }
+      ],
+      "workload_id": "W064"
+    },
+    {
+      "body": "Current coverage is ~85.7%. The branches below were identified by running `go test -coverprofile` and inspecting uncovered statements. Each item is a distinct, reachable (or questionably reachable) code path with no test.\n\n## `mergo.go` — `isEmptyValue`\n\n- [x] `case reflect.Func: return v.IsNil()` (line 57) — covered by `TestMergeFuncField` added in the same scan session\n- [ ] `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`\n\n## `merge.go` — `deepMerge`\n\n### Error propagation (require a transformer that returns an error)\n- [ ] Struct field loop: error returned from recursive `deepMerge` (line 93)\n- [ ] Map value (struct/ptr/map kind): error from `deepMerge` (line 151)\n- [ ] Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)\n- [ ] Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)\n- [ ] Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)\n\n### Slice handling\n- [ ] `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)\n- [ ] `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values\n\n### Map handling\n- [ ] Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)\n\n### Pointer / interface handling\n- [ ] `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)\n- [ ] `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)\n- [ ] Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)\n\n## `mergo.go` — `resolveValues`\n- [ ] `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)\n\n## `map.go` — `_map`\n- [ ] `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`\n- [ ] `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)\n- [ ] `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)\n- [ ] `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)\n- [ ] `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)\n\n## `map.go` — `deepMap`\n- [ ] Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests\n- [ ] Cycle detection (line 41–44) — no self-referential struct tests\n- [ ] `!srcElement.IsValid()` for nil map values (line 98–100)\n- [ ] `dstKind == Interface` branch (line 105–108)\n- [ ] `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)\n- [ ] Error from `deepMerge` in struct case (line 102–104)\n- [ ] `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")\n\n## Defensive / likely unreachable\n- [ ] `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values\n- [ ] `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable\n",
+      "body_sha256": "03f629a752ad94f5fdaae3918e34f0b4e2cc130e25534b6bb0929f73b5eb213e",
+      "gold_class": "B",
+      "title": "Improve test coverage: untested branches",
+      "title_sha256": "9fc36c64f8f187391fd04708900b9963c497073f82ff9f130c9ebbb498e5e83f",
+      "valid_gold_obligations": [
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O01",
+          "proposition": "Add test coverage for the explicitly identified branch: `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O02",
+          "proposition": "Add test coverage for the explicitly identified branch: Struct field loop: error returned from recursive `deepMerge` (line 93)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O03",
+          "proposition": "Add test coverage for the explicitly identified branch: Map value (struct/ptr/map kind): error from `deepMerge` (line 151)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O04",
+          "proposition": "Add test coverage for the explicitly identified branch: Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O05",
+          "proposition": "Add test coverage for the explicitly identified branch: Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O06",
+          "proposition": "Add test coverage for the explicitly identified branch: Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O07",
+          "proposition": "Add test coverage for the explicitly identified branch: `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O08",
+          "proposition": "Add test coverage for the explicitly identified branch: `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O09",
+          "proposition": "Add test coverage for the explicitly identified branch: Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O10",
+          "proposition": "Add test coverage for the explicitly identified branch: `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O11",
+          "proposition": "Add test coverage for the explicitly identified branch: `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O12",
+          "proposition": "Add test coverage for the explicitly identified branch: Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O13",
+          "proposition": "Add test coverage for the explicitly identified branch: `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O14",
+          "proposition": "Add test coverage for the explicitly identified branch: `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O15",
+          "proposition": "Add test coverage for the explicitly identified branch: `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O16",
+          "proposition": "Add test coverage for the explicitly identified branch: `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O17",
+          "proposition": "Add test coverage for the explicitly identified branch: `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O18",
+          "proposition": "Add test coverage for the explicitly identified branch: `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O19",
+          "proposition": "Add test coverage for the explicitly identified branch: Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O20",
+          "proposition": "Add test coverage for the explicitly identified branch: Cycle detection (line 41–44) — no self-referential struct tests"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O21",
+          "proposition": "Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` for nil map values (line 98–100)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O22",
+          "proposition": "Add test coverage for the explicitly identified branch: `dstKind == Interface` branch (line 105–108)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O23",
+          "proposition": "Add test coverage for the explicitly identified branch: `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O24",
+          "proposition": "Add test coverage for the explicitly identified branch: Error from `deepMerge` in struct case (line 102–104)"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O25",
+          "proposition": "Add test coverage for the explicitly identified branch: `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O26",
+          "proposition": "Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values"
+        },
+        {
+          "modality": "test-coverage task",
+          "obligation_id": "W065-O27",
+          "proposition": "Add test coverage for the explicitly identified branch: `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable"
+        }
+      ],
+      "workload_id": "W065"
+    },
+    {
+      "body": "example.conf\r\n```\r\nlog_line_prefix='\\1\\n\\t%p\\t%r\\t%u\\t%d\\t%t\\t%e\\t%T\\t%S\\t%U\\t%E\\t\\t'\r\n```\r\nAfter I run this golang code:\r\n```\r\nimport (\r\n\t\"fmt\"\r\n\t\"github.com/magiconair/properties\"\r\n        \"os\"\r\n)\r\n\r\nfunc main() {\r\n        confName := \"example.conf\"\r\n        filePros, _ := properties.LoadFile(confName, properties.UTF8)\r\n        stat, _ := os.Stat(confName)\r\n        writer, _ := os.OpenFile(confName, os.O_WRONLY|os.O_TRUNC, stat.Mode())\r\n        defer writer.Close()\r\n        filePros.WriteSeparator = \"=\"\r\n        filePros.Write(writer, properties.UTF8)\r\n}\r\n```\r\nThe example.conf content is change to this:\r\n```\r\nlog_line_prefix='1\\n\\t%p\\t%r\\t%u\\t%d\\t%t\\t%e\\t%T\\t%S\\t%U\\t%E\\t\\t'\r\n```\r\nThe value's first '\\\\' character lost, I think this is a bug.",
+      "body_sha256": "664889c380ad7b5b34d515c1c01bbaa594de2c301966e7ded3a505381fee71a6",
+      "gold_class": "B",
+      "title": "Bugs LoadFile will lose the first '\\' when config file's value is '\\1\\n\\t%p\\t%r\\t%u\\t%d\\t%t\\t%e\\t%T\\t%S\\t%U\\t%E\\t\\t'",
+      "title_sha256": "e7957d5cc9332d779bf60d93047cdce36c51ecd81c464eadaac4e1f1ad8129bb",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W066-O1",
+          "proposition": "LoadFile followed by Write must preserve the leading backslash in the shown property value."
+        }
+      ],
+      "workload_id": "W066"
+    },
+    {
+      "body": "In v1.1.0, setting default: \"1000000000\" for time.Duration was equivalent to \"1s\".\r\n\r\nbut, In v1.2.0, setting default: \"1000000000\" for time.Duration is equivalent to \"0\".\r\n\r\nI have made the fixes in [this Pull Request](https://github.com/mcuadros/go-defaults/pull/18). #18 \r\nPlease check it out as it is a necessary fix for the project I am using.\r\n\r\n@mcuadros ",
+      "body_sha256": "764a35020ad606b6ce36f063982c876511a95fdbae68b0d2199990eeacb848df",
+      "gold_class": "B",
+      "title": "Fixed a problem where default: \"1000000000\" in time.Duration was equal to \"0\".",
+      "title_sha256": "9958d8c737d43735a1ad7f7e1076f57a62f8c5fd7ca89c2e20d756ad2bd047ec",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W067-O1",
+          "proposition": "Restore numeric time.Duration defaults such as 1000000000 to the intended one-second value rather than zero."
+        }
+      ],
+      "workload_id": "W067"
+    },
+    {
+      "body": "When building a .deb(ian) package of this module, the test-suite fails:\r\n\r\n```\r\n=== RUN   TestScanner\r\n    scanner_test.go:75: \r\n        \tError Trace:\t/build/golang-github-subosito-gotenv-1.6.0/obj-aarch64-linux-gnu/src/github.com/subosito/gotenv/scanner_test.go:75\r\n        \tError:      \tNot equal: \r\n        \t            \texpected: 4\r\n        \t            \tactual  : 3\r\n        \tTest:       \tTestScanner\r\n        \tMessages:   \ttestCase: regular LF split with trailing LF - expected to have the correct line count\r\n    scanner_test.go:75: \r\n        \tError Trace:\t/build/golang-github-subosito-gotenv-1.6.0/obj-aarch64-linux-gnu/src/github.com/subosito/gotenv/scanner_test.go:75\r\n        \tError:      \tNot equal: \r\n        \t            \texpected: 4\r\n        \t            \tactual  : 3\r\n        \tTest:       \tTestScanner\r\n        \tMessages:   \ttestCase: regular CR split with trailing CR - expected to have the correct line count\r\n    scanner_test.go:75: \r\n        \tError Trace:\t/build/golang-github-subosito-gotenv-1.6.0/obj-aarch64-linux-gnu/src/github.com/subosito/gotenv/scanner_test.go:75\r\n        \tError:      \tNot equal: \r\n        \t            \texpected: 4\r\n        \t            \tactual  : 3\r\n        \tTest:       \tTestScanner\r\n        \tMessages:   \ttestCase: regular CRLF split with trailing CRLF - expected to have the correct line count\r\n```\r\n\r\nWith my very limited understanding of what's going on, it seems to me like the test is wrong. Please not that it's the tests that expects 4 lines that fails. All the ones with some variant of a trailing newline. Why would those ever produce an forth empty line (as described in expected test output)? Has this test always been wrong or what am I missing?",
+      "body_sha256": "cdb04fd4950224610f1ce3c3df8b930229076d81e11c53e72e0c3d0102ad49cb",
+      "gold_class": "A",
+      "title": "FAIL: TestScanner",
+      "title_sha256": "784b338065bb77e53ce626af89425e9cea8f7ce99fca499abc465e9559f4e1c4",
+      "valid_gold_obligations": [],
+      "workload_id": "W068"
+    },
+    {
+      "body": "There are several cases where it would be desirable to have a string format that makes it easier to create string literal without needing to escape special characters. In particular, regexes, and template strings passed to something else, where I have a lot of \"${\" that shouldn't be interpolated by hcl itself. \n\nHeredoc strings avoid needing to escape backslashes,  but require a newline at the end. Which can be problematic. And it doesn't help with avoiding template interpolation.\n\nI propose adding some form of raw string literal syntax. This could be any of the following: \n\n- surround the text with a matching amount of backtics for example\n  ```\n  x = `single`\n  y = ``double``\n  ```\n  Or maybe only use single backtics\n- something like rusts raw strings: `##\"number of #s must match\"##`\n- a prefix like python raw strings: `r\"raw\"`. Although that is problematic if you need to use \" in it ",
+      "body_sha256": "ff0f2849e452348f69044d259072df52efbd8c3459740f9ac8ab46dff551cbe9",
+      "gold_class": "C",
+      "title": "Raw Strings",
+      "title_sha256": "d508ec8374557d4e1a449dc2a9ae657d99b5e2e400f8ffc71f898c372513f43d",
+      "valid_gold_obligations": [
+        {
+          "modality": "proposal with alternative syntaxes",
+          "obligation_id": "W069-O01",
+          "proposition": "Add a raw string literal syntax that avoids backslash escaping and HCL template interpolation without requiring a trailing newline."
+        }
+      ],
+      "workload_id": "W069"
+    },
+    {
+      "body": "Say I wanted to load a TOML file from a program, change a value, and write it back to disk.\r\n\r\nThe current configuration makes that difficult. Say I wanted to change the value in `testdata/example.toml`. I would call `toml.Parse()` and eventually get an `ast.Value`, but there's no way to modify that, and updating the `Value` would not update the ast.Table.Data. In addition, it doesn't seem like there's a way to convert an `*ast.Table` back into a `[]byte`.",
+      "body_sha256": "bc91649c37dbdb375c4a9d6aa74019889478be6b954c5e0e293ce028172fea7e",
+      "gold_class": "B",
+      "title": "Support AST manipulation",
+      "title_sha256": "57619975b780fbd9f8e10fe35eedf0335bb7848d0e728e48c97dde693b2f8872",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W070-O1",
+          "proposition": "Support modifying a parsed TOML AST and serializing the modified table back to bytes."
+        }
+      ],
+      "workload_id": "W070"
+    },
+    {
+      "body": "I was running a python service and a go service before it, the go service handles some endpoints and proxy requests which not found to the python service. And I ran into a situation which redirect to death.\r\n\r\nThe following code will reproduce the bug when accessing \"http://127.0.0.1:8080/users/profile/\".\r\n\r\n```go\r\npackage main\r\n\r\nimport (\r\n\t\"github.com/julienschmidt/httprouter\"\r\n\t\"net/http\"\r\n)\r\n\r\nfunc main() {\r\n\tr := httprouter.New()\r\n\tr.GET(\"/users/:user_id/somedata/\", dummyHandler)\r\n\tr.NotFound = proxyHandler()\r\n\r\n\thttp.ListenAndServe(\":8080\", r)\r\n}\r\n\r\n// mimics the backend python service\r\nfunc proxyHandler() http.Handler {\r\n\tr := httprouter.New()\r\n\tr.GET(\"/users/profile/\", dummyHandler)\r\n\treturn r\r\n}\r\n\r\nfunc dummyHandler(_ http.ResponseWriter, _ *http.Request, _ httprouter.Params) {}\r\n```",
+      "body_sha256": "6a1d6e999eed0a7e0736cc118eee94e1bd5b35982508d448175943ed7315006c",
+      "gold_class": "B",
+      "title": "bug: should not redirect if target location not exists",
+      "title_sha256": "0622cd5ab339ef16c5ed25ab1e051460e5dbd6dff948b3b773acae7e6cafc054",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W071-O1",
+          "proposition": "The router must not redirect when the redirect target location does not exist."
+        }
+      ],
+      "workload_id": "W071"
+    },
+    {
+      "body": "\n### What version of gRPC are you using?\n\n`google.golang.org/grpc v1.81.0`\n\nThe behavior is also present in the latest version\n\n### What version of Go are you using (`go version`)?\n\n`go version go1.26.3 darwin/arm64`\n\n### What operating system (Linux, Windows, …) and version?\n\nmacOS \n\n### What did you do?\nThe error occurred when a client canceled a compressed RPC after its headers reached the server but before grpc-go configured the response compressor. The client saw Canceled, while stats.End reported:\n\n`rpc error: code = Internal desc = grpc: failed to set send compressor: transport: set send compressor called after headers sent or stream done`\n\nI reproduced this by pausing server processing after receiving the request headers, canceling the client context, and then allowing compressor setup to continue\n\n### What did you expect to see?\n\n- If the RPC context has ended, compressor setup should return the matching context status: `codes.Canceled` or `codes.DeadlineExceeded`.\n- If the context is still active, the compressor setup failure should remain `codes.Internal`.\n\n### What did you see instead?\ngrpc-go unconditionally returns `codes.Internal` when `SetSendCompress` fails\n",
+      "body_sha256": "dcb78a0ed603e79e93687ce06d2344d17fcbd584c4160c26a1e95ba5a6632108",
+      "gold_class": "B",
+      "title": "server: cancellation before send compressor setup is reported as Internal",
+      "title_sha256": "43e8780028ca5dea85c1f3f58aca1c1f4dc76e2a700954f19c7f2fbe145e3846",
+      "valid_gold_obligations": [
+        {
+          "modality": "required expected behavior",
+          "obligation_id": "W072-O01",
+          "proposition": "When the RPC context has ended, compressor setup must return its matching Canceled or DeadlineExceeded status."
+        },
+        {
+          "modality": "required expected behavior",
+          "obligation_id": "W072-O02",
+          "proposition": "When the context remains active, compressor setup failure must remain Internal."
+        }
+      ],
+      "workload_id": "W072"
+    },
+    {
+      "body": "Counterpart to the consolidation issue #4604. Where fiber re-implements something fasthttp already has, adopt it; where fasthttp has it but unexported, propose the export upstream; where fiber relies on undocumented fasthttp behavior, ask for the guarantee to be documented.\n\n### Adopt now (fasthttp API already exists)\n\n- [ ] req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold.\n\n### Export proposals (file individually upstream, each gated on the consolidation outcome)\n\n- [ ] `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5).\n- [ ] `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13).\n- [ ] `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12).\n- [ ] `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13).\n- [ ] `normalizePath`: considered and dropped - fiber deliberately routes on the raw `PathOriginal()` and has no consumer for it.\n\nNote for the upstream discussion: `appendQuotedPath` and `normalizePath` are already reachable indirectly via `URI.SetPath` + `RequestURI()`/`Path()`; the export ask is about doing it without a `URI` round-trip.\n\n### Documentation asks upstream\n\n- [ ] Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers.\n- [ ] Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed.\n- [ ] Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases).\n\n### Gap reports upstream (discussion items, not necessarily changes)\n\n- [ ] The header-value write filter passes NUL and other C0/DEL bytes and mutates silently instead of rejecting.\n- [ ] `RequestCtx.Redirect` appends an attacker-supplied fragment raw into Location.\n- [ ] On Unix, `\\` is not a path separator in path normalization - a documented footgun for filesystem code above fasthttp.\n- [ ] `HasAcceptEncoding` is a case-sensitive, boundary-checked substring probe on the first hit: no q-values, no `*`, and false for `gzip,br` without a space. fasthttp's own `CompressHandler` negotiates through it, which fiber's compress middleware delegates to.\n\n### Stays in fiber by design (no upstream ask)\n\nContent negotiation, ETag policy, origin/trust validation, forwarded-header handling and SameSite mapping are application-level policy that fasthttp deliberately omits; the consolidation issue keeps exactly one fiber implementation of each.\n\n### Acceptance\n\n- The adopt-now item is an ordinary fiber PR and does not wait on any upstream outcome.\n- Every accepted upstream item links its upstream issue/PR; when an export lands, the corresponding fiber-internal copy is deleted in the same release cycle.\n",
+      "body_sha256": "11d97a74ffeaa70b718cb0ca93af4e0431276f736642cecc0701eaf9bc595bda",
+      "gold_class": "B",
+      "title": "Align with fasthttp: adopt existing helpers, propose upstream exports and documentation asks",
+      "title_sha256": "b31f921ad57331612465a35b2b0e0581cf735b41010877b4ca49662bed21ea7e",
+      "valid_gold_obligations": [
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O01",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: req.go `Charset` hand-rolls parameter splitting; `fasthttp.VisitHeaderParams` fits and helpers.go `getOffer` already uses it. Fold into the shared media-type scanner (consolidation issue, cluster 7). Caveat: `VisitHeaderParams` strips surrounding quotes but does not remove quoted-pair backslash escapes (contrary to its own doc comment) and stops at the first malformed parameter, so fiber's `unescapeHeaderValue` survives the fold."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O02",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: `hasHeaderValue` (header.go) - comma-list token membership with OWS handling; would replace internal/headerlist Contains (cluster 5)."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O03",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: `appendQuotedPath` (bytesconv.go) - path-segment percent-encoder, the path sibling of the exported `AppendQuotedArg`; needed for Location re-encoding and client path-param escaping (clusters 4 and 13)."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O04",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: `hasDotDotPathSegment` (fs.go) - segment-aware `..` detection for filesystem guards above fasthttp (cluster 12)."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O05",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: `stringContainsCTLByte` (uri.go) - reject path for client-side redirect following (cluster 13)."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O07",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: Document that all exported header-value writes filter CR/LF (including `SetCanonical`, and keys too), so frameworks can delete their own scrubbers."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O08",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: Document what parsed request-header values may still contain: no C0 except HTAB, no DEL, bytes >= 0x80 allowed; a violating request is rejected with 400 and the connection closed."
+        },
+        {
+          "modality": "task item with frozen conditionality",
+          "obligation_id": "W073-O09",
+          "proposition": "Carry out the explicitly listed adopt/export/documentation task: Document the server-side guarantees for `URI().Path()` (always decoded and normalized, decode before collapse) and `URI().Host()` (lowercased and validated at parse time; `SetHost` only lowercases)."
+        }
+      ],
+      "workload_id": "W073"
+    },
+    {
+      "body": "**Describe the bug**\nI was trying to use the bulk insertion feature [mentioned by docs](https://go-zero.dev/zh-cn/guides/database/mysql/#8-%E6%89%B9%E9%87%8F%E6%8F%92%E5%85%A5). The bug arises when one needs to insert a `time.Time` value. \n\n[The BulkInserter in go-zero](https://github.com/zeromicro/go-zero/blob/f59a1cb0de27f5c1c6d164cbe16db6257ace1e9d/core/stores/sqlx/utils.go#L163-L166) is using a function `writeValue`, in which [`Time.String()`](https://pkg.go.dev/time@go1.25.0#Time.String) is being used to convert a `time.Time ` variable into string. `Time.String()` returns a format like `\"2006-01-02 15:04:05.999999999 -0700 MST\"` that is not accepted by MySQL, which i believe is the cause of this bug.\n```go\nfunc writeValue(buf *strings.Builder, arg any) {\n    // ...\n    case time.Time:\n\t\tbuf.WriteByte('\\'')\n\t\tbuf.WriteString(v.String())\n\t\tbuf.WriteByte('\\'')\n```\n\n**To Reproduce**\nI wrote a unittest case to reproduce this problem\n```sql\nCREATE TABLE \n    IF NOT EXISTS greet (\n        `id` INT NOT NULL AUTO_INCREMENT,\n        `name` VARCHAR(64) NOT NULL,\n        `released_at` DATETIME NOT NULL,\n        PRIMARY KEY(`id`)\n    ) ENGINE=InnoDB;\n```\n\n\n```go\nfunc TestBulkInsert(t *testing.T) {\n\tconn := sqlx.NewMysql(\"root:MySQL@2026@tcp(127.0.0.1:3306)/gzgreet?parseTime=true&loc=Asia%2FShanghai&charset=utf8mb4,utf8\")\n\n\tinserter, _ := sqlx.NewBulkInserter(\n\t\tconn, \n\t\tfmt.Sprintf(\"INSERT INTO `greet` (%s) VALUES (?, ?)\", greetRowsExpectAutoSet),\n\t)\n\tdefer inserter.Flush()\n\n\trequire.NoError(t, inserter.Insert(\"bob\", time.Now()))\n\n\tdone := make(chan error)\n\tinserter.SetResultHandler(func(r sql.Result, err error) {\n\t\tdone <- err\n\t})\n\tresult := <- done\n\tassert.NoError(t, result)\n}\n```\n\nThe error is\n\n> Incorrect datetime value: '2026-03-28 17:26:54.88284 +0800 CST m=+0.007881418' for column 'released_at' at row 1\n\nThe SQL generated by bulk inserter\n\n```sql\nINSERT INTO `greet` (`name`,`released_at`) VALUES ('bob', '2026-03-28 17:26:54.88284 +0800 CST m=+0.007881418')\n```\n\n```\n{\"@timestamp\":\"2026-03-28T17:26:55.999+08:00\",\"caller\":\"sqlx/stmt.go:274\",\"content\":\"sql exec: INSERT INTO `greet` (`name`,`released_at`) VALUES ('bob', '2026-03-28 17:26:54.88284 +0800 CST m=+0.007881418')\",\"duration\":\"24.3ms\",\"level\":\"info\"}\n{\"@timestamp\":\"2026-03-28T17:26:55.999+08:00\",\"caller\":\"sqlx/utils.go:147\",\"content\":\"stmt: INSERT INTO `greet` (`name`,`released_at`) VALUES ('bob', '2026-03-28 17:26:54.88284 +0800 CST m=+0.007881418'), error: Error 1292 (22007): Incorrect datetime value: '2026-03-28 17:26:54.88284 +0800 CST m=+0.007881418' for column 'released_at' at row 1\",\"level\":\"error\"}\n```\n\n**Expected behavior**\nRows are inserted without error\n\n**Screenshots**\nIf applicable, add screenshots to help explain your problem.\n\n**Environments (please complete the following information):**\n - OS: macOS\n - go-zero version v1.10.0\n - goctl version 1.9.2 darwin/arm64\n - MySQL 8.0.43\n\n**More description**\nAdd any other context about the problem here.\n",
+      "body_sha256": "a128f1f33aaca21c47ab968cbe63c9b1864107bacfb1f5e93d758df2a2dda1b3",
+      "gold_class": "B",
+      "title": "Incorrect datetime value for column of type time.Time when inserted by BulkInserter",
+      "title_sha256": "4e8f9ff4fcf27650a8623665230ba956364e2681d048800466b7b412344c5d68",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W074-O1",
+          "proposition": "BulkInserter must serialize time.Time values into an accepted MySQL datetime form so the rows insert without error."
+        }
+      ],
+      "workload_id": "W074"
+    },
+    {
+      "body": "I realize https://github.com/tmc/grpc-websocket-proxy is not officially supported by this project, but it's mentioned a lot in issues here. Just flagging that the change in #5240 breaks the websocket-proxy, causing requests to hang indefinitely. ",
+      "body_sha256": "5f24dfac4cf36635c2fadf499d53dfa1c8927c7f13913b472d4265f6dd0a6a4c",
+      "gold_class": "A",
+      "title": "v2.26.2 breaks grpc-websocket-proxy",
+      "title_sha256": "0ba4cd0bac26ca79b827dd96b85f7b18b2ffd78e2d6b0e1b693d153c016ba8f4",
+      "valid_gold_obligations": [],
+      "workload_id": "W075"
+    },
+    {
+      "body": "**Describe the bug**\r\nIn the v2 branch with the --v3.1 option, the x-name parsing is placing the extended attributes within \"responses\" of a path, rather than inside the path object itself. Using the swagger v2 parser works as expected, with no additional indentation, but v3.1 is failing. I am correcting this locally with a quick sed on the yaml(Lazy-man's bug fix).\r\n\r\n**To Reproduce**\r\n\r\n```golang\r\n// PostAction\tgodoc\r\n// @Summary\t\tExecute a specified action\r\n// @Description\tThis endpoint allows the execution of a specified action\r\n// @ID\t\t\tpostAction\r\n// @Tags\t\taction\r\n// @Param\t\taction\tpath\tstring\ttrue\t\"The action to be performed\"\r\n// @Success\t200 {object}\tAction_Result\t\"Successful execution of the action\"\r\n// @Router\t\t/action/{action} [post]\r\n// @Security\tApiKeyAuth\r\n//\r\n// @x-openai-isConsequential\ttrue\r\nfunc PostAction(c *gin.Context) {\r\n}\r\n```\r\n\r\nThen with the other boiler plate, create the 3.1 spec.\r\n`swag-v2 init --v3.1`\r\n\r\nThe above results in the following for me:\r\n\r\n```yaml\r\n  /action/{action}:\r\n    post:\r\n      description: This endpoint allows the execution of a specified action\r\n      operationId: postAction\r\n      parameters:\r\n      - description: The action to be performed\r\n        in: path\r\n        name: action\r\n        required: true\r\n        schema:\r\n          type: string\r\n      responses:\r\n        \"200\":\r\n          content:\r\n            application/json:\r\n              schema:\r\n                $ref: '#/components/schemas/action.Action_Result'\r\n          description: Successful execution of the action\r\n        x-openai-isConsequential: true\r\n      security:\r\n      - ApiKeyAuth: []\r\n      summary: Execute a specified action on a CPE\r\n      tags:\r\n      - action\r\n```\r\n\r\n**Expected behavior**\r\nSimply expect the extended attribute to be indented 1 set less.\r\n\r\n```yaml\r\n  /action/{action}:\r\n    post:\r\n      description: This endpoint allows the execution of a specified action\r\n      operationId: postAction\r\n      parameters:\r\n      - description: The action to be performed\r\n        in: path\r\n        name: action\r\n        required: true\r\n        schema:\r\n          type: string\r\n      responses:\r\n        \"200\":\r\n          content:\r\n            application/json:\r\n              schema:\r\n                $ref: '#/components/schemas/action.Action_Result'\r\n          description: Successful execution of the action\r\n      x-openai-isConsequential: true\r\n      security:\r\n      - ApiKeyAuth: []\r\n      summary: Execute a specified action on a CPE\r\n      tags:\r\n      - action\r\n```\r\n\r\n**Your swag version**\r\nv2.0.0-rc3\r\n\r\n**Your go version**\r\ngo version go1.23.1 linux/amd64\r\n\r\n**Desktop (please complete the following information):**\r\n - OS: fedora 42\r\n - Browser: brave\r\n - Version: Version 1.71.114 Chromium: 130.0.6723.58 (Official Build) (64-bit)\r\n",
+      "body_sha256": "0447e627e837250d1226c8f2de04a3bc542115c1260189adc18da5e42e235e74",
+      "gold_class": "B",
+      "title": "v2: x-name is a tab too far for API Operation",
+      "title_sha256": "a1f47798339d6bc09decb7e7c1854fab00af6076ac3c959edf79b0a24dca844a",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W076-O1",
+          "proposition": "In OpenAPI 3.1 output, x-name extensions must be placed on the operation object rather than under responses."
+        }
+      ],
+      "workload_id": "W076"
+    },
+    {
+      "body": "In the default behavior x509.UnknownAuthorityError should not be retried. However, by default retires are done on this error. Instead of regular expression matching for other error, type matching is done here which I suspect is causing the issue.\r\n\r\n```go\r\n\t\t\t// Don't retry if the error was due to TLS cert verification failure.\r\n\t\t\tif notTrustedErrorRe.MatchString(v.Error()) {\r\n\t\t\t\treturn false, v\r\n\t\t\t}\r\n\t\t\tif _, ok := v.Err.(x509.UnknownAuthorityError); ok {\r\n\t\t\t\treturn false, v\r\n\t\t\t}\r\n``` \r\n\r\nBelow is a unit test to verify this:\r\n\r\n```go\r\n\r\nfunc TestHTTPClientWithTLSFailure(t *testing.T) {\r\n\t// Create a mock server with a handler\r\n\tmockServer := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\r\n\t\tw.WriteHeader(http.StatusOK)\r\n\t\tw.Write([]byte(\"Mock Response\"))\r\n\t}))\r\n\tdefer mockServer.Close()\r\n\r\n\t// Set up the HTTP client with retryablehttp using a custom transport without InsecureSkipVerify\r\n\ttr := &http.Transport{\r\n\t\tTLSClientConfig: &tls.Config{},\r\n\t}\r\n\r\n\t// Set up the retryable HTTP client with the custom transport\r\n\tclient := retryablehttp.NewClient()\r\n\tclient.HTTPClient.Transport = tr\r\n\tclient.RetryMax = 2\r\n\r\n\t// Make a GET request using the retryable HTTP client\r\n\t_, err := client.Get(mockServer.URL)\r\n\r\n\t// Check that the error is indeed related to x509 certificate validation\r\n\tvar x509Error *x509.CertificateInvalidError\r\n\tif assert.Error(t, err) && errors.As(err, &x509Error) {\r\n\t\tassert.Contains(t, x509Error.Error(), \"x509: certificate is not valid for any names\")\r\n\t}\r\n}\r\n``` \r\n\r\n<p>\r\n\r\n== RUN   TestHTTPClientWithTLSFailure\r\n2023/08/09 14:58:27 [DEBUG] GET https://127.0.0.1:44641\r\n2023/08/09 14:58:27 [ERR] GET https://127.0.0.1:44641 request failed: Get \"https://127.0.0.1:44641\": tls: failed to verify certificate: x509: certificate signed by unknown authority\r\n2023/08/09 14:58:27 [DEBUG] GET https://127.0.0.1:44641: retrying in 1s (2 left)\r\n2023/08/09 14:58:27 http: TLS handshake error from 127.0.0.1:56316: remote error: tls: bad certificate\r\n2023/08/09 14:58:28 [ERR] GET https://127.0.0.1:44641 request failed: Get \"https://127.0.0.1:44641\": tls: failed to verify certificate: x509: certificate signed by unknown authority\r\n2023/08/09 14:58:28 [DEBUG] GET https://127.0.0.1:44641: retrying in 2s (1 left)\r\n2023/08/09 14:58:28 http: TLS handshake error from 127.0.0.1:56318: remote error: tls: bad certificate\r\n2023/08/09 14:58:30 [ERR] GET https://127.0.0.1:44641 request failed: Get \"https://127.0.0.1:44641\": tls: failed to verify certificate: x509: certificate signed by unknown authority\r\n2023/08/09 14:58:30 http: TLS handshake error from 127.0.0.1:56328: read tcp 127.0.0.1:44641->127.0.0.1:56328: use of closed network connection\r\n\r\n</p>\r\n",
+      "body_sha256": "b953c33ea0fd08906d887bd0678094ac095616c5d1f9c6d4d792bf83973a2d47",
+      "gold_class": "B",
+      "title": "Retrying on UnknownAuthorityError",
+      "title_sha256": "88675071036cb459af92c23592128b6ecf2fd057cb29e889285f4d1c32da8a3c",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W077-O1",
+          "proposition": "The default retry policy must not retry x509.UnknownAuthorityError failures."
+        }
+      ],
+      "workload_id": "W077"
+    },
+    {
+      "body": "## Feature Request: Intelligent Retry Throttling (Fail-Fast Under Degraded Health)\n\n### Summary\nGiven retry is helpful for transient errors, it can become a disaster when dealing with systematic errors. This can lead to Retry Storm problem and overwhelm downstream services with excessive number of request. Hence, I recommend adding an **optional retry throttling** mechanism that dynamically reduces or disables retry attempts when a high proportion of requests are failing and retries are not succeeding.\n\nThis proposal is inspired from [aws-sdk-java](https://github.com/aws/aws-sdk-java/blob/d866126817fcc10595a3e7cd4b40efe626f05a7c/aws-java-sdk-core/src/main/java/com/amazonaws/ClientConfiguration.java#L1680)\n\n### Motivation\nDuring partial outages or degraded downstream health, retries can amplify load and waste client resources:\n\n- **Drain internal capacity during failure storms**: when requests and retries mostly fail, the client should progressively reduce retries rather than continually attempting them.\n- **Fail fast once throttled**: when throttling is active, subsequent failures should be returned immediately to callers (no additional retry delay/attempts).\n- **Recover automatically**: once requests begin to succeed, the client should restore retry capacity over time so retries can be used again when beneficial.\n\nThis results in **more immediate errors up front**, but avoids tying up client threads/time with retries that are likely to fail, and reduces retry-driven pressure on an already struggling service.\n\n### Goals\n- Provide a simple switch to enable throttling.\n- Throttle retries when:\n  - failures are frequent, and\n  - retries are not improving outcomes.\n- Ensure **fail-fast behavior** when throttled (skip retries, return the error immediately).\n- Automatically **refill retry capacity on success**, enabling retries again as health improves.\n- Keep configuration and behavior deterministic and testable.\n\n### Non-Goals\n- Replacing existing retry policies/backoff strategies.\n- Implementing server-side rate limiting or circuit breaking (this is client-side retry control).\n- Guaranteeing global coordination across processes/hosts (scope is per-client instance unless explicitly extended).\n\n### Proposed API / Configuration\n- Add a configuration option to enable throttling, e.g. `WithThrottle(...)` / `WithFixTokenBucketThrottle(...)`.\n- Configuration parameters (example):\n  - **MaxCapacity**: total retry “budget” available (token pool size)\n  - **ThrottleCost**: cost charged when a retry would be attempted after a failure\n  - **SuccessReleaseCost**: amount returned to the pool when a request succeeds after retries\n  - **FirstSuccessReleaseCost**: amount returned when the request succeeds on the first attempt (attempt 0)\n  - **ReleaseCapped**: released capacity is capped at `MaxCapacity`\n\n### Behavioral Description\nRetry throttling is implemented as a **capacity pool** (token budget) plus two core operations: **acquire** (on failure/retry decision) and **release** (on success).\n\n#### Acquire (on failure, before retrying)\n- When an attempt fails and the retrier is about to decide whether to perform a retry, the throttler performs:\n\n  - **Acquire(`ThrottleCost`)**\n    - If acquire **succeeds** (sufficient capacity remains), the retry is permitted and normal retry logic continues (including delay/backoff).\n    - If acquire **fails** (capacity exhausted), the retry is denied and the retrier returns the error immediately (**fail-fast** for that operation).\n\n- Operationally, repeated failures drain the pool, progressively reducing the number of retries the client is willing to perform under poor conditions.\n\n#### Release (on success)\n- When an operation succeeds, the throttler returns capacity to the pool:\n\n  - If the operation succeeded on the **first attempt** (attempt \\(= 0\\)):\n    - **Release(`FirstSuccessReleaseCost`)**\n  - If the operation succeeded **after one or more failures** (attempt \\(> 0\\)):\n    - **Release(`SuccessReleaseCost`)** (often equal to `ThrottleCost`)\n\n- Releases are **capped at `MaxCapacity`** so the pool never exceeds its configured size.\n\n#### Rationale: why `FirstSuccessReleaseCost` is usually less than `ThrottleCost`\nA first-attempt success is a **single data point** that the dependency *might* be recovering, but it doesn’t yet prove the recovery is stable under real load. Setting:\n\n- `FirstSuccessReleaseCost < ThrottleCost`\n\ncauses the pool to **refill gradually** when the system starts seeing successes again. This creates a deliberate “probing” phase:\n\n- The client regains **a small number of retry slots** first.\n- Those slots allow limited retries on subsequent failures, effectively **testing whether recovery is sustainable**.\n- If the dependency is still unhealthy (successes are sporadic), acquire operations will quickly drain the small refill, returning the client to fail-fast behavior.\n- If the dependency is truly recovering (successes become consistent), repeated releases will accumulate and restore normal retry behavior over time.\n\nIn short, making the first-success release smaller is a safety valve that avoids instantly re-enabling full retry pressure based on a potentially transient improvement, while still allowing a controlled ramp-up as recovery proves durable.\n\n#### Net effect\n- Under sustained failure conditions, acquire calls dominate, capacity trends toward zero, and retries become increasingly denied (fail-fast).\n- As successes resume, release calls replenish capacity (at different rates depending on whether the success was immediate or after retries), and retries gradually become available again.\n\n### Notes\nThis feature is intended to reduce wasted work and downstream pressure during degraded health by **intelligently limiting retries** while still allowing automatic recovery when conditions improve.\n\n",
+      "body_sha256": "ea66af0e56d35d59fdadd004ed4a48217540d4e5a319abce491ee664bdd5c5ab",
+      "gold_class": "B",
+      "title": "Intelligent Retry Throttling Proposal",
+      "title_sha256": "6b542da8556d36929df857f7f5d2b4ddf93ae6c987412b563f0f183726b8e632",
+      "valid_gold_obligations": [
+        {
+          "modality": "proposal goal",
+          "obligation_id": "W078-O01",
+          "proposition": "Provide a deterministic optional switch for retry throttling."
+        },
+        {
+          "modality": "required proposed behavior",
+          "obligation_id": "W078-O02",
+          "proposition": "When throttled, skip retries and immediately return the error."
+        },
+        {
+          "modality": "required proposed behavior",
+          "obligation_id": "W078-O03",
+          "proposition": "Refill retry capacity on success so retries recover as health improves."
+        }
+      ],
+      "workload_id": "W078"
+    },
+    {
+      "body": "The current errors.Cause method will gladly return a nil'error if given a nil error (this is expected). However, if the bottom of your error stack is a Causer that also returns nil, Cause returns nil. Example here: https://play.golang.org/p/wQa9urzGX8\n\nThe proposed change is simple enough as checking for nil in the errors.Cause loop (If there are additional complexities I haven't considered, please let me know).\n\n``` go\nfunc Cause(err error) error {\n    type causer interface {\n        Cause() error\n    }\n\n    for err != nil {\n        cause, ok := err.(causer)\n        if !ok {\n            break\n        }\n\n        if err2 := cause.Cause(); err2 != nil {\n            err = err2\n        } else {\n            break\n        }\n    }\n    return err\n}\n```\n",
+      "body_sha256": "f19708952501ef804b0e0acc2172ae05bc562bfd9359b5620ac285c13ef45b29",
+      "gold_class": "B",
+      "title": "Proposal: Optional cause",
+      "title_sha256": "dacceb502e2a9730008d833d6566bd88ab198b7878950feaba9fcf962969f910",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W079-O1",
+          "proposition": "errors.Cause must stop and return the current error when a Causer returns nil rather than collapsing the result to nil."
+        }
+      ],
+      "workload_id": "W079"
+    },
+    {
+      "body": "The standard errors package uses the following example to extract the individual sub-errors from the result err of calling Join:\n\nhttps://pkg.go.dev/errors#Join\n`fmt.Println(err.(interface{ Unwrap() []error }).Unwrap())`\n\nThis is not possible with return values of Join:\n`panic: interface conversion: *withstack.withStack is not interface { Unwrap() []error }: missing method Unwrap`\n\nHowever the code needed to do the same is, unintuitively:\n`fmt.Println(err.(interface{ Unwrap() error }).Unwrap().(interface{ Unwrap() []error }).Unwrap())`\n\nOr is there a better way do it?",
+      "body_sha256": "fe00e0a7c58c43994e84d0c6b7414a0af97fb672ca0487a886ab2f22cd77c705",
+      "gold_class": "A",
+      "title": "Errors returned from Join are incompatible with errors returned the standard lib's errors.Join",
+      "title_sha256": "6eefeaf51854cf958bbc0bdcbef46398fae86309a2ced7c63931502e65d2d682",
+      "valid_gold_obligations": [],
+      "workload_id": "W080"
+    },
+    {
+      "body": "In some case (i.e. embedded software applications), write operations to the flash might be an issue. Thus, it would make sense to add an additional parameter to the `Logger` structure (I would propose `BackupDirectory`), which specifies where the old log files should be stored. In this way, the active log file path can point to a RAM location of the file system (e.g. **/var/log/...** on Linux), while the backup directory can point to a flash location.",
+      "body_sha256": "9bb93ca62ecd4b419f3c3e9a00f2e8e7f6a9318a360ebe0e07e17e29dfc67a15",
+      "gold_class": "B",
+      "title": "Allow active log file to be located in a separated directory",
+      "title_sha256": "abbfa47219f9bbb66fe945f4f6f52fea5753dba1ded33eb9a7d0b3145d72e584",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W081-O1",
+          "proposition": "Allow the active log file and rotated backup log files to reside in separate configured directories."
+        }
+      ],
+      "workload_id": "W081"
+    },
+    {
+      "body": "Is it possible to add a new configuration option to the New() function to generate xids that are entirely uppercase?\r\n\r\nI've used machine translation for the above, so please forgive me if anything is unclear.",
+      "body_sha256": "d4c683f4e145b8ccb0781068038ebef3a0b41767f1c5e082f24702ba0e736216",
+      "gold_class": "B",
+      "title": "Output an all-uppercase xid.",
+      "title_sha256": "5c7c74aa86130d5af4fdd79a7d5177ba1b6441a71f59a18b4da46090befef003",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W082-O1",
+          "proposition": "Add a configuration option for generating entirely uppercase XIDs."
+        }
+      ],
+      "workload_id": "W082"
+    },
+    {
+      "body": "[ยินดีต้อนรับสู่](https://abet888.link/) สล็อตpgทดลองเล่น สล็อตpgทดลองเล่น เป็นเกมสล็อตออนไลน์ที่ได้รับความ นิยมอย่างมากในปัจจุบัน ด้วยความสนุกสนาน และ รูปแบบการเล่นที่เหมือนกับ สล็อตจริงทำให้มีผู้เล่นจำนวนมากที่ ต้องการลองเล่น และ สนุกกับเกมนี้ เพื่อให้สมาชิกทุกคนได้มี โอกาศในการเข้าสู่ประสบการณ์ใหม่ สล็อตpgเปิดให้ทุกโอกาศในการทดลองเล่น ทั้งในเวอร์ชั่นทดลองเล่นแบบฟรี และ ในเวอร์ชั่นเกมจริง โดยผู้เล่นสามารถเข้ามาเล่นเกมได้ตลอด 24 ชั่วโมง\n\n## [< ➡️สมัครสมาชิก⬅️ คลิ๊กที่นี่ >](https://abet888.link/)\n\n## [< ➡️เข้าสู่เว็บไซต์ ⬅️ คลิ๊กที่นี่ >](https://abet888.link/)\n\n[<img width=\"1536\" height=\"1024\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9881cd2f-1ed8-4595-b65a-6f099701a2b7\" />](https://abet888.link/)\n\n## สล็อตเว็บตรง รองรับทรูวอเลทหรือเปล่า?\n\nสล็อตเว็บตรง อัตราแตกหนักสูงถึง 100% ทุกการจ่ายเงินมีความน่าเชื่อถือ สล็อตเว็บตรงเพราะมีการอัพเดทยอดเงินด้วยระบบ AUTO ที่ได้รับมาตรฐานระดับสากล สล็อต เว็บตรง ปั่นสล็อตได้เงินทันทีไม่คิดเงินเพิ่ม เว็บตรง เริ่มต้นลุ้นเงินหลักล้านได้ตลอดทั้งวัน slot พร้อม ฟีเจอร์การปั้นที่ไม่เหมือนใครและไม่มีใครลอกเลียนแบบ เล่นครั้งแรกแตกหนักและแตกทันที สล็อต เว็บตรงไม่ผ่านเองไม่มีขั้นต่ำ สล็อตเว็บตรง การันตีคือตัวเลือกอันดับ 1 สล็อตเว็บตรง\n\n## สล็อตเว็บตรง บริการเกมอันดับ 1 เล่นได้ไม่มีสะดุด\n\nสล็อตเว็บตรง เว็บสล็อต บริการเกมสล็อตที่ต้องถูกใจทุกคนอย่างแน่นอน pg สล็อตเว็บตรง เป็นค่ายเกมยอดนิยมอันดับ 1 ที่คนทั่วโลกต่างไว้วางใจ สล็อต pg เว็บตรง เป็นเกมสล็อตออนไลน์ที่ได้รับความเว็บสล็อต นิยมอย่างมากในปัจจุบัน ด้วยความสนุกสนาน สล็อตเว็บตรง และ รูปแบบการเล่นที่เหมือนกับ สล็อตจริง สล็อตเว็บตรง มีทุกอย่างที่ทุกคนต้องการใช้บริการ\n\n## เว็บสล็อต สล็อตเว็บตรง คืออะไร? ทำไมต้องเล่นสล็อตออนไลน์กับ เว็บตรง 100%\n\nสล็อตเว็บตรง คือ สล็อตเว็บตรง เว็บใช้สล็อตออนไลน์ สล็อต pg เว็บตรง ที่เปิดให้บริการ เกมสล็อต สล็อตเว็บตรง pg โดยไม่ผ่านตัวแทนใดๆ pg สล็อตเว็บตรง ทำให้มีอัตราชนะ สล็อตเว็บตรงสูงกว่าเว็บทั่วไปสล็อตเว็บตรง มั่นคง สล็อตแตกง่าย สล็อตเว็บตรง 100% APT แท้ส่งตรงจากเชิร์ฟหลักต่างประเทศ มีใบรับรองปลอดภัยมั่นคง จ่ายจริงทุกหยูสสล็อตเว็บตรง เกมสล็อตแท้ทุกเกม อัตราชนะสูงที่สุด ปั้นสล็อตได้ไม่มีสะดุด ไม่เด้ง\n",
+      "body_sha256": "635213d700f202ce96a00f8018c352b5378040db574051d67a1cb5b26d186e27",
+      "gold_class": "A",
+      "title": "แนะนำ 4 เว็บ สล็อต pg เว็บตรง แตกหนัก | จัดอันดับ 4 เว็บ ด้วยระบบ Auto เว็บสล็อต ที่ดีที่สุด",
+      "title_sha256": "603f56bb687a67a7a2028cb2ce1f2fcf8e7479081d99ed5fe37de00f2fc590b3",
+      "valid_gold_obligations": [],
+      "workload_id": "W083"
+    },
+    {
+      "body": "I think it is a good idea to have a comparison with UUIDv7 now that it exists.",
+      "body_sha256": "8687759f59016f6587615cdfafc7be826b78ecbc14fd873fca5432986a4203e8",
+      "gold_class": "A",
+      "title": "Comparing to UUIDv7",
+      "title_sha256": "bfccfc1f680d47614df376f165654f2263cf35cdcc91c98ae7ce841954b3bc9d",
+      "valid_gold_obligations": [],
+      "workload_id": "W084"
+    },
+    {
+      "body": "Hello,\n\nWhen testing this library with [Antithesis](https://antithesis.com/), we encountered a serious data-divergence bug where some nodes on the Raft cluster commit different values to the FSM as compared to other nodes.  On further investigation, we found that the bug violates at least three critical safety properties from Figure 3 of the Raft paper:\n\n- Log Matching ❌\n- Leader Completeness ❌\n- State Machine Safety ❌\n\nIn some cases, the same bug can manifest in a different way, violating another crucial property:\n- Election Safety ❌\n\n\nVersion tested: Latest `main` committed on May 19, 2026 (4c8f61ac9255bb95fb3b8319dfcf0ae53ab325b6)\n\n## Impact\n\n**Safety** / **Date Integrity** - Cluster nodes can disagree on log entries with the same index/term, the values of committed entries at a given index, the committed FSM state, and in some cases even who the leader is for a given term.\n\n## Triggers\n\n1. A network partition that causes a new leader to be elected in the majority partition.\n2. A network restore that causes the old leader to receive heartbeats from the new leader\n3. Concurrently, the old leader to be handling RPCs such as AppendEntries (e.g., servicing a client request) or RequestVote (e.g., another node timing out)\n\n## Symptom\n\nNodes disagree about the FSM value after some index.\n\nFor example, consider a 3-node cluster with a \"chain-of-blocks\" workload; that is, the FSM simply stores a running hash of all input commands (\"blocks\" of random data) that are applied to it. One sample symptom from the client's view is as follows:\n\nApplying random blocks in sequence up to index 89, everything is fine:\n\n```\n[node1]: 2026/05/11 19:41:53 Applied block 89 (752358328303c56397112eac5446f69e) state: f7c73ec4 => cc97c2fc\n[node3]: 2026/05/11 19:41:54 Applied block 89 (752358328303c56397112eac5446f69e) state: f7c73ec4 => cc97c2fc\n[node2]: 2026/05/11 19:41:54 Applied block 89 (752358328303c56397112eac5446f69e) state: f7c73ec4 => cc97c2fc\n```\n\nAt block 90, nodes diverge:\n```\n[node3]: 2026/05/11 19:42:01 Applied block 90 (2af01d1606f25b6237a659a02bdd8c1f) state: cc97c2fc => c45dc6f9\n[node1]: 2026/05/11 19:42:02 Applied block 90 (270c66a1b96b16b17e0bbc2b4deb004b) state: cc97c2fc => 8dbda39d\n[node2]: 2026/05/11 19:42:02 Applied block 90 (270c66a1b96b16b17e0bbc2b4deb004b) state: cc97c2fc => 8dbda39d\n```\n\n## Reproducing\n\nThe bug is hard to reproduce exactly without Antithesis, but we have encountered it multiple times and can deterministically replay it once found. The general approach we followed in our test environment was as follows:\n- **State machine**: Simple chain-of-blocks (or counter FSM) maintaining a single value as hash (or sum) of all inputs\n- **Cluster**: 3 nodes\n- **Client**: Random workload of Apply commands\n- **Fault Injection**: Network partitions, node restarts\n- **Test oracles**: Check for Raft safety invariants from the paper at all times + check liveness of commit progress / FSM convergence when fault injection is turned off.\n\nHere is a sample test report we see:\n\n<img width=\"2090\" height=\"1340\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/5083e556-5aa5-4053-a735-92e11adbdac5\" />\n\n(This issue is only about the three failing safety properties, I am filing separate issues about the failing liveness properties since they have different root causes)\n\n## Root Cause\n\n- The Raft paper assumes that all the operations (handling RPCs, client requests, elections, etc.) are atomic and don't interleave with each other. Essentialy, every node in the protocol is a finite-state machine.\n- In Hashicorp raft, *most* state-changing operations are handled by a big switch-loop in the main thread, with several other floating goroutines doing [async work](https://github.com/hashicorp/raft/blob/4c8f61ac9255bb95fb3b8319dfcf0ae53ab325b6/docs/apply.md) that should not affect protocol state.\n-  However, incoming heart-beat messages (i.e., AppendEntries without an entry) are handled on the I/O \"transport\" thread itself, instead of queuing it up for the main thread's loop like with other RPCs (this is noted in the [Divergence Docs](https://github.com/hashicorp/raft/blob/4c8f61ac9255bb95fb3b8319dfcf0ae53ab325b6/docs/divergence.md#asynchronous-heartbeats)). \n- ‼️ CAVEAT is that an incoming heart-beat message (like any other AppendEntries RPC) can change the state if it carries a new term when someone else was elected leader, and this bumps up the global `currentTerm` which everything else in the main thread relies on, and also sets the current state to be `FOLLOWER`. It ***does not appear to be sound*** to perform these state changes concurrently with the main thread.\n\nHere's how the bug causes divergence in a 3-node setup A/B/C:\n\n1. Assume the network link between node A and node B is down.\n2. Node A becomes candidate for term T, requests votes (eventually gets it from Node C)\n3. Node B also runs for term T but no votes\n4. Node B becomes candidate for term T+1, requests votes (gets it from Node C)\n5. Node B wins election for term T+1\n6. Node A wins election for term T (just received the old vote from Node C)\n7. Node B sends out heart-beat AppendEntries with **term=T+1**, which Node A doesn't immediately receive\n8. Node A gets a client request to apply a new data entry X, and it still thinks it is a leader for term T, so on the main thread it prepares to create a log entry (data=X, term=T) and send out AppendEntries to peers.\n    - :heartbeat: HOWEVER: Just before it can create the log entry, the heart-beat from Node B sent in step 7 above reaches, setting `currentTerm=T+1`. Because this is done on the fast-path on the network-transport thread, it races with the main thread. :checkered_flag:\n   - The main thread ends up preparing a log entry (data=X, **term=T+1**) :bangbang: and also dispatching AppendEntries with these values before the next main-loop iteration where it realizes it is actually now a *follower for term T+1*.\n9. Things get really bad from here. Some nodes apply this bogus data=X, term=T+1 to their logs, while others follow whatever Node B (the true leader for term T+1) says, e.g., they might apply data=Y at the same index with term=T+1. Logs diverge in data but get committed since all say term T+1 for the same index.\n\n### Source code\n\nThis part of the source code executes on the transport thread when an incoming heart-beat message carries a higher term:\nhttps://github.com/hashicorp/raft/blob/4c8f61ac9255bb95fb3b8319dfcf0ae53ab325b6/raft.go#L1478-L1485\n\nSince it races with the main thread, it can run concurrently with other AppendEntries or RequestVote handlers.\n\n\n## Alternate Manifestation\n\nIn some test runs, we have also observed this bug to violate Election Safety.\n\n<img width=\"1945\" height=\"587\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/867c54b9-a6ea-447c-86e4-159454d86f5f\" />\n\nIn such runs, the raft logs show different nodes winning elections for the same term:\n\n```\n  20:11:59.941133 [DEBUG] node-1: vote granted: from=\"node-2\" tally=2 term=286\n  [...]\n  20:11:59.941133 [INFO]  node-1: election won: tally=2 term=286\n  [...]\n  20:11:59.944273 [DEBUG] node-0: vote granted: from=\"node-2\" tally=2 term=286\n  [...]\n  20:11:59.944274 [INFO]  node-0: election won: tally=2 term=286\n```\n\nI believe this happens when an incoming Async Heartbeat (with higher term T1) races with an incoming RequestVote RPC (with an even higher term T2), causing a node to grant a vote for the T2 RequestVote and then setting its term to the lower T1; later it increments its term back up to T2 granting a possibly different vote.\n\n",
+      "body_sha256": "92ad134ee3f0ef0b26952bde7aa0c22dc2a4e9cf848d4c163adedea7e8789116",
+      "gold_class": "B",
+      "title": "Data divergence (Safety violation) due to Async Heartbeat",
+      "title_sha256": "08b8c309441a03b5b03814d7d02f7a23b0f3dab2c0d0c4a84c22fcc71e0badc4",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W085-O1",
+          "proposition": "Raft must preserve log matching, leader completeness, state-machine safety, and election safety when asynchronous heartbeats race with protocol operations."
+        }
+      ],
+      "workload_id": "W085"
+    },
+    {
+      "body": "This problem happened in the context of Consul, but the issue is with memberlist inside of Consul.\n\nWhen a single member of the cluster is unreachable to reach, but able to send messages, it can pollute the gossip cluster with inaccurate and irrelevant information. This can end up happening accidentally pretty easily with forgetting to open a port on an EC2 security group. This problem continues to get worse the more nodes in the cluster that aren't cooperating.\n\nWhen the appropriate node doesn't refute the message fast enough, it gets kicked from the cluster. For our high availability components this isn't a big problem, albeit annoying, but for our single instance nodes this causes a big problem for DNS.\n\nThis gets even worse when this uncooperative node just starts telling the cluster that one of the servers is dead. This can end up causing a leader election if the server doesn't refute the message fast enough.\n\nIt would be nice if, on join, memberlist attempted to detect a misbehaving node and kicked it from the cluster before it can cause a cluster outage. This can be as simple as just performing a simple ping and getting a response. Since this would be done on joining the cluster, it's probably better to avoid probeNode (which sends other messages) and only send the ping message.\n",
+      "body_sha256": "52a7e60a51f5280bac7361e2993b63e65d1bcba205da7d05ea625b8e913178f4",
+      "gold_class": "B",
+      "title": "Ping a node that tries to join the cluster before letting it join",
+      "title_sha256": "d300225ddc2f9730130a9d50122867d099942848ae8049bb992e8220f1a84089",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W086-O1",
+          "proposition": "Before admitting a joining node, ping it and reject it if it cannot respond, preventing send-only nodes from polluting the cluster."
+        }
+      ],
+      "workload_id": "W086"
+    },
+    {
+      "body": "**Describe the bug**\nIf a type implements the `driver.Valuer` interface and a nil value is encountered in an array the type will always be encoded using the driver valuer interface. If the type has a Codec it seems like calling driver.Valuer is logically wrong. This becomes relevant if the type's valuer is incorrect for nil: see https://github.com/pborman/uuid/pull/59.\n\nThis was introduced in https://github.com/jackc/pgx/pull/2567\n\n**To Reproduce**\n\n```go\npackage main\n\nimport (\n\t\"context\"\n\t\"database/sql/driver\"\n\t\"errors\"\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\t\"github.com/jackc/pgx/v5\"\n\t\"github.com/jackc/pgx/v5/pgtype\"\n\t\"github.com/pborman/uuid\"\n)\n\ntype Result struct {\n\tID   int64\n\tArea pgtype.Box\n}\n\nfunc main() {\n\tconn, err := pgx.Connect(context.Background(), os.Getenv(\"DATABASE_URL\"))\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer conn.Close(context.Background())\n\n\tm := conn.TypeMap()\n\n\tm.RegisterType(&pgtype.Type{\n\t\tName:  \"uuid\",\n\t\tOID:   pgtype.UUIDOID,\n\t\tCodec: UUIDCodec{},\n\t})\n\n\t_, err = conn.Exec(context.Background(),\n\t\t`CREATE OR REPLACE FUNCTION do_something( in_value      UUID[] )\n    \t\tRETURNS TABLE (out_value UUID)\n\t\tAS\n\t\t$$\n\t\tBEGIN\n    \t\tRETURN QUERY SELECT * FROM unnest(in_value);\n\t\tEND;\n\t\t$$\n\t\tLANGUAGE plpgsql SECURITY DEFINER IMMUTABLE;`)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tinput := []uuid.UUID{uuid.NewRandom(), nil, uuid.NewRandom()}\n\t_, err = conn.Exec(context.Background(), \"SELECT * FROM do_something( $1 )\", input)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n}\n\ntype UUIDCodec struct {\n\tpgtype.UUIDCodec\n}\n\nfunc (c UUIDCodec) DecodeDatabaseSQLValue(tm *pgtype.Map, oid uint32, format int16, src []byte) (driver.Value, error) {\n\tif src == nil {\n\t\treturn nil, nil\n\t}\n\n\tvar target uuid.UUID\n\tscanPlan := tm.PlanScan(oid, format, &target)\n\tif scanPlan == nil {\n\t\treturn nil, errors.New(\"PlanScan did not find a plan\")\n\t}\n\n\terr := scanPlan.Scan(src, &target)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn target.Value()\n}\n\nfunc (c UUIDCodec) PlanEncode(m *pgtype.Map, oid uint32, format int16, value any) pgtype.EncodePlan {\n\tswitch value.(type) {\n\tdefault:\n\t\t// If this is not the pborman uuid, then fallback to the pgtype implementation\n\t\treturn c.UUIDCodec.PlanEncode(m, oid, format, value)\n\n\tcase uuid.UUID, *uuid.UUID:\n\t\tswitch format {\n\t\tcase pgtype.BinaryFormatCode:\n\t\t\treturn binaryEncodePlan{}\n\t\tcase pgtype.TextFormatCode:\n\t\t\treturn textEncodePlan{}\n\t\t}\n\t}\n\n\treturn nil\n}\n\ntype binaryEncodePlan struct{}\n\nfunc (plan binaryEncodePlan) Encode(value any, buf []byte) (newBuf []byte, err error) {\n\tswitch src := value.(type) {\n\tcase *uuid.UUID:\n\t\tif src == nil {\n\t\t\treturn nil, nil\n\t\t}\n\t\treturn plan.encodeUUID(*src, buf)\n\n\tcase uuid.UUID:\n\t\treturn plan.encodeUUID(src, buf)\n\n\tdefault:\n\t\treturn nil, fmt.Errorf(\"cannot encode %T as uuid\", src)\n\t}\n}\n\nfunc (binaryEncodePlan) encodeUUID(value uuid.UUID, buf []byte) (newBuf []byte, err error) {\n\tif value == nil {\n\t\treturn nil, nil\n\t}\n\n\treturn append(buf, value[:]...), nil\n}\n\ntype textEncodePlan struct{}\n\nfunc (plan textEncodePlan) Encode(value any, buf []byte) (newBuf []byte, err error) {\n\tswitch src := value.(type) {\n\tcase *uuid.UUID:\n\t\tif src == nil {\n\t\t\treturn nil, nil\n\t\t}\n\t\treturn plan.encodeUUID(*src, buf)\n\n\tcase uuid.UUID:\n\t\treturn plan.encodeUUID(src, buf)\n\n\tdefault:\n\t\treturn nil, fmt.Errorf(\"cannot encode %T as uuid\", src)\n\t}\n}\n\nfunc (textEncodePlan) encodeUUID(value uuid.UUID, buf []byte) (newBuf []byte, err error) {\n\tif value == nil {\n\t\treturn nil, nil\n\t}\n\n\treturn append(buf, value.String()...), nil\n}\n```\n\nPlease run your example with the race detector enabled. For example, `go run -race main.go` or `go test -race`.\n\n**Expected behavior**\nIt's expected that the Exec call succeeds and sends the uuid array to the database.\n\n**Actual behavior**\n`2026/07/22 16:56:59 ERROR: invalid input syntax for type uuid: \"\" (SQLSTATE 22P02)`\nAs mentioned earlier this is because the uuid returns an empty string from driver.Valuer when nil.\n\n**Version**\n- Go: $ go version -> go version go1.26.2 linux/amd64\n- PostgreSQL: $ psql --no-psqlrc --tuples-only -c 'select version()' -> PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\n- pgx: $ grep 'github.com/jackc/pgx/v[0-9]' go.mod -> require github.com/jackc/pgx/v5 v5.10.0\n\n**Additional context**\n\nWhen looking, I saw that composites also have driver.Valuer take precedence over codecs too. My thought is that we should only use the driver.Valuer if there is no codec. I'm not entire sure the best way to go about deciding that though or if there's a reason that valuer should always be used first.",
+      "body_sha256": "4f3d2e25ebc8ec0fd6cb8c83cde8c6397c6c4ff8bf08714b339f7b44b4c1f0c4",
+      "gold_class": "B",
+      "title": "driver.Valuer existence takes precedence over codec for nil values",
+      "title_sha256": "c0feff607beb15198e8f0fda15a1dd641f2b971b273b8043690d830f4b779182",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W087-O1",
+          "proposition": "When a registered codec exists, encoding nil array elements must use it rather than an incompatible driver.Valuer path, allowing Exec to succeed."
+        }
+      ],
+      "workload_id": "W087"
+    },
+    {
+      "body": "It is possible that for whatever reason \"parseTime\" is not specified in the connection string (indeed, it is disabled by default). However, users still need to parse the various time values returned by MySQL and usually do so via all kinds of not quite correct ways using `time.Parse`.\r\n\r\nWould not it make all the sense to export the existing time handling functions for the benefit of the users?\r\n",
+      "body_sha256": "69e0b8f4e32c0da14d42f863adb76094c18f2ece42eab3cfa61e7be7583cfb66",
+      "gold_class": "B",
+      "title": "Make parseDateTime and friends (format..., parseBinary...) public",
+      "title_sha256": "56eba943047fbd76c08a341ab3969574f621ec3256d5c283cbf323e37bb43e48",
+      "valid_gold_obligations": [
+        {
+          "modality": "PROPOSED",
+          "obligation_id": "W088-O1",
+          "proposition": "Export parseDateTime and the related formatting/binary parsing helpers for application use."
+        }
+      ],
+      "workload_id": "W088"
+    },
+    {
+      "body": "I'm currently using a setup with 3 shards, where each shard has a replica. I use non-sharded Publish with the intent of having the channel available on all nodes (shards and replicas) and randomly distributing Subscribe workers across all nodes.\n\nWhen connecting my clients to the Redis Cluster, I noticed that all Subscribe commands go to a single shard; the only thing I can configure is whether it targets the master or a replica. The culprit seems to be here: https://github.com/redis/go-redis/blob/33ca5cb864ce5567e8c955f66aba2723e89100d3/osscluster.go#L1969. A slot is being picked for the channel even though it is not a sharded Pub/Sub.\n\nI tried to circumvent this by creating an empty subscription to pick a node at random, then using that subscription to subscribe to the channel once the node and connection were assigned. However, everything still ended up on the same shard. I suspect this could be due to pseudorandom node picking; as I am doing this at app startup, it may always be getting the same random number sequence.\n\nIs something similar already in progress? If not, I would like to contribute and add a way to have a configurable strategy for Subscribe on the Cluster client (e.g., ReadOnly, Master, or Random).",
+      "body_sha256": "5c60bec8534d0ff19a1784a77b038304f03b32ab2e650450e1fab62a4a80201f",
+      "gold_class": "B",
+      "title": "Subscribe on Cluster client pins all subscriptions to a single shard instead of distributing across nodes",
+      "title_sha256": "67b334b2412a4b02778d2c26b21ce74f14229db0e43f7b9210870b5a1879e72f",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W089-O1",
+          "proposition": "Allow Cluster Subscribe to use a configurable node-selection strategy rather than pinning all non-sharded subscriptions to one shard."
+        }
+      ],
+      "workload_id": "W089"
+    },
+    {
+      "body": "## Summary\n\n`valueLog.pickLog` considers only the single highest-discard file. When that file happens to be\nthe active (write) value log, the call gives up and returns `ErrNoRewrite`, and older files holding\nplenty of reclaimable space are never examined. The stall lasts until the active file rolls over,\nwhich on defaults means up to `ValueLogFileSize` (1 GB) of writes.\n\n## Mechanism\n\n[value.go:1033-1067](https://github.com/dgraph-io/badger/blob/1c9a02401b57388b23ab9f0d400bff4735849c52/value.go#L1033-L1067):\n\n```go\nfid, discard := vlog.discardStats.MaxDiscard()   // exactly one candidate\n...\nif thr := discardRatio * float64(fi.Size()); float64(discard) < thr {\n    return nil                                   // misses ratio -> whole call fails\n}\nif fid < vlog.maxFid {\n    return lf\n}\n\n// Don't randomly pick any value log file.\nreturn nil                                       // top candidate is the active file -> whole call fails\n```\n\nTwo things combine:\n\n1. `MaxDiscard()` ([discard.go:145-157](https://github.com/dgraph-io/badger/blob/1c9a02401b57388b23ab9f0d400bff4735849c52/discard.go#L145-L157))\n   returns exactly one fid, the one with the largest accumulated discard.\n2. Excluding the active file from rewriting is correct, but the exclusion falls through to\n   `return nil` rather than moving on to the next-best candidate.\n\nThere is no fallthrough, so a single ineligible top candidate fails the entire call. The\n`discardRatio` check just above has the same shape: if the top candidate misses the ratio,\n`pickLog` returns nil instead of trying the runner-up.\n\nThe active file does accumulate discard stats. Compaction credits `discardStats[vp.Fid]` for every\ndropped entry ([levels.go:682](https://github.com/dgraph-io/badger/blob/1c9a02401b57388b23ab9f0d400bff4735849c52/levels.go#L682),\nflushed at [:884](https://github.com/dgraph-io/badger/blob/1c9a02401b57388b23ab9f0d400bff4735849c52/levels.go#L884)),\nand entries written into the active file can be overwritten or deleted and compacted away while\nthat file is still current. On an overwrite-heavy workload the active file is a plausible top\ncandidate for much of its 1 GB lifetime.\n\n## Impact\n\n- GC silently does nothing on a database that has reclaimable space, with only a `Debugf` line to\n  say why.\n- The documented usage pattern compounds it. `docs/quickstart.md` tells callers to re-run while the\n  error is nil and stop otherwise, so the first `ErrNoRewrite` ends the loop and the eligible older\n  files are never reached on that pass either.\n- Worth attention for Dgraph, which leans on value log GC to keep `p` directories from growing.\n\nThis isn't data loss or a crash, and the space is reclaimed eventually once the active file rolls\nover, so P2 seems about right unless someone has a workload where it bites harder.\n\n## Suggested fix\n\nWalk candidates in descending discard order and skip the ineligible ones (active file, or below the\nratio) rather than aborting on the first. Either build a sorted candidate list from\n`discardStats.Iterate`, or loop `MaxDiscard` with already-rejected fids masked out.\n\n## How this surfaced\n\nFound while verifying the doc claims in #2328, which documents the active-file exclusion as one\nreason GC reclaims nothing. That documentation is accurate; this is the sharper edge sitting behind\nit.\n",
+      "body_sha256": "9bdf4ff01e68181813c791da4efa4202b2de67530b46be0818f6f5a53ffe0491",
+      "gold_class": "B",
+      "title": "RunValueLogGC gives up when the active vlog file tops the discard table, skipping reclaimable older files",
+      "title_sha256": "bb641d453d2ad4dba7b20ec40fc2056a44b127180856abf6f1fb9cc22900563a",
+      "valid_gold_obligations": [
+        {
+          "modality": "REQUIRED",
+          "obligation_id": "W090-O1",
+          "proposition": "Value-log GC must skip an ineligible top discard candidate and examine older eligible files instead of returning ErrNoRewrite immediately."
+        }
+      ],
+      "workload_id": "W090"
+    }
+  ],
+  "schema_version": 1
+}

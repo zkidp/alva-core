@@ -1,0 +1,24 @@
+{
+  "$schema": "E5 qualification record (individual)",
+  "version": 2,
+  "required_fields": [
+    "candidate_id",
+    "stratum_id",
+    "verdict",
+    "gate_records",
+    "artifact_hashes"
+  ],
+  "field_semantics": {
+    "candidate_id": "candidate being qualified",
+    "stratum_id": "frozen stratum assignment",
+    "verdict": "QUALIFIED | UNQUALIFIED",
+    "gate_records": "G1-G8 normative + I1-I8 mechanical records with checker identity/version and evidence",
+    "artifact_hashes": "all candidate artifacts (statement, fixture, references, verifier manifest, verifier) with SHA-256"
+  },
+  "constraints": {
+    "verdict_must_be_QUALIFIED_or_UNQUALIFIED": true,
+    "UNQUALIFIED_must_include_at_least_one_failed_gate_record": true,
+    "no_waiver_without_protocol_amendment": true,
+    "individual_record_has_no_batch_hash": true
+  }
+}

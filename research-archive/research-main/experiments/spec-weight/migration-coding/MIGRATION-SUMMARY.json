@@ -1,0 +1,60 @@
+{
+  "session": "C1 (unblind + migration reconstruction)",
+  "date": "2026-08-22",
+  "unblind": {
+    "key_opened": true,
+    "key_sha256": "6A3F1AE68015279E5595CE0340FE518C7D7854BDF5DDCD9248CAD2008E86126A",
+    "coding_frozen_before_unblinding": true,
+    "session_a_frozen": true,
+    "session_b_frozen": true
+  },
+  "per_stage_all_runs": {
+    "FORMAL-72": {
+      "n": 72,
+      "PASS": 16,
+      "G3_constructability": 1,
+      "G5_capability_discovery": 1,
+      "G6G7": 6,
+      "G6a_local_semantic": 3,
+      "G6c_dispatch_integration": 13,
+      "G6d_validation_boundary": 10,
+      "G7_completeness": 2,
+      "G8G9_timeout_build": 4,
+      "G9_timeout": 16
+    },
+    "CONFIRMATORY-01": {
+      "n": 64,
+      "PASS": 42,
+      "G6a_local_semantic": 1,
+      "G6b_consumer_wiring": 5,
+      "G6d_validation_boundary": 4,
+      "G7_completeness": 4,
+      "G8G9_timeout_build": 2,
+      "G9_timeout": 6
+    }
+  },
+  "per_stage_failed_only": {
+    "FORMAL-72": {
+      "n_failed": 56,
+      "G6G7_family_share": 0.607,
+      "discovery_share": 0.036,
+      "timeout_share": 0.357
+    },
+    "CONFIRMATORY-01": {
+      "n_failed": 22,
+      "G6G7_family_share": 0.636,
+      "discovery_share": 0.0,
+      "timeout_share": 0.364
+    }
+  },
+  "verdict": "NOT_SUPPORTED",
+  "verdict_reasoning": [
+    "Among failed runs, the dominant residual class is the G6G7 family (semantic integration / post-mutation) in BOTH stages: FORMAL-72 60.7%, CONFIRMATORY-01 63.6% (delta +2.9pp).",
+    "Timeout share is also stable: FORMAL-72 35.7% vs CONFIRMATORY-01 36.4%.",
+    "Discovery/structural classes were never dominant: FORMAL-72 3.6%, CONFIRMATORY-01 0.0%.",
+    "The claimed 'shift of the dominant residual failure profile toward semantic integration' is therefore not observed: the dominant class was already semantic-integration in FORMAL-72 failed runs.",
+    "What is observed instead is a reduction in overall failure rate (PASS share 22.2% -> 65.6%), i.e., fewer failures with a compositionally similar residual profile.",
+    "Descriptive only. No causal migration claim is made."
+  ],
+  "claim_permitted": "observed change: failure rate reduced; residual profile composition among failures essentially stable. NOT an observed shift of the dominant residual class."
+}

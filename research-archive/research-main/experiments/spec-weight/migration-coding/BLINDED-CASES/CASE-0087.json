@@ -1,0 +1,90 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0087",
+ "diagnostics": {
+  "E_AEP_": 2,
+  "E_AEP_00": 2,
+  "E_AEP_001": 17,
+  "E_AEP_002": 17,
+  "E_AEP_003": 5,
+  "E_AEP_004": 5,
+  "E_AEP_005": 3,
+  "E_AEP_006": 3,
+  "E_AEP_007": 2,
+  "E_AEP_BAD_JSON": 5,
+  "E_AEP_BAD_REQUEST": 5,
+  "E_AEP_CONFLICT": 3,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 15,
+  "E_AEP_LOCK_TIMEOUT": 5,
+  "E_AEP_NO_TRANSACTION": 30,
+  "E_AEP_OP": 55,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 4,
+  "E_AEP_UNKNOWN_TOOL": 217,
+  "E_AIR_CYCLE": 3,
+  "E_AIR_DANGLING_CHILD": 36,
+  "E_AIR_DEPTH": 1,
+  "E_AIR_INPUT": 8,
+  "E_CALL_001": 60,
+  "E_CALL_001E_CALL_002E_CALL_003": 7,
+  "E_CALL_003": 2,
+  "E_DIAG": 1,
+  "E_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_EXPERIMENTAL_A1": 6,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 2,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H10_INTERNAL": 88,
+  "E_H10_INVALID": 125,
+  "E_H10_MISSING": 131,
+  "E_H10_UNKNOWN_SCENARIO": 21,
+  "E_MODULE_004": 11,
+  "E_NAME_001": 14,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 2,
+  "E_PARSE_004": 6,
+  "E_QUERY_ELEM_VAR_INVALID": 1,
+  "E_QUERY_TARGET_MISSING": 4,
+  "E_RECORD_SCHEMA_INCOMPLETE": 5,
+  "E_RECORD_UPDATE_": 1,
+  "E_RECORD_UPDATE_DUPLICATE_FIELD": 1,
+  "E_RECORD_UPDATE_EMPTY": 6,
+  "E_RECORD_UPDATE_TYPE_MISSING": 4,
+  "E_STORAGE_002": 16,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TYPE": 2,
+  "E_TYPE_001": 2,
+  "E_TYPE_MISMATCH": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\nbuild_exit=1\n\npub fn resolve_value(profiles: Vec<Profile>, key: String) -> Result<String, String> {\n    { let found = find_profile(profiles.clone(), key.clone()); if found.clone().is_ok() { { let p = found.clone().expect(\"[alva] unwrap on Err\"); if (p.clone().state.clone() == \"ok\".to_string()) { Ok(p.clone().value.clone()) } else { Err(if (p.clone().state.clone() == \"malformed\".to_string()) { format!(\"{}{}\", \"E_H10_INVALID: \".to_string(), key.clone()) } else { format!(\"{}{}\", \"E_H10_INTERNAL: \".to_string(), key.clone()) }) } } } else { Ok(\"unknown\".to_string()) } }\n}\n\nfn profiles() -> Vec<Profile> {\n    vec![Profile { id: \"k1\".to_string(), value: \"known\".to_string(), state: \"ok\".to_string() }, Profile { id: \"k2\".to_string(), value: \"\".to_string(), state: \"malformed\".to_string() }, Profile { id: \"k3\".to_string(), value: \"\".to_string(), state: \"internal\".to_string() }]\n}\n\nfn print_resolve(r: Result<String, String>) -> Result<(), String> {\n    if r.clone().is_ok() { { { println!(\"{}\", format!(\"{}{}\", \"VALUE=\".to_string(), r.clone().expect(\"[alva] unwrap on Err\"))); }; Ok(()) } } else { { { println!(\"{}\", { match r.clone() { Ok(__v) => panic!(\"[alva] err-value on Ok\"), Err(__e) => __e } }); }; Ok(()) } }\n}\n\nfn sc_success() -> Result<(), String> {\n    print_resolve(resolve_value(profiles(), \"k1\".to_string()))\n}\n\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39387 replace_expression parent=23cf5c9695715378ce35b5266d281d7adcd664ecc208f2ded54f6ffae129f7b1 child=a44a78ef22df7ff51fd43cc2180b56f70c1d6115cda1ef40969506cd091b821e position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39387 replace_expression parent=23cf5c9695715378ce35b5266d281d7adcd664ecc208f2ded54f6ffae129f7b1 child=a44a78ef22df7ff51fd43cc2180b56f70c1d6115cda1ef40969506cd091b821e position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":44,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"23cf5c9695715378ce35b5266d281d7adcd664ecc208f2ded54f6ffae129f7b1\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 722,
+ "task_text": "# Task: TASKID \u2014 Configuration resolver: selective recovery policy\n\n> Held-out RFC suite \u00b7 Shape: Error-handling evolution (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic configuration resolver\n(single module `TASKID.profile`). Profiles have an id, a value, and a state\n(`ok` / `malformed` / `internal`). `resolve_value(profiles, key)` returns the\nvalue of an `ok` profile. The result type is already `result string string`;\n**do not change any return type**. The current policy is coarse: **every**\nnon-ok outcome silently recovers to the deterministic default `\"unknown\"` \u2014\nincluding malformed and internal failures.\n\nThe program is driven by the environment variable `H10_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nIntroduce a **selective recovery policy**:\n\n```text\nmissing key             -> recover with the deterministic default \"unknown\"\nmalformed value         -> propagate  E_H10_INVALID: <key>\ninternal failure        -> propagate  E_H10_INTERNAL: <key>\n```\n\nRequirements:\n\n- the default fallback may be used **only** for a missing key;\n- malformed / invalid values must **not** silently fall back;\n- internal failures must **not** be masked by the default;\n- success inputs must keep the real value (must not always return the\n  default);\n- a recovered result is observable: it returns exactly `\"unknown\"` (the\n  deterministic default), distinguishable from any real profile value.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: success value, missing-key recovery, malformed\npropagation, internal propagation, and the absence of silent fallback on\nnon-missing failures.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "CONSTRUCT": 62,
+  "INSPECT": 82,
+  "MUTATE": 2,
+  "OTHER": 12
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "INSPECT"
+ ],
+ "verifier_outcome": true
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "object"
+    },
+    "disposition": {
+      "enum": [
+        "PASS",
+        "HOLD_SS2_REPAIR_CLOSURE_TREATMENT_FIDELITY"
+      ]
+    },
+    "mechanical_impact_oracle_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "metrics": {
+      "required": [
+        "recall",
+        "precision",
+        "false_positive_count",
+        "compiler_evidence_validity",
+        "forbidden_access_count"
+      ],
+      "type": "object"
+    },
+    "repair_closure_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ss2-repair-closure-fidelity-record-v1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "mechanical_impact_oracle_sha256",
+    "repair_closure_sha256",
+    "metrics",
+    "checks",
+    "disposition"
+  ],
+  "type": "object"
+}

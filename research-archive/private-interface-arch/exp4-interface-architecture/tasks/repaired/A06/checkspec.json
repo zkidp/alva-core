@@ -1,0 +1,53 @@
+{
+  "build_test": false,
+  "allowed_touched": [
+    "a06.save",
+    "a06.persist",
+    "a06.apply1",
+    "a06.apply2",
+    "a06.apply3"
+  ],
+  "structural": [
+    {
+      "kind": "entity_absent",
+      "entity": "a06.save"
+    },
+    {
+      "kind": "entity_exists",
+      "entity": "a06.persist"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "a06.apply1",
+      "call_name": "save",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "a06.apply1",
+      "call_name": "persist"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "a06.apply2",
+      "call_name": "save",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "a06.apply2",
+      "call_name": "persist"
+    },
+    {
+      "kind": "body_call_count",
+      "function": "a06.apply3",
+      "call_name": "save",
+      "count": 0
+    },
+    {
+      "kind": "body_call_exists",
+      "function": "a06.apply3",
+      "call_name": "persist"
+    }
+  ]
+}

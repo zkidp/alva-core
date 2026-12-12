@@ -1,0 +1,9 @@
+{
+  "commit": "04d809ceab9df28f9adaed044884180159172930",
+  "source": "src/minisweagent/config/benchmarks/swebench.yaml",
+  "upstream_file_sha256": "9a9c86ac10428b86b932c972b15fefc2f7b6e92230bac5ebdc47e83232a8315e",
+  "template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>\nThe output of your last command was too long.\nPlease try a different command that produces less output.\nIf you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.\nIf you're using grep or find and it produced too much output, you can use a more selective search pattern.\nIf you really need to see something from the full command's output, you can redirect output to a file and then search in that file.\n</warning>\n{%- set elided_chars = output.output | length - 10000 -%}\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<elided_chars>\n{{ elided_chars }} characters elided\n</elided_chars>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n",
+  "template_sha256": "4cd54626f03be2dd572eeffbe31d9421d73c167d4feb79dc3c1b4336d0568e31",
+  "normal": "exact upstream SWE-bench tool-call observation template",
+  "stderr": "merged into output by upstream DockerEnvironment; never exposed separately"
+}

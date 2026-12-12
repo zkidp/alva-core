@@ -1,0 +1,19 @@
+(module
+  (name "a08")
+  (version "0.1.0")
+  (export Config default_config make_config)
+
+  (type Config
+    (record))
+
+  (fn default_config
+    (params)
+    (returns Config)
+    (pure)
+    (body (record Config)))
+
+  (fn make_config
+    (params (param x (prim i64)))
+    (returns Config)
+    (pure)
+    (body (record Config))))

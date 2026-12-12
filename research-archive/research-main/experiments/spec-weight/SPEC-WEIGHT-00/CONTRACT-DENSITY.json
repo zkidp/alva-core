@@ -1,0 +1,121 @@
+{
+  "audit": "SPEC-WEIGHT-00",
+  "phase": "PART 2 - contract density (frozen metrics, computed separately per corpus)",
+  "denominator_rule": "HISTORICAL_CORPUS and AUTHORING_POOL are computed separately; their denominators are never combined. Where an AUTHORING_POOL asset exists only on the experiment host it is recorded as host-only and no numbers are invented.",
+  "metric_definitions": {
+    "overall_contract_function_density": "contracted functions / all functions",
+    "pre_density": "functions with at least one pre clause / all functions",
+    "post_density": "functions with at least one post clause / all functions",
+    "inv_density": "functions with at least one inv clause / all functions",
+    "modified_function_contract_density": "contracted functions among functions modified by the agent",
+    "G6a_G6d_site_contract_density": "residual G6a/G6d sites with relevant pre-existing contracts / all G6a/G6d sites",
+    "contract_clause_density": "number of pre/post clauses / 100 functions"
+  },
+  "historical_corpus": {
+    "definition": "workspaces/heldout (h01-h12) + workspaces/confirmatory (t01-t16) base-src programs",
+    "source_hashes_verified": "all 37 base-src files verified against workspaces/SHA256SUMS and WORKSPACE-MANIFEST.json",
+    "tasks": 28,
+    "base_src_files": 37,
+    "all_functions": 322,
+    "contracted_functions": 0,
+    "pre_clause_functions": 0,
+    "post_clause_functions": 0,
+    "inv_clause_functions": 0,
+    "pre_clauses": 0,
+    "post_clauses": 0,
+    "inv_clauses": 0,
+    "overall_contract_function_density": 0,
+    "pre_density": 0,
+    "post_density": 0,
+    "inv_density": 0,
+    "modified_function_contract_density": {
+      "value": 0,
+      "numerator_contracted_modified_functions": 0,
+      "denominator_unique_modified_functions_observed": 13,
+      "coverage_note": "Final candidate states are supplied only for 6 runs (r19 t16, r37 t14, r49 t08, r53 t10, r63 t11, r64 t11). Per-run functions modified by the agent: r19=1 (transfer), r37=2 (main, extended_total), r49=5 (line, urgent_count, main, priority, summary), r53=4 (score_one, sc_edge, level_of, score_all), r63=0 (normalize change not implemented; final semantically identical to base), r64=2 (normalize, _split_join_unused). Unique union = 13. Numerator is 0 under any denominator; value is 0 for the observed subset and cannot be lower/higher for the full corpus because no corpus function carries any contract.",
+      "modified_function_detail": {
+        "r19": ["transfer"],
+        "r37": ["main", "extended_total"],
+        "r49": ["line", "urgent_count", "main", "priority", "summary"],
+        "r53": ["score_one", "sc_edge", "level_of", "score_all"],
+        "r63": [],
+        "r64": ["normalize", "_split_join_unused"]
+      }
+    },
+    "G6a_G6d_site_contract_density": {
+      "value": 0,
+      "sites_total": 5,
+      "sites_with_relevant_pre_existing_contracts": 0,
+      "sites": [
+        {"case": "r19-t16", "site": "transfer", "relevant_pre_existing_contract": "no"},
+        {"case": "r37-t14", "site": "main driver extended branch", "relevant_pre_existing_contract": "no"},
+        {"case": "r49-t08", "site": "summary", "relevant_pre_existing_contract": "no"},
+        {"case": "r53-t10", "site": "main driver edge branch (and missing all branch)", "relevant_pre_existing_contract": "no"},
+        {"case": "r64-t11", "site": "normalize", "relevant_pre_existing_contract": "no"}
+      ]
+    },
+    "contract_clause_density": {
+      "value_per_100_functions": 0.0,
+      "clauses": 0,
+      "functions": 322
+    },
+    "per_task_functions": {
+      "heldout/h01": 14, "heldout/h02": 14, "heldout/h03": 7, "heldout/h04": 8,
+      "heldout/h05": 16, "heldout/h06": 19, "heldout/h07": 10, "heldout/h08": 9,
+      "heldout/h09": 11, "heldout/h10": 9, "heldout/h11": 16, "heldout/h12": 13,
+      "confirmatory/t01": 13, "confirmatory/t02": 11, "confirmatory/t03": 13, "confirmatory/t04": 11,
+      "confirmatory/t05": 16, "confirmatory/t06": 20, "confirmatory/t07": 10, "confirmatory/t08": 11,
+      "confirmatory/t09": 9, "confirmatory/t10": 8, "confirmatory/t11": 8, "confirmatory/t12": 12,
+      "confirmatory/t13": 11, "confirmatory/t14": 5, "confirmatory/t15": 6, "confirmatory/t16": 12
+    },
+    "per_task_contracted_functions": "0 for all 28 tasks (no (pre|post|inv) clauses in any base-src file; no contract nodes in any base-air file; verified by full-corpus scan)",
+    "evidence_note": "Function counts parsed from base-src s-expr files ((fn NAME ...) forms; comments stripped; extern declarations excluded). Contract clauses counted as (pre ...), (post ...), (inv ...) inside fn forms; byte scan of all base-air files for the 'contract' token: 0 hits."
+  },
+  "authoring_pool": {
+    "definition": "pre-existing assets frozen in AUTHORING-POOL-MANIFEST.json (frozen 2026-08-22); HISTORICAL_CORPUS suites excluded by definition",
+    "availability": "HOST_ONLY",
+    "metrics": "NOT COMPUTED",
+    "metrics_note": "All 5 frozen assets exist only on the experiment host (/home/ubuntu/replay/...). The frozen manifest records directory trees, file counts, and sizes but no file hashes, so no base-program content (functions or contracts) is available for this audit; per the frozen rule no numbers are invented.",
+    "assets": [
+      {
+        "asset": "b1-build-fixture",
+        "path_host": "/home/ubuntu/replay/tasks/b1",
+        "file_count": 16,
+        "size_bytes": 107429,
+        "local_presence": "unverified mirror at workload-replay/tasks/b1 (file_count 16 but size 110288 bytes != 107429; no hashes in frozen manifest, so identity cannot be authenticated); treated as host-only"
+      },
+      {
+        "asset": "contexts",
+        "path_host": "/home/ubuntu/replay/contexts",
+        "file_count": 49,
+        "size_bytes": 19415739,
+        "local_presence": "none found"
+      },
+      {
+        "asset": "heldout-capability-catalog",
+        "path_host": "/home/ubuntu/replay/tasks/heldout-capability-catalog",
+        "file_count": 2,
+        "size_bytes": 11072,
+        "local_presence": "none found"
+      },
+      {
+        "asset": "heldout-rfc0006",
+        "path_host": "/home/ubuntu/replay/tasks/heldout-rfc0006",
+        "file_count": 3,
+        "size_bytes": 20057,
+        "local_presence": "none found"
+      },
+      {
+        "asset": "heldout-rfc0007",
+        "path_host": "/home/ubuntu/replay/tasks/heldout-rfc0007",
+        "file_count": 2,
+        "size_bytes": 13067,
+        "local_presence": "none found"
+      }
+    ]
+  },
+  "summary": {
+    "historical_corpus": "overall_contract_function_density=0, pre_density=0, post_density=0, inv_density=0, modified_function_contract_density=0, G6a_G6d_site_contract_density=0, contract_clause_density=0.0 per 100 functions",
+    "authoring_pool": "HOST_ONLY - no metrics computed"
+  }
+}

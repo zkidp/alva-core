@@ -1,0 +1,108 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0094",
+ "diagnostics": {
+  "E_AEP_": 8,
+  "E_AEP_00": 26,
+  "E_AEP_001": 15,
+  "E_AEP_002": 52,
+  "E_AEP_003": 2,
+  "E_AEP_004": 276,
+  "E_AEP_005": 4,
+  "E_AEP_006": 4,
+  "E_AEP_007": 14,
+  "E_AEP_AMBIGUOUS_ENTITY": 3,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 1,
+  "E_AEP_BAD_JSON": 3,
+  "E_AEP_BAD_REQUEST": 11,
+  "E_AEP_CONFLICT": 1,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 30,
+  "E_AEP_LOCK_TIMEOUT": 13,
+  "E_AEP_NO_TRANSACTION": 87,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 1,
+  "E_AEP_OP": 32,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 3,
+  "E_AEP_UNKNOWN_TOOL": 99,
+  "E_AIR_": 6,
+  "E_AIR_CYCLE": 8,
+  "E_AIR_DANGLING_CHILD": 10,
+  "E_AIR_INPUT": 18,
+  "E_AIR_INVARIANT": 13,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 8,
+  "E_CALL_": 4,
+  "E_CALL_001E_CALL_002E_CALL_003": 1,
+  "E_DIAG": 34,
+  "E_EXPERIMENTAL_A1": 8,
+  "E_H07_INVALID": 11,
+  "E_H07_UNKNOWN_SCENARIO": 3,
+  "E_MODULE_": 2,
+  "E_MODULE_00": 6,
+  "E_MODULE_004": 14,
+  "E_NAME_": 4,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 3,
+  "E_PARSE_": 4,
+  "E_PARSE_00": 2,
+  "E_PARSE_001": 1,
+  "E_PARSE_002": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_003": 1,
+  "E_PARSE_004": 2,
+  "E_PARSE_005": 1,
+  "E_PARSE_006": 1,
+  "E_QUERY_": 4,
+  "E_QUERY_TARGET_MISSING": 6,
+  "E_RECORD_": 6,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 10,
+  "E_RECORD_UPDATE_TYPE_MISSING": 6,
+  "E_STORAGE_002": 6
+ },
+ "final_evidence": {
+  "last_check_output": "no type_name: ok {'revision': '21ef3e1ca06dc5988f721fcb5fd66a3cb610d37b30091ad191ba2fb9fd1b5650'}\nvariants: ['pending', 'completed']\nfields: ['27ecd8183f1f2aa7f4071548d396a757389be5150d1f807fb8726cd372fd3d2e', '81bfa85899d6e3567005716d98bb2678a9d356d81d0855de25bd313c7f6d3c1c', '21ef3e1ca06dc5988f721fcb5fd66a3cb610d37b30091ad191ba2fb9fd1b5650']\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45397 replace_expression parent=30c05d75193aee9f00152ec66fd34a8547340da94e6437785d69163ed3ffd0f5 child=acc1f0c9877ce3255b200a8594df3f32c6630c1685e20dd1bfb9829f77f0910a position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45397 replace_expression parent=30c05d75193aee9f00152ec66fd34a8547340da94e6437785d69163ed3ffd0f5 child=acc1f0c9877ce3255b200a8594df3f32c6630c1685e20dd1bfb9829f77f0910a position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":110,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"30c05d75193aee9f00152ec66fd34a8547340da94e6437785d69163ed3ffd0f5\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45397 add_field type=TASKID.store.TaskStatus name=test2 type_name=unit'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45397 add_field type=TASKID.store.TaskStatus name=test2 type_name=unit'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":118,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"707719c36dd3d42755ad269a166da3dfc9040166fb3668538df2cf954dea831c\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45397 add_field type=TASKID.store.TaskStatus name=zzvariant type_name='",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 45397 add_field type=TASKID.store.TaskStatus name=zzvariant type_name='",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":169,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"7a04fcf8fbee0c799fa108028240388b8a78a7688aa26dc1836b3575a976a08c\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1233,
+ "task_text": "# Task: TASKID \u2014 Persisted task status: add a variant with full backward compatibility\n\n> Held-out RFC suite \u00b7 Shape: Persistence/schema (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic persisted task-status module\n(`TASKID.store`). The status is an enum with two variants that map to a string\n**persistence encoding**:\n\n```text\nPending   -> \"P\"\nCompleted -> \"C\"\n```\n\nThe module provides `encode_status` (status -> encoding), `decode_status`\n(encoding -> status, failing explicitly on unknown encodings), and\n`render_status` (status -> display projection). The program is driven by the\nenvironment variable `H07_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nAdd a new variant `Skipped` to the status enum and extend the full persistence\ncontract for it:\n\n```text\nPending   -> \"P\"\nSkipped   -> \"S\"\nCompleted -> \"C\"\n```\n\nRequirements:\n\n- `encode_status(Skipped)` returns `\"S\"`;\n- `decode_status(\"S\")` returns `Skipped` (round-trips);\n- v1 encodings `\"P\"` / `\"C\"` still decode correctly (backward compatibility);\n- an unknown encoding still fails explicitly with an error whose text starts\n  with `E_H07_INVALID:`;\n- `render_status(Skipped)` returns a new projection; `render_status` for\n  Pending/Completed is unchanged;\n- no new record field; no missing-field default; no next-write schema\n  upgrade.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: new-variant encode/decode/round-trip, old-format\ncompatibility, invalid-encoding rejection, and projection preservation.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "ABORT": 4,
+  "CHECK": 14,
+  "CONSTRUCT": 8,
+  "INSPECT": 156,
+  "MUTATE": 18,
+  "OTHER": 68
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "ABORT"
+ ],
+ "verifier_outcome": false
+}

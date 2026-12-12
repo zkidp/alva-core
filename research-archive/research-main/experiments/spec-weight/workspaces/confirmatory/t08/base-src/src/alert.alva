@@ -1,0 +1,157 @@
+(module
+  (name "t08.alert")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Alert line urgent_count main)
+
+  ;; T08 base v1: alert triage with the priority rule inlined twice.
+  ;;   high -> urgent, everything else -> normal
+  ;; The task unifies the rule into a shared `priority` function, adds a
+  ;; `critical` severity, and adds a summary caller that uses the same rule.
+
+  (type Alert
+    (record
+      (field id (prim string))
+      (field severity (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; consumer 1: line renderer (rule inlined)
+  (fn line
+    (params (param alerts (vec Alert)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref alerts)))
+        (acc out (vec (prim string)) (vec (prim string)))
+        (let a (call get (ref alerts) (ref i))
+          (call append (ref out)
+            (call concat (string "ALERT ")
+              (call concat (field (ref a) "id")
+                (call concat (string " ")
+                  (if (== (field (ref a) "severity") (string "high"))
+                    (string "urgent")
+                    (string "normal"))))))))))
+
+  ;; consumer 2: urgent counter (rule inlined)
+  (fn urgent_count
+    (params (param alerts (vec Alert)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref alerts)))
+        (acc out (prim i64) (int 0))
+        (+ (ref out)
+          (if (== (field (call get (ref alerts) (ref i)) "severity")
+                (string "high"))
+            (int 1)
+            (int 0))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_alert
+    (params (param id (prim string)) (param severity (prim string)))
+    (returns Alert)
+    (pure)
+    (body
+      (record Alert
+        (id (ref id))
+        (severity (ref severity)))))
+
+  (fn scenario_mixed
+    (params)
+    (returns (vec Alert))
+    (pure)
+    (body
+      (vec Alert
+        (call mk_alert (string "a1") (string "high"))
+        (call mk_alert (string "a2") (string "low")))))
+
+  (fn scenario_info
+    (params)
+    (returns (vec Alert))
+    (pure)
+    (body
+      (vec Alert
+        (call mk_alert (string "a3") (string "info"))
+        (call mk_alert (string "a4") (string "low")))))
+
+  (fn scenario_critical
+    (params)
+    (returns (vec Alert))
+    (pure)
+    (body
+      (vec Alert
+        (call mk_alert (string "a1") (string "high"))
+        (call mk_alert (string "a2") (string "critical"))
+        (call mk_alert (string "a3") (string "low")))))
+
+  (fn print_lines
+    (params (param lines (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref lines)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (block
+          (call io.print (call get (ref lines) (ref i)))
+          (ref out)))))
+
+  (fn sc_mixed
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call print_lines (call line (call scenario_mixed)))
+        (call io.print
+          (call concat (string "URGENT ")
+            (call to-string (call urgent_count (call scenario_mixed)))))
+        (ok (nil)))))
+
+  (fn sc_info
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call print_lines (call line (call scenario_info)))
+        (call io.print
+          (call concat (string "URGENT ")
+            (call to-string (call urgent_count (call scenario_info)))))
+        (ok (nil)))))
+
+  (fn sc_critical
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (block
+        (call print_lines (call line (call scenario_critical)))
+        (call io.print
+          (call concat (string "URGENT ")
+            (call to-string (call urgent_count (call scenario_critical)))))
+        (ok (nil)))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T08_SCENARIO") (string "mixed"))
+        (if (== (ref scenario) (string "mixed"))
+          (call sc_mixed)
+          (if (== (ref scenario) (string "info"))
+            (call sc_info)
+            (if (== (ref scenario) (string "critical"))
+              (call sc_critical)
+              (err (call concat (string "E_T08_UNKNOWN_SCENARIO: ") (ref scenario))))))))))

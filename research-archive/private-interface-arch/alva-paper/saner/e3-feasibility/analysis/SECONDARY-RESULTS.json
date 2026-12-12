@@ -1,0 +1,106 @@
+{
+  "SECONDARY": {
+    "churn_composition_task_level": {
+      "matched_LOW": {
+        "n_tasks_contributing": 12,
+        "mean_per_task": {
+          "DISCOVERY": 6.791666666666667,
+          "FAILED": 0.125,
+          "ABORT": 0.2916666666666667,
+          "CHECK_FAIL": 0.7083333333333334,
+          "SUPERSEDED": 3.0833333333333335
+        }
+      },
+      "matched_HIGH": {
+        "n_tasks_contributing": 12,
+        "mean_per_task": {
+          "DISCOVERY": 4.208333333333333,
+          "FAILED": 0.20833333333333334,
+          "ABORT": 0.5833333333333334,
+          "CHECK_FAIL": 0.9166666666666666,
+          "SUPERSEDED": 2.9166666666666665
+        }
+      },
+      "neutral_LOW": {
+        "n_tasks_contributing": 11,
+        "mean_per_task": {
+          "DISCOVERY": 2.6363636363636362,
+          "FAILED": 0.09090909090909091,
+          "ABORT": 0.0,
+          "CHECK_FAIL": 0.2727272727272727,
+          "SUPERSEDED": 2.227272727272727
+        }
+      },
+      "neutral_HIGH": {
+        "n_tasks_contributing": 10,
+        "mean_per_task": {
+          "DISCOVERY": 3.8,
+          "FAILED": 0.15,
+          "ABORT": 0.05,
+          "CHECK_FAIL": 0.3,
+          "SUPERSEDED": 2.45
+        }
+      }
+    },
+    "efficiency_task_level_high_minus_low": {
+      "matched": {
+        "total_tool_calls": -2.125,
+        "mutation_calls": -0.041666666666666664,
+        "wall_seconds": -13.166666666666666,
+        "api_turns": -2.125,
+        "prompt_tokens": -57993.0,
+        "completion_tokens": -619.7916666666666,
+        "reasoning_tokens": -392.5
+      },
+      "neutral": {
+        "total_tool_calls": 1.0,
+        "mutation_calls": 0.20833333333333334,
+        "wall_seconds": 5.958333333333333,
+        "api_turns": 1.0,
+        "prompt_tokens": 24566.416666666668,
+        "completion_tokens": 410.5416666666667,
+        "reasoning_tokens": 307.9166666666667
+      }
+    },
+    "correctness_descriptive": {
+      "matched_LOW": {
+        "n_runs": 24,
+        "verifier_pass_rate": 1.0,
+        "descriptive_only": true
+      },
+      "matched_HIGH": {
+        "n_runs": 24,
+        "verifier_pass_rate": 1.0,
+        "descriptive_only": true
+      },
+      "neutral_LOW": {
+        "n_runs": 24,
+        "verifier_pass_rate": 1.0,
+        "descriptive_only": true
+      },
+      "neutral_HIGH": {
+        "n_runs": 24,
+        "verifier_pass_rate": 1.0,
+        "descriptive_only": true
+      }
+    },
+    "cost_telemetry": {
+      "totals": {
+        "prompt_tokens": 22148048.0,
+        "cache_hit_tokens": 21531648.0,
+        "cache_miss_tokens": 616400.0,
+        "completion_tokens": 371844.0,
+        "reasoning_tokens": 211742.0,
+        "api_turns": 2725.0,
+        "wall_seconds": 7573.0
+      },
+      "estimate": {
+        "cache_miss_input_usd": 0.268134,
+        "cache_hit_input_usd": 0.078052224,
+        "output_usd": 0.32350428,
+        "total_estimated_usd": 0.669690504,
+        "pricing_note": "DeepSeek V4-Pro: miss input $0.435/M, hit input $0.003625/M, output $0.87/M; completion_tokens include reasoning_tokens so output cost is not double-counted"
+      }
+    }
+  }
+}

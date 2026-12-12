@@ -1,0 +1,1699 @@
+== B032 | gohugoio/hugo#15237 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: GetSortedMapValues reads the map after releasing the read lock, so a concurrent SetInMap aborts the build
+BODY: ### What version of Hugo are you using (`hugo version`)?
+
+<pre>
+$ hugo version
+hugo v0.164.0-ce2470e7012b5ab5fc4e10ebe4027e9f8d9e00dc+extended windows/amd64 BuildDate=2026-07-06T16:39:30Z VendorInfo=gohugoio
+</pre>
+
+### Does this issue reproduce with the latest release?
+
+Yes. `common/hstore/scratch.go` is byte-identical at `v0.164.0`, at `v0.165.0` and on `master`, and the line numbers cited below are the same in all three.
+
+---
+
+`Scratch.GetSortedMapValues` holds the read lock only long enough to fetch the map header out of `c.values`. It releases the lock and then iterates and indexes that map:
+
+```go
+// common/hstore/scratch.go @ v0.165.0
+func (c *Scratch) GetSortedMapValues(key string) any {
+	c.mu.RLock()
+
+	if c.values[key] == nil {
+		c.mu.RUnlock()
+		return nil
+	}
+
+	unsortedMap := c.values[key].(map[string]any)
+	c.mu.RUnlock()                                // L141: lock released here
+	var keys []string
+	for mapKey := range unsortedMap {             // L143: map iteration, unlocked
+		keys = append(keys, mapKey)
+	}
+
+	sort.Strings(keys)
+
+	sortedArray := make([]any, len(unsortedMap))  // L149: map read, unlocked
+	for i, mapKey := range keys {
+		sortedArray[i] = unsortedMap[mapKey]      // L151: map read, unlocked
+	}
+
+	return sortedArray
+}
+```
+
+`SetInMap` writes into that same map while holding the write lock. A mutex protects a map only when both sides hold it during the access, so `GetSortedMapValues` running concurrently with `SetInMap` is an unsynchronized read against a write. The Go runtime treats that as fatal and aborts the process; it is not a race a program can be built to tolerate.
+
+Every other method on this type reads or writes `c.values` under the lock. This one is the outlier: it takes the lock, then does its actual work after releasing it.
+
+This is reachable from ordinary templates. `hugo.Store`, `site.Store`, `PAGE.Store` and `SHORTCODE.Store` all return `*hstore.Scratch`, `hugo.Store` is one instance shared across the whole build, and `renderPages` in `hugolib/site_render.go` renders pages concurrently over `config.GetNumWorkerMultiplier()` workers. So a site that collects into a map with `SetInMap` from a partial called per page, and enumerates it with `GetSortedMapValues` from another template, can abort mid-build. `SetInMap` and `GetSortedMapValues` are documented together as a pair on both `hugo.Store` and `site.Store` — the two build-shared scopes — and no Store documentation page mentions concurrency at all, so nothing warns a template author away from that shape.
+
+When it does abort, the build stops with a runtime panic rather than a Hugo error, no finished site is produced, and the panic names no template. The same commit will usually build cleanly on the next run, so it reads as flaky CI rather than as a defect.
+
+The sibling `Values()` carries a comment warning that using it on a shared `Scratch` "will lead to concurrency issues". `GetSortedMapValues` carries no such warning, which is part of why it reads as the safe way to get a map back out of a store.
+
+I have not built a Hugo-site reproduction, because at the site level this is nondeterministic by nature: it needs a shared store written during concurrent page rendering and read while that is still in flight, and when it fires the panic points at no template. The Go-level reproduction below pins the same two calls deterministically.
+
+### Reproduction
+
+This uses only the exported API of `common/hstore`; nothing touches the map directly.
+
+`go.mod`:
+
+```
+module hstorerepro
+
+go 1.26.0
+
+require github.com/gohugoio/hugo v0.164.0
+```
+
+Run `go mod tidy` after creating it; that adds nine indirect requirements and the `go.sum` entries.
+
+`repro_test.go`:
+
+```go
+package hstorerepro
+
+import (
+	"sync"
+	"testing"
+
+	"github.com/gohugoio/hugo/common/hstore"
+)
+
+// One goroutine enumerates the map through the store's own accessor while
+// another writes to it through the store's own mutator. Both use only the
+// exported API; neither ever touches the map directly.
+func TestGetSortedMapValuesRacesSetInMap(t *testing.T) {
+	s := hstore.NewScratch()
+	s.SetInMap("k", "seed", "seed")
+
+	var wg sync.WaitGroup
+	wg.Add(2)
+
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 100000; i++ {
+			s.SetInMap("k", string(rune('a'+i%26)), i)
+		}
+	}()
+
+	go func() {
+		defer wg.Done()
+		for i := 0; i < 100000; i++ {
+			_ = s.GetSortedMapValues("k")
+		}
+	}()
+
+	wg.Wait()
+}
+```
+
+`go test -count=1 .` fails on every run here, with go1.26.2 on windows/amd64. It lands on either unlocked access. Both transcripts below are complete single runs, with only the module-cache and temporary-directory prefixes shortened to `...`:
+
+```
+fatal error: concurrent map read and map write
+
+goroutine 10 [running]:
+internal/runtime/maps.fatal({0x7ff6230b07fc?, 0x30?})
+	C:/Program Files/Go/src/runtime/panic.go:1181 +0x18
+github.com/gohugoio/hugo/common/hstore.(*Scratch).GetSortedMapValues(0x4ce82e38820, {0x7ff6230bd980, 0x1})
+	.../hugo@v0.164.0/common/hstore/scratch.go:151 +0x30d
+hstorerepro.TestGetSortedMapValuesRacesSetInMap.func2()
+	.../hstore-repro/repro_test.go:30 +0x65
+created by hstorerepro.TestGetSortedMapValuesRacesSetInMap in goroutine 8
+	.../hstore-repro/repro_test.go:27 +0x135
+FAIL	hstorerepro	0.595s
+FAIL
+```
+
+```
+fatal error: concurrent map iteration and map write
+
+goroutine 10 [running]:
+internal/runtime/maps.fatal({0x7ff72f4523b8?, 0x7ff72f264301?})
+	C:/Program Files/Go/src/runtime/panic.go:1181 +0x18
+internal/runtime/maps.(*Iter).Next(0xf18943adf18?)
+	C:/Program Files/Go/src/internal/runtime/maps/table.go:819 +0x86
+github.com/gohugoio/hugo/common/hstore.(*Scratch).GetSortedMapValues(0xf18942ba820, {0x7ff72f45d980, 0x1})
+	.../hugo@v0.164.0/common/hstore/scratch.go:143 +0x17f
+hstorerepro.TestGetSortedMapValuesRacesSetInMap.func2()
+	.../hstore-repro/repro_test.go:30 +0x65
+created by hstorerepro.TestGetSortedMapValuesRacesSetInMap in goroutine 8
+	.../hstore-repro/repro_test.go:27 +0x135
+FAIL	hstorerepro	0.578s
+FAIL
+```
+
+Line 143 is the `range` over the map and line 151 is the index into it, so both of the accesses that can abort were reached. The `len(unsortedMap)` at line 149 is a third unlocked read; it does not trigger the runtime check.
+
+### Suggested fix
+
+Hold the read lock across the whole function, so the iteration and the indexing happen under it:
+
+```go
+func (c *Scratch) GetSortedMapValues(key string) any {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+
+	if c.values[key] == nil {
+		return nil
+	}
+	// ... unchanged
+}
+```
+
+This adds no nested locking and no re-entrancy, and the function already returns a freshly allocated slice. `sort.Strings` then runs on a local slice while the read lock is held, which blocks writers for that span; if that is unwanted, copying the map into the slice under the lock and sorting after releasing it gives the same guarantee without it.
+
+This is not a request to make `Scratch` concurrency-safe in general — it already is, by design and by every other method on the type. It is one function that acquires the right lock and then does its work outside it.
+
+A short comment on the method saying the read is safe against a concurrent `SetInMap` would help too: the asymmetry with `Values()`, which does warn, is what makes this one look safe.
+
+Note that `Get` returns the stored value itself, so when that value is a map the caller holds the live map and any read of it has the same exposure. I have kept this report to `GetSortedMapValues` because that one is internal to the type and fixable without changing any signature.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Hold the read lock across the whole function, so the iteration and the indexing happen under it", "prop": "Scratch.GetSortedMapValues should hold the read lock across iteration/indexing so concurrent SetInMap cannot race", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=2
+ADJ2BLIND obligations: [{"id": "B032-O1", "span": "GetSortedMapValues reads the map after releasing the read lock, so a concurrent SetInMap aborts the build", "prop": "Scratch.GetSortedMapValues currently performs unsynchronized map reads, aborting the build when run concurrently with SetInMap.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B032-O2", "span": "Hold the read lock across the whole function, so the iteration and the indexing happen under it", "prop": "GetSortedMapValues must keep its map access synchronized (e.g., holding the read lock across the whole function) so it cannot race with a concurrent SetInMap.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts a required target-state proposition (no unsynchronized map access in GetSortedMapValues)"]}, {"id": "B032-O3", "span": "A short comment on the method saying the read is safe against a concurrent `SetInMap` would help too", "prop": "A comment on GetSortedMapValues should state that reading is safe against a concurrent SetInMap.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: suggestion modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B032-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B032-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B033 | dominikh/go-tools#1694 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: SA5011: possible extension for checked map lookup
+BODY: A useful (would have saved a minor production incident at my org, at least) extension to `SA5011` could be to recognize that the returned value of a checked lookup of a pointer-valued map is `nil` on the `!ok` path. For example, given these similar functions:
+
+```
+package example
+
+func Foo(k string, m map[string]*int) {
+        v, ok := m[k]
+        if !ok {
+                println("not found")
+        }
+        println(*v)
+}
+
+func Bar(k string, m map[string]*int) {
+        v := m[k]
+        if v == nil {
+                println("not found")
+        }
+        println(*v)
+}
+```
+A warning is generated for the second function but not the first one:
+```
+$ staticcheck ./...
+test.go:16:10: possible nil pointer dereference (SA5011)
+        test.go:13:5: this check suggests that the pointer can be nil
+```
+
+Version info:
+
+```
+$ staticcheck -version
+staticcheck 2025.1.1 (0.6.1)
+$ staticcheck -debug.version
+staticcheck 2025.1.1 (0.6.1)
+
+Compiled with Go version: go1.25.6
+Main module:
+        honnef.co/go/tools@v0.6.1 (sum: h1:R094WgE8K4JirYjBaOpz/AvTyUu/3wbmAoskKN/pxTI=)
+Dependencies:
+        github.com/BurntSushi/toml@v1.4.1-0.20240526193622-a339e1f7089c (sum: h1:pxW6RcqyfI9/kWtOwnv/G+AzdKuy2ZrqINhenH4HyNs=)
+        golang.org/x/exp/typeparams@v0.0.0-20231108232855-2478ac86f678 (sum: h1:1P7xPZEwZMoBoz0Yze5Nx2/4pxj6nw9ZqHWXqP0iRgQ=)
+        golang.org/x/mod@v0.23.0 (sum: h1:Zb7khfcRGKk+kqfxFaP5tZqCnDZMjC5VtUBs87Hr6QM=)
+        golang.org/x/sync@v0.11.0 (sum: h1:GGz8+XQP4FvTTrjZPzNKTMFtSXH80RAzG+5ghFPgK9w=)
+        golang.org/x/tools@v0.30.0 (sum: h1:BgcpHewrV5AUp2G9MebG4XPFI1E2W41zU1SaqVA9vJY=)
+$ go version
+go version go1.25.6 linux/amd64
+```
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "A useful (would have saved a minor production incident at my org, at least) extension to `SA5011` could be to recognize that the returned value of a checked lookup of a pointer-valued map is `nil` on the `!ok` path.", "prop": "staticcheck SA5011 should flag checked map lookups of pointer values as nil on !ok", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B033-O1", "span": "A warning is generated for the second function but not the first one", "prop": "SA5011 currently flags the unchecked-lookup form but not the checked-lookup form of the same nil dereference.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B033-O2", "span": "A useful (would have saved a minor production incident at my org, at least) extension to `SA5011` could be to recognize that the returned value of a checked lookup of a pointer-valued map is `nil` on the `!ok` path.", "prop": "SA5011 should recognize that a checked lookup of a pointer-valued map yields nil on the !ok path, and warn accordingly.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'could be' proposal modality preserved", "rule6: proposed target-state proposition asserted with a concrete example"]}]
+ADJ2BLIND gates: {"B033-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B034 | mvdan/gofumpt#225 | dims=['candidate_obligations']
+TITLE: seems to split imports into three groups in some edge cases
+BODY: This is pretty strange but I noticed that gofumpt was creating unexpected groups in `import (...)` blocks. I've tracked it down to gofumpt doing the wrong thing when `path/filepath` is imported (maybe others?). Here's what I'm seeing.
+
+I've seen the following on both v0.3.1 and latest master commit:
+
+```ShellSession
+[16:42:45]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> git status -s
+?? gofumpt_does_not_like_path_filepath
+                                                                                                                                                                      
+[16:42:47]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> git rev-parse HEAD
+b5619f8b06cad833eac1c454a48024599d8f5192
+```
+
+With `path/filepath` in the imports:
+
+```ShellSession
+[16:47:18]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> cat gofumpt_does_not_like_path_filepath
+package tests_test
+
+import (
+	"path/filepath"
+	"time"
+	"github.com/tinkerbell/tink/pkg/apis/core/v1alpha1"
+	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/yaml"
+)
+                                                                                                                                                                      
+[16:47:24]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> ./gofumpt -d gofumpt_does_not_like_path_filepath
+diff -u gofumpt_does_not_like_path_filepath.orig gofumpt_does_not_like_path_filepath
+--- gofumpt_does_not_like_path_filepath.orig	2022-04-25 16:47:24.556880440 -0400
++++ gofumpt_does_not_like_path_filepath	2022-04-25 16:47:24.556880440 -0400
+@@ -3,7 +3,9 @@
+ import (
+ 	"path/filepath"
+ 	"time"
++
+ 	"github.com/tinkerbell/tink/pkg/apis/core/v1alpha1"
+ 	"k8s.io/apimachinery/pkg/types"
++
+ 	"sigs.k8s.io/yaml"
+ )
+```
+
+and now without `path/filepath`:
+
+```ShellSession
+[16:47:51]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> cat gofumpt_does_not_like_path_filepath
+package tests_test
+
+import (
+	"time"
+	"github.com/tinkerbell/tink/pkg/apis/core/v1alpha1"
+	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/yaml"
+)
+                                                                                                                                                                      
+[16:47:53]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> ./gofumpt -d gofumpt_does_not_like_path_filepath
+diff -u gofumpt_does_not_like_path_filepath.orig gofumpt_does_not_like_path_filepath.go
+--- gofumpt_does_not_like_path_filepath.orig	2022-04-25 16:47:53.213097982 -0400
++++ gofumpt_does_not_like_path_filepath	2022-04-25 16:47:53.213097982 -0400
+@@ -2,6 +2,7 @@
+ 
+ import (
+ 	"time"
++
+ 	"github.com/tinkerbell/tink/pkg/apis/core/v1alpha1"
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"sigs.k8s.io/yaml"
+```
+
+`git bisect` says b7afc715b566b948526ad840fc20d53b642f6b6c is the first bad commit. This is the commit where stdlib is separated from other imports. Before this commit all the commits are kept grouped together, but at least handled right.
+
+Still with `path/filepath` in the imports:
+
+```ShellSession
+[16:57:13]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> git checkout b7afc715b566b948526ad840fc20d53b642f6b6c
+Previous HEAD position was 4bef639 Update README.md
+HEAD is now at b7afc71 join all standard library imports
+                                                                                                                                                                      
+[16:57:15]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> rm gofumpt; go build; ./gofumpt -d gofumpt_does_not_like_path_filepath 
+diff -u gofumpt_does_not_like_path_filepath.orig gofumpt_does_not_like_path_filepath
+--- gofumpt_does_not_like_path_filepath.orig	2022-04-25 16:57:16.125345285 -0400
++++ gofumpt_does_not_like_path_filepath	2022-04-25 16:57:16.125345285 -0400
+@@ -5,5 +5,6 @@
+ 	"time"
+ 	"github.com/tinkerbell/tink/pkg/apis/core/v1alpha1"
+ 	"k8s.io/apimachinery/pkg/types"
++
+ 	"sigs.k8s.io/yaml"
+ )
+                                                                                                                                                                      
+[16:57:23]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> git checkout b7afc715b566b948526ad840fc20d53b642f6b6c~
+Previous HEAD position was b7afc71 join all standard library imports
+HEAD is now at 4bef639 Update README.md
+                                                                                                                                                                      
+[16:57:24]-[~/cloned/mvdan.cc/gofumpt]─[manny@zennix]> rm gofumpt; go build; ./gofumpt -d gofumpt_does_not_like_path_filepath 
+diff -u gofumpt_does_not_like_path_filepath.orig gofumpt_does_not_like_path_filepath
+--- gofumpt_does_not_like_path_filepath.orig	2022-04-25 16:57:24.571408753 -0400
++++ gofumpt_does_not_like_path_filepath	2022-04-25 16:57:24.571408753 -0400
+@@ -1,9 +1,9 @@
+ package tests_test
+ 
+ import (
+-	"path/filepath"
+-	"time"
+ 	"github.com/tinkerbell/tink/pkg/apis/core/v1alpha1"
+ 	"k8s.io/apimachinery/pkg/types"
++	"path/filepath"
+ 	"sigs.k8s.io/yaml"
++	"time"
+ )
+```
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I noticed that gofumpt was creating unexpected groups in `import (...)` blocks.", "prop": "gofumpt should not split stdlib imports into separate groups when path/filepath is imported", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B034-O1", "span": "seems to split imports into three groups in some edge cases", "prop": "gofumpt currently splits import blocks into unexpected extra groups when path/filepath is imported (and possibly others).", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B035 | psf/black#5328 | dims=['candidate_obligations']
+TITLE: Formatting a dictionary with a long string and type ignore fails on --unstable
+BODY: **Describe the bug**
+
+Black crashes with INTERNAL ERROR when trying to format a combination of a dictionary, long string, and a type ignore comment.
+
+**To Reproduce**
+
+Take this code:
+
+```python
+my_dict = {
+    "key": (
+        "A very very very very very very very very very very very very very very very very long string literal"
+    )  # type: ignore
+}
+```
+
+And run it with these arguments:
+
+```sh
+$ black example.py --unstable
+```
+
+The resulting error is:
+
+```
+error: cannot format example.py: INTERNAL ERROR: Black 0.1.dev2313+gc835e9db6 on Python (CPython) 3.14.3 produced code that is not equivalent to the source.  Please report a bug on https://github.com/psf/black/issues.  This diff might be helpful: /tmp/blk_vleux34f.log
+
+Oh no! 💥 💔 💥
+1 file would fail to reformat.
+```
+
+**Expected behavior**
+
+Code should get formatted to something like:
+
+```python
+my_dict = {
+    "key": (
+        "A very very very very very very very very very very very very very very very"
+        " very long string literal"
+    )  # type: ignore
+}
+```
+
+**Environment**
+
+- Reproduced both with Black `26.5.1` and the latest code on the `main` branch
+
+**Additional context**
+
+Here's the content of the `/tmp/blk_vleux34f.log` log file:
+```
+--- src
++++ dst
+@@ -28,8 +28,6 @@
+                 'A very very very very very very very very very very very very very very very very long string literal',  # str
+             )  # /Constant
+         )  # /Dict
+     )  # /Assign
+     type_ignores=
+-    TypeIgnore(
+-    )  # /TypeIgnore
+ )  # /Module
+\ No newline at end of file
+```
+
+The crash happens because there is a bug that makes the `# type: ignore` comment just disappear.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Code should get formatted to something like:", "prop": "black --unstable should format dict with long string and type ignore without INTERNAL ERROR / output should be equivalent", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B035-O1", "span": "Black crashes with INTERNAL ERROR when trying to format a combination of a dictionary, long string, and a type ignore comment.", "prop": "Black currently crashes with an INTERNAL ERROR on a dictionary containing a long string and a type: ignore comment under --unstable.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B035-O2", "span": "Code should get formatted to something like:\n\n```python\nmy_dict = {\n    \"key\": (\n        \"A very very very very very very very very very very very very very very very\"\n        \" very long string literal\"\n    )  # type: ignore\n}\n```", "prop": "Black should format the input successfully, splitting the long string and preserving the type: ignore comment, without an internal error.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}, {"id": "B035-O3", "span": "The crash happens because there is a bug that makes the `# type: ignore` comment just disappear.", "prop": "The crash is caused by a bug that drops the type: ignore comment.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive root-cause statement does not create a required obligation"]}]
+ADJ2BLIND gates: {"B035-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B036 | astral-sh/ruff#27979 | dims=['candidate_obligations']
+TITLE: ISC003 fix is not safe when it creates a docstring
+BODY: ### Summary
+
+The fix for [`explicit-string-concatenation` (ISC003)](https://docs.astral.sh/ruff/rules/explicit-string-concatenation/) should not be marked safe when it would convert a non-docstring into a docstring, because that changes the program’s behavior. [Example](https://play.ruff.rs/6d716069-d2d8-4b57-9144-e81f886e403e):
+
+```console
+$ cat >isc003.py <<'# EOF'
+(
+    "docstring"
+    + "?"
+)
+print(f"{__doc__=}")
+# EOF
+
+$ python isc003.py
+__doc__=None
+
+$ ruff --isolated check --select ISC003 isc003.py --fix
+Found 1 error (1 fixed, 0 remaining).
+
+$ cat isc003.py
+(
+    "docstring"
+     "?"
+)
+print(f"{__doc__=}")
+
+$ python isc003.py
+__doc__='docstring?'
+```
+
+### Version
+
+ruff 0.16.4 (11c76bf48 2026-08-20)
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The fix for [`explicit-string-concatenation` (ISC003)](https://docs.astral.sh/ruff/rules/explicit-string-concatenation/) should not be marked safe when it would convert a non-docstring into a docstring, because that changes the program’s behavior.", "prop": "ISC003 fix should not be marked safe when it would create a docstring", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B036-O1", "span": "should not be marked safe when it would convert a non-docstring into a docstring, because that changes the program’s behavior.", "prop": "The ISC003 fix currently changes program behavior by converting a non-docstring into a docstring when marked safe.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of the bug does not create a required obligation (the required behavior is captured in O2)"]}, {"id": "B036-O2", "span": "should not be marked safe when it would convert a non-docstring into a docstring, because that changes the program’s behavior.", "prop": "The ISC003 fix must not be marked safe when it would convert a non-docstring into a docstring.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'should not be marked safe' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B036-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B037 | prettier/prettier#19847 | dims=['candidate_obligations']
+TITLE: markdown: row indented GFM table rendering idempotency
+BODY: **Prettier v3.9.6**
+[Playground link](https://prettier.io/playground/#N4Igxg9gdgLgprEAuEBiABAOQOIB0r4A+6AHusQJ7n7q122EC0zTL++GO7UxZl1Ueq0bDC3DAHkA0t17l0VMYPLMRqpR3TTZpeYqLr1IADQgIABxgBLaAGdkoAIYAnZxADuABRcJ7KRwA27o4U9qYARs6OYADWcDAAyo4AtnAAMlZQcMgAZoG2cKYQ4QBWcGAwAOpR5sgg5s5wBc4AbtkRUbHxCebRmQDmyDDOAK6FIAXJVkOj43Ak5nDOVqmwgRKLUTAQzp4QtlbW0HUIACYmIPObKwgwgQAqS1AuVk25+eMHUP0BcACKIwg8HeAQKphKthICQGvwBQOySDyoPGAEdAfBPG5zH4QI5bIwsnBTkSLsNHFYAgMAMIQZLJRx1QIBC5fH5wACCMGGVnCIwxSwyWRBYJAAAsYMkApVRYcmr0wHAEr5DlYWocKHUwLYwiAWmMAJJQYmwBJgZaWdlGhIwCi-YXjBr7ODVRy1FANJpLNoXM4SHKChEgAI5C6ZZowTGOfr0+2mXrOZp1enOGKnDxQC4NTJVKynGCi5AADgADKZGmirI1I9GGYiPqY7uFKrn88gAEymEYFe6OcJ+JEiuDJcJE4mnNKOb4jKNwABiO3pXIGjL5EBAAF910A)
+<!-- prettier-ignore -->
+```sh
+--parser markdown
+```
+
+**Input:**
+<!-- prettier-ignore -->
+```markdown
+# NG
+
+| x | y |
+        |---|---|
+
+# NG
+
+| x | y |
+    |---|---|
+
+# OK
+
+| x | y |
+  |---|---|
+
+# OK
+
+| x | y |
+|---|---|
+```
+
+**Output:**
+<!-- prettier-ignore -->
+```markdown
+# NG
+
+| x | y |
+|---|---|
+
+# NG
+
+| x | y |
+|---|---|
+
+# OK
+
+| x   | y   |
+| --- | --- |
+
+# OK
+
+| x   | y   |
+| --- | --- |
+
+```
+
+**Second Output:**
+<!-- prettier-ignore -->
+```markdown
+# NG
+
+| x   | y   |
+| --- | --- |
+
+# NG
+
+| x   | y   |
+| --- | --- |
+
+# OK
+
+| x   | y   |
+| --- | --- |
+
+# OK
+
+| x   | y   |
+| --- | --- |
+
+```
+**Expected output:**
+
+Output the 2nd output from the first run.
+
+**Why?**
+
+Originally reported: https://github.com/oxc-project/oxc/issues/25612
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Output the 2nd output from the first run.", "prop": "prettier markdown should format row-indented GFM tables idempotently (first run yields the stable second output)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B037-O1", "span": "**Output:**\n<!-- prettier-ignore -->\n```markdown\n# NG\n\n| x | y |\n|---|---|\n\n# NG\n\n| x | y |\n|---|---|\n\n# OK\n\n| x   | y   |\n| --- | --- |\n\n# OK\n\n| x   | y   |\n| --- | --- |\n\n```\n\n**Second Output:**\n<!-- prettier-ignore -->\n```markdown\n# NG\n\n| x   | y   |\n| --- | --- |\n\n# NG\n\n| x   | y   |\n| --- | --- |\n\n# OK\n\n| x   | y   |\n| --- | --- |\n\n# OK\n\n| x   | y   |\n| --- | --- |\n\n```\n**Expected output:**", "prop": "Prettier's markdown formatting currently produces different output on the first and second runs for row-indented GFM tables.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B037-O2", "span": "**Expected output:**\n\nOutput the 2nd output from the first run.", "prop": "Markdown formatting of row-indented GFM tables should be idempotent: the first run should produce the stable second-run output.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition (idempotent output)"]}]
+ADJ2BLIND gates: {"B037-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B038 | biomejs/biome#11496 | dims=['candidate_obligations']
+TITLE: 🐛 Astro: `useValidAnchor` does not recognize shorthand properties (`{href}`) inside expressions.
+BODY: ### Environment information
+
+<details>
+
+```bash
+
+CLI:
+  Version:                      2.5.10
+  Color support:                true
+
+Platform:
+  CPU Architecture:             x86_64
+  OS:                           linux
+
+Environment:
+  BIOME_DISTRIBUTION:                npm
+  BIOME_LOG_FILE:                    unset
+  BIOME_LOG_PATH:                    unset
+  BIOME_LOG_PREFIX_NAME:             unset
+  BIOME_LOG_LEVEL:                   unset
+  BIOME_LOG_KIND:                    unset
+  BIOME_CONFIG_PATH:                 unset
+  BIOME_THREADS:                     unset
+  BIOME_WATCHER_KIND:                unset
+  BIOME_WATCHER_POLLING_INTERVAL:    unset
+  BIOME_BINARY:                      unset
+  RUST_BACKTRACE:                    unset
+  NO_COLOR:                     unset
+  TERM:                         xterm-kitty
+  JS_RUNTIME_VERSION:           v26.7.0
+  JS_RUNTIME_NAME:              node
+  NODE_PACKAGE_MANAGER:         pnpm/11.3.0
+
+Biome Configuration:
+  Status:                       Loaded successfully.
+  Path:                         biome.jsonc
+  Formatter enabled:            true
+  Linter enabled:               true
+  Assist enabled:               true
+  VCS enabled:                  true
+  HTML full support enabled:    true
+
+Workspace:
+  Open Documents:               0
+
+```
+
+</details>
+
+
+### What happened?
+
+Note that shorthand properties inside `<a>` tags in the template are recognized correctly, whereas those inside expressions are not.
+
+https://next.biomejs.dev/playground/?lintRules=useValidAnchor&analyzerFixMode=safeAndUnsafeFixes&tab=formatter&pane=Console&language=astro#code=LQAtAC0ACgBjAG8AbgBzAHQAIABoAHIAZQBmACAAPQAgACIAaAB0AHQAcAA6AC8ALwBlAHgAYQBtAHAAbABlAC4AYwBvAG0AIgAKAC0ALQAtAAoACgA8AGEAIABoAHIAZQBmAD0AIgBoAHQAdABwADoALwAvAGUAeABhAG0AcABsAGUALgBjAG8AbQAiAD4AZgBvAG8APAAvAGEAPgAKAAoAPABhACAAewBoAHIAZQBmAH0APgBmAG8AbwA8AC8AYQA%2BAAoACgB7AAoAIAAgACgACgAgACAAIAAgADwAPgAKACAAIAAgACAAIAAgADwAYQAgAGgAcgBlAGYAPQAiAGgAdAB0AHAAOgAvAC8AZQB4AGEAbQBwAGwAZQAuAGMAbwBtACIAPgBmAG8AbwA8AC8AYQA%2BAAoAIAAgACAAIAAgACAAPABhACAAewBoAHIAZQBmAH0APgBmAG8AbwA8AC8AYQA%2BAAoAIAAgACAAIAA8AC8APgAKACAAIAApAAoAfQAKAA%3D%3D
+
+### Expected result
+
+It should not throw an error.
+
+### Code of Conduct
+
+- [x] I agree to follow Biome's Code of Conduct
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "It should not throw an error.", "prop": "useValidAnchor should recognize shorthand properties ({href}) inside Astro expressions and not report a violation", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B038-O1", "span": "Note that shorthand properties inside `<a>` tags in the template are recognized correctly, whereas those inside expressions are not.", "prop": "useValidAnchor currently fails to recognize shorthand properties such as {href} inside Astro expressions.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B038-O2", "span": "It should not throw an error.", "prop": "useValidAnchor should not report an error for shorthand properties like {href} inside Astro expressions.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected result asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B038-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B039 | bitfield/script#236 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Add examples/ in the repo
+BODY: We could add around 5-10 common usage examples in `examples/` directory with this format
+
+file - descriptive_name.go
+
+content - 
+
+```
+<go code>
+/* 
+<Detailed explanation of what program does if needed>
+
+<Equivalent shell script>
+*/
+```
+- Makes it easy for new users to understand the API
+- Makes it easy for users to implement a solution for them, by providing them a reference of real world use cases
+- It allows providing larger examples that cannot fit in ReadMe 
+- It allows providing more examples, as Readme cannot fit too many examples.
+- Its standard practive
+
+
+Bonus
+- We could add some sort of check in GitHub Actions to ensure all examples runs. That will be a good intergeration test.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "We could add around 5-10 common usage examples in `examples/` directory with this format", "prop": "add examples/ directory with usage examples and CI check", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B039-O1", "span": "We could add around 5-10 common usage examples in `examples/` directory with this format", "prop": "Around 5-10 common usage examples should be added in the examples/ directory, each as a descriptive_name.go file with code, explanation, and equivalent shell script.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'We could add' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B039-O2", "span": "We could add some sort of check in GitHub Actions to ensure all examples runs. That will be a good intergeration test.", "prop": "A GitHub Actions check should ensure all examples run.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'We could add' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B039-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B039-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B040 | google/pprof#789 | dims=['candidate_obligations']
+TITLE: disasm: no matches found for regexp
+BODY: ### What version of pprof are you using?
+pprof latest, go tip
+
+### What operating system and processor architecture are you using?
+
+Ubuntu 22.04.2, amd64
+
+### What did you do?
+
+Tried to open a cpu pprof profile captured on my mac (darwin/arm64) on my linux/amd64 machine, then on the web ui navigate to: `http://localhost:3000/ui/disasm`
+
+`pprof -http=:3000 profile.pprof` or `go tool pprof -http=:3000 profile.pprof`
+
+### What did you expect to see?
+
+With `go tool pprof` on Go 1.17 I see:
+
+![image](https://github.com/google/pprof/assets/10168637/cd8be74a-b31c-43ed-a770-9511ffe0bf69)
+
+### What did you see instead?
+
+Starting with go 1.18 the disasm page crashes:
+
+![image](https://github.com/google/pprof/assets/10168637/31046ae7-0853-4419-b67b-a2d97544df46)
+
+Same for google/pprof latest
+
+On console it says: `no matches found for regexp:`
+
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "With `go tool pprof` on Go 1.17 I see:", "prop": "pprof disasm UI should display disassembly instead of crashing with 'no matches found for regexp' for cross-arch profiles", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B040-O1", "span": "Starting with go 1.18 the disasm page crashes", "prop": "The disasm page currently crashes with 'no matches found for regexp:' for profiles captured on a different OS/arch.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B040-O2", "span": "With `go tool pprof` on Go 1.17 I see:\r\n\r\n![image](https://github.com/google/pprof/assets/10168637/cd8be74a-b31c-43ed-a770-9511ffe0bf69)", "prop": "The disasm page should display the disassembly view for the profile instead of crashing with 'no matches found for regexp:'.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the 'What did you expect to see?' section asserts a required target-state proposition"]}]
+ADJ2BLIND gates: {"B040-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B041 | google/gops#253 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Add method to get port used
+BODY: When using a random port (`:0`), there is no way to then retrieve the port used, e.g. to print it to the console
+
+maybe `listener.Addr()` should be exposed by `agent` ?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "maybe `listener.Addr()` should be exposed by `agent` ?", "prop": "agent should expose the port used (listener.Addr)", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B041-O1", "span": "When using a random port (`:0`), there is no way to then retrieve the port used, e.g. to print it to the console", "prop": "There is currently no way to retrieve the port actually used when listening on a random port (:0).", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B041-O2", "span": "Add method to get port used", "prop": "A method should be added to retrieve the port actually used (e.g., by exposing listener.Addr() on the agent).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: the 'maybe' tentative mechanism is preserved; the imperative title asserts a proposed target-state proposition", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B041-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B042 | uber-go/automaxprocs#98 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: README.md mention for Go 1.25 automaxprocs
+BODY: README.md should probably mention this package is no longer needed after [Go 1.25 (Aug 2025) release](https://go.dev/doc/go1.25#container-aware-gomaxprocs).
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "README.md should probably mention this package is no longer needed after [Go 1.25 (Aug 2025) release](https://go.dev/doc/go1.25#container-aware-gomaxprocs).", "prop": "README should mention Go 1.25 makes the package unnecessary", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B042-O1", "span": "README.md should probably mention this package is no longer needed after [Go 1.25 (Aug 2025) release](https://go.dev/doc/go1.25#container-aware-gomaxprocs).", "prop": "README.md should mention that automaxprocs is no longer needed after the Go 1.25 release.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'should probably' hedged modality preserved", "rule6: proposed target-state proposition (documentation mention) asserted"]}]
+ADJ2BLIND gates: {"B042-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B043 | docker/cli#7226 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: docker service update --force silently reorders service mounts; subsequent identical docker stack deploy rolls the service again
+BODY: ### Description
+
+`docker service update --force` mutates the order of `Spec.TaskTemplate.ContainerSpec.Mounts` even when no mount-related flag (`--mount-add`, `--mount-rm`) was supplied. A subsequent, completely unchanged `docker stack deploy` then restores the Compose declaration order, SwarmKit sees that as a TaskSpec change, and the service is rolled a second time even though nothing user-visible changed.
+
+Source reading (current master) explains the mutation:
+
+- In `cli/command/service/update.go`, `updateService()` calls `updateMounts()` unconditionally, unlike most other properties which are guarded by "did the corresponding flag change" checks.
+- `updateMounts()` rebuilds the mounts slice and explicitly sorts it by `Source`, then `Target`, even when neither `--mount-add` nor `--mount-rm` was specified.
+- So `docker service update --force svc` does two things: rebuild/sort `cspec.Mounts`, and increment `TaskTemplate.ForceUpdate`. The user only asked for the second.
+- SwarmKit compares an existing task against the desired service spec using `reflect.DeepEqual` on the TaskSpec (`moby/swarmkit/manager/orchestrator/task.go`). `Mounts` is a slice, so element ordering participates in the comparison. Same mounts, same targets, same options, different order equals a different TaskSpec.
+
+Observed in production on a multi-node cluster (nightly `service update --force` jobs caused every subsequent routine `stack deploy` to roll unchanged worker tasks) and reproduced deterministically on a single-node swarm with Docker 29.2.0, see steps below.
+
+### Reproduce
+
+1. Save this as `stack.yml`. Volume names are chosen so Compose declaration order (z, a, m) differs from the CLI's Source sort order (a, m, z):
+
+```yaml
+services:
+  test:
+    image: alpine:3.22
+    command: ["sleep", "infinity"]
+    volumes:
+      - z-volume:/data/z
+      - a-volume:/data/a
+      - m-volume:/data/m
+    deploy:
+      replicas: 1
+
+volumes:
+  z-volume:
+  a-volume:
+  m-volume:
+```
+
+2. Deploy and record mount order plus task ID:
+
+```bash
+docker swarm init
+docker stack deploy -c stack.yml mountbug
+docker service inspect mountbug_test \
+  --format '{{range .Spec.TaskTemplate.ContainerSpec.Mounts}}{{println .Source "->" .Target}}{{end}}'
+docker service ps mountbug_test --format '{{.ID}} {{.CurrentState}}'
+```
+
+Result: mounts in Compose order `z -> /data/z`, `a -> /data/a`, `m -> /data/m`; running task `whdbju5xst40`.
+
+3. Force update and inspect again:
+
+```bash
+docker service update --force mountbug_test
+docker service inspect mountbug_test \
+  --format '{{range .Spec.TaskTemplate.ContainerSpec.Mounts}}{{println .Source "->" .Target}}{{end}}'
+```
+
+Result: mounts silently rewritten to sorted order `a -> /data/a`, `m -> /data/m`, `z -> /data/z`. One rollout happened here, which is expected since `--force` was requested (task `whdbju5xst40` replaced by `y68o9cbonah0`).
+
+4. Wait for convergence, then deploy the identical file again with zero changes:
+
+```bash
+docker stack deploy -c stack.yml mountbug
+docker service inspect mountbug_test \
+  --format '{{range .Spec.TaskTemplate.ContainerSpec.Mounts}}{{println .Source "->" .Target}}{{end}}'
+docker service ps mountbug_test --format '{{.ID}} {{.Name}} {{.CurrentState}}'
+```
+
+Actual result: mounts revert to Compose order `z, a, m` and a new task appears:
+
+```text
+vg8iojw090s6 mountbug_test.1 Running less than a second ago
+y68o9cbonah0 mountbug_test.1 Shutdown 2 seconds ago
+whdbju5xst40 mountbug_test.1 Shutdown 46 seconds ago
+```
+
+That second rollout was caused by nothing but mount slice ordering.
+
+### Expected behavior
+
+Per the documented purpose of `--force` ("can be used to perform a rolling restart without any changes to the service parameters"), `docker service update --force SERVICE` should only increment `TaskTemplate.ForceUpdate` and must not modify `ContainerSpec.Mounts` when no mount flag was supplied. A subsequent identical `docker stack deploy` should then be a no-op instead of replacing tasks.
+
+A command that is not modifying mounts should not rewrite their representation. One possible fix appears to be calling `updateMounts()` only when `--mount-add` or `--mount-rm` actually changed, matching the guard pattern used for other properties in the same function. We are not attached to that specific implementation; the unconditional mutation is the problem. Canonicalizing order inside SwarmKit's comparison would also mask the symptom, but the CLI rewriting untouched fields seems like the root cause.
+
+### docker version
+
+```bash
+Client:
+ Version:           29.2.0
+ API version:       1.53
+ Go version:        go1.25.6
+ Git commit:        0b9d198
+ Built:             Mon Jan 26 19:25:17 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Desktop 4.60.1 (218372)
+ Engine:
+  Version:          29.2.0
+  API version:      1.53 (minimum version 1.44)
+  Go version:       go1.25.6
+  Git commit:       9c62384
+  Built:            Mon Jan 26 19:26:07 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.1
+  GitCommit:        dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc:
+  Version:          1.3.4
+  GitCommit:        v1.3.4-0-gd6d73eb8
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+```
+
+### docker info
+
+```bash
+Client:
+ Version:    29.2.0
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.17.2
+    Path:     /usr/local/lib/docker/cli-plugins/docker-ai
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.31.1-desktop.1
+    Path:     /usr/local/lib/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.0.2
+    Path:     /usr/local/lib/docker/cli-plugins/docker-compose
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.0.47
+    Path:     /usr/local/lib/docker/cli-plugins/docker-debug
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  v0.3.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-desktop
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.31
+    Path:     /usr/local/lib/docker/cli-plugins/docker-extension
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-init
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.38.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-mcp
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.0.8
+    Path:     /usr/local/lib/docker/cli-plugins/docker-model
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.5.42
+    Path:     /usr/local/lib/docker/cli-plugins/docker-offload
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.0.24
+    Path:     /usr/local/lib/docker/cli-plugins/docker-pass
+  sandbox: Docker Sandbox (Docker Inc.)
+    Version:  v0.11.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-sandbox
+  sbom: View the packaged-based Software Bill Of Materials (SBOM) for an image (Anchore Inc.)
+    Version:  0.6.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-sbom
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.19.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-scout
+
+Server:
+ Containers: 0
+  Running: 0
+  Paused: 0
+  Stopped: 0
+ Images: 32
+ Server Version: 29.2.0
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Discovered Devices:
+  cdi: docker.com/gpu=webgpu
+ Swarm: active
+  NodeID: xahervt3xgh0xsneob1wdv0c9
+  Is Manager: true
+  ClusterID: yqee4mscjtz1ljm98pn2k8mtj
+  Managers: 1
+  Nodes: 1
+  Data Path Port: 4789
+  Orchestration:
+   Task History Retention Limit: 5
+  Raft:
+   Snapshot Interval: 10000
+   Number of Old Snapshots to Retain: 0
+   Heartbeat Tick: 1
+   Election Tick: 10
+  Dispatcher:
+   Heartbeat Period: 5 seconds
+  CA Configuration:
+   Expiry Duration: 3 months
+   Force Rotate: 0
+  Autolock Managers: false
+  Root Rotation In Progress: false
+  Node Address: 192.168.65.3
+  Manager Addresses:
+   192.168.65.3:2377
+ Runtimes: io.containerd.runc.v2 nvidia runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: dea7da592f5d1d2b7755e3a161be07f43fad8f75
+ runc version: v1.3.4-0-gd6d73eb8
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.6.87.2-microsoft-standard-WSL2
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 16
+ Total Memory: 26.76GiB
+ Name: docker-desktop
+ ID: 2126ddc4-92da-457b-8681-359faad472e7
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Labels:
+  com.docker.desktop.address=unix:///var/run/docker-cli.sock
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  ::1/128
+  127.0.0.0/8
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+```
+
+### Additional Info
+
+Production correlation supporting the repro: two independent services showed the same pattern where a nightly `docker service update --force` job reordered mounts into Source-sorted order and the next routine `docker stack deploy` rolled all worker tasks back to Compose order. A third service without the nightly force-update did not exhibit the behavior, which rules out node-level causes. The single-node repro above needs no GPU, NFS, external storage, or multiple nodes.
+
+Relevant code paths:
+
+- `cli/command/service/update.go`: unconditional `updateMounts(flags, &cspec.Mounts)` call inside `updateService()`, and the sort at the end of `updateMounts()` by `Source` then `Target`.
+- `moby/swarmkit/manager/orchestrator/task.go`: task dirty check via `reflect.DeepEqual(serviceTaskSpec, t.Spec)`.
+
+One thing we deliberately did not propose as the fix: making `stack deploy` sort mounts too. Mount order can matter for nesting scenarios (see moby/moby#22327 for historical tmpfs ordering failures), so the safer principle is that commands not modifying mounts should not rewrite them.
+
+Duplicate search: we searched docker/cli and moby issues for combinations of "service update", "--force", "mount order", and "stack deploy" and found no existing report of this exact interaction.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "`docker service update --force SERVICE` should only increment `TaskTemplate.ForceUpdate` and must not modify `ContainerSpec.Mounts` when no mount flag was supplied.", "prop": "docker service update --force must not rewrite mount order when no mount flag is supplied", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=2
+ADJ2BLIND obligations: [{"id": "B043-O1", "span": "docker service update --force silently reorders service mounts; subsequent identical docker stack deploy rolls the service again", "prop": "docker service update --force currently reorders ContainerSpec.Mounts even without mount flags, causing spurious subsequent stack-deploy rollouts.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B043-O2", "span": "`docker service update --force SERVICE` should only increment `TaskTemplate.ForceUpdate` and must not modify `ContainerSpec.Mounts` when no mount flag was supplied.", "prop": "docker service update --force must not modify ContainerSpec.Mounts when no mount flag was supplied; it should only increment TaskTemplate.ForceUpdate.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}, {"id": "B043-O3", "span": "A subsequent identical `docker stack deploy` should then be a no-op instead of replacing tasks.", "prop": "A subsequent identical docker stack deploy should be a no-op instead of replacing tasks.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B043-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B043-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B044 | bazelbuild/bazel#30800 | dims=['candidate_obligations']
+TITLE: Skymeld: external repository package roots are dropped on a warm server, causing spurious "undeclared inclusion(s)" after an analysis cache discard
+BODY: ### Description of the bug:
+
+
+With merged analysis and execution enabled (`--experimental_merged_skyframe_analysis_execution`, which defaults to `true`), a build fails with `undeclared inclusion(s)` for headers that come from an external repository, but only when an earlier build in the same Bazel server already loaded that repository's packages and the second build discards the analysis cache.
+
+In our setup the C++ toolchain (compiler plus its Windows SDK headers) is vendored inside an external repository, so the compiler reaches those headers through relative exec paths such as `external/<REDACTED>+msvc_x86_64/Windows Kits/10/Include/10.0.26100.0/um/windows.h`, and they are reported that way in the `.d`/`/showIncludes` output.
+
+The failure needs two builds in one server, where the second one changes any build option enough to invalidate analysis. In our case the second build repeated an already-set `--cxxopt "/std:c++17"`, which was sufficient:
+
+```
+bazel shutdown
+bazel build //<REDACTED>:wheel_a
+bazel build --cxxopt "/std:c++17" //<REDACTED>:wheel_b
+```
+
+The second command logs the discard and then fails:
+
+```
+WARNING: Build option --cxxopt has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+ERROR: <REDACTED>/BUILD.bazel:17:12: Compiling <REDACTED>/Compiler.cpp failed: undeclared inclusion(s) in rule '//<REDACTED>:<REDACTED>':
+this rule is missing dependency declarations for the following files included by '<REDACTED>/Compiler.cpp':
+  'external/<REDACTED>+msvc_x86_64/Windows Kits/10/Include/10.0.26100.0/um/windows.h'
+  'external/<REDACTED>+msvc_x86_64/Windows Kits/10/Include/10.0.26100.0/um/winbase.h'
+  'external/<REDACTED>+msvc_x86_64/Windows Kits/10/Include/10.0.26100.0/um/winuser.h'
+  'external/<REDACTED>+msvc_x86_64/Windows Kits/10/Include/10.0.26100.0/um/winnls.h'
+```
+
+Run that same second command by itself on a fresh server and it succeeds, executing the same actions and compiling the same files. `bazel aquery` output for the failing `CppCompile` action is byte-identical between the passing and failing runs apart from the invocation id, so the action graph is the same and only execution-time state differs.
+
+### Suspected mechanism
+
+This part is our reading of the source rather than something we instrumented; the observations above are what we measured. Line numbers are from tag `9.2.0`.
+
+`HeaderDiscovery` compares reported headers against the toolchain's `permittedSystemIncludePrefixes` only when the reported path is **absolute** (`HeaderDiscovery.java:168`). A toolchain vendored inside the exec root reports **relative** `external/...` paths, so those headers cannot be filtered that way and must instead resolve to a source artifact; an unresolvable path becomes this error (`HeaderDiscovery.java:259`, `unresolvablePathProblems.add(...)`).
+
+Resolution walks up the directory chain asking `packageRoots.getRootForPackage(...)` (`ArtifactFactory.java:539`, `findSourceRoot`). Which implementation answers that depends on whether Skymeld is enabled.
+
+With Skymeld on, it is `IncrementalPackageRoots` (`ExecutionTool.java:285`), whose lookup is:
+
+```java
+// IncrementalPackageRoots.java:188-193
+public PackageRootLookup getPackageRootLookup() {
+    return packageId ->
+        packageId.getRepository().isMain()
+            ? singleSourceRoot
+            : threadSafeExternalRepoPackageRootsMap.get(packageId);
+}
+```
+
+Main-repository packages always resolve, because they share `singleSourceRoot`. External-repository packages resolve only if they are present in `threadSafeExternalRepoPackageRootsMap`, which is populated from the `@Subscribe lazilyPlantSymlinks(TopLevelTargetReadyForSymlinkPlanting)` path (`IncrementalPackageRoots.java:281`, `putIfAbsent`) as packages are registered **during the current invocation**. A package that is already done in Skyframe from an earlier invocation is not re-evaluated, fires no event, and never enters the map.
+
+With Skymeld off, it is `MapAsPackageRoots` (`BuildView.java:912`), built by `collectPackageRoots()` (`SkyframeExecutor.java:2407`), which scans the whole in-memory graph and takes **every done package node**, including ones cached from earlier invocations.
+
+That difference lines up with the symptom: only external-repository paths are reported, and only when that repository's packages were loaded by a previous invocation in the same server.
+
+### Why this is easy to miss
+
+Headers from the main repository always resolve, because `getPackageRootLookup` returns `singleSourceRoot` for the main repository unconditionally. Only external-repository headers depend on the incrementally-populated map, so this only affects projects that vendor a toolchain — or any headers reached through `-I`/`/I` rather than declared inputs — inside an external repository.
+
+### Which category does this issue belong to?
+
+Core
+
+### What's the simplest, easiest way to reproduce this bug? Please provide a minimal example if possible.
+
+
+Three commands in our repository, on Windows,
+
+```
+bazel shutdown
+bazel build --remote_download_outputs=toplevel --compilation_mode=opt --stamp --strip=always //<REDACTED>:wheel_a
+bazel build --remote_download_outputs=toplevel --compilation_mode=opt --stamp --strip=always --cxxopt "/std:c++17" //<REDACTED>:wheel_b
+```
+
+The second command fails. Run it alone after `bazel shutdown` and it succeeds. Note that `--cxxopt "/std:c++17"` was already set for every build in our `.bazelrc`, so the second command's only effect is to repeat an accumulating flag value, which is enough to change the configuration and discard the analysis cache.
+
+The ingredients appear to be: a C++ toolchain whose system headers live inside an external repository, so the compiler reports them as relative `external/<repo>/...` exec paths; two builds in the same server, where the first loads that repository's packages and the second discards the analysis cache; and Skymeld enabled, which is the default.
+
+We have not reduced this to a standalone example outside our monorepo. If a minimal reproduction is required before triage, a sketch that should work: create an external repository containing both a `cc_toolchain` and the system headers it lists in `cxx_builtin_include_directories`, build one target with it, then build a second target in the same server with any extra accumulating build flag so that Bazel discards the analysis cache.
+
+### Which operating system are you running Bazel on?
+
+
+Windows x86_64 24H2 26100.8875
+
+### What is the output of `bazel info release`?
+
+
+9.2.0
+
+### If `bazel info release` returns `development version` or `(@non-git)`, tell us how you built Bazel.
+
+
+_No response_
+
+### What's the output of `git remote get-url origin; git rev-parse HEAD` ?
+
+
+```text
+
+```
+
+### If this is a regression, please try to identify the Bazel commit where the bug was introduced with bazelisk --bisect.
+
+
+We ran into this after removing a flag that caused an analysis cache discard. Turns out that avoided the bug.
+
+### Have you found anything relevant by searching the web?
+
+No
+
+### Any other information, logs, or outputs that you want to share?
+
+Workaround this with `bazel shutdown` before the second invocation, or passing `--noexperimental_merged_skyframe_analysis_execution` or `--discard_analysis_cache`
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "With merged analysis and execution enabled (`--experimental_merged_skyframe_analysis_execution`, which defaults to `true`), a build fails with `undeclared inclusion(s)` for headers that come from an external repository, but only when an earlier build in the same Bazel server already loaded that repository's packages and the second build discards the analysis cache.", "prop": "bazel skymeld builds should not spuriously fail with undeclared inclusions after analysis-cache discard", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B044-O1", "span": "Skymeld: external repository package roots are dropped on a warm server, causing spurious \"undeclared inclusion(s)\" after an analysis cache discard", "prop": "With Skymeld enabled, a second build on a warm server fails with undeclared inclusion(s) for external-repository headers after an analysis cache discard.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B045 | kubernetes/kubernetes#141542 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: List pod request response exceeds 15 minutes
+BODY: ### What happened?
+
+The audit logs of the API server show that the time required for processing the list pod request initiated by the service pod exceeds 15 minutes. The cause is that when the API server finishes processing the request and returns the response, the route to the target pod is lost. As a result, the response cannot be returned and the request times out. The log is as follows:
+```
+E0821 06:15:38.894044      13 writers.go:123] "Unhandled Error" err="apiserver was unable to write a JSON response: write tcp 192.167.33.64:8443->172.18.27.5:55988: write: connection timed out" logger="UnhandledError"
+E0821 06:15:38.894083      13 status.go:71] "Unhandled Error" err="apiserver received an error that is not an metav1.Status: &tls.permanentError{err:(*net.OpError)(0x247889a2e460)}: write tcp 192.167.33.64:8443->172.18.27.5:55988: write: connection timed out" logger="UnhandledError"
+I0821 06:15:38.897019      13 trace.go:236] Trace[1982543589]: "List" accept:,audit-id:34e63ff9-8cab-4a76-8190-21b83946222b,client:172.18.27.5,api-group:,api-version:v1,name:,subresource:,namespace:,protocol:HTTP/2.0,resource:pods,scope:cluster,url:/api/v1/pods,user-agent:unknown,verb:LIST (21-Aug-2026 05:59:50.494) (total time: 948402ms):
+```
+Can the API server identify this scenario and disconnect the link in time?
+
+### What did you expect to happen?
+
+The apiserver can disconnect the link in time.
+
+### How can we reproduce it (as minimally and precisely as possible)?
+
+Before the API server returns the response, the pod route is cleared so that the API server cannot return the request.
+
+### Anything else we need to know?
+
+_No response_
+
+### Kubernetes version
+
+<details>
+
+```console
+$ kubectl version
+# paste output here
+```
+1.34
+</details>
+
+
+### Cloud provider
+
+<details>
+
+</details>
+
+
+### OS version
+
+<details>
+
+```console
+# On Linux:
+$ cat /etc/os-release
+# paste output here
+$ uname -a
+# paste output here
+
+# On Windows:
+C:\> wmic os get Caption, Version, BuildNumber, OSArchitecture
+# paste output here
+```
+
+</details>
+
+
+### Install tools
+
+<details>
+
+</details>
+
+
+### Container runtime (CRI) and version (if applicable)
+
+<details>
+
+</details>
+
+
+### Related plugins (CNI, CSI, ...) and versions (if applicable)
+
+<details>
+
+</details>
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Can the API server identify this scenario and disconnect the link in time?", "prop": "API server should disconnect timed-out write connections promptly", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B045-O1", "span": "The audit logs of the API server show that the time required for processing the list pod request initiated by the service pod exceeds 15 minutes. The cause is that when the API server finishes processing the request and returns the response, the route to the target pod is lost.", "prop": "The apiserver currently times out on list-pod responses when the route to the target pod is lost.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B045-O2", "span": "The apiserver can disconnect the link in time.", "prop": "The apiserver should disconnect the link in time when it cannot return a response.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the expected-behavior section asserts a required target-state semantic proposition"]}, {"id": "B045-O3", "span": "Can the API server identify this scenario and disconnect the link in time?", "prop": "The API server should identify the unreachable-route scenario and disconnect the link in time.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {"B045-O2": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B046 | creasty/defaults#61 | dims=['candidate_obligations']
+TITLE: Looking for a new maintainer
+BODY: ## Why
+
+Despite having never publicized this library anywhere myself, over the years people found it, used it, and contributed to it. I'm honored and grateful to everyone who supported the project.
+
+That said, I no longer actively write Go. I still write occasional small script, but it's been a long time since I wrote anything serious production-level, and I'm not fit to maintain the quality this library deserves or capture the needs of people actually using it today.
+
+I'm truly sorry for the years of neglect. The people who took time to file issues and send PRs deserved much better turnaround than I gave them.
+
+## What
+
+I'd like to hand this project to a new maintainer who actively writes Go and is willing to steward the library going forward.
+
+No prior involvement is required, though existing contributors and commenters are especially welcome.
+
+If you're interested, please comment with a short note about your Go and OSS-maintenance background, and whether you'd prefer to take this on solo or as part of a small team. I'm open to adding co-maintainers or transferring the repo altogether.
+
+### Design principles (for reference)
+
+Thought I'd share how I've been thinking about this library, as a reference point for whoever takes over.
+
+- **Keep it simple**: The scope is narrow by design. For example:
+  - Adding validation (#36) feels out-of-scope to me and I wouldn't recommend going there.
+  - `Unset` (#42, PR #44) is an interesting idea, but I'm not sure it's worth the added complexity as-is, nor whether there's defensive real-world use-cases. If someone wanted to pursue it, I'd probably create an internal function with an argument "operation mode" (set/unset) that use the shared data traversal/parsing logic with different mode of operations, so that `Set` and `Unset` are guaranteed to work as a proper pair.
+- **Stay comprehensive**: I believe that high test coverage and broad type support are core to what makes this library trustworthy.
+  - However, how the current tests are written and structured is terrible to be honest. A shared big-fat data struct, and not using a proper testing library. Migrating to something like `stretchr/testify` and create chunks of a locally-defined struct would be a meaningful improvement. -- Refactoring per se wouldn't take time (let the agents do it), but I'd review currently opening PRs before doing so.
+
+Surely, once you take over, the decisions are yours; Adapt as you see fit.
+ADJ1 class=A count=0
+ADJ1 obligations: []
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B046-O1", "span": "I'd like to hand this project to a new maintainer who actively writes Go and is willing to steward the library going forward.", "prop": "The project should be handed over to a new maintainer who actively writes Go.", "modality": "PROPOSED", "validity": "NO", "rules": ["rule6: maintainership governance is not a correctness-relevant required or proposed target-state semantic proposition about the library"]}, {"id": "B046-O2", "span": "Migrating to something like `stretchr/testify` and create chunks of a locally-defined struct would be a meaningful improvement.", "prop": "The test suite should be migrated to stretchr/testify with locally-defined structs.", "modality": "OPINION", "validity": "NO", "rules": ["rule4: opinion/suggestion modality preserved; the author explicitly defers decisions to the future maintainer ('the decisions are yours')", "rule6: no firm required or proposed target-state proposition is asserted"]}, {"id": "B046-O3", "span": "If someone wanted to pursue it, I'd probably create an internal function with an argument \"operation mode\" (set/unset) that use the shared data traversal/parsing logic with different mode of operations", "prop": "Unset support could be pursued via an internal operation-mode function sharing traversal/parsing logic.", "modality": "CONDITIONAL", "validity": "NO", "rules": ["rule4: conditional/speculative design sketch preserved as non-obligatory", "rule6: no asserted target-state proposition"]}]
+ADJ2BLIND gates: {}
+
+== B047 | go-ini/ini#390 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: ini-files with two BOMs confuse the parser
+BODY: ### Version
+
+v1.67.3-2-g3b7d6ad (current main branch + the reproduction test case I linked below as well)
+
+### Describe the bug
+
+When parsing a file that contains two byte-order-marks at the start of the file, which are not followed by a valid non-comment statement, causes the parser to trip with an error like this:
+> key-value delimiter not found: ﻿# this line is not parsed successfully
+
+### To reproduce
+
+I prepared a test case, based on the UTF-8-BOM.ini testcase, that cleanly reproduces the issue, so you can simply checkout my fork and run the test case. 
+- checkout https://github.com/klaernie/ini/tree/double-bom
+- run `go test ./...`
+
+### Expected behavior
+
+These files are out in the wild and IMHO the parser should at least be clever enough to recognize them and warn the user that their file is technically broken. One could argue that it's not the responsibility of go-ini, but I would hope that it could be tolerant enough to return the valid data it can parse, and possibly fix the error when editing a file directly.
+
+### Additional context
+
+This has originally been reported as an issue for editorconfig-checker, which uses the editorconfig-core library, which in turn uses go-ini to parse the `.editorconfig` files:
+- https://github.com/editorconfig-checker/editorconfig-checker/issues/576
+- https://github.com/editorconfig/editorconfig-core-go/issues/242
+
+### Code of Conduct
+
+- [x] I agree to follow this project's Code of Conduct
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "the parser should at least be clever enough to recognize them and warn the user that their file is technically broken", "prop": "go-ini parser should recognize double-BOM files and warn the user (and ideally return the valid data it can parse)", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B047-O1", "span": "When parsing a file that contains two byte-order-marks at the start of the file, which are not followed by a valid non-comment statement, causes the parser to trip with an error", "prop": "The parser currently errors when a file starts with two BOMs not followed by a valid non-comment statement.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B047-O2", "span": "the parser should at least be clever enough to recognize them and warn the user that their file is technically broken.", "prop": "The parser should recognize double-BOM files and warn the user that the file is broken, ideally being tolerant enough to return parseable data and possibly fix the file on direct editing.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'at least'/'I would hope' provisional modalities preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B047-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B048 | go-gcfg/gcfg#22 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Re-serialisation maintaining comments and whitespace
+BODY: We use this library to parse our config for [please](https://github.com/thought-machine/please)
+
+One thing I'm trying to figure out is updating config automatically for our users. For example, if they want to add language support to their project, I want to be able to `plz init java` and that will add:
+
+```
+[java]
+javac = /opt/java/bin/javac
+```
+
+I was thinking it wouldn't be too crazy if we maintain the original token stream. We can detect any changes/new non-zero entries in the struct, and append these to the first instance of the relevant section (i.e. `[java]`). 
+
+I just thought I would open up an issue here and see if this is something you'd be interested in having upstream. 
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I just thought I would open up an issue here and see if this is something you'd be interested in having upstream.", "prop": "gcfg should support re-serialization preserving comments and whitespace", "modality": "conditional", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B048-O1", "span": "We use this library to parse our config for [please](https://github.com/thought-machine/please)", "prop": "The library is used to parse config, and the user wants to update config automatically.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive use case does not create a required obligation"]}, {"id": "B048-O2", "span": "I was thinking it wouldn't be too crazy if we maintain the original token stream. We can detect any changes/new non-zero entries in the struct, and append these to the first instance of the relevant section (i.e. `[java]`).", "prop": "The library should support re-serialization that maintains comments and whitespace, e.g., by maintaining the original token stream and appending changed/new entries to the first instance of the relevant section.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tentative proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B048-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B049 | zclconf/go-cty#90 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: function/stdlib: the Modulo function panics if the first argument is an infinity
+BODY: Need to decide whether this ought to succeed with another infinity or return an error, but either way it shouldn't generate a null pointer panic:
+
+```
+panic: runtime error: invalid memory address or nil pointer dereference
+            goroutine 57 [running]:
+            runtime/debug.Stack(0xc0002170d0, 0x82fca0, 0xbd29b0)
+                ~/.goenv/versions/1.16.0/src/runtime/debug/stack.go:24 +0x9f
+            github.com/zclconf/go-cty/cty/function.errorForPanic(...)
+                ~/go/1.16.0/pkg/mod/github.com/zclconf/go-cty@v1.8.0/cty/function/error.go:44
+            github.com/zclconf/go-cty/cty/function.Function.Call.func1(0xc0002178d8, 0xc0002178f8)
+                ~/go/1.16.0/pkg/mod/github.com/zclconf/go-cty@v1.8.0/cty/function/function.go:291 +0x93
+            panic(0x82fca0, 0xbd29b0)
+                ~/.goenv/versions/1.16.0/src/runtime/panic.go:965 +0x1b9
+            github.com/zclconf/go-cty/cty/function/stdlib.glob..func58.1(0xc0002176d0, 0xc0002176f0)
+                ~/go/1.16.0/pkg/mod/github.com/zclconf/go-cty@v1.8.0/cty/function/stdlib/number.go:187 +0x110
+            panic(0x82fca0, 0xbd29b0)
+                ~/.goenv/versions/1.16.0/src/runtime/panic.go:965 +0x1b9
+            math/big.(*Int).BitLen(...)
+                ~/.goenv/versions/1.16.0/src/math/big/int.go:473
+            math/big.(*Float).SetInt(0xc0001ffd40, 0x0, 0xc0001ffd40)
+                ~/.goenv/versions/1.16.0/src/math/big/float.go:596 +0x26
+            github.com/zclconf/go-cty/cty.Value.Modulo(0x9218e8, 0xc0000161d9, 0x888560, 0xc0001ffc80, 0x9218e8, 0xc0000161d9, 0x888560, 0xc0001ff410, 0x88ac7a, 0x1, ...)
+                ~/go/1.16.0/pkg/mod/github.com/zclconf/go-cty@v1.8.0/cty/value_ops.go:694 +0x625
+            github.com/zclconf/go-cty/cty/function/stdlib.glob..func58(0xc0001cb240, 0x2, 0x2, 0x9218e8, 0xc0000161d9, 0x0, 0x0, 0x0, 0x0, 0x0, ...)
+                ~/go/1.16.0/pkg/mod/github.com/zclconf/go-cty@v1.8.0/cty/function/stdlib/number.go:192 +0x106
+            github.com/zclconf/go-cty/cty/function.Function.Call(0xc0000738f0, 0xc0001cb240, 0x2, 0x2, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0)
+            ...
+```
+
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Need to decide whether this ought to succeed with another infinity or return an error, but either way it shouldn't generate a null pointer panic", "prop": "Modulo with an infinity first argument must not panic (should return infinity or error)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B049-O1", "span": "function/stdlib: the Modulo function panics if the first argument is an infinity", "prop": "The Modulo function currently panics with a nil pointer dereference when the first argument is an infinity.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B049-O2", "span": "Need to decide whether this ought to succeed with another infinity or return an error, but either way it shouldn't generate a null pointer panic", "prop": "Modulo with an infinity first argument must not generate a nil pointer panic; it should either succeed with another infinity or return an error.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the infinity-result and error branches form a single disjunctive obligation", "rule6: required target-state proposition asserted ('it shouldn't generate a null pointer panic')"]}]
+ADJ2BLIND gates: {"B049-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B050 | kubernetes-sigs/yaml#45 | dims=['candidate_obligations']
+TITLE: Unmarshal loses type information
+BODY: When unmarshalling a YAML file to a `map[string]interface{}`, all integer values are converted to `float64` values instead, despite the fact that both YAML and Go support integer values. This is presumably due to the way the package goes from YAML to JSON before finally unmarshalling to "real" Go types, with JSON only having float numeric types.
+
+For an example of this problem in action (and a comparison to `gopkg.in/yaml.v2`, which does not exhibit this issue) see https://play.golang.org/p/YfO69Z3vi-V.
+
+This is particularly notable when Helm is unmarshalling `values.yaml`. For an example of that, see https://github.com/helm/helm/issues/8978#issuecomment-729993676
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "all integer values are converted to `float64` values instead, despite the fact that both YAML and Go support integer values.", "prop": "yaml unmarshal should preserve integer types instead of float64", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B050-O1", "span": "Unmarshal loses type information", "prop": "Unmarshal currently converts integer YAML values to float64 when unmarshalling to map[string]interface{}.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B051 | ghodss/yaml#84 | dims=['candidate_obligations']
+TITLE: Permanent fork: github.com/kubernetes-sigs/yaml
+BODY: BTW, there is a permanent (and maintained) fork at: https://github.com/kubernetes-sigs/yaml
+
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "BTW, there is a permanent (and maintained) fork at: https://github.com/kubernetes-sigs/yaml", "prop": "none", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B051-O1", "span": "BTW, there is a permanent (and maintained) fork at: https://github.com/kubernetes-sigs/yaml", "prop": "A permanent maintained fork of the library exists at kubernetes-sigs/yaml.", "modality": "INFORMATIONAL", "validity": "NO", "rules": ["rule1: informational observation does not create a required obligation", "rule6: no required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B052 | google/go-jsonnet#786 | dims=['candidate_obligations']
+TITLE: go-jsonnet windows version is not compatible with grafonnet
+BODY: Until v0.20.0, go-jsonnet windows x86-64 does not support blank line within |||. e.g.
+
+[annotation.libsonnet](https://github.com/grafana/grafonnet/blob/main/gen/grafonnet-v10.0.0/custom/dashboard/annotation.libsonnet)
+
+```
+  '#withAnnotations':
+    d.func.new(
+      |||
+        `withAnnotations` adds an array of annotations to a dashboard.
+
+        This function appends passed data to existing values
+      |||,
+      args=[d.arg('value', d.T.array)]
+    ),
+```
+
+will result in Text block not terminated with |||
+
+This makes it imcompatible with grafonnet.
+
+It seems this problem has been raised long time ago, but it seems still a problem on windows.
+[Allow empty lines in multi-line blocks](https://github.com/google/jsonnet/issues/82)
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Until v0.20.0, go-jsonnet windows x86-64 does not support blank line within |||.", "prop": "go-jsonnet on Windows should support blank lines within text blocks", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B052-O1", "span": "go-jsonnet windows version is not compatible with grafonnet", "prop": "go-jsonnet on Windows x86-64 currently does not support blank lines within ||| text blocks, breaking compatibility with grafonnet.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B053 | jessevdk/go-flags#149 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Ability to control ordering/grouping of commands in help text
+BODY: My CLI has a few commands that I'd like to call out for easier discoverability, e.g. `login` should be listed first. Currently commands are ordered alphabetically, which is a sane default especially when the `AddCommand` flow is used (since the order is not well-defined with `func init()`).
+
+Some way to influence the ordering, or even better, having a way to group commands together (similar to option groups) would be nice. For example, in large CLIs you'll often have a set of commands relevant to a particular object type.
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Some way to influence the ordering, or even better, having a way to group commands together (similar to option groups) would be nice.", "prop": "go-flags should allow controlling command ordering/grouping in help text", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B053-O1", "span": "Currently commands are ordered alphabetically, which is a sane default especially when the `AddCommand` flow is used", "prop": "Commands are currently ordered alphabetically in help text.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B053-O2", "span": "Ability to control ordering/grouping of commands in help text", "prop": "The library should provide a way to control the ordering of commands in help text, and ideally a way to group commands together.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'would be nice' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B053-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B054 | alecthomas/kingpin#90 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Features for v3
+BODY: This issue is to track feature implementation for v3. I'm mostly happy with the core functionality in v2, but there are a few rough edges. To that end, v3 will be mostly cleanup and streamlining.
+- [x] Make hooks less ugly: `Action(*Context)` should be something like `Action(value Value)` perhaps, and called something other than Action. Not sure. See #125.
+- [x] Clean up how boolean flags work (see #54).
+- [x] Convert more values to use the generator.
+- [x] Some way to manipulate flags after configuration but before parsing. This is useful when a package has defaults that you'd like to override in the main binary. This is currently impossible. (implemented in 292d4f20095c70c7599634c58870b0567d6a6820)
+- [ ] Help "sections". This would be used to add sections to man pages, and to the plain text output.
+- [ ] Rethink the way `@` and `-` work. See #65.
+- [x] Make usage functions more consistently follow a pattern. Similar to how the `regexp` package works.
+- [ ] Support a single environment variable that is parsed for flags. eg. `APP="-a -bfoo --something"`
+- [x] Configurable help. Some people want enums displayed, default values, envars, etc. Maybe help strings should have their own var expansion.
+- [ ] Allow recursive value expansion: eg. given flag `foo=${BAR}` and flag `bar=asdf`, `foo` will evaluate to `asdf`.
+- [x] Cleaner usage/help API. eg. `Usage(text)` and `WriteUsage*`.
+- [x] Usage templates should allow custom template functions/context.
+- [ ] Support [mutually exclusive groups](https://docs.python.org/3/library/argparse.html#mutual-exclusion).
+- [ ] Support for mixed mode boolean+value flags. eg. `--purge`, `--purge=24h`? Could use a nil value to indicate not provided? Not sure this is a good idea, plus it's hard to parse.
+- [x] Use comma (or semi-colon) separated environment variables, with support for escaping (fixed by resolvers added in b62665b4ea4ea556c9a1ed1525ee77e8e289a9ef).
+- [ ] "Fix" default values (see #115).
+  - [x] Values that open files result in leaked FDs if they have default values (removed feature).
+- [x] Ability to customise `--help` flag (see #119)
+- [x] `--version` and `--help` should go to stdout, errors to stderr (eg. #120) (implemented in 9f68dc0167caf0e2b2765183636f38d4780e9d44)
+- [x] Make TCP types et al return strings rather than `net.*` types.
+- [ ] Allow values to be configurable somehow (1)
+- [x] Make `Default()` apply before parsing (implemented in 3f9c38e642472881fff9512eae289b40ac4148e1)
+- [x] Support flag definitions from tagged structs (implemented in 319ba9076ccd5d047ba10d27a84922a393fbe76d).
+- [x] Internationalisation support (started in 20700aa670b125872f58acd318986e777a103ab7)
+- [x] Provide a list of environment variables to use as fallback (see #92) (achievable with custom resolvers).
+- [x] Some values, such as repeating ones, would benefit from being more configurable. eg. Making sequences optionally support being comma-separated lists. I'm not sure how this would work in practice, but perhaps use the `XXXOption` configuration closure convention? eg. `Strings(options...ValueOption)` where `type ValueOption func(conf map[string]string) error`? (b88248d8da3f8a9eb99fc83b47a53b295e9fc8ee)
+- [x] Support for interspersing arguments and commands (eg. `cmd0 <arg0> <arg1> cmd1 <arg2>`) (801d8e545ccdde3fcaaec3ddafc4827969635aa5).
+- [x] Distinct boolean and negatable-boolean flags (bf710ba16f982acf6eca0084acd9cb933151aa45).
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "This issue is to track feature implementation for v3.", "prop": "implement the open v3 feature checklist items (help sections, env-var flags, recursive expansion, mutual exclusion, mixed boolean+value flags)", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=8
+ADJ2BLIND obligations: [{"id": "B054-O1", "span": "This issue is to track feature implementation for v3. I'm mostly happy with the core functionality in v2, but there are a few rough edges. To that end, v3 will be mostly cleanup and streamlining.", "prop": "v3 will be a cleanup and streamlining release tracking a checklist of features.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive framing of a tracking issue does not create an obligation"]}, {"id": "B054-O2", "span": "Help \"sections\". This would be used to add sections to man pages, and to the plain text output.", "prop": "v3 should support help sections for man pages and plain text output.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B054-O3", "span": "Rethink the way `@` and `-` work. See #65.", "prop": "v3 should rethink how @ and - arguments work.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B054-O4", "span": "Support a single environment variable that is parsed for flags. eg. `APP=\"-a -bfoo --something\"`", "prop": "v3 should support a single environment variable whose contents are parsed as flags.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted with an example"]}, {"id": "B054-O5", "span": "Allow recursive value expansion: eg. given flag `foo=${BAR}` and flag `bar=asdf`, `foo` will evaluate to `asdf`.", "prop": "v3 should allow recursive value expansion where flag values reference other flags.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted with an example"]}, {"id": "B054-O6", "span": "Support [mutually exclusive groups](https://docs.python.org/3/library/argparse.html#mutual-exclusion).", "prop": "v3 should support mutually exclusive flag groups.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B054-O7", "span": "Support for mixed mode boolean+value flags. eg. `--purge`, `--purge=24h`? Could use a nil value to indicate not provided? Not sure this is a good idea, plus it's hard to parse.", "prop": "v3 should support mixed-mode boolean+value flags (e.g., --purge and --purge=24h).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: doubts and provisional mechanics preserved within the proposed feature", "rule6: proposed target-state proposition asserted"]}, {"id": "B054-O8", "span": "\"Fix\" default values (see #115).", "prop": "v3 should fix default-value handling.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B054-O9", "span": "Allow values to be configurable somehow (1)", "prop": "v3 should allow values to be configurable somehow.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tracking-issue proposal preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B054-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O3": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O4": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O5": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O6": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O7": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O8": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B054-O9": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B055 | namsral/flag#38 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Support Multi Value Flags in Config
+BODY: For some flags I create my own type so I can apply the flag multiple times and store it in a slice. It looks something like this.
+
+`./myapp -multi 1 -multi 2 -multi 3`
+
+~~~
+type arrayFlags []string
+
+func (i *arrayFlags) String() string {
+	return "[]"
+}
+
+func (i *arrayFlags) Set(value string) error {
+	*i = append(*i, value)
+	return nil
+}
+
+var multi arrayFlags
+
+flag.Var(&multi , "multi", "Apply this multiple times")
+~~~
+
+This works great but when I try to use a config I always only get the first value.
+
+~~~
+multi 1
+multi 2
+multi 3
+~~~
+
+./myapp -config my.conf
+
+The value of multi is always just `[1]`.
+
+Is there a way I can get this to work when using a configuration file?
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "This works great but when I try to use a config I always only get the first value.", "prop": "multi-value flags should accumulate all values when parsed from a configuration file, matching command-line behavior", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B055-O1", "span": "This works great but when I try to use a config I always only get the first value.", "prop": "Multi-value custom flags currently only receive the first value when loaded from a config file.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B055-O2", "span": "Is there a way I can get this to work when using a configuration file?", "prop": "Multi-value flags should work when using a configuration file.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B056 | mitchellh/go-homedir#30 | dims=['candidate_obligations']
+TITLE: Respect Windows directory locations.
+BODY: https://github.com/mitchellh/go-homedir/blob/af06845cf3004701891bf4fdb884bfe4920b3727/homedir.go#L148-L167
+
+TL;DR, change code to
+```go
+func dirWindows() (string, error) {
+	home := os.Getenv("LOCALAPPDATA")
+ 	if home == "" {
+		return "", errors.New("LOCALAPPDATA environment variable is missing or empty")
+	}
+	return home, nil
+}
+```
+
+`$HOME` is non-standard on Windows, and likely references `$USERPROFILE`.  `$USERPROFILE` is *not* meant to be a location that applications store files other than via a save dialog box or similar situation where the user is *explicitly* putting files there.  The proper location to store data that should be automatically synced to a network or uploaded to the cloud is `$APPDATA`.  For data that should be machine-local (e.g., caches, application data, etc.) it should be stored in `$LOCALAPPDATA`.
+
+In this library, it doesn't appear that you distinguish between data types so `$LOCALAPPDATA` is the best location.  If someone throws a cache in there you don't break the user's profile.
+
+Note: `$LOCALAPPDATA` has been around since Windows XP/2003 while the fallback you were using of `$HOMEDRIVE` I *think* has been deprecated and `$HOMEPATH` is fairly new (and I think also deprecated), so this is not only more correct, but also more backward compatible than the code currently present.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "TL;DR, change code to", "prop": "go-homedir should use LOCALAPPDATA for the Windows home directory", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B056-O1", "span": "`$HOME` is non-standard on Windows, and likely references `$USERPROFILE`.  `$USERPROFILE` is *not* meant to be a location that applications store files other than via a save dialog box or similar situation where the user is *explicitly* putting files there.", "prop": "The library currently resolves the Windows home directory via $HOME/$USERPROFILE, which is not the proper location for application data.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B056-O2", "span": "Respect Windows directory locations.", "prop": "dirWindows should return the LOCALAPPDATA directory as the Windows home location, erroring when LOCALAPPDATA is missing or empty.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'change code to' asserts a required target-state semantic proposition with a concrete behavior"]}]
+ADJ2BLIND gates: {"B056-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B057 | peterbourgon/ff#158 | dims=['candidate_obligations']
+TITLE: Question: ff/v4 cli generator
+BODY: This is more of a community add-on question rather than a direct issue, but not sure where else to put it. I was annoyed at work that people were reaching for Cobra/viper only because it had the CLI generator, where you could easily _add_ commands to an existing CLI, so I made a quick and dirty ff/v4 CLI generator that had the same functionality:
+
+[github.com/StevenACoffman/climax](https://github.com/StevenACoffman/climax)
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "This is more of a community add-on question rather than a direct issue", "prop": "none (community add-on question)", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B057-O1", "span": "Question: ff/v4 cli generator", "prop": "A community ff/v4 CLI generator add-on exists; the issue is a question about it.", "modality": "INFORMATIONAL", "validity": "NO", "rules": ["rule2: a question/community add-on inquiry does not create a correctness-relevant semantic obligation", "rule6: no required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B058 | a8m/envsubst#70 | dims=['candidate_obligations']
+TITLE: No output that meets expectations.
+BODY: ````
+contenthub-1 on  dev is 📦 v0.14.1-dev.43 via ⬢ v22.15.0 
+➜ envsubst --version
+envsubst (GNU gettext-runtime) 0.25
+Copyright (C) 2003-2025 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Written by Bruno Haible.
+
+contenthub-1 on  dev is 📦 v0.14.1-dev.43 via ⬢ v22.15.0 
+➜ echo 'welcome ${USER:=312}' | envsubst
+welcome ${USER:=312}
+````
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "envsubst (GNU gettext-runtime) 0.25", "prop": "none", "modality": "descriptive", "validity": "NO", "rules": ["1", "2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B058-O1", "span": "No output that meets expectations.", "prop": "A command involving envsubst produced output that does not meet the user's expectations.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: a terminal transcript describing observed output does not create a required obligation", "rule6: no target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B059 | toml-lang/toml#562 | dims=['candidate_obligations']
+TITLE: Add syntax for hexadecimal floating point values
+BODY: C11/C++11 added[hexfloat](https://en.cppreference.com/w/c/language/floating_constant) as alternative floating point representation.
+The underlying reason is that machines represent floats in base 2, and the other output formats are base 10 which is a significant issue where you need to calculate with huge integer numbers to guarantee correct results. Look at some implementations like [double-conversion](https://github.com/google/double-conversion) for reference, some even use heap allocations for the large integers required.
+The new hexfloats are trivial to parse.
+
+TOML would be a nice option for small and embedded systems aswell, easily reading in float values would help alot there. So please add them, I believe the addition to be conflict-free to existing TOML files (just as it was added conflict-free to the C/C++ standards)
+
+Format description is taken from [floating_literal](https://en.cppreference.com/w/cpp/language/floating_literal).
+```
+4) Hexadecimal digit-sequence representing a whole number without a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x1ffp10, 0X0p-1
+5) Hexadecimal digit-sequence representing a whole number with a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x1.p0, 0xf.p-1
+6) Hexadecimal digit-sequence representing a fractional number with a radix separator. The exponent is never optional for hexadecimal floating-point literals: 0x0.123p-1, 0xa.bp10
+```
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "So please add them, I believe the addition to be conflict-free to existing TOML files (just as it was added conflict-free to the C/C++ standards)", "prop": "TOML should support hexadecimal floating-point literal syntax with mandatory exponent", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B059-O1", "span": "The underlying reason is that machines represent floats in base 2, and the other output formats are base 10 which is a significant issue where you need to calculate with huge integer numbers to guarantee correct results.", "prop": "Hexadecimal floating point representation avoids base-10 conversion issues in machines that represent floats in base 2.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive rationale does not create a required obligation"]}, {"id": "B059-O2", "span": "Add syntax for hexadecimal floating point values", "prop": "TOML should add hexadecimal floating-point literal syntax (0x...p...) as described by the C/C++ floating_literal forms.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'please add them' proposal modality preserved", "rule6: proposed target-state proposition asserted with concrete syntax forms"]}]
+ADJ2BLIND gates: {"B059-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B060 | json5/json5#363 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: json5
+BODY: Hi,
+
+Can we please get JSON5 support, so that we benefit from modern comment toggling?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Can we please get JSON5 support, so that we benefit from modern comment toggling?", "prop": "add JSON5 support", "modality": "question", "validity": "NO", "rules": ["2", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B060-O1", "span": "json5", "prop": "JSON5 support should be added so that modern comment toggling works.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: polite request preserved as a proposal", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B060-O1": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B061 | adrg/xdg#120 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Incorrect Mapping of `XDG_RUNTIME_DIR` on macOS and Windows
+BODY: ### **Description**
+The `XDG_RUNTIME_DIR` mapping in `adrg/xdg` does not align with established practices from other cross-platform libraries like [`platformdirs`](https://pypi.org/project/platformdirs) (Python) and [`dirs`](https://crates.io/crates/dirs) (Rust).
+
+Currently, `adrg/xdg` sets:
+- **macOS → `~/Library/Application Support/`**
+- **Windows → `%LOCALAPPDATA%`**
+
+However, there are **two common approaches** used in other libraries:
+
+| OS | `platformdirs` (Python) | `dirs` (Rust) | `adrg/xdg` (Current) |
+|----|-----------------|------------|----------------|
+| **Linux** | `/run/user/$UID` | `/run/user/$UID` | ✅ `/run/user/$UID` |
+| **macOS** | `~/Library/Caches/TemporaryItems` | `None` | ❌ `~/Library/Application Support` |
+| **Windows** | `%TEMP%` | `None` | ❌ `%LOCALAPPDATA%` |
+
+### **Two Common Approaches**
+- **`platformdirs` (Python):** Fallbacks to a **cache or temporary directory**.
+- **`dirs` (Rust):** Returns `None` since `XDG_RUNTIME_DIR` is not officially defined for macOS and Windows.
+
+As stated by [`dirs`](https://crates.io/crates/dirs):
+> It is required that this directory is created when the user logs in, is only accessible by the user itself, is deleted when the user logs out, and supports all filesystem features of the operating system.
+
+### **Possible Fixes**
+1. **Follow `platformdirs`:** Use
+   - **macOS** → `~/Library/Caches/TemporaryItems`
+   - **Windows** → `%TEMP%`
+2. **Follow `dirs`:** Return `nil` for macOS/Windows.
+
+Either would be better than the current behavior.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Either would be better than the current behavior.", "prop": "XDG_RUNTIME_DIR mapping on macOS/Windows should be corrected (cache/temp dir per platformdirs, or nil per dirs)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B061-O1", "span": "Currently, `adrg/xdg` sets:\n- **macOS → `~/Library/Application Support/`**\n- **Windows → `%LOCALAPPDATA%`**", "prop": "adrg/xdg currently maps XDG_RUNTIME_DIR to ~/Library/Application Support on macOS and %LOCALAPPDATA% on Windows.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B061-O2", "span": "1. **Follow `platformdirs`:** Use\n   - **macOS** → `~/Library/Caches/TemporaryItems`\n   - **Windows** → `%TEMP%`\n2. **Follow `dirs`:** Return `nil` for macOS/Windows.\n\nEither would be better than the current behavior.", "prop": "The XDG_RUNTIME_DIR mapping on macOS and Windows should be corrected: either follow platformdirs (cache/temp directories) or follow dirs (return nil).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: the two listed fixes form a single disjunctive proposal", "rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B061-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B062 | golobby/container#57 | dims=['candidate_obligations']
+TITLE: Singleton resolvers that return error during resolution should not cache the concrete instance
+BODY: ### Description
+
+Singleton resolvers that return error during resolution should not cache the concrete instance
+
+### Steps to Reproduce
+
+Given the following Go struct
+
+```go
+type Foo struct {
+    Value string
+}
+
+func NewFoo(value string) *Foo {
+  return &Foo{ Value: value }
+}
+```
+
+When using the container in this package if I register a resolver for a singleton where it could conditionally fail based on some expectation:
+
+```go
+container.Singleton(func() (*Foo, error) {
+  if expectationsAreMet {
+    return NewFoo("test"), nil
+  } else {
+    return nil, errors.New("cannot create this type right now")
+  }
+})
+```
+
+Then when the caller attempts to re-resolve the type the cached `nil` value is returned instead of the resolver trying again.
+
+```go
+var instance *Foo
+err := container.Resolve(&instance) // Resolution can fail here if external expectation is not met
+if err != nil {
+  // Perform some bootstrapping to meeting required expectation
+  external.MeetExpectation()
+  
+  // Try to resolve the type again after expectations are met
+  err = container.Resolve(&instance) // Resolver should try again now that expectation has been met.
+}
+```
+
+### Expected
+
+The registered singleton resolver should run again since the original resolution failed and return an error
+
+### Actual
+
+The `nil` value is stored as the concrete value for the singleton and is returned on subsequent `Resolve(...)` calls.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The registered singleton resolver should run again since the original resolution failed and return an error", "prop": "singleton resolvers that return an error should not cache the nil/instance and should retry on next resolve", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B062-O1", "span": "The `nil` value is stored as the concrete value for the singleton and is returned on subsequent `Resolve(...)` calls.", "prop": "Failed singleton resolutions currently cache the nil value, which is returned on subsequent Resolve calls.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B062-O2", "span": "Singleton resolvers that return error during resolution should not cache the concrete instance", "prop": "Singleton resolvers that return an error during resolution must not cache the failed (nil) instance; subsequent resolves should run the resolver again.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B062-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}

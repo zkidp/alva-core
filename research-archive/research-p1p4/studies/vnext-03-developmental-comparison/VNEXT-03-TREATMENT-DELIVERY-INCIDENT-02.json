@@ -1,0 +1,28 @@
+{
+  "schema_version": "alva-vnext03-treatment-delivery-incident-v1",
+  "status": "REPAIR_FROZEN_BEFORE_ADDITIONAL_PROVIDER_REQUESTS",
+  "classification": "TREATMENT_REBINDING_NOT_DELIVERED",
+  "superseded_result_sha256": "a6a266c8a4952c32cbca6e836f45999af964384227c963534a90e795700ff0a8",
+  "superseded_execution_status": "HOLD_CONSTRUCT_VALIDITY",
+  "evidence": {
+    "affected_failed_groups": 15,
+    "observed_target_rebinding": "missing",
+    "observed_current_target": null,
+    "obligations_preserved": true,
+    "agent_inspected_context": true,
+    "agent_began_recovery": true,
+    "recovery_action_succeeded": true,
+    "final_failure_pattern": "I1_FALSE_I2_TRUE_COMPILER_TRUE"
+  },
+  "cause": "Reconstructing a renamed source tree created delete/add AIR identities, so the intended stable-identity rename rebinding in e16cd38 was not delivered.",
+  "correction": "For S06 groups where Writer 1 commits first, construct the current authoritative revision through the actual NEW runtime rename_entity operation using only the two qualified names in Writer 1's public assignment. All other current revisions continue to derive from sealed public proposals.",
+  "repair_scope": {
+    "initial_agent_role_sessions_reused": 216,
+    "unaffected_group_results_reused": 90,
+    "existing_new_sessions_receiving_corrected_recovery": 18,
+    "new_agent_role_sessions": 0
+  },
+  "hidden_evaluator_used_for_context": false,
+  "batch_patch": "DEFERRED",
+  "fresh_confirmatory_benchmark": "NOT_STARTED"
+}

@@ -1,0 +1,61 @@
+{
+  "audit": "SPEC-WEIGHT-00",
+  "phase": "PART 3 - authoring ceiling (pre-existing AUTHORING_POOL assets only)",
+  "eligible_independent_target_seeds": 0,
+  "independence_definition_frozen": "Two tasks are independent only if they exercise distinct task specifications and base programs and are not: parameter renamings; literal substitutions; duplicated variants; mutations derived from the same original failing case. For Gate 4 the 8 target tasks must additionally span distinct semantic contexts; renaming to produce near-identical tasks is prohibited as pseudo-replication.",
+  "inspection_scope": "Only assets listed in AUTHORING-POOL-MANIFEST.json (frozen 2026-08-22) were considered. HISTORICAL_CORPUS suites (heldout h01-h12, confirmatory t01-t16) are excluded from the authoring pool by definition. No future benchmark was authored.",
+  "candidates": [
+    {
+      "asset": "b1-build-fixture",
+      "path_host": "/home/ubuntu/replay/tasks/b1",
+      "file_count": 16,
+      "size_bytes": 107429,
+      "status": "HOST_ONLY",
+      "eligible": false,
+      "evidence": "Frozen manifest records structure/file_count/size only, with no file hashes. No authenticated local copy exists: the only local mirror (workload-replay/tasks/b1) has file_count 16 but size 110288 bytes != 107429, so it cannot be authenticated as the frozen asset. Base-program contents (including any contracts) are not inspectable; the frozen independence definition cannot be applied.",
+      "ineligible_reason": "Content unavailable in this audit; cannot verify a base program containing relevant contracts, and cannot rule out derivation from historical failures."
+    },
+    {
+      "asset": "contexts",
+      "path_host": "/home/ubuntu/replay/contexts",
+      "file_count": 49,
+      "size_bytes": 19415739,
+      "status": "HOST_ONLY",
+      "eligible": false,
+      "evidence": "No local copy found under the workspace. Content (including any contracts) is not inspectable; the frozen independence definition cannot be applied.",
+      "ineligible_reason": "Content unavailable in this audit."
+    },
+    {
+      "asset": "heldout-capability-catalog",
+      "path_host": "/home/ubuntu/replay/tasks/heldout-capability-catalog",
+      "file_count": 2,
+      "size_bytes": 11072,
+      "status": "HOST_ONLY",
+      "eligible": false,
+      "evidence": "No local copy found under the workspace. Content is not inspectable; the frozen independence definition cannot be applied.",
+      "ineligible_reason": "Content unavailable in this audit."
+    },
+    {
+      "asset": "heldout-rfc0006",
+      "path_host": "/home/ubuntu/replay/tasks/heldout-rfc0006",
+      "file_count": 3,
+      "size_bytes": 20057,
+      "status": "HOST_ONLY",
+      "eligible": false,
+      "evidence": "No local copy found under the workspace. Content is not inspectable; the frozen independence definition cannot be applied. (Local compiler fixtures alva-public/tests/air/rfc0006_fixture are not this asset.)",
+      "ineligible_reason": "Content unavailable in this audit."
+    },
+    {
+      "asset": "heldout-rfc0007",
+      "path_host": "/home/ubuntu/replay/tasks/heldout-rfc0007",
+      "file_count": 2,
+      "size_bytes": 13067,
+      "status": "HOST_ONLY",
+      "eligible": false,
+      "evidence": "No local copy found under the workspace. Content is not inspectable; the frozen independence definition cannot be applied. (Local compiler fixtures alva-public/tests/air/rfc0007_fixture are not this asset.)",
+      "ineligible_reason": "Content unavailable in this audit."
+    }
+  ],
+  "summary": "ELIGIBLE_INDEPENDENT_TARGET_SEEDS = 0. All 5 AUTHORING_POOL assets are host-only and none could be inspected; no candidate can be shown to be a base program containing relevant contracts, and no independence assessment is possible. This is a factual ceiling: no eligible seed is established from the frozen pool. Independently, the HISTORICAL_CORPUS base programs contain 0 contracts across 322 functions (see CONTRACT-DENSITY.json), so no historical base program provides natural contract density either.",
+  "note": "This does not author the future benchmark and does not design SPEC-WEIGHT-01; it only reports the ceiling from pre-existing assets."
+}

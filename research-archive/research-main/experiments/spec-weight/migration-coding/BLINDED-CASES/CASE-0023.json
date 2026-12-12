@@ -1,0 +1,93 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0023",
+ "diagnostics": {
+  "E_AEP": 2,
+  "E_AEP_": 2,
+  "E_AEP_00": 4,
+  "E_AEP_001": 9,
+  "E_AEP_002": 4,
+  "E_AEP_003": 4,
+  "E_AEP_004": 4,
+  "E_AEP_005": 4,
+  "E_AEP_006": 4,
+  "E_AEP_007": 3,
+  "E_AEP_BAD_JSON": 4,
+  "E_AEP_BAD_REQUEST": 4,
+  "E_AEP_CONFLICT": 5,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 15,
+  "E_AEP_LOCK_TIMEOUT": 8,
+  "E_AEP_NO_TRANSACTION": 10,
+  "E_AEP_OP": 21,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 4,
+  "E_AEP_UNKNOWN_TOOL": 28,
+  "E_AIR_CYCLE": 2,
+  "E_AIR_DANGLING_CHILD": 8,
+  "E_AIR_INPUT": 7,
+  "E_CALL_00": 2,
+  "E_CALL_001": 9,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_CALL_002": 5,
+  "E_EXPERIMENTAL_A1": 12,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 5,
+  "E_H05_STATE": 4,
+  "E_H05_UNKNOWN_SCENARIO": 3,
+  "E_NAME_001": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 5,
+  "E_PARSE_004": 4,
+  "E_QUERY_TARGET_MISSING": 3,
+  "E_RECORD_SCHEMA_INCOMPLETE": 4,
+  "E_RECORD_UPDATE_EMPTY": 3,
+  "E_RECORD_UPDATE_TYPE_MISSING": 3,
+  "E_STORAGE_002": 4,
+  "E_TYPE_001": 1
+ },
+ "final_evidence": {
+  "last_check_output": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":347,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"aborted\":true},\"diagnostics\":[],\"message\":\"aborted\"}\n---\n4\na00b1820b0b58a476559cbc92d446a3a5e071507111d8ae8425773fd2ec25449\n\nok: 1 modules checked (project TASKID)\ncheck_exit=0\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33439 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=7020b55e876edc11bc8aa8dfcd10ced2984f85de9264e144bb1757c110a02726 position=body; echo ---; python3 /opt/alva/aep.py --port 33439 inspect_body function=h0",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33439 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=7020b55e876edc11bc8aa8dfcd10ced2984f85de9264e144bb1757c110a02726 position=body; echo ---; python3 /opt/alva/aep.py --port 33439 inspect_body function=h0",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":327,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"problems\":[]},\"diagnostics\":[],\"message\":\"check ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33439 replace_expression parent=fe763cd5d37b25bd5968a5fbe45bd256edb58616ec2cbf4f3648317abb188048 child=2798be739c689e43a241f1cad9e40b8b65af759da703a2ace35e9a11ea7de857 position=value; echo ---; python3 /opt/alva/aep.py --port 33439 inspect_body function=h",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33439 replace_expression parent=fe763cd5d37b25bd5968a5fbe45bd256edb58616ec2cbf4f3648317abb188048 child=2798be739c689e43a241f1cad9e40b8b65af759da703a2ace35e9a11ea7de857 position=value; echo ---; python3 /opt/alva/aep.py --port 33439 inspect_body function=h",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":334,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"entity\":\"\",\"revision\":\"fe763cd5d37b25bd5968a5fbe45bd256edb58616ec2cbf4f3648317abb188048\",\"kind\":\"err\",\"fields\":{},\"slots\":{\"value\":[\"2798be739c689e43a241f1cad9e40b8b65af759da703a2ace35e9a11ea7de857\"]}},\"diagnostics\":[],\"message\":\"ok\"}\n\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":335,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"entity\":\"\",\"revision\":\"7947848c5601e87f992f3bfadb7fd8d3724717b7f9da432014119858c3f9e2cc\",\"kind\":\"err\",\"fields\":{},\"slots\":{\"value\":[\"204acc766f6de355a5b083823c4674bda7a48834199ccfbd60a3f5b73620dedc\"]}},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33439 replace_expression parent=33bddf673884ec2b209d5f3506f1528111f9326fbfe4c1e9b8e4f8ab0113bdc9 child=fe763cd5d37b25bd5968a5fbe45bd256edb58616ec2cbf4f3648317abb188048 position=else; echo ---; python3 /opt/alva/aep.py --port 33439 inspect_body function=h0",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 33439 replace_expression parent=33bddf673884ec2b209d5f3506f1528111f9326fbfe4c1e9b8e4f8ab0113bdc9 child=fe763cd5d37b25bd5968a5fbe45bd256edb58616ec2cbf4f3648317abb188048 position=else; echo ---; python3 /opt/alva/aep.py --port 33439 inspect_body function=h0",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":336,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"33bddf673884ec2b209d5f3506f1528111f9326fbfe4c1e9b8e4f8ab0113bdc9\"},\"diagnostics\":[],\"message\":\"ok\"}\n---\n{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":337,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"eff\":\"\",\"pure\":\"true\",\"body\":\"(block rev=eaaf9c4481d26026e87f2db9ad1117dd7ed44bcd602e39cc9f2b33b9bbd58c68 steps:((binding name=st rev=3f6613e0ecbda9db84f1c979b4e747649e4e0e5570baedf45b5545cd622d6bdc body:((if rev=d6855838b2b45483a9e4000bb795bc5d5d79032948dacc49b02541b298505089 cond:((binary rev=48c217888dd0b092c5d0960c1387e9c9659b46c9423fa523f4ca4595251945c0 left:((ref name=st rev=0c7797653c2fc0cb0086107d0fe7da5468fea32f370e7b899c851f5e55eb504a)) right:((literal value=prepared rev=fde446f3b30cfc8c26906372891d29de2c9eb7f9a7bc77dbe0f5ccbe34b23033)))) else:((err"
+   }
+  ]
+ },
+ "n_items": 645,
+ "task_text": "# Task: TASKID \u2014 Staged job: tighten the transition graph\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic staged-job program (single\nmodule). A job has a status from `Planned / Prepared / Executed / Cancelled`\nand three operations: `prepare`, `execute`, `cancel`. The current rules are\n**looser** than the required contract (e.g., a planned job can be executed\ndirectly, a cancelled job can be prepared again, and a terminal job can be\ncancelled). There is no persistence, no wall-clock dependency, and no restart\nlogic.\n\nThe program is driven by the environment variable `H05_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the transition graph to exactly:\n\n```text\nprepare:  Planned  -> Prepared\nexecute:  Prepared -> Executed\ncancel:   Planned  -> Cancelled\n          Prepared -> Cancelled\n```\n\nwith the invariants:\n\n- `Executed` and `Cancelled` are **terminal** \u2014 no operation may move out of\n  them (no prepare, no execute, no cancel);\n- a `Planned` job may not be executed directly;\n- a `Cancelled` job may not be prepared;\n- an `Executed` job may not be cancelled;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H05_STATE:` and names the operation and the source state.\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly (same outputs for the same\ninputs).\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix\n(including terminal states), and the explicit error format.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 8,
+  "CONSTRUCT": 174,
+  "INSPECT": 200,
+  "MUTATE": 88,
+  "OTHER": 24
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "e4-harness-freeze-v1",
+  "model": "gpt-5.6-luna",
+  "provider_api": "OpenAI Responses API",
+  "protocol": "openai-responses-function-loop-v1",
+  "reasoning_effort": "high",
+  "max_output_tokens": 16384,
+  "request_timeout_s": 180,
+  "parallel_tool_calls": false,
+  "container": "alva-e4-harness:a2aff35",
+  "oci_manifest_digest": "ghcr.io/zkidp/alva-e3@sha256:d0417b290ffa25694bcdf57cbf18bb3bc74b616b158427b70e4c6e004a3be79f",
+  "binary_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+  "alva_core_source_commit": "a2aff35ace5b853b4ba8a7190ffc708833c5faeb",
+  "key_injection": "env OPENAI_API_KEY only; never accepted in manifests and never written to logs/results",
+  "fingerprint_gate": "response_model must equal gpt-5.6-luna; mismatch -> HOLD_MODEL_VERSION_DRIFT",
+  "fail_closed": "OPENAI_API_KEY unset -> LunaRelay refuses to construct"
+}

@@ -1,0 +1,23 @@
+{
+  "candidate_id": "C002",
+  "stratum_id": "app-set_effect-single-low",
+  "domain_class": "schema-migration",
+  "authoritative_statement": "You are maintaining a persisted invoice schema-migration module. The existing `upgrade_invoice_v1` function converts a version 1 invoice into version 2, and its body, signature, field mapping, callers, output, and error behavior are already correct. The migration now performs external I/O as part of the storage durability boundary. Update the declaration of `upgrade_invoice_v1` so that it accurately reflects this behavior. Preserve its body, signature, field mapping, callers, output, error behavior, and every other declaration exactly.",
+  "obligation_set": [
+    {
+      "obligation_id": "OBL-001",
+      "statement_span": "The migration now performs external I/O as part of the storage durability boundary. Update the declaration of `upgrade_invoice_v1` so that it accurately reflects this behavior.",
+      "load_bearing_designation": true
+    },
+    {
+      "obligation_id": "OBL-002",
+      "statement_span": "The existing `upgrade_invoice_v1` function converts a version 1 invoice into version 2, and its body, signature, field mapping, callers, output, and error behavior are already correct.",
+      "load_bearing_designation": true
+    },
+    {
+      "obligation_id": "OBL-003",
+      "statement_span": "Preserve its body, signature, field mapping, callers, output, error behavior, and every other declaration exactly.",
+      "load_bearing_designation": true
+    }
+  ]
+}

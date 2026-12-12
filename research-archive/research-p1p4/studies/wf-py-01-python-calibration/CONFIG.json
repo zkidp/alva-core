@@ -1,0 +1,61 @@
+{
+  "schema": "wf-py-01-python-familiarity-calibration-v1",
+  "status": "CONFIGURED_NOT_EXECUTED",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "research_start_commit": "b0ec2621d1cd46f44d07b92e6b4adefa5d9f6728",
+  "core_reference_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "application_reference_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "responses_endpoint": "https://api.openai.com/v1/responses",
+  "input_token_counter": {
+    "endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "timeout_seconds": 30,
+    "estimate_bytes_per_token": 1,
+    "fallback": "ESTIMATED_NOT_MEASURED; ceil(serialized Responses request UTF-8 bytes / 1). Conservative size proxy only, not tokenizer output."
+  },
+  "limits": {
+    "max_generation_requests": 24,
+    "max_tool_calls": 80,
+    "total_token_budget": 240000,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "wall_seconds": 1800,
+    "request_timeout_seconds": 180
+  },
+  "slot": {
+    "id": "PY-CAL-01",
+    "task": "W02-1",
+    "language": "Python",
+    "condition": "RAW_SOURCE",
+    "classification": "FAMILIAR_LANGUAGE_DEVELOPMENT_ONLY"
+  },
+  "automatic_retries": false,
+  "replacement_runs": false,
+  "concurrency": 1,
+  "semantic_helpers_exposed": false,
+  "language_server_exposed": false,
+  "shell_exposed": false,
+  "internet_exposed": false,
+  "primer_exposed": false,
+  "semantic_map_exposed": false,
+  "prior_wf02_trajectories_visible": false,
+  "bindings": {
+    "studies/wf-py-01-python-calibration/run_calibration.py": "008533990f6bb254e3d477109def65664e0301a3d8523beb8d8e88deb4e9c416",
+    "studies/wf-py-01-python-calibration/python_workbench.py": "4f4401363cec92586abe07878a35c42419c1925279c68cf1cdc65496acf5c247",
+    "studies/wf-py-01-python-calibration/qualify.py": "2e9bab0fe83d888e59ba63d0d858bfaa7931aa17f8674589722febeca77b6a23",
+    "studies/wf-py-01-python-calibration/QUALIFICATION.json": "73d1b387783667807107c16e3156202bd7d7ff3267c354693a27f74834a54ade",
+    "studies/wf-py-01-python-calibration/TASK.md": "0b5ee4f174e61bdb98a51563f43ab974bb3f6f99bdc0f10d189cc44d1d08c865",
+    "studies/wf-py-01-python-calibration/SYSTEM-PROMPT.txt": "8f0c6bcfc923ed7b12c9ac08df982f2b34e95e52c6f92e02c74ab75b5caceff4",
+    "studies/wf-py-01-python-calibration/fixture/pybuildsys": "a04d4be762b3bdd2a5dbb3792baccbd811b48d81d15090b554a03a573e311710",
+    "studies/wf-py-01-python-calibration/fixture/pybuild/__init__.py": "7215a9903919322be3dc2b15aa8ded4aa600398ec34ebda1c5a224e96ce1466b",
+    "studies/wf-py-01-python-calibration/fixture/pybuild/model.py": "dc85f63a49e85cb4a1ef231e6ccbcebade6d3e0c2fd32ede2e912580ebf26530",
+    "studies/wf-py-01-python-calibration/fixture/pybuild/fs.py": "d16ad7ab99bf3c0a018d22a343b349e6e96048e4b6373de2397f396a5e3b7282",
+    "studies/wf-py-01-python-calibration/fixture/pybuild/store.py": "2f01857b75e41d431df72db2f81bdebf14183765694b02a95b7ad41df8c6d5a1",
+    "studies/wf-py-01-python-calibration/fixture/pybuild/engine.py": "914b5a8c96753a1c0ecde7d9aecaac80b2bd829cf07622de2ee4061dc2dee9c4",
+    "studies/wf-py-01-python-calibration/fixture/pybuild/main.py": "9776f3b2b8cec670b23b4650a9aed598c797b906354a15478fef5a8a06b935ae",
+    "studies/wf-02-common-workflow-repair/budget.py": "69e37d361b1f466d6da41e443ac23812e3073b668b9e0fa97d107d5bd91ab7d8",
+    "studies/wf-02-tool-result-delivery-repair/workflow.py": "ff3eae72cb9e6c94314cfd5d6d735f016b3dba9a243090d9a2e6dd38e8ff8ed4",
+    "studies/wf-02-source-observation/acceptance.py": "56e1fd1aa6caf77a471cdcc34b9e01e314f4821d455e65f8d3b6305a03a3d0c4"
+  }
+}

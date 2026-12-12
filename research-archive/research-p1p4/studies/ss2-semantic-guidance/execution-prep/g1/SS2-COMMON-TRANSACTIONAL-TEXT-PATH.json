@@ -1,0 +1,14 @@
+{
+  "schema_version": "ss2-g1-common-transactional-text-path-v1",
+  "status": "FROZEN",
+  "mutation_capabilities": ["transactional_text_patch"],
+  "agent_invocation_required": true,
+  "automatic_mutation": false,
+  "transaction_lifecycle": ["begin", "stage_text_patch", "check", "commit_or_abort"],
+  "path_policy": "workspace-relative-no-escape",
+  "match_policy": "exactly-one-old-text-match",
+  "check_path": "COMMON_COMPILER_CHECK",
+  "verifier_path": "COMMON_TASK_VERIFIER",
+  "termination_rule": "COMMON_BUDGET_OR_VERIFIER_TERMINATION",
+  "arm_overrides": "FORBIDDEN"
+}

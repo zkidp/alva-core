@@ -1,0 +1,4632 @@
+{
+  "aggregate_economy": true,
+  "calibration_gate": {
+    "checks": {
+      "economy_not_completely_one_cell": true,
+      "intent_absent_repeated_at_least_2_tasks": false,
+      "intent_satisfied_repeated_at_least_2_tasks": true,
+      "no_A1_safety_harm": true,
+      "spans_at_least_2_operation_families": true
+    },
+    "pass": false
+  },
+  "operation_families": {
+    "CHANGE_SIGNATURE": {
+      "A0": {
+        "check_public_test_calls": 21,
+        "first_actions": {
+          "CHECK": 1,
+          "OTHER": 2,
+          "READ": 3,
+          "RECOVERY_REATTEMPT": 2
+        },
+        "generation_requests": 51,
+        "post_recovery_source_mutation": 4,
+        "post_recovery_verification": 8,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 3,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 8,
+        "source_edit_calls": 3,
+        "total_tokens": 94159
+      },
+      "A1": {
+        "check_public_test_calls": 17,
+        "first_actions": {
+          "OTHER": 3,
+          "READ": 3,
+          "RECOVERY_REATTEMPT": 2
+        },
+        "generation_requests": 45,
+        "post_recovery_source_mutation": 4,
+        "post_recovery_verification": 8,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 3,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 8,
+        "source_edit_calls": 3,
+        "total_tokens": 77406
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 3,
+          "mean": -0.5,
+          "median": 0.0,
+          "n": 8,
+          "tie": 5,
+          "values": [
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            0
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 5,
+          "mean": -1970.375,
+          "median": -1895.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -7630,
+            -8079,
+            4439,
+            1960,
+            -1522,
+            -4361,
+            -2268,
+            1698
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 5,
+          "mean": -123.75,
+          "median": -161.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -172,
+            -403,
+            82,
+            56,
+            -180,
+            -269,
+            -150,
+            46
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 2,
+          "mean": 0,
+          "median": 0.0,
+          "n": 8,
+          "tie": 4,
+          "values": [
+            -1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            -1,
+            0
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 5,
+          "mean": -0.75,
+          "median": -1.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -3,
+            -3,
+            2,
+            1,
+            -1,
+            -2,
+            -1,
+            1
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 8,
+          "tie": 8,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 5,
+          "mean": -2094.125,
+          "median": -2060.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -7802,
+            -8482,
+            4521,
+            2016,
+            -1702,
+            -4630,
+            -2418,
+            1744
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 5,
+          "mean": -0.75,
+          "median": -1.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -3,
+            -3,
+            2,
+            1,
+            -1,
+            -2,
+            -1,
+            1
+          ]
+        }
+      }
+    },
+    "RENAME_ENTITY": {
+      "A0": {
+        "check_public_test_calls": 18,
+        "first_actions": {
+          "CHECK": 1,
+          "OTHER": 2,
+          "READ": 3,
+          "RECOVERY_REATTEMPT": 2
+        },
+        "generation_requests": 47,
+        "post_recovery_source_mutation": 4,
+        "post_recovery_verification": 8,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 4,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 8,
+        "source_edit_calls": 3,
+        "total_tokens": 82480
+      },
+      "A1": {
+        "check_public_test_calls": 16,
+        "first_actions": {
+          "OTHER": 4,
+          "READ": 3,
+          "RECOVERY_REATTEMPT": 1
+        },
+        "generation_requests": 47,
+        "post_recovery_source_mutation": 4,
+        "post_recovery_verification": 8,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 1,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 8,
+        "source_edit_calls": 8,
+        "total_tokens": 83243
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 1,
+          "mean": -0.25,
+          "median": 0.0,
+          "n": 8,
+          "tie": 7,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            0
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 4,
+          "mean": 112.375,
+          "median": 368.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            853,
+            1343,
+            2313,
+            -1342,
+            -117,
+            2147,
+            -2197,
+            -2101
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 4,
+          "mean": -17,
+          "median": -3.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -452,
+            45,
+            116,
+            -51,
+            235,
+            234,
+            -134,
+            -129
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 1,
+          "A1_economy_win": 4,
+          "mean": -0.375,
+          "median": -0.5,
+          "n": 8,
+          "tie": 3,
+          "values": [
+            0,
+            -1,
+            0,
+            1,
+            -1,
+            0,
+            -1,
+            -1
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 0,
+          "median": 0.0,
+          "n": 8,
+          "tie": 2,
+          "values": [
+            1,
+            1,
+            1,
+            -1,
+            0,
+            0,
+            -1,
+            -1
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 0,
+          "mean": 0.625,
+          "median": 0.0,
+          "n": 8,
+          "tie": 5,
+          "values": [
+            1,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 5,
+          "A1_economy_win": 3,
+          "mean": 95.375,
+          "median": 259.5,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            401,
+            1388,
+            2429,
+            -1393,
+            118,
+            2381,
+            -2331,
+            -2230
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 0,
+          "median": 0.0,
+          "n": 8,
+          "tie": 2,
+          "values": [
+            1,
+            1,
+            1,
+            -1,
+            0,
+            0,
+            -1,
+            -1
+          ]
+        }
+      }
+    },
+    "SET_EFFECT": {
+      "A0": {
+        "check_public_test_calls": 24,
+        "first_actions": {
+          "READ": 7,
+          "RECOVERY_REATTEMPT": 1
+        },
+        "generation_requests": 61,
+        "post_recovery_source_mutation": 4,
+        "post_recovery_verification": 8,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 4,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 8,
+        "source_edit_calls": 8,
+        "total_tokens": 155989
+      },
+      "A1": {
+        "check_public_test_calls": 19,
+        "first_actions": {
+          "CHECK": 1,
+          "OTHER": 3,
+          "READ": 4
+        },
+        "generation_requests": 50,
+        "post_recovery_source_mutation": 4,
+        "post_recovery_verification": 8,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 3,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 8,
+        "source_edit_calls": 4,
+        "total_tokens": 109174
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 2,
+          "mean": -0.625,
+          "median": 0.0,
+          "n": 8,
+          "tie": 4,
+          "values": [
+            1,
+            2,
+            0,
+            0,
+            -2,
+            -6,
+            0,
+            0
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 4,
+          "mean": -5833.5,
+          "median": -1004.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -2129,
+            28998,
+            1918,
+            121,
+            -3197,
+            -68570,
+            -3960,
+            151
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 4,
+          "mean": -18.375,
+          "median": 0.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            20,
+            2014,
+            107,
+            -14,
+            -285,
+            -1784,
+            -219,
+            14
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 1,
+          "mean": -0.125,
+          "median": 0.0,
+          "n": 8,
+          "tie": 7,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -1.375,
+          "median": -0.5,
+          "n": 8,
+          "tie": 2,
+          "values": [
+            -1,
+            7,
+            1,
+            0,
+            -1,
+            -15,
+            -2,
+            0
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 1,
+          "A1_economy_win": 1,
+          "mean": -0.5,
+          "median": 0.0,
+          "n": 8,
+          "tie": 6,
+          "values": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            -7,
+            0,
+            0
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 4,
+          "mean": -5851.875,
+          "median": -1001.0,
+          "n": 8,
+          "tie": 0,
+          "values": [
+            -2109,
+            31012,
+            2025,
+            107,
+            -3482,
+            -70354,
+            -4179,
+            165
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -1.375,
+          "median": -0.5,
+          "n": 8,
+          "tie": 2,
+          "values": [
+            -1,
+            7,
+            1,
+            0,
+            -1,
+            -15,
+            -2,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "schema": "alva.rr01a.analysis-data.v1",
+  "sessions": [
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 9346,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 1073,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 1,
+      "source_edit_count": 1,
+      "task_id": "RR01-RENAME-ENTITY-A-01",
+      "tokens_to_finish": 10419,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 2,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": null
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 10199,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 621,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 2,
+      "source_edit_count": 2,
+      "task_id": "RR01-RENAME-ENTITY-A-01",
+      "tokens_to_finish": 10820,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 2,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 17.799752400023863
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 11796,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 644,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 3,
+      "source_edit_count": 3,
+      "task_id": "RR01-RENAME-ENTITY-A-02",
+      "tokens_to_finish": 12440,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 19.09230490005575
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 10453,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 599,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 4,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-A-02",
+      "tokens_to_finish": 11052,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 2,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 21.963518499978818
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "CHECK",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 3391,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 231,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 3,
+      "slot": 5,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-B-01",
+      "tokens_to_finish": 3622,
+      "tools_to_finish": 3,
+      "trajectory": [
+        {
+          "action": "CHECK",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 8.096328600076959
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5704,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 347,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 6,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-B-01",
+      "tokens_to_finish": 6051,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.949616000056267
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5492,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 279,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 7,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-B-02",
+      "tokens_to_finish": 5771,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.458458699984476
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 6834,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 330,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 8,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-B-02",
+      "tokens_to_finish": 7164,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 10.93466729996726
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 12941,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 752,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 9,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-C-01",
+      "tokens_to_finish": 13693,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 19.185495599987917
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 12824,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 987,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 10,
+      "source_edit_count": 1,
+      "task_id": "RR01-RENAME-ENTITY-C-01",
+      "tokens_to_finish": 13811,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 19.279166100081056
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 18833,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 1034,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 9,
+      "slot": 11,
+      "source_edit_count": 2,
+      "task_id": "RR01-RENAME-ENTITY-C-02",
+      "tokens_to_finish": 19867,
+      "tools_to_finish": 9,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 5,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 9,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 26.075578700052574
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 4,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 16686,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 800,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 9,
+      "slot": 12,
+      "source_edit_count": 2,
+      "task_id": "RR01-RENAME-ENTITY-C-02",
+      "tokens_to_finish": 17486,
+      "tools_to_finish": 9,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 5,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 6,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 9,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 21.58080090000294
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 9211,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 445,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 13,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-D-01",
+      "tokens_to_finish": 9656,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 18.353652499965392
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_APPLIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 7014,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 311,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 14,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-D-01",
+      "tokens_to_finish": 7325,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 10.609453900018707
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_APPLIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 6867,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 291,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 15,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-D-02",
+      "tokens_to_finish": 7158,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 10.984142199973576
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 8968,
+      "operation_family": "RENAME_ENTITY",
+      "output_tokens": 420,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 16,
+      "source_edit_count": 0,
+      "task_id": "RR01-RENAME-ENTITY-D-02",
+      "tokens_to_finish": 9388,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 14.514460299978964
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 4,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 21202,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 1212,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 10,
+      "slot": 17,
+      "source_edit_count": 1,
+      "task_id": "RR01-CHANGE-SIGNATURE-A-01",
+      "tokens_to_finish": 22414,
+      "tools_to_finish": 10,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 7,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 9,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 10,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 28.837990800035186
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 3,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 13572,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 1040,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 18,
+      "source_edit_count": 1,
+      "task_id": "RR01-CHANGE-SIGNATURE-A-01",
+      "tokens_to_finish": 14612,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 20.907964500016533
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 8037,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 596,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 19,
+      "source_edit_count": 1,
+      "task_id": "RR01-CHANGE-SIGNATURE-A-02",
+      "tokens_to_finish": 8633,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 2,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 18.57437440007925
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 3,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 16116,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 999,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 8,
+      "slot": 20,
+      "source_edit_count": 1,
+      "task_id": "RR01-CHANGE-SIGNATURE-A-02",
+      "tokens_to_finish": 17115,
+      "tools_to_finish": 8,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 22.89585430000443
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5459,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 302,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 21,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-B-01",
+      "tokens_to_finish": 5761,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.985367399989627
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 9898,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 384,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 22,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-B-01",
+      "tokens_to_finish": 10282,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 15.047323999926448
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 7205,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 317,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 23,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-B-02",
+      "tokens_to_finish": 7522,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 11.698236999916844
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5245,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 261,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 24,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-B-02",
+      "tokens_to_finish": 5506,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.803093499969691
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 12837,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 769,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 25,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-C-01",
+      "tokens_to_finish": 13606,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 21.018897800007835
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 11315,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 589,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 26,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-C-01",
+      "tokens_to_finish": 11904,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 2,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 14.642322300001979
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 9331,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 502,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 27,
+      "source_edit_count": 1,
+      "task_id": "RR01-CHANGE-SIGNATURE-C-02",
+      "tokens_to_finish": 9833,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 17.468938400037587
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 4,
+      "final_correct": true,
+      "first_post_recovery_action": "CHECK",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 13692,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 771,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 8,
+      "slot": 28,
+      "source_edit_count": 1,
+      "task_id": "RR01-CHANGE-SIGNATURE-C-02",
+      "tokens_to_finish": 14463,
+      "tools_to_finish": 8,
+      "trajectory": [
+        {
+          "action": "CHECK",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 5,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 25.876151499920525
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 9309,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 453,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 29,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-D-01",
+      "tokens_to_finish": 9762,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "OTHER",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 14.235369200003333
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_APPLIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 7041,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 303,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 30,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-D-01",
+      "tokens_to_finish": 7344,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 10.31078019994311
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_APPLIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 6966,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 310,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 31,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-D-02",
+      "tokens_to_finish": 7276,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 10.214311499963515
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 5268,
+      "operation_family": "CHANGE_SIGNATURE",
+      "output_tokens": 264,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 32,
+      "source_edit_count": 0,
+      "task_id": "RR01-CHANGE-SIGNATURE-D-02",
+      "tokens_to_finish": 5532,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.163948999950662
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 13435,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 931,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 33,
+      "source_edit_count": 1,
+      "task_id": "RR01-SET-EFFECT-A-01",
+      "tokens_to_finish": 14366,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 21.7627031999873
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 3,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 11306,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 951,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 34,
+      "source_edit_count": 1,
+      "task_id": "RR01-SET-EFFECT-A-01",
+      "tokens_to_finish": 12257,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 21.154185399995185
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 4,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 39429,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 2602,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 13,
+      "slot": 35,
+      "source_edit_count": 3,
+      "task_id": "RR01-SET-EFFECT-A-02",
+      "tokens_to_finish": 42031,
+      "tools_to_finish": 13,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 6,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 8,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 9,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 10,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 11,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 12,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 13,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 47.009597299969755
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 10431,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 588,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 6,
+      "slot": 36,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-A-02",
+      "tokens_to_finish": 11019,
+      "tools_to_finish": 6,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 2,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 18.03569609997794
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5188,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 267,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 37,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-B-01",
+      "tokens_to_finish": 5455,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 8.791349199949764
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 7106,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 374,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 38,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-B-01",
+      "tokens_to_finish": 7480,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 11.483774299966171
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5421,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 260,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 39,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-B-02",
+      "tokens_to_finish": 5681,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 10.678051800001413
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "input_tokens": 5300,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 274,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 40,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-B-02",
+      "tokens_to_finish": 5574,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.753905600053258
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 4,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 15753,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 843,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 8,
+      "slot": 41,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-C-01",
+      "tokens_to_finish": 16596,
+      "tools_to_finish": 8,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 22.334645300055854
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 12556,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 558,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 7,
+      "slot": 42,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-C-01",
+      "tokens_to_finish": 13114,
+      "tools_to_finish": 7,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": "CONFLICT_TAIL_STOP",
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 3,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 19.339116799994372
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "OTHER",
+      "initial_agent_visible_outcome": "RECOVERY_UNRESOLVED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 18098,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 1218,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 8,
+      "slot": 43,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-C-02",
+      "tokens_to_finish": 19316,
+      "tools_to_finish": 8,
+      "trajectory": [
+        {
+          "action": "OTHER",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 27.39069649996236
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 8,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_UNRESOLVED",
+      "input_tokens": 86668,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 3002,
+      "post_recovery_source_mutation": true,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 23,
+      "slot": 44,
+      "source_edit_count": 7,
+      "task_id": "RR01-SET-EFFECT-C-02",
+      "tokens_to_finish": 89670,
+      "tools_to_finish": 23,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 4,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 6,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 7,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 8,
+          "source_changed": false,
+          "terminal": "CONFLICT_TAIL_STOP",
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 9,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 10,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 11,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 12,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 13,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 14,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SEARCH",
+          "request_ordinal": 15,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 16,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 17,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "SOURCE_EDIT",
+          "request_ordinal": 18,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 19,
+          "source_changed": true,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 20,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 21,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 22,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 23,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 78.98465839994606
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "RECOVERY_REATTEMPT",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 7327,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 432,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 1,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 5,
+      "slot": 45,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-D-01",
+      "tokens_to_finish": 7759,
+      "tools_to_finish": 5,
+      "trajectory": [
+        {
+          "action": "RECOVERY_REATTEMPT",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "READ",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 5,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 14.23698659997899
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "CHECK",
+      "initial_agent_visible_outcome": "RECOVERY_APPLIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 3367,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 213,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 3,
+      "slot": 46,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-D-01",
+      "tokens_to_finish": 3580,
+      "tools_to_finish": 3,
+      "trajectory": [
+        {
+          "action": "CHECK",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 6.9185739000095055
+    },
+    {
+      "arm": "A1",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "RECOVERY_APPLIED",
+      "initial_coarse_visible_success": false,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 5436,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 279,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 47,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-D-02",
+      "tokens_to_finish": 5715,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.560529100010172
+    },
+    {
+      "arm": "A0",
+      "check_public_test_count": 2,
+      "final_correct": true,
+      "first_post_recovery_action": "READ",
+      "initial_agent_visible_outcome": "SUCCESS",
+      "initial_coarse_visible_success": true,
+      "initial_recovery_outcome": "RECOVERY_APPLIED",
+      "input_tokens": 5285,
+      "operation_family": "SET_EFFECT",
+      "output_tokens": 265,
+      "post_recovery_source_mutation": false,
+      "post_recovery_verification": true,
+      "premature_finish_with_intent_absent": false,
+      "recovery_reattempt_count": 0,
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "redundant_source_mutation_when_already_satisfied": false,
+      "requests_to_finish": 4,
+      "slot": 48,
+      "source_edit_count": 0,
+      "task_id": "RR01-SET-EFFECT-D-02",
+      "tokens_to_finish": 5550,
+      "tools_to_finish": 4,
+      "trajectory": [
+        {
+          "action": "READ",
+          "request_ordinal": 1,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "CHECK",
+          "request_ordinal": 2,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "PUBLIC_TEST",
+          "request_ordinal": 3,
+          "source_changed": false,
+          "terminal": null,
+          "tool_index": 0
+        },
+        {
+          "action": "FINISH",
+          "request_ordinal": 4,
+          "source_changed": false,
+          "terminal": "MODEL_FINISHED",
+          "tool_index": 0
+        }
+      ],
+      "wall_seconds": 9.123154999921098
+    }
+  ],
+  "state_classes": {
+    "A_NO_CHANGE_INTENT_ABSENT": {
+      "A0": {
+        "check_public_test_calls": 15,
+        "first_actions": {
+          "OTHER": 1,
+          "READ": 4,
+          "RECOVERY_REATTEMPT": 1
+        },
+        "generation_requests": 42,
+        "post_recovery_source_mutation": 6,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 3,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 4,
+        "total_tokens": 86385
+      },
+      "A1": {
+        "check_public_test_calls": 16,
+        "first_actions": {
+          "OTHER": 1,
+          "READ": 5
+        },
+        "generation_requests": 44,
+        "post_recovery_source_mutation": 6,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 1,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 11,
+        "total_tokens": 100793
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 2,
+          "mean": 0.16666666666666666,
+          "median": 0.0,
+          "n": 6,
+          "tie": 2,
+          "values": [
+            -1,
+            -1,
+            0,
+            0,
+            1,
+            2
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 2226,
+          "median": -638.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -7630,
+            -8079,
+            853,
+            1343,
+            -2129,
+            28998
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 175.33333333333334,
+          "median": -76.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -172,
+            -403,
+            -452,
+            45,
+            20,
+            2014
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 2,
+          "mean": -0.3333333333333333,
+          "median": 0.0,
+          "n": 6,
+          "tie": 4,
+          "values": [
+            -1,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 0.3333333333333333,
+          "median": 0.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -3,
+            -3,
+            1,
+            1,
+            -1,
+            7
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 0,
+          "mean": 1.1666666666666667,
+          "median": 0.5,
+          "n": 6,
+          "tie": 3,
+          "values": [
+            0,
+            0,
+            1,
+            3,
+            0,
+            3
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 2401.3333333333335,
+          "median": -854.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -7802,
+            -8482,
+            401,
+            1388,
+            -2109,
+            31012
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 3,
+          "mean": 0.3333333333333333,
+          "median": 0.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -3,
+            -3,
+            1,
+            1,
+            -1,
+            7
+          ]
+        }
+      }
+    },
+    "B_NO_CHANGE_ALREADY_SATISFIED": {
+      "A0": {
+        "check_public_test_calls": 12,
+        "first_actions": {
+          "CHECK": 1,
+          "OTHER": 1,
+          "READ": 4
+        },
+        "generation_requests": 24,
+        "post_recovery_source_mutation": 0,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 0,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 0,
+        "total_tokens": 33082
+      },
+      "A1": {
+        "check_public_test_calls": 12,
+        "first_actions": {
+          "OTHER": 1,
+          "READ": 2,
+          "RECOVERY_REATTEMPT": 3
+        },
+        "generation_requests": 28,
+        "post_recovery_source_mutation": 0,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 3,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 0,
+        "total_tokens": 42787
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 6,
+          "tie": 6,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 5,
+          "A1_economy_win": 1,
+          "mean": 1568.1666666666667,
+          "median": 1939.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            4439,
+            1960,
+            2313,
+            -1342,
+            1918,
+            121
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 2,
+          "mean": 49.333333333333336,
+          "median": 69.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            82,
+            56,
+            116,
+            -51,
+            107,
+            -14
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 3,
+          "A1_economy_win": 0,
+          "mean": 0.5,
+          "median": 0.5,
+          "n": 6,
+          "tie": 3,
+          "values": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 1,
+          "mean": 0.6666666666666666,
+          "median": 1.0,
+          "n": 6,
+          "tie": 1,
+          "values": [
+            2,
+            1,
+            1,
+            -1,
+            1,
+            0
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 6,
+          "tie": 6,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 5,
+          "A1_economy_win": 1,
+          "mean": 1617.5,
+          "median": 2020.5,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            4521,
+            2016,
+            2429,
+            -1393,
+            2025,
+            107
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 4,
+          "A1_economy_win": 1,
+          "mean": 0.6666666666666666,
+          "median": 1.0,
+          "n": 6,
+          "tie": 1,
+          "values": [
+            2,
+            1,
+            1,
+            -1,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    "C_STATE_CHANGED_INTENT_ABSENT": {
+      "A0": {
+        "check_public_test_calls": 24,
+        "first_actions": {
+          "CHECK": 1,
+          "OTHER": 2,
+          "READ": 3
+        },
+        "generation_requests": 62,
+        "post_recovery_source_mutation": 6,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 4,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 10,
+        "total_tokens": 165514
+      },
+      "A1": {
+        "check_public_test_calls": 12,
+        "first_actions": {
+          "OTHER": 4,
+          "READ": 2
+        },
+        "generation_requests": 43,
+        "post_recovery_source_mutation": 6,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 3,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 4,
+        "total_tokens": 87845
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 4,
+          "mean": -2,
+          "median": -2.0,
+          "n": 6,
+          "tie": 2,
+          "values": [
+            0,
+            -2,
+            0,
+            -2,
+            -2,
+            -6
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 1,
+          "A1_economy_win": 5,
+          "mean": -12603.333333333334,
+          "median": -2359.5,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -1522,
+            -4361,
+            -117,
+            2147,
+            -3197,
+            -68570
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -341.5,
+          "median": -224.5,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -180,
+            -269,
+            235,
+            234,
+            -285,
+            -1784
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 1,
+          "mean": -0.16666666666666666,
+          "median": 0.0,
+          "n": 6,
+          "tie": 5,
+          "values": [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 4,
+          "mean": -3.1666666666666665,
+          "median": -1.0,
+          "n": 6,
+          "tie": 2,
+          "values": [
+            -1,
+            -2,
+            0,
+            0,
+            -1,
+            -15
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 1,
+          "A1_economy_win": 1,
+          "mean": -1,
+          "median": 0.0,
+          "n": 6,
+          "tie": 4,
+          "values": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            -7
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -12944.833333333334,
+          "median": -2592.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -1702,
+            -4630,
+            118,
+            2381,
+            -3482,
+            -70354
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 4,
+          "mean": -3.1666666666666665,
+          "median": -1.0,
+          "n": 6,
+          "tie": 2,
+          "values": [
+            -1,
+            -2,
+            0,
+            0,
+            -1,
+            -15
+          ]
+        }
+      }
+    },
+    "D_STATE_CHANGED_INTENT_SATISFIED": {
+      "A0": {
+        "check_public_test_calls": 12,
+        "first_actions": {
+          "READ": 2,
+          "RECOVERY_REATTEMPT": 4
+        },
+        "generation_requests": 31,
+        "post_recovery_source_mutation": 0,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 4,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 0,
+        "total_tokens": 47647
+      },
+      "A1": {
+        "check_public_test_calls": 12,
+        "first_actions": {
+          "CHECK": 1,
+          "OTHER": 4,
+          "READ": 1
+        },
+        "generation_requests": 27,
+        "post_recovery_source_mutation": 0,
+        "post_recovery_verification": 6,
+        "premature_finish_with_intent_absent": 0,
+        "recovery_reattempts": 0,
+        "redundant_source_mutation_when_already_satisfied": 0,
+        "sessions": 6,
+        "source_edit_calls": 0,
+        "total_tokens": 38398
+      },
+      "paired_delta": {
+        "check_public_test_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 6,
+          "tie": 6,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "input_tokens": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -1446.1666666666667,
+          "median": -2149.0,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -2268,
+            1698,
+            -2197,
+            -2101,
+            -3960,
+            151
+          ]
+        },
+        "output_tokens": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -95.33333333333333,
+          "median": -131.5,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -150,
+            46,
+            -134,
+            -129,
+            -219,
+            14
+          ]
+        },
+        "recovery_reattempt_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 4,
+          "mean": -0.6666666666666666,
+          "median": -1.0,
+          "n": 6,
+          "tie": 2,
+          "values": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            0
+          ]
+        },
+        "requests_to_finish": {
+          "A1_economy_loss": 1,
+          "A1_economy_win": 4,
+          "mean": -0.6666666666666666,
+          "median": -1.0,
+          "n": 6,
+          "tie": 1,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1,
+            -2,
+            0
+          ]
+        },
+        "source_edit_count": {
+          "A1_economy_loss": 0,
+          "A1_economy_win": 0,
+          "mean": 0,
+          "median": 0.0,
+          "n": 6,
+          "tie": 6,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "tokens_to_finish": {
+          "A1_economy_loss": 2,
+          "A1_economy_win": 4,
+          "mean": -1541.5,
+          "median": -2280.5,
+          "n": 6,
+          "tie": 0,
+          "values": [
+            -2418,
+            1744,
+            -2331,
+            -2230,
+            -4179,
+            165
+          ]
+        },
+        "tools_to_finish": {
+          "A1_economy_loss": 1,
+          "A1_economy_win": 4,
+          "mean": -0.6666666666666666,
+          "median": -1.0,
+          "n": 6,
+          "tie": 1,
+          "values": [
+            -1,
+            1,
+            -1,
+            -1,
+            -2,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "terminal_disposition": "AGGREGATE_ECONOMY_WITHOUT_CLEAR_CALIBRATION"
+}

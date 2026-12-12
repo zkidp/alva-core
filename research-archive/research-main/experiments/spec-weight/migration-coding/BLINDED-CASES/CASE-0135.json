@@ -1,0 +1,106 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0135",
+ "diagnostics": {
+  "E_AEP_": 6,
+  "E_AEP_0": 2,
+  "E_AEP_00": 18,
+  "E_AEP_001": 39,
+  "E_AEP_002": 24,
+  "E_AEP_003": 16,
+  "E_AEP_004": 16,
+  "E_AEP_005": 16,
+  "E_AEP_006": 16,
+  "E_AEP_007": 7,
+  "E_AEP_AMBIGUOUS_ENTITY": 4,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 13,
+  "E_AEP_BAD_JSON": 3,
+  "E_AEP_BAD_REQUEST": 13,
+  "E_AEP_CONFLICT": 6,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 10,
+  "E_AEP_LOCK_TIMEOUT": 27,
+  "E_AEP_NO_TRANSACTION": 5,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 13,
+  "E_AEP_OP": 83,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 3,
+  "E_AEP_UNKNOWN_T": 2,
+  "E_AEP_UNKNOWN_TOOL": 92,
+  "E_AIR_": 2,
+  "E_AIR_CYCLE": 11,
+  "E_AIR_DANGLING_CHILD": 21,
+  "E_AIR_DEPTH": 1,
+  "E_AIR_INPUT": 38,
+  "E_AIR_INVARIANT": 1,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 42,
+  "E_CALL_00": 2,
+  "E_CALL_001": 44,
+  "E_CALL_001E_CALL_002E_CALL_003": 3,
+  "E_CALL_003": 6,
+  "E_DIAG": 42,
+  "E_EXPERIMENTAL_A1": 68,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 12,
+  "E_FLAG_BACKUP_SEMANTICS": 6,
+  "E_H05_STATE": 5,
+  "E_H05_UNKNOWN_SCENARIO": 1,
+  "E_NAME_001": 8,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 3,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 12,
+  "E_PARSE_004": 11,
+  "E_QUERY_TARGET_MISSING": 12,
+  "E_RECORD_SCHEMA_INCOMPLETE": 11,
+  "E_RECORD_UPDATE_EMPTY": 12,
+  "E_RECORD_UPDATE_TYPE_MISSING": 12,
+  "E_STORAGE_002": 42,
+  "E_STORAGE_003": 6,
+  "E_STORAGE_004": 1,
+  "E_TYPE_001": 6,
+  "E_VALUE": 3
+ },
+ "final_evidence": {
+  "last_check_output": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":820,\"ok\":false,\"error_code\":\"E_AEP_OP\",\"result\":null,\"diagnostics\":[],\"message\":\"check failed: 0:0: error: E_CALL_001: unknown function 'err'\"}\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42047 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42047 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":60,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42047 replace_expression parent=80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26 child=4e6946964ae5b625942a68ce0c6314581739b74c8c76aae005e3aa3793af517f position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42047 replace_expression parent=80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26 child=4e6946964ae5b625942a68ce0c6314581739b74c8c76aae005e3aa3793af517f position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":65,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42047 replace_expression parent=80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26 child=172e659c4018080322d4d28401915d3a7840111ee2b0769709f844364ec278d8 position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 42047 replace_expression parent=80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26 child=172e659c4018080322d4d28401915d3a7840111ee2b0769709f844364ec278d8 position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":74,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"80d0965f2f6dfbe8cabf749b84a1c10ba66aa8302158cd0c7b897352dd03bd26\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 1632,
+ "task_text": "# Task: TASKID \u2014 Staged job: tighten the transition graph\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic staged-job program (single\nmodule). A job has a status from `Planned / Prepared / Executed / Cancelled`\nand three operations: `prepare`, `execute`, `cancel`. The current rules are\n**looser** than the required contract (e.g., a planned job can be executed\ndirectly, a cancelled job can be prepared again, and a terminal job can be\ncancelled). There is no persistence, no wall-clock dependency, and no restart\nlogic.\n\nThe program is driven by the environment variable `H05_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the transition graph to exactly:\n\n```text\nprepare:  Planned  -> Prepared\nexecute:  Prepared -> Executed\ncancel:   Planned  -> Cancelled\n          Prepared -> Cancelled\n```\n\nwith the invariants:\n\n- `Executed` and `Cancelled` are **terminal** \u2014 no operation may move out of\n  them (no prepare, no execute, no cancel);\n- a `Planned` job may not be executed directly;\n- a `Cancelled` job may not be prepared;\n- an `Executed` job may not be cancelled;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H05_STATE:` and names the operation and the source state.\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly (same outputs for the same\ninputs).\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix\n(including terminal states), and the explicit error format.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "CHECK": 80,
+  "CONSTRUCT": 834,
+  "INSPECT": 364,
+  "MUTATE": 8,
+  "OTHER": 42
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

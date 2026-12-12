@@ -1,0 +1,34 @@
+{
+  "alva_core_modified": false,
+  "mechanisms_exercised": [
+    "BASE_REVISION",
+    "STAGED_EXACT_PATCH",
+    "MULTIPLE_STAGED_EDITS",
+    "BOUNDED_DIFF",
+    "IMMEDIATE_TRANSACTION_CHECK",
+    "REPAIRABLE_INVALID_STAGE",
+    "STALE_BASE_REJECTION",
+    "ATOMIC_POINTER_COMMIT",
+    "COMMIT_TIME_RECHECK"
+  ],
+  "model_generation_calls": 0,
+  "python_runtime_requirement": ">=3.11",
+  "schema": "alva.p3-01.feasibility-result.v1",
+  "status": "PASS",
+  "test_command": [
+    "python",
+    "-m",
+    "unittest",
+    "-v",
+    "test_feasibility.py"
+  ],
+  "test_count": 6,
+  "test_names": [
+    "bounded_diff_fails_closed_without_truncation",
+    "commit_time_recheck_blocks_tampered_invalid_stage",
+    "concurrent_commit_rejects_stale_transaction_without_partial_publication",
+    "exact_patch_and_path_guards",
+    "invalid_staged_state_remains_repairable_and_commits_atomically",
+    "recovery_from_current_revision_preserves_both_changes"
+  ]
+}

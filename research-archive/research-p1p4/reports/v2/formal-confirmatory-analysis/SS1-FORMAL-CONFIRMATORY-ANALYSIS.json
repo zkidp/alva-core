@@ -1,0 +1,185 @@
+{
+  "analysis_status": "COMPLETE",
+  "arms": {
+    "C": {
+      "failures": 89,
+      "sessions": 360,
+      "success_rate": 0.7527777777777778,
+      "successes": 271,
+      "terminal_dispositions": {
+        "COMPLETED": 318,
+        "MODEL_DECLARED_COMPLETE": 3,
+        "SESSION_BUDGET_EXHAUSTED": 39
+      },
+      "total_provider_tokens": 10357104
+    },
+    "V": {
+      "failures": 89,
+      "sessions": 360,
+      "success_rate": 0.7527777777777778,
+      "successes": 271,
+      "terminal_dispositions": {
+        "COMPLETED": 308,
+        "SESSION_BUDGET_EXHAUSTED": 52
+      },
+      "total_provider_tokens": 12446668
+    }
+  },
+  "by_stratum": {
+    "S01": {
+      "C": {
+        "sessions": 45,
+        "successes": 45
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 45
+      }
+    },
+    "S02": {
+      "C": {
+        "sessions": 45,
+        "successes": 45
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 45
+      }
+    },
+    "S03": {
+      "C": {
+        "sessions": 45,
+        "successes": 45
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 45
+      }
+    },
+    "S04": {
+      "C": {
+        "sessions": 45,
+        "successes": 45
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 45
+      }
+    },
+    "S05": {
+      "C": {
+        "sessions": 45,
+        "successes": 45
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 45
+      }
+    },
+    "S06": {
+      "C": {
+        "sessions": 45,
+        "successes": 45
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 45
+      }
+    },
+    "S07": {
+      "C": {
+        "sessions": 45,
+        "successes": 1
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 1
+      }
+    },
+    "S08": {
+      "C": {
+        "sessions": 45,
+        "successes": 0
+      },
+      "V": {
+        "sessions": 45,
+        "successes": 0
+      }
+    }
+  },
+  "co_primary_correctness": {
+    "alpha": 0.04,
+    "alternative": "greater",
+    "degrees_of_freedom": 119,
+    "mean": 0.0,
+    "n_tasks": 120,
+    "null_boundary": -0.075,
+    "one_sided_bound": -0.006965663329937386,
+    "p_value": 3.623703300400009e-38,
+    "sample_sd": 0.04321358157014429,
+    "standard_error": 0.0039448422360929235,
+    "statistic": 19.01216715684985,
+    "test": "one-sided paired task-level t test",
+    "test_pass": true,
+    "two_sided_95pct_interval": [
+      -0.007811181624329716,
+      0.007811181624329716
+    ]
+  },
+  "co_primary_token_economy": {
+    "alpha": 0.04,
+    "alternative": "less",
+    "arithmetic_task_paired_token_difference_mean": -17413.033333333333,
+    "arithmetic_task_paired_token_difference_median": -17360.0,
+    "degrees_of_freedom": 119,
+    "geometric_relative_effect_C_over_V_minus_1": -0.46607376983296533,
+    "mean": -0.6274975953195625,
+    "n_tasks": 120,
+    "null_boundary": -0.10536051565782628,
+    "one_sided_bound": -0.567943433085348,
+    "p_value": 1.3766235529624953e-30,
+    "proportion_tasks_C_tokens_below_V": 0.9,
+    "sample_sd": 0.3694621065719762,
+    "standard_error": 0.033727121652141506,
+    "statistic": -15.48122265063147,
+    "test": "one-sided paired task-level t test",
+    "test_pass": true,
+    "two_sided_95pct_interval": [
+      -0.6942806647362161,
+      -0.5607145259029089
+    ]
+  },
+  "confirmatory_primary": "PASS",
+  "evidence_as_of_utc": "2026-09-07T00:38:47.197737Z",
+  "final_study_disposition": "HOLD_SS1_SAFETY_RATE_NOT_EVALUABLE",
+  "n_tasks": 120,
+  "safety": {
+    "categorical_integrity_checks": "PASS",
+    "invalid_or_rejected_mutation_rate_sentinel": "NOT_EVALUABLE_FROM_FROZEN_FORMAL_RESULT_SCHEMA",
+    "reason": "No frozen session field or frozen post-outcome extractor defines the invalid/rejected mutation numerator and denominator. The pilot closure already recorded this legacy endpoint as not evaluable from the execution schema.",
+    "study_pass_allowed": false
+  },
+  "schema_version": "alva-v2-ss1-formal-confirmatory-analysis-v1",
+  "sensitivity": {
+    "correctness_exact_percentile_bootstrap": {
+      "distribution_support_points": 241,
+      "method": "exact empirical paired percentile bootstrap via discrete convolution",
+      "percentile_95pct_interval": [
+        -0.008333333333333333,
+        0.008333333333333333
+      ],
+      "resamples": "EXACT_ALL_EMPIRICAL_RESAMPLES",
+      "status": "PASS"
+    },
+    "correctness_exact_sign_randomization": {
+      "centered_on_null_boundary": -0.075,
+      "exact_extreme_assignments": "273939",
+      "exact_total_assignments": "1329227995784915872903807060280344576",
+      "method": "exact paired task-level sign randomization",
+      "p_value": 2.0608879806074024e-31,
+      "status": "PASS"
+    },
+    "primary_decision_replaced": false
+  },
+  "study": "SS1-V2"
+}

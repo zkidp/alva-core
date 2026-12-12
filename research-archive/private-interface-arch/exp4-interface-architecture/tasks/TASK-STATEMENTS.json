@@ -1,0 +1,19 @@
+{
+  "schema_version": "e4-task-statements-v1",
+  "source": "exp4-interface-architecture/tasks/TASK-CARDS.md",
+  "rule": "exact sentence(s) from each card's Statement block; identical across arms",
+  "statements": {
+    "A01": "In `run1`, change the argument of the `save` call from `1` to `2`.",
+    "A02": "Declare `emit` with the `io` effect instead of `pure`.",
+    "A03": "Add a pure function `inc` that returns `x + 1`, and call it instead of `(int 1)` at the single call site in `run1`.",
+    "A04": "Change `double` to return `x + x` instead of `x`.",
+    "A05": "Add a parameter `scale` of type `i64` to `save` and pass `1` at both call sites.",
+    "A06": "Rename `save` to `persist` and update all three call sites.",
+    "A07": "Add the `io` effect to `save` and propagate it to the two functions that call it.",
+    "A08": "Add field `flag` (i64) to record `Config` and set it to `1` in both constructor sites.",
+    "A09": "Rename the exported function `emit` in module `core` to `publish` and update all callers in module `app`.",
+    "A10": "Add a parameter `retries` (i64) to the exported `save` in module `core` and pass `1` at every caller in modules `app1` and `app2` (four call sites).",
+    "A11": "Add field `timeout` (i64) to record `Request` in module `core`; set it in the constructor and read it in the two consumers in module `svc`.",
+    "A12R": "Change the shared policy predicate from `x >= 1` to `x >= 0` in `core.check` and at all four dependent guard sites (`guard1`..`guard4`) in modules `app1`/`app2`."
+  }
+}

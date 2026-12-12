@@ -1,0 +1,334 @@
+{
+  "B106": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B106-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The current oid package is a static list of type oids, last updated for PostgreSQL 9.6. The oids may be different per PostgreSQL database or PostgreSQL-compatible database, and may (and do) conflict."
+          }
+        ],
+        "proposition": "The oid package is a static list that can conflict across PostgreSQL-compatible databases.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B106-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Fetch oids on first use"
+          },
+          {
+            "source": "body",
+            "exact_text": "We should deprecate the oid package and fetch this from pg_settings. We can retain a list of common oids (text, int, etc.) that are unlikely to ever change."
+          }
+        ],
+        "proposition": "The oid package should be deprecated and type oids fetched from pg_settings on first use, retaining only a list of common, stable oids.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: 'We should' asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B106-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B106-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: at first use (connection), type oids are fetched from pg_settings."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of common oids retained statically is not enumerated ('text, int, etc.')."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The deprecation/fetch behavior's API contract (when oids are fetched, caching, error handling, and the retained list) is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Required oid-fetching change with an unenumerated retained list and unspecified fetch contract."
+  },
+  "B107": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B107-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Is there any way to calculate the byte size of the batch while building it?"
+          }
+        ],
+        "proposition": "The library should provide a way to calculate the byte size of a batch while building it.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B107-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Not that I've expected it, but a function to calculate the size of the batch to avoid hitting `batch_size_fail_threshold_in_kb` would be very helpful."
+          }
+        ],
+        "proposition": "A function should be added to calculate the byte size of a batch, helping avoid the batch_size_fail_threshold_in_kb limit.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'would be very helpful' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B107-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B107-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: while building a batch, the caller can query its size."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of batch/statement forms whose size must be computable is not bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The function's interface (name, signature, size semantics) is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature request for a batch-size function with unspecified interface."
+  },
+  "B108": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B108-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "In order to build an interactive cli user experience that suggests existing label values, I need logcli to support listing label values similar to the grafana client side `label_values` function"
+          }
+        ],
+        "proposition": "The user needs logcli to support listing label values for interactive CLI experiences.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of a need does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B108-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "add label_values to logcli"
+          },
+          {
+            "source": "body",
+            "exact_text": "`logcli label_values '<query>' '<label>'` would return the label values for `<label>` in the results from `<query>`"
+          }
+        ],
+        "proposition": "logcli should support a label_values command that returns the label values for a label in the results of a query.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with a command sketch"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B108-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B108-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: invoking logcli label_values with a query and label."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The result semantics are not bounded: deduplication, ordering, limits, and error behavior for label values are unspecified."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The command's output contract (format, values source, semantics) is not fully specified beyond the invocation sketch."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "CLI feature proposal with a command sketch but unspecified output semantics."
+  },
+  "B109": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B109-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The OTLP/JSON trace decoder rejects quoted finite double values such as `\"1.2\"`."
+          }
+        ],
+        "proposition": "The OTLP/JSON decoder currently rejects quoted finite double values.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B109-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Quoted finite double values are accepted and decoded to their numeric value, while invalid strings continue to return an error. Add regression coverage for quoted finite values."
+          }
+        ],
+        "proposition": "The OTLP/JSON decoder should accept quoted finite double values and decode them numerically, while invalid strings must continue to error.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B109-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B109-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: unmarshaling an OTLP/JSON doubleValue that is a quoted finite string."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: quoted finite double values per ProtoJSON; invalid strings remain errors."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: quoted finite doubles decode numerically; invalid strings error."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected decoding behavior."
+  },
+  "B110": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B110-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "fatal error: concurrent map iteration and map write"
+          },
+          {
+            "source": "body",
+            "exact_text": "The error occurred when calling `logger.Info` inside a goroutine. There were several parallel tasks, all which log when they complete."
+          }
+        ],
+        "proposition": "Concurrent logging from parallel goroutines currently triggers a fatal concurrent map iteration and map write.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B110-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Are `logger.WithField` and `logger.WithError` intended to be threadsafe?"
+          }
+        ],
+        "proposition": "logger.WithField and logger.WithError should be thread-safe.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Crash report plus a question; no obligation asserted."
+  }
+}

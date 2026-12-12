@@ -1,0 +1,14 @@
+--- a/core/build_system/src/model.alva
++++ b/core/build_system/src/model.alva
+@@ -7,3 +7,10 @@
+ fn deps_to_string(deps: vec<string>) -> string pure { join(deps, ",") }
+-fn deps_from_string(s: string) -> vec<string> pure { let no_nl = before(s, "\n"); let line = before(no_nl, "\r"); if line == "" { vec<string>[] } else { split(line, ",") } }
++fn deps_from_string(s: string) -> vec<string> pure {
++  let line = before(before(s, "\n"), "\r");
++  let parts = split(join(split(join(split(line, " "), ""), "\t"), ""), ",");
++  for i in range(0, len(parts)) with deps: vec<string> = vec<string>[] {
++    let item = get(parts, i);
++    if item == "" { deps } else { append(deps, item) }
++  }
++}
+ fn dep_outputs_to_string(m: map<string, string>) -> string pure { let ks = sort(keys(m)); for i in range(0, len(ks)) with out: string = "" { let k = get(ks, i); let v = lookup(m, k); concat(out, concat(k, concat(":", concat(unwrap(v), ";")))) } }

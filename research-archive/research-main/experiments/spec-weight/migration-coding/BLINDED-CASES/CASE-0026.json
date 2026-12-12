@@ -1,0 +1,95 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0026",
+ "diagnostics": {
+  "E_AEP_001": 4,
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_AMBIGUOUS_ENTITYE_AEP_ENTITY_NOT_FOUNDE_AEP_BAD_REQUEST": 1,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 16,
+  "E_AEP_LOCK_TIMEOUT": 4,
+  "E_AEP_NO_TRANSACTION": 9,
+  "E_AEP_NO_TRANSACTIONE_AEP_BAD_REQUEST": 1,
+  "E_AEP_OP": 12,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNK": 1,
+  "E_AEP_UNKNOWN_": 1,
+  "E_AEP_UNKNOWN_T": 1,
+  "E_AEP_UNKNOWN_TO": 1,
+  "E_AEP_UNKNOWN_TOO": 2,
+  "E_AEP_UNKNOWN_TOOL": 28,
+  "E_AIR_CYCLE": 1,
+  "E_AIR_INPUT": 4,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 5,
+  "E_CALL_": 2,
+  "E_CALL_001": 4,
+  "E_CALL_001E_CALL_002E_CALL_003": 2,
+  "E_CALL_0I": 1,
+  "E_DIAG": 4,
+  "E_EXPERIMENTAL_A1": 8,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H06": 4,
+  "E_H06_REASON": 9,
+  "E_H06_STATE": 4,
+  "E_H06_UNKNOWN_SCENARIO": 3,
+  "E_MODULE_004": 11,
+  "E_NAME_001": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_004": 2,
+  "E_RECORD_SCHEMA_INCOMPLETE": 2,
+  "E_RECORD_UPDATE_EMPTY": 6,
+  "E_STORAGE_002": 26,
+  "E_STORAGE_003": 6,
+  "E_STORAGE_004": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 36733 add_function module=TASKID.flow name=zz_test_returns2 returns=i64'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 36733 add_function module=TASKID.flow name=zz_test_returns2 returns=i64'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":153,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"6eabd0e193dc9b765175f8614d8e911e09bfa7954e0323b1d5f3ffd76fafa690\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 36733 add_param function=TASKID.flow.zz_test_returns2 name=x type=string'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 36733 add_param function=TASKID.flow.zz_test_returns2 name=x type=string'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":156,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"a665f4f5e9eaacfbcbd146c783679d78dcdbbf61a877fba76a679b0f676e4dd0\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 36733 replace_expression parent=a0c883e7caf75cef11f2ea975305c94ef14c43c0874a193942d53e96d738ab94 child=0d133c2e139d9f81fa70b5168ac073949ddf00cdb137985cf0a15fb0d6d20f17 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 36733 replace_expression parent=a0c883e7caf75cef11f2ea975305c94ef14c43c0874a193942d53e96d738ab94 child=0d133c2e139d9f81fa70b5168ac073949ddf00cdb137985cf0a15fb0d6d20f17 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":228,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"a0c883e7caf75cef11f2ea975305c94ef14c43c0874a193942d53e96d738ab94\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 527,
+ "task_text": "# Task: TASKID \u2014 Approval workflow: transition + associated-data invariant\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic approval-workflow program\n(single module). A case has a status from `Draft / UnderReview / Approved /\nRejected` and already carries a `decision_reason` string field (no schema\nevolution needed). Operations: `submit`, `approve`, `reject(reason)`,\n`reopen`. The current rules are **looser** than the required contract (e.g.,\na draft can be approved directly, an empty reject reason is accepted, and a\nstale decision reason survives approve/reopen). There is no persistence, no\nwall-clock dependency, and no restart logic.\n\nThe program is driven by the environment variable `H06_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the workflow to exactly:\n\n```text\nsubmit:        Draft       -> UnderReview\napprove:       UnderReview -> Approved      (decision_reason MUST be cleared)\nreject(reason): UnderReview -> Rejected     (reason MUST be non-empty and saved)\nreopen:        Rejected    -> UnderReview   (decision_reason MUST be cleared)\n```\n\nwith the invariants:\n\n- `Approved` may not be reopened or rejected;\n- `Draft` may not be approved or rejected;\n- a `Rejected` case may not be rejected again;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H06_STATE:` and names the operation and the source state;\n- rejecting with an empty reason must fail with an explicit error whose text\n  starts with `E_H06_REASON:`;\n- every transition must preserve all other case data (notably `note`).\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix, the\n`decision_reason` invariants (cleared on approve/reopen, non-empty on reject,\nstale reasons removed), and preservation of unrelated fields.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 10,
+  "CONSTRUCT": 142,
+  "INSPECT": 110,
+  "MUTATE": 42,
+  "OTHER": 52
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": false
+}

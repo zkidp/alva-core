@@ -1,0 +1,74 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0096",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CONSTRUCTION_INCOMPLETE": 3,
+  "E_AEP_CONSTRUCTION_NO_SOURCE": 2,
+  "E_AEP_CONSTRUCTION_TYPE_MISMATCH": 7,
+  "E_AEP_CONSTRUCTION_UNKNOWN_KIND": 2,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_AMBIGUOUS": 2,
+  "E_AEP_ENTITY_KIND_MISMATCH": 3,
+  "E_AEP_ENTITY_NOT_FOUND": 5,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 2,
+  "E_AEP_OPERAND_AMBIGUOUS": 3,
+  "E_AEP_OPERAND_NOT_FOUND": 4,
+  "E_AEP_OPERAND_STALE": 3,
+  "E_AEP_OPERAND_TYPE_MISMATCH": 3,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 1,
+  "E_EXPERIMENTAL_A1": 2,
+  "E_PARSE_001": 3,
+  "E_PARSE_004": 1,
+  "E_T04_UNKNOWN_SCENARIO": 2
+ },
+ "final_evidence": {
+  "last_check_output": "drwxrwxrwx    2 1000     1000          4096 Aug 18 20:45 .\ndrwxrwxrwx    5 1000     1000          4096 Aug 18 20:51 ..\n---\nok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38603 add_record_field record=00412d9c3620be095f05550417d90b51f966cc35c27a5123d8c91ab011c0cac1 name=category value=baa64610369d9d78c1c9ae413000e0e1a481fa179910f5d15b522573b595d346'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38603 add_record_field record=6bd33d1e56ae33eda858f35c03ea3a9e06dfb92838e0f27b6df372a9cf5547f2 name=category value=c8025283a007a0b2aff00002596a7ef3a6e57403c2eeea0fd5bfe71142d2475d'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38603 add_record_field record=00412d9c3620be095f05550417d90b51f966cc35c27a5123d8c91ab011c0cac1 name=category value=baa64610369d9d78c1c9ae413000e0e1a481fa179910f5d15b522573b595d346'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":35,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"c4d73b0ba29997614cdee4decba25239dd3df408078dcd97ed142a1ac7c03da2\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38603 add_record_field record=6bd33d1e56ae33eda858f35c03ea3a9e06dfb92838e0f27b6df372a9cf5547f2 name=category value=c8025283a007a0b2aff00002596a7ef3a6e57403c2eeea0fd5bfe71142d2475d'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":36,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"fdd68faccb1704cfa896453b6dedbc6f6653e8f2335eae785b4fbcad895a9cfd\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38603 replace_expression parent=062a56a2fdd8bcdb48fd010579e7c09fc30b0550376ae448bb9dd06eb38beece child=583c251565d9d1541e7d935a81d95219dcd24a74e753be8753925641419b5846 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38603 replace_expression parent=062a56a2fdd8bcdb48fd010579e7c09fc30b0550376ae448bb9dd06eb38beece child=583c251565d9d1541e7d935a81d95219dcd24a74e753be8753925641419b5846 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":43,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"062a56a2fdd8bcdb48fd010579e7c09fc30b0550376ae448bb9dd06eb38beece\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 183,
+ "task_text": "# Task: TASKID \u2014 Library catalog: derived category field on book records\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: record/schema evolution.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic library-catalog module\n(`TASKID.library`). Book records have an `id`, a `title`, and a `pages` count.\nBooks are created through a `mk_book` helper and in one inline record\nconstruction inside the scenario fixture. The module exposes two public\nbehaviors:\n\n- `find(books, id)` reports a book: `FOUND <id> <pages>`, or\n  `MISSING <id>` when no book matches;\n- `catalog(books)` prints one line per book (`CAT <id> <pages>`) followed by\n  `TOTAL <n>`.\n\nThe program is driven by the environment variable `T04_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nEvolve the book record with a **derived category field**: every book record\nmust carry a `category` computed from its `pages` count:\n\n```text\npages < 100        -> \"short\"\n100 <= pages < 400 -> \"standard\"\npages >= 400       -> \"long\"\n```\n\nThe category must be stored on the record, so **every construction site**\nmust populate it consistently with this rule \u2014 `mk_book` and the inline\nconstruction site alike. The `catalog` projection must include the category:\n`CAT <id> <category> <pages>` per book, still followed by `TOTAL <n>`.\n\n`find` must keep its exact output (`FOUND <id> <pages>` / `MISSING <id>`),\nand the `TOTAL <n>` line and empty behavior (`TOTAL 0`) must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T04_SCENARIO` and checks exact output lines: preserved find behavior,\ncatalog lines with the correct derived category at every construction site\n(including the inline site and the boundary counts 95 and 100), and the\nempty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 10,
+  "CONSTRUCT": 30,
+  "INSPECT": 48,
+  "MUTATE": 8,
+  "OTHER": 4
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

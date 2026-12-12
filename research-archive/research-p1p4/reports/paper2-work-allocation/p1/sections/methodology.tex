@@ -1,0 +1,49 @@
+\section{Methodology}
+\subsection{Design and Population}
+The prospective, paired developmental study contains 24 Python tasks, six in each difficulty regime L1--L4. Within every regime, one task instantiates each of six frozen topology archetypes: star fanout, layered propagation, branched DAG, diamond propagation, multi-module fanout, and alias/re-export path. Propagation obligations range from 6 to 21. The frozen initial trees contain 11--21 Python files, 66--168 source lines, and 2,482--6,277 UTF-8 source bytes. These counts cover editable \texttt{.py} files and exclude task/verifier material. Table~\ref{tab:design} summarizes the design.
+
+\begin{table}[t]
+\caption{Frozen study design.}
+\label{tab:design}
+\centering\small
+\begin{tabular}{ll}
+\toprule
+Unit & 24 tasks; 48 fresh sessions \\
+Pairing & One S0 and one S1 run per task \\
+Strata & L1--L4, six tasks each \\
+Archetypes & Six, balanced within each stratum \\
+Model & gpt-5.6-luna, high reasoning \\
+Limits & 24 requests; 80 tools; 240k tokens \\
+Other limits & 8192 output/request; 1800 s wall \\
+Control tools & revision/read/search/edit/check/test/finish \\
+Treatment & Control + optional \texttt{change\_signature} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pair order was deterministically randomized and frozen before execution. Each slot used a fresh model session and fresh checkout; there was no retry, replacement, trajectory transfer, or effect-based stopping. Case concurrency was one. Both arms shared completed-response action drain, argument validation, revision checks, stale tail-stop, diagnostics, and final evaluators. The treatment surface differed only by the additional operation.
+
+Each public task specified a signature change and a behavior relation while withholding implementation instructions. L1--L4 increased propagation obligations and typed choice points without changing the endpoint. The six archetypes prevented a single star-shaped graph from dominating: layered and diamond graphs introduced depth and joining paths; multi-module and alias/re-export cases exercised import resolution. Seeds, topology allocation, initial and reference trees, public and hidden acceptance, and regressions were frozen before any model request.
+
+Qualification required every baseline to compile and pass regression checks while failing task acceptance for the intended missing behavior. Reference solutions had to pass the public verifier, hidden acceptance, and regressions. Generator diversity was checked by regime, topology, combined-family fingerprints, and behavioral contracts. This establishes a valid baseline and at least one accepted solution per task, not that either interface makes that solution easy to discover.
+
+\subsection{Information and Evaluation Boundaries}
+Public task statements and normal source/check/test information were model-visible. Hidden acceptance and reference trees were host-owned and used only for terminal evaluation and offline analysis. The operator had no access to task text, public or hidden verifiers, reference solutions, or model history. Its conformance tests covered successful propagation, imports and aliases, deterministic diffs, stale revisions, rollback, unsupported constructs, and noninterference with target body semantics.
+
+The common editing interface was deliberately strong. Reads were bounded and revision-aware; search returned exact source matches; exact edits rejected mismatched old text and stale revisions; checks exposed syntax/import diagnostics; tests exposed public task and regression outcomes; and completed provider responses drained authorized actions before deciding whether another provider request was admissible. S0 was therefore not a one-shot baseline. It could inspect, edit, diagnose, test, and repair under the same limits as S1.
+
+S1 added capability rather than an obligation. Agents were not instructed to invoke the operator, and invocation-conditioned analysis did not replace intention-to-treat pairing. Operator diagnostics and bounded diffs entered the ordinary conversation and counted in subsequent provider input. Local adapter work consumed wall time but no extra model request or provider-token budget. Ordinary source edits remained available before and after operator use.
+
+\subsection{Measures}
+We classify a provider request as a \emph{mechanical-edit request} when its accepted edit effects change a required modeled function signature or call arity. Semantic-edit and verification requests are classified separately; categories can overlap because one request may perform more than one kind of work.
+
+\emph{Stable mechanical closure} is the earliest request after which every required modeled signature and call arity matches the reference and remains mechanically correct through termination. If closure is broken and re-established, the stable suffix determines the event; if never reached, closure is null. Requests through closure include the closure-producing request. For a closed run $i$, the historical field called ``requests remaining'' is computed as $R_i-C_i$, where $R_i$ is that run's \emph{actual final generation-request count} and $C_i$ is its closure request. We therefore report it as \emph{observed generation requests after mechanical closure}; it is not unused request capacity, guaranteed headroom, or the predeclared cap minus closure.
+
+Semantic-value closure is the earliest stable request after which all publicly evaluable task semantics pass. Final correctness additionally requires final check, public verifier, hidden acceptance, and regression PASS, with no unresolved treatment hole. All 48 runs reached stable mechanical closure, so the mechanical-closure and observed-post-closure medians each use 24 runs per arm; no null value was imputed. Semantic closure occurred in 4/24 S0 and 6/24 S1 runs. Final correctness always retains all 24 tasks per arm. All reported medians use the frozen aggregation.
+
+Provider cost includes input and output usage; cached input remains part of the reported footprint and is not subtracted. Provider requests and input-token counting calls were separately recorded. Tool calls, accepted edits, operator invocations, local runtime, and wall time were also frozen. Safety events were mechanically defined: accepted stale write, partial application, dangling-reference publication, invalid-integration publication, unresolved-hole publication, and regression damage.
+
+\subsection{Analysis Contract}
+We report each arm and the paired transition table. The prospectively frozen developmental utility gate required more S1 successes, at least five S0-fail/S1-pass pairs, net rescue of at least three, diversity across families/archetypes, and no safety regression. It was intentionally stronger than observing a positive difference in two tasks. We do not add post-hoc significance tests. A later zero-model power review found that a much larger confirmatory design could require 1,080 pairs under one frozen conditional planning scenario; this is a planning result, not a universal sample-size prescription.
+
+Analysis operates only on frozen slot summaries and request-level classifications. Figure~\ref{fig:pairs} plots every pair rather than a synthetic ``median run.'' Aggregate medians describe arms; paired correctness cells preserve task identity. No task, arm, or failed session was removed after execution. Infrastructure-invalid slots would have been separated from task failures, but the frozen record contains none.

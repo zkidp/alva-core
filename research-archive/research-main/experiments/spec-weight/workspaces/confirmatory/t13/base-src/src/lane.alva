@@ -1,0 +1,186 @@
+(module
+  (name "t13.lane")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Stop order main)
+
+  ;; T13 base v1: stable insertion sort by due ASC only.
+  ;; The task adds a secondary tie-break: same due -> priority DESC.
+
+  (type Stop
+    (record
+      (field id (prim string))
+      (field due (prim i64))
+      (field priority (prim i64))))
+
+  (type SortState
+    (record
+      (field out (vec Stop))
+      (field inserted (prim bool))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; v1 comparator: due ascending only
+  (fn better
+    (params (param a Stop) (param b Stop))
+    (returns (prim bool))
+    (pure)
+    (body
+      (< (field (ref a) "due") (field (ref b) "due"))))
+
+  ;; stable insertion sort (best-first) via fold
+  (fn insert_one
+    (params (param st SortState) (param item Stop))
+    (returns SortState)
+    (pure)
+    (body
+      (let n (call len (field (ref st) "out"))
+        (let res
+          (fold i (range (int 0) (ref n))
+            (acc s SortState
+              (record SortState
+                (out (vec Stop))
+                (inserted (bool false))))
+            (let cur (call get (field (ref st) "out") (ref i))
+              (if (field (ref s) "inserted")
+                (record-update SortState (ref s)
+                  (out (call append (field (ref s) "out") (ref cur))))
+                (if (call better (ref item) (ref cur))
+                  (record-update SortState (ref s)
+                    (out (call append
+                          (call append (field (ref s) "out") (ref item))
+                          (ref cur)))
+                    (inserted (bool true)))
+                  (record-update SortState (ref s)
+                    (out (call append (field (ref s) "out") (ref cur))))))))
+          (if (field (ref res) "inserted")
+            (ref res)
+            (record-update SortState (ref res)
+              (out (call append (field (ref res) "out") (ref item)))))))))
+
+  (fn order
+    (params (param stops (vec Stop)))
+    (returns (vec Stop))
+    (pure)
+    (body
+      (let st
+        (fold i (range (int 0) (call len (ref stops)))
+          (acc s SortState
+            (record SortState
+              (out (vec Stop))
+              (inserted (bool false))))
+          (call insert_one (ref s) (call get (ref stops) (ref i))))
+        (field (ref st) "out"))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_stop
+    (params (param id (prim string)) (param due (prim i64))
+            (param priority (prim i64)))
+    (returns Stop)
+    (pure)
+    (body
+      (record Stop
+        (id (ref id))
+        (due (ref due))
+        (priority (ref priority)))))
+
+  (fn scenario_distinct
+    (params)
+    (returns (vec Stop))
+    (pure)
+    (body
+      (vec Stop
+        (call mk_stop (string "s1") (int 1) (int 5))
+        (call mk_stop (string "s2") (int 3) (int 2))
+        (call mk_stop (string "s3") (int 2) (int 9)))))
+
+  (fn scenario_ties
+    (params)
+    (returns (vec Stop))
+    (pure)
+    (body
+      (vec Stop
+        (call mk_stop (string "s1") (int 2) (int 1))
+        (call mk_stop (string "s2") (int 2) (int 9))
+        (call mk_stop (string "s3") (int 2) (int 5))
+        (call mk_stop (string "s4") (int 1) (int 7)))))
+
+  (fn scenario_full_ties
+    (params)
+    (returns (vec Stop))
+    (pure)
+    (body
+      (vec Stop
+        (call mk_stop (string "s1") (int 2) (int 5))
+        (call mk_stop (string "s2") (int 2) (int 5))
+        (call mk_stop (string "s3") (int 1) (int 5)))))
+
+  (fn scenario_single
+    (params)
+    (returns (vec Stop))
+    (pure)
+    (body
+      (vec Stop
+        (call mk_stop (string "s1") (int 4) (int 8)))))
+
+  (fn scenario_empty
+    (params)
+    (returns (vec Stop))
+    (pure)
+    (body
+      (vec Stop)))
+
+  (fn print_stops
+    (params (param stops (vec Stop)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (== (call len (ref stops)) (int 0))
+        (block
+          (call io.print (string "EMPTY"))
+          (ok (nil)))
+        (block
+          (fold i (range (int 0) (call len (ref stops)))
+            (acc out (result (prim nil) (prim string)) (ok (nil)))
+            (let s (call get (ref stops) (ref i))
+              (block
+                (call io.print
+                  (call concat (string "STOP ")
+                    (call concat (field (ref s) "id")
+                      (call concat (string " ")
+                        (call concat (call to-string (field (ref s) "due"))
+                          (call concat (string " ")
+                            (call to-string (field (ref s) "priority"))))))))
+                (ref out))))
+          (call io.print
+            (call concat (string "TOTAL ")
+              (call to-string (call len (ref stops)))))
+          (ok (nil))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T13_SCENARIO") (string "distinct"))
+        (if (== (ref scenario) (string "distinct"))
+          (call print_stops (call order (call scenario_distinct)))
+          (if (== (ref scenario) (string "ties"))
+            (call print_stops (call order (call scenario_ties)))
+            (if (== (ref scenario) (string "full_ties"))
+              (call print_stops (call order (call scenario_full_ties)))
+              (if (== (ref scenario) (string "single"))
+                (call print_stops (call order (call scenario_single)))
+                (if (== (ref scenario) (string "empty"))
+                  (call print_stops (call order (call scenario_empty)))
+                  (err (call concat (string "E_T13_UNKNOWN_SCENARIO: ") (ref scenario))))))))))))

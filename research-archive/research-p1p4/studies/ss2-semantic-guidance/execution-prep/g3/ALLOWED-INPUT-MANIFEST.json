@@ -1,0 +1,90 @@
+{
+  "candidate_scientific_content": 0,
+  "global_forbidden_inputs": [
+    "model-authored official scientific content",
+    "pilot/formal outcomes",
+    "schedule seed",
+    "premature membership labels",
+    "another role draft before predecessor freeze",
+    "historical E4/E5/SS1 scientific task content"
+  ],
+  "model_calls": 0,
+  "roles": {
+    "AUTHOR_A": {
+      "allowed": [
+        {
+          "path": "SS2-TASK-BANK-SPEC.md",
+          "raw_sha256": "61ddefea81582379d04593035e7cac96af10bb9be6c6a1dcb76ea810b440edab"
+        },
+        {
+          "path": "execution-prep/g3/CANDIDATE-SLOT-REGISTRY.json",
+          "raw_sha256": "3a8c384f2eb72b48537f0dfda089179b2dae3f6d52928b8aff4fb11d41dabdc1"
+        },
+        {
+          "path": "execution-prep/g3/schemas/HUMAN-AUTHOR-A-CANDIDATE.schema.json",
+          "raw_sha256": "d4a9932e2e963c65bf23149d340f3b4b260c42da7c842a7cfbc9e485c12381f2"
+        }
+      ],
+      "forbidden": [
+        "arm identity or schema",
+        "repair-closure output",
+        "Mechanical Impact Oracle",
+        "Task Correctness Oracle",
+        "reference",
+        "verifier",
+        "pilot/formal outcomes",
+        "schedule seed"
+      ]
+    },
+    "AUTHOR_B": {
+      "allowed": [
+        {
+          "path": "SS2-TASK-BANK-SPEC.md",
+          "raw_sha256": "61ddefea81582379d04593035e7cac96af10bb9be6c6a1dcb76ea810b440edab"
+        },
+        {
+          "path": "execution-prep/g1/SS2-COMPILER-RUNTIME-BINDING.json",
+          "raw_sha256": "ad533cdc095650fdfcb95b3b5dfa27f6f5d4c2ee1ccd942514eb51eb7a877f11"
+        },
+        {
+          "path": "execution-prep/g3/schemas/HUMAN-AUTHOR-B-CANDIDATE.schema.json",
+          "raw_sha256": "b88ef9eaa1d46f071a29464305c556d2326c9bd8bd8fa1769ef5cf99cbdfe0da"
+        },
+        {
+          "path": "execution-prep/g3/schemas/TASK-CORRECTNESS-ORACLE.schema.json",
+          "raw_sha256": "4b631a08898bfe9ab9d7fa30511ba3c62add4069089b0b8abaaea9430464389c"
+        }
+      ],
+      "conditional_allowed": [
+        "same-candidate frozen Author-A output only"
+      ],
+      "evaluated_model_assistance": "DENY"
+    },
+    "REVIEWER_C": {
+      "allowed": [
+        {
+          "path": "SS2-TASK-BANK-SPEC.md",
+          "raw_sha256": "61ddefea81582379d04593035e7cac96af10bb9be6c6a1dcb76ea810b440edab"
+        },
+        {
+          "path": "SS2-ADMISSION-GATES.md",
+          "raw_sha256": "6b6c602992fdbf0e28f976d143955d46cb11f4847857383450ac2cb583e84439"
+        },
+        {
+          "path": "SS2-TREATMENT-FIDELITY-ADMISSION.md",
+          "raw_sha256": "6971d0f1dc013fffc856f74798237209fd55c4c8b4b79c9a92d5fceb407c3086"
+        },
+        {
+          "path": "execution-prep/g3/schemas/HUMAN-REVIEWER-C-CANDIDATE.schema.json",
+          "raw_sha256": "1636cce978b2a6c96e1fac9e01f5844cd980805c470140b2b5b9117aabbc67f4"
+        }
+      ],
+      "conditional_allowed": [
+        "same-candidate frozen Author-A, Author-B, Mechanical-Impact-Oracle and repair-closure-fidelity artifacts only"
+      ],
+      "repair_failed_candidates": "DENY"
+    }
+  },
+  "schema_version": "ss2-g3-human-role-allowed-input-manifest-v1",
+  "status": "FROZEN"
+}

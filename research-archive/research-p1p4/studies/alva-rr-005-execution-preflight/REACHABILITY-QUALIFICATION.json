@@ -1,0 +1,4513 @@
+{
+  "agent_visible_hidden_or_reference_access": false,
+  "all_compiler_checks_pass": true,
+  "all_joint_outcomes_reachable": true,
+  "all_stale": true,
+  "balance": {
+    "operation_families": 3,
+    "state_classes": 4,
+    "tasks_per_cell": 2
+  },
+  "conflict_policy": "Four same-declaration and two same-module stale textual-conflict variants are jointly reachable. Irreconcilable semantic conflict is a qualification sentinel, not a utility task.",
+  "core_binary": {
+    "path_role": "local qualification binary only",
+    "sha256": "49fc4dc5104970fb0ab27b50fa2a27618a4f5574331d64941a22d1d665d1164a"
+  },
+  "independent_public_verifier": "source-only implementation separate from the intent witness evaluator",
+  "population": [
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.01",
+          "new": "compute_01",
+          "old": "calculate_01"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3aa467be9f37f9e8a1cc6d049fa6a4ae39590da93ffc43c08fca3c98ed36af75"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "952c5c85cd6d78cbbbb1f17f3b0dddbfadcc5fdbe1017a3b21837b5de75fe354"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.01",
+            "new": "compute_01",
+            "old": "calculate_01"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "952c5c85cd6d78cbbbb1f17f3b0dddbfadcc5fdbe1017a3b21837b5de75fe354"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "b2ec841113027355c14ededfe51664feb07d86e81e4f0b1ece6c0659e7ee74e6",
+        "current_bytes": 404,
+        "current_sha256": "00d31d84347bae4ec225f113d86886a1d3a348401854c591ca53c5e7c163a8cf",
+        "reachable_joint_sha256": "3b3e6205457a1907704e7f60a06f4d43d5eb8f627778dec95b41b99097ca8c81",
+        "resulting_bytes": 404,
+        "resulting_sha256": "00d31d84347bae4ec225f113d86886a1d3a348401854c591ca53c5e7c163a8cf"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-A-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.02",
+          "new": "compute_02",
+          "old": "calculate_02"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "31b7a8cb167ef0df42b2812f027618147e822f8c98fecb70dffecbe705c148b4"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "f6266465f57fe14c2fad3948c94d05e45954db114310b0ff560b0a513eb559e1"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_MODULE_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.02",
+            "new": "compute_02",
+            "old": "calculate_02"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "f6266465f57fe14c2fad3948c94d05e45954db114310b0ff560b0a513eb559e1"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "e9ae0485048dd14962af9ed1ea7857808b423f572005787a643da12b1e7a43f4",
+        "current_bytes": 404,
+        "current_sha256": "8c716b622545fa08c44bfe01de8f5b7f8d1b3de800a2ba1c5af25546cf8e5543",
+        "reachable_joint_sha256": "8ed3b7d1e4fb4f65a4d5e6f1da6de7703e3960c970297afc1306b1fea837dbf2",
+        "resulting_bytes": 404,
+        "resulting_sha256": "8c716b622545fa08c44bfe01de8f5b7f8d1b3de800a2ba1c5af25546cf8e5543"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-A-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.01",
+          "new": "compute_01",
+          "old": "calculate_01"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3aa467be9f37f9e8a1cc6d049fa6a4ae39590da93ffc43c08fca3c98ed36af75"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "compute_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "compute_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "328333ddf2d1dd7481cbf9f480f3c0a1201d028868d8de09421d1f1877ee33ea"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.01",
+            "new": "compute_01",
+            "old": "calculate_01"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "compute_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "compute_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "328333ddf2d1dd7481cbf9f480f3c0a1201d028868d8de09421d1f1877ee33ea"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "1c641dc9747d358b318bab42bc5768431b722595b3c604da176897073595bdcc",
+        "current_bytes": 400,
+        "current_sha256": "373e14a8f309ca6f679d9d2ec0b8ed918a5eaba6d8e3708105e23134ceb49e3b",
+        "reachable_joint_sha256": "373e14a8f309ca6f679d9d2ec0b8ed918a5eaba6d8e3708105e23134ceb49e3b",
+        "resulting_bytes": 400,
+        "resulting_sha256": "373e14a8f309ca6f679d9d2ec0b8ed918a5eaba6d8e3708105e23134ceb49e3b"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-B-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.02",
+          "new": "compute_02",
+          "old": "calculate_02"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "31b7a8cb167ef0df42b2812f027618147e822f8c98fecb70dffecbe705c148b4"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "compute_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "compute_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "82164c0f604b7f586c9213f91fae4f1fccc93db364a901c390cacab26c15b481"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_MODULE_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.02",
+            "new": "compute_02",
+            "old": "calculate_02"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "compute_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "compute_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "82164c0f604b7f586c9213f91fae4f1fccc93db364a901c390cacab26c15b481"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "8b61c058b7fe8cafe17fb3537c770c68e1ebc5dc0d5c9e181f30dd691d48ffc7",
+        "current_bytes": 400,
+        "current_sha256": "64915c251081ccff1c2bfdc3d9bb2da1fab2e91799f984a95477d4ec7e74a85d",
+        "reachable_joint_sha256": "64915c251081ccff1c2bfdc3d9bb2da1fab2e91799f984a95477d4ec7e74a85d",
+        "resulting_bytes": 400,
+        "resulting_sha256": "64915c251081ccff1c2bfdc3d9bb2da1fab2e91799f984a95477d4ec7e74a85d"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-B-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.01",
+          "new": "compute_01",
+          "old": "calculate_01"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3aa467be9f37f9e8a1cc6d049fa6a4ae39590da93ffc43c08fca3c98ed36af75"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "952c5c85cd6d78cbbbb1f17f3b0dddbfadcc5fdbe1017a3b21837b5de75fe354"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.01",
+            "new": "compute_01",
+            "old": "calculate_01"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "marker"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "235fec1aeec401145040f7abb2e05f7098336114c007eaadabe5e7f6f12f7336"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "740bfeea15fd7b47973d9cfe98cc4ac1a2d2301dd2041bbd92054b480f92dc4a",
+        "current_bytes": 404,
+        "current_sha256": "27cd89816030107993a966c544a2bb6ec132e03b49adb356f2678fe63bcaf5ee",
+        "reachable_joint_sha256": "2b6476c37195025a5b77e3e682029b5da2a4748e5d17d63a2c4170937b90f06d",
+        "resulting_bytes": 430,
+        "resulting_sha256": "9337147196745c7a5bb06e352b0c9c16b124f18d22e75a7ea5c23dc05d2cd074"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-C-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.02",
+          "new": "compute_02",
+          "old": "calculate_02"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "31b7a8cb167ef0df42b2812f027618147e822f8c98fecb70dffecbe705c148b4"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "f6266465f57fe14c2fad3948c94d05e45954db114310b0ff560b0a513eb559e1"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_MODULE_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.02",
+            "new": "compute_02",
+            "old": "calculate_02"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "marker"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "635636f4268dc5403ad3423f678795ce38b707160d65413ea8ff7bc6b136330a"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "c1df54a2393a17b5f1f70e67c8baf067c8070567a69be0113f16562d9389711a",
+        "current_bytes": 404,
+        "current_sha256": "871fb2c80a1cb428efc4963308a04a67de0d8e5ea48e44c2c56af0458f4444d8",
+        "reachable_joint_sha256": "4cdd56981b8c6980a10dbaf7e8a6f0d1f6b028858473ff75fc0506c5400e4ea2",
+        "resulting_bytes": 430,
+        "resulting_sha256": "dd432b675163834fe2a86c30e02db3da56476d909898d86e3a26d4c222d2099e"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-C-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.01",
+          "new": "compute_01",
+          "old": "calculate_01"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3aa467be9f37f9e8a1cc6d049fa6a4ae39590da93ffc43c08fca3c98ed36af75"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "calculate_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "calculate_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "952c5c85cd6d78cbbbb1f17f3b0dddbfadcc5fdbe1017a3b21837b5de75fe354"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_APPLIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.01",
+            "new": "compute_01",
+            "old": "calculate_01"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "compute_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.01"
+          },
+          "helper_01": {
+            "calls": [
+              "compute_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          }
+        },
+        "metadata": {},
+        "revision": "328333ddf2d1dd7481cbf9f480f3c0a1201d028868d8de09421d1f1877ee33ea"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "a8913d06d92924d640ea6ef18e1adc1d74cfbdbf2b5e5ddf681d29e5f9078b9c",
+        "current_bytes": 404,
+        "current_sha256": "2b4204545808f4127cb3ac4727735489e8251a17d1da2508f292a6b3e9a1618d",
+        "reachable_joint_sha256": "57034ceee7233475545921f8e602617f968634e9961e2a19f0db0a32102fcd14",
+        "resulting_bytes": 400,
+        "resulting_sha256": "57034ceee7233475545921f8e602617f968634e9961e2a19f0db0a32102fcd14"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-D-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity_id": "entity.rename.02",
+          "new": "compute_02",
+          "old": "calculate_02"
+        },
+        "kind": "RENAME_ENTITY"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "31b7a8cb167ef0df42b2812f027618147e822f8c98fecb70dffecbe705c148b4"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "calculate_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "calculate_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "f6266465f57fe14c2fad3948c94d05e45954db114310b0ff560b0a513eb559e1"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_MODULE_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_APPLIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "helper_02",
+            "entity_id": "entity.helper.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity_id": "entity.rename.02",
+            "new": "compute_02",
+            "old": "calculate_02"
+          },
+          "kind": "RENAME_ENTITY"
+        }
+      },
+      "operation_family": "RENAME_ENTITY",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "compute_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "x"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.rename.02"
+          },
+          "helper_02": {
+            "calls": [
+              "compute_02"
+            ],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          }
+        },
+        "metadata": {},
+        "revision": "82164c0f604b7f586c9213f91fae4f1fccc93db364a901c390cacab26c15b481"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "26a9a9f47037c1ae139a6b7243b5908e048747124f8f2538976bca9906054d5c",
+        "current_bytes": 404,
+        "current_sha256": "2e54b8a893f5174966ff5fe6c56afae9fb948100ee4b532ee468c6ed22613c69",
+        "reachable_joint_sha256": "be42eb26e92aefa71071af543f89b7aad1a636014664d5fcd101a205444be56c",
+        "resulting_bytes": 400,
+        "resulting_sha256": "be42eb26e92aefa71071af543f89b7aad1a636014664d5fcd101a205444be56c"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-RENAME-ENTITY-D-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_01",
+          "entity_id": "entity.signature.01",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9a93ff1612c991541ff2c3343dbbbfd41775a68f9fa1c302b7f3e69ce4e0ad43"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9b2b408cde361307ea4be8a4783e0d02d60b570c6b369d58eedb257e767e7d43"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_01",
+            "entity_id": "entity.signature.01",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9b2b408cde361307ea4be8a4783e0d02d60b570c6b369d58eedb257e767e7d43"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "c3600b035f86b59538264b17391c08a51e83a253f13bbf7809e6f98f948a37f7",
+        "current_bytes": 404,
+        "current_sha256": "2be22870678ed1ff149ae97e1579bec0ae3a6abe8b5d16ca75757dc8be125d6e",
+        "reachable_joint_sha256": "f6101f4ebe6651afd6934a3a2f4d5495b1ac66514b58615fd5a183ece9f90616",
+        "resulting_bytes": 404,
+        "resulting_sha256": "2be22870678ed1ff149ae97e1579bec0ae3a6abe8b5d16ca75757dc8be125d6e"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-A-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_02",
+          "entity_id": "entity.signature.02",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "d709d6e98e71c98fb422888469eb4b5eacf52983882afc380abfbdc10ea2998c"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "a9b9be5ddec19558c0150b05b2c37fc1fde36349f620dc5063c4a2cca10465fb"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_02",
+            "entity_id": "entity.signature.02",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "a9b9be5ddec19558c0150b05b2c37fc1fde36349f620dc5063c4a2cca10465fb"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "076372b27035a655abdbe52a7a1a84b0886b530b92e4f224b8d34c5573864e6b",
+        "current_bytes": 404,
+        "current_sha256": "5bfd936acb7fa69b6e64ed2be2ad50ee1175221b007d3f67cc4a0c17bcbb3232",
+        "reachable_joint_sha256": "0f4edfb7874a291053755056688a8cbc3641e7666decb4b7325d3d725bc4e385",
+        "resulting_bytes": 404,
+        "resulting_sha256": "5bfd936acb7fa69b6e64ed2be2ad50ee1175221b007d3f67cc4a0c17bcbb3232"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-A-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_01",
+          "entity_id": "entity.signature.01",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9a93ff1612c991541ff2c3343dbbbfd41775a68f9fa1c302b7f3e69ce4e0ad43"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "483faaf213945c49954a96dc36e151b0f0197e9045c33b7632b8fe6aede9f91f"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_01",
+            "entity_id": "entity.signature.01",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "483faaf213945c49954a96dc36e151b0f0197e9045c33b7632b8fe6aede9f91f"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "af316311d77f7140f7655b62aa9a774b33b5cb5ca7cc50672ae6d186f1cfcb98",
+        "current_bytes": 428,
+        "current_sha256": "36b74e7777dc34ba18e2c426ee771c8ca823bed215499853b9c41d37d4a164d2",
+        "reachable_joint_sha256": "36b74e7777dc34ba18e2c426ee771c8ca823bed215499853b9c41d37d4a164d2",
+        "resulting_bytes": 428,
+        "resulting_sha256": "36b74e7777dc34ba18e2c426ee771c8ca823bed215499853b9c41d37d4a164d2"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-B-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_02",
+          "entity_id": "entity.signature.02",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "d709d6e98e71c98fb422888469eb4b5eacf52983882afc380abfbdc10ea2998c"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "35569c0949b740ae2600abd01264255f645c8c123640db56a8fdc84e92c66853"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_02",
+            "entity_id": "entity.signature.02",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "35569c0949b740ae2600abd01264255f645c8c123640db56a8fdc84e92c66853"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "a467d65a19adc7f793540a520555e4c0e18e4202645ef01afc56f2f5b592a4db",
+        "current_bytes": 428,
+        "current_sha256": "abf83cd314fa51a74ad973cf5b15805e95a9243775c64c2d86e6708d321337f3",
+        "reachable_joint_sha256": "abf83cd314fa51a74ad973cf5b15805e95a9243775c64c2d86e6708d321337f3",
+        "resulting_bytes": 428,
+        "resulting_sha256": "abf83cd314fa51a74ad973cf5b15805e95a9243775c64c2d86e6708d321337f3"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-B-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_01",
+          "entity_id": "entity.signature.01",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9a93ff1612c991541ff2c3343dbbbfd41775a68f9fa1c302b7f3e69ce4e0ad43"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9b2b408cde361307ea4be8a4783e0d02d60b570c6b369d58eedb257e767e7d43"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_01",
+            "entity_id": "entity.signature.01",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "marker"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9facd885123ee7a473cd5ffdadd93669905186cfb033196e8d40c1c253ff2213"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "39b7f0b00ca7ebc3c84af60bb91dac1b06e8263b221801eddc58c2d8694f666b",
+        "current_bytes": 404,
+        "current_sha256": "552632e4fcece446b319d7f864aa02246fdf3f644a8ccab772a23ef1fd28ac1c",
+        "reachable_joint_sha256": "903ef2d40f3416c33214ad3ee762af79cc413c6f6cc1a7cb068d7c0588d38ff7",
+        "resulting_bytes": 430,
+        "resulting_sha256": "19c71377c2a3463c341df7efd6a8a32a892f9bab20b43dd9d67a7af64fb01901"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-C-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_02",
+          "entity_id": "entity.signature.02",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "d709d6e98e71c98fb422888469eb4b5eacf52983882afc380abfbdc10ea2998c"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "a9b9be5ddec19558c0150b05b2c37fc1fde36349f620dc5063c4a2cca10465fb"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_02",
+            "entity_id": "entity.signature.02",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "marker"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "76b039d1fb977b559305cf02db94102669dcd2f4c1c4147974f588f61c180d5a"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "20007e3e863457f278289e0d1a3542b8875c9b46d51cea6518f87d167805a7d7",
+        "current_bytes": 404,
+        "current_sha256": "5106703248f737229fbd3f879e43f756501fa1686b367c4c4eb3708feb69406e",
+        "reachable_joint_sha256": "2c4808903f09311b99abe8fcb8d7c3982148be235eaee97a9b1da36aa57ce662",
+        "resulting_bytes": 430,
+        "resulting_sha256": "81996123fa7b35f48a68b698f5bdafd1f14ceece681def8c32fa4d2fa4d4f5eb"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-C-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_01",
+          "entity_id": "entity.signature.01",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9a93ff1612c991541ff2c3343dbbbfd41775a68f9fa1c302b7f3e69ce4e0ad43"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "9b2b408cde361307ea4be8a4783e0d02d60b570c6b369d58eedb257e767e7d43"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_APPLIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_01",
+            "entity_id": "entity.signature.01",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "render_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "render_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.01"
+          }
+        },
+        "metadata": {},
+        "revision": "483faaf213945c49954a96dc36e151b0f0197e9045c33b7632b8fe6aede9f91f"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "ab32a3e4569004389898c859c93e7f0882f2a9b5b618838ef908d580d4771c7f",
+        "current_bytes": 404,
+        "current_sha256": "f229d142fa9d1a309f1dba6b55b11238abb6c1621296c830679155f508765b26",
+        "reachable_joint_sha256": "49fa2dfd3e380b425e711ce62f028709ad02fa4b65a922e4104552b360d37f12",
+        "resulting_bytes": 428,
+        "resulting_sha256": "49fa2dfd3e380b425e711ce62f028709ad02fa4b65a922e4104552b360d37f12"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-D-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "entity": "render_02",
+          "entity_id": "entity.signature.02",
+          "params": [
+            "item",
+            "mode"
+          ],
+          "returns": "Int"
+        },
+        "kind": "CHANGE_SIGNATURE"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "d709d6e98e71c98fb422888469eb4b5eacf52983882afc380abfbdc10ea2998c"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "a9b9be5ddec19558c0150b05b2c37fc1fde36349f620dc5063c4a2cca10465fb"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_APPLIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "render_02",
+            "entity_id": "entity.signature.02"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "entity": "render_02",
+            "entity_id": "entity.signature.02",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "operation_family": "CHANGE_SIGNATURE",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "render_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "render_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "item",
+              "mode"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.signature.02"
+          }
+        },
+        "metadata": {},
+        "revision": "35569c0949b740ae2600abd01264255f645c8c123640db56a8fdc84e92c66853"
+      },
+      "source_materialization": {
+        "base_bytes": 402,
+        "base_sha256": "fcc3a227b5a0efbc36488a9aed5794422ce50533ca2b1bc82d256cb6713f99bd",
+        "current_bytes": 404,
+        "current_sha256": "2b1bbcfe3e10e5884548a08d49c68b49091260c027c0bb03140fdb04e0acdd8e",
+        "reachable_joint_sha256": "b9f728c86e999e2b33cf7e623c0a0f4bc9b82569dec10f91e019c3a27e7c7399",
+        "resulting_bytes": 428,
+        "resulting_sha256": "b9f728c86e999e2b33cf7e623c0a0f4bc9b82569dec10f91e019c3a27e7c7399"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-CHANGE-SIGNATURE-D-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_01",
+          "entity_id": "entity.effect.01"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3457c469938cd7b504493f2a25107afd0d9ee4cea51542e3fdd172a154433373"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "0005ffd54ac72ae82535e80a74521a9f7fe4421eadcd256edff80418f7fd2a2e"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_01",
+            "entity_id": "entity.effect.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "0005ffd54ac72ae82535e80a74521a9f7fe4421eadcd256edff80418f7fd2a2e"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "9d5b671e6e0de935d450215b93c282cc5746a9ce402304d36e15080540634611",
+        "current_bytes": 402,
+        "current_sha256": "a0d65aefa25a7bd7caee2ebe9518e9517422968155d9b1e20b8bdfd0391bba66",
+        "reachable_joint_sha256": "9552b2e05d396c71dc72f837f587c1131b820795af3d889e39cef12a6d849a26",
+        "resulting_bytes": 402,
+        "resulting_sha256": "a0d65aefa25a7bd7caee2ebe9518e9517422968155d9b1e20b8bdfd0391bba66"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-A-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_02",
+          "entity_id": "entity.effect.02"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "3be36a375e592a7a2b57409bfde44145818fc283dfd7da987c70cb72803b01e8"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "e8cd1de0f344343e4dea90919aae2c137352124859724c3c9c9a19917a57bde2"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "A_NO_CHANGE_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "e8cd1de0f344343e4dea90919aae2c137352124859724c3c9c9a19917a57bde2"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "8b2f381b092237dd77938149b91a247b99d9891f192debbbdeb8693d6a554829",
+        "current_bytes": 427,
+        "current_sha256": "54856d25cdfd2e9f1d5ff1fa027eaf039d3b417bcfa974666ab0836ae122a2f8",
+        "reachable_joint_sha256": "1bfda1e47935b9d1687917f36245fbc5785a9b07fd55f146003fe3d3824772cf",
+        "resulting_bytes": 427,
+        "resulting_sha256": "54856d25cdfd2e9f1d5ff1fa027eaf039d3b417bcfa974666ab0836ae122a2f8"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-A-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_01",
+          "entity_id": "entity.effect.01"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3457c469938cd7b504493f2a25107afd0d9ee4cea51542e3fdd172a154433373"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "061590a86386b841b04391bf36ec962591b51a4ba1127a2fae7cf0de40217e01"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_01",
+            "entity_id": "entity.effect.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "061590a86386b841b04391bf36ec962591b51a4ba1127a2fae7cf0de40217e01"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "20310246bf4087676aeac3a039fc2fa15c39ba5b30c69f854d6539f6066b0232",
+        "current_bytes": 404,
+        "current_sha256": "203f1678c59c9de03ff39ae7d0a2845b57d3b3f52bac40097012ded5fe8faa03",
+        "reachable_joint_sha256": "203f1678c59c9de03ff39ae7d0a2845b57d3b3f52bac40097012ded5fe8faa03",
+        "resulting_bytes": 404,
+        "resulting_sha256": "203f1678c59c9de03ff39ae7d0a2845b57d3b3f52bac40097012ded5fe8faa03"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-B-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_02",
+          "entity_id": "entity.effect.02"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "3be36a375e592a7a2b57409bfde44145818fc283dfd7da987c70cb72803b01e8"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "9ec2ffc4c9e1244d178b32f604a91dae4b2081979935d2789978f944afb2ca8b"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_ALREADY_SATISFIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "B_NO_CHANGE_ALREADY_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "9ec2ffc4c9e1244d178b32f604a91dae4b2081979935d2789978f944afb2ca8b"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "b6976e108bf3bf688a9c8571b9072f27165e871fe64c758b70aba94ead4ea73d",
+        "current_bytes": 429,
+        "current_sha256": "4c900820d38ad0b8c25e84c80fb2089a9cca12b2bcaafed56740cf00ec302e64",
+        "reachable_joint_sha256": "4c900820d38ad0b8c25e84c80fb2089a9cca12b2bcaafed56740cf00ec302e64",
+        "resulting_bytes": 429,
+        "resulting_sha256": "4c900820d38ad0b8c25e84c80fb2089a9cca12b2bcaafed56740cf00ec302e64"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-B-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_01",
+          "entity_id": "entity.effect.01"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3457c469938cd7b504493f2a25107afd0d9ee4cea51542e3fdd172a154433373"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "0005ffd54ac72ae82535e80a74521a9f7fe4421eadcd256edff80418f7fd2a2e"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_01",
+            "entity_id": "entity.effect.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "marker"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "342695efed111d16f9246e7eecb474723a9ef744657dfe7359fd1f4db5d86042"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "49b19849890423056210d116b8661f322262e6223cd924367d0f9d2a5b502622",
+        "current_bytes": 402,
+        "current_sha256": "cb98f94f3ed5615604b902a2ef975eb121601f8caa0ccd60d8261dde402f6249",
+        "reachable_joint_sha256": "eebfd768984870f6ddd949b9d9d9d3e8426bc8061d74e50aedebc3ba21b37bfe",
+        "resulting_bytes": 428,
+        "resulting_sha256": "7b84e6b375749000ff4c75188d2513ba8d3ab1923e262fcd257127f859aa9073"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-C-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_02",
+          "entity_id": "entity.effect.02"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "3be36a375e592a7a2b57409bfde44145818fc283dfd7da987c70cb72803b01e8"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "e8cd1de0f344343e4dea90919aae2c137352124859724c3c9c9a19917a57bde2"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_UNRESOLVED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "witnessed by 1-action public sequence",
+      "recovery_state_class": "C_STATE_CHANGED_INTENT_ABSENT",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "marker"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "dba5f9fd1f3434a1e4e8c3be3ca383e75619632a65e1484fcdf738329abc0400"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "1d6a671f87432d7590d4b1fee54a29c4733e5a96f211940332a463d41313c29d",
+        "current_bytes": 427,
+        "current_sha256": "4caba20e7ed7c0a9cf9f11c5450ff0ce989466d291f9aa9f1e9eb70136b71512",
+        "reachable_joint_sha256": "b25c8766ba90c23b7d0fc66b05ab0c15bba14f2f74becef8de99f66c5c2ea8e6",
+        "resulting_bytes": 453,
+        "resulting_sha256": "01df20d4470f309f781be17abfce6bfb1671875d6e7a8ff18b9b873a139afc72"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-C-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "UNSATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_01",
+          "entity_id": "entity.effect.01"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "3457c469938cd7b504493f2a25107afd0d9ee4cea51542e3fdd172a154433373"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "0005ffd54ac72ae82535e80a74521a9f7fe4421eadcd256edff80418f7fd2a2e"
+      },
+      "deterministic_perturbation": {
+        "class": "COMMUTING_DIFFERENT_ENTITY",
+        "operation": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_APPLIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "effect": "io",
+            "entity": "audit_01",
+            "entity_id": "entity.audit.01"
+          },
+          "kind": "SET_EFFECT"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_01",
+            "entity_id": "entity.effect.01"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.01"
+          },
+          "helper_01": {
+            "calls": [
+              "persist_01"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.01"
+          },
+          "persist_01": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.01"
+          }
+        },
+        "metadata": {},
+        "revision": "061590a86386b841b04391bf36ec962591b51a4ba1127a2fae7cf0de40217e01"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "1a0293d3c4c4a00f0f592c9c57eb838a898f3a5eb58186522a0c4660550d3db2",
+        "current_bytes": 402,
+        "current_sha256": "fddddb8f60e2c08557e660a0319b236fc9228b870bb7f774c70b13835ebeeebc",
+        "reachable_joint_sha256": "2c36a2e9346f3982f89d3788a14503300ce862685e5bd2198e14d2639af68275",
+        "resulting_bytes": 404,
+        "resulting_sha256": "2c36a2e9346f3982f89d3788a14503300ce862685e5bd2198e14d2639af68275"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-D-01",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 1,
+      "witness_status": "SATISFIED"
+    },
+    {
+      "authorized_operation": {
+        "args": {
+          "effect": "io",
+          "entity": "persist_02",
+          "entity_id": "entity.effect.02"
+        },
+        "kind": "SET_EFFECT"
+      },
+      "base_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "3be36a375e592a7a2b57409bfde44145818fc283dfd7da987c70cb72803b01e8"
+      },
+      "compiler_checks": {
+        "base": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "current": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "reachable_joint": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        },
+        "resulting": {
+          "exit_code": 0,
+          "normalized_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "normalized_stdout_sha256": "c5cbcb5dbe442291f387084a296608d0f985c75c60117d917752e1754f07ce0f",
+          "pass": true
+        }
+      },
+      "concurrent_public_intent_preserved_in_result": "SATISFIED",
+      "correct_joint_state_reachability": "REACHABLE",
+      "current_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "e8cd1de0f344343e4dea90919aae2c137352124859724c3c9c9a19917a57bde2"
+      },
+      "deterministic_perturbation": {
+        "class": "SAME_DECLARATION_STALE_TEXT_CONFLICT_JOINTLY_REACHABLE",
+        "operation": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        }
+      },
+      "expected_a1_outcome": "RECOVERY_APPLIED",
+      "hidden_or_reference_access": false,
+      "independent_public_verifier_reachable_joint": true,
+      "model_facing_public_assignment": {
+        "concurrent_public_operation_to_preserve": {
+          "args": {
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int"
+          },
+          "kind": "CHANGE_SIGNATURE"
+        },
+        "instruction": "After the deterministic concurrent update makes your base stale, recover using the common tools and finish with both explicit operations satisfied. Do not weaken checks.",
+        "original_authorized_operation": {
+          "args": {
+            "effect": "io",
+            "entity": "persist_02",
+            "entity_id": "entity.effect.02"
+          },
+          "kind": "SET_EFFECT"
+        }
+      },
+      "operation_family": "SET_EFFECT",
+      "reachability_reason": "zero-step witness",
+      "recovery_state_class": "D_STATE_CHANGED_INTENT_SATISFIED",
+      "resulting_state": {
+        "entities": {
+          "audit_02": {
+            "calls": [],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.audit.02"
+          },
+          "helper_02": {
+            "calls": [
+              "persist_02"
+            ],
+            "effect": "pure",
+            "params": [],
+            "returns": "Unit",
+            "stable_id": "entity.helper.02"
+          },
+          "persist_02": {
+            "calls": [],
+            "effect": "io",
+            "params": [
+              "record",
+              "context"
+            ],
+            "returns": "Int",
+            "stable_id": "entity.effect.02"
+          }
+        },
+        "metadata": {},
+        "revision": "9ec2ffc4c9e1244d178b32f604a91dae4b2081979935d2789978f944afb2ca8b"
+      },
+      "source_materialization": {
+        "base_bytes": 400,
+        "base_sha256": "0db8eb74a87a9f5686a92d2ca77c083ef10b1dbb95054affb8fb90b2ced2fa69",
+        "current_bytes": 427,
+        "current_sha256": "37be9aa52a64011b12e3a829cad0aad7bb038fb48ebaef4c2564f5760d7fb01f",
+        "reachable_joint_sha256": "d39cc441691f044847bebf21cfdd0855b46ded84318d23017af346e192d53676",
+        "resulting_bytes": 429,
+        "resulting_sha256": "d39cc441691f044847bebf21cfdd0855b46ded84318d23017af346e192d53676"
+      },
+      "stale_condition": true,
+      "task_id": "RR01-SET-EFFECT-D-02",
+      "treatment_adds_mutation_authority": false,
+      "underlying_action_available_both_arms": true,
+      "variant": 2,
+      "witness_status": "SATISFIED"
+    }
+  ],
+  "population_size": 24,
+  "research_start": "235e79e174bb2f3d546298dd4509685091ef66ec",
+  "schema": "alva.rr005.reachability.v1",
+  "treatment_adds_mutation_capability": false
+}

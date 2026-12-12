@@ -1,0 +1,49 @@
+{
+  "schema": "alva.cl-mech-03.config.v1",
+  "status": "QUALIFIED_READY_FOR_EXECUTION_FREEZE",
+  "classification": "COMPACT_ACTIONABLE_PROJECTION_DEVELOPMENTAL_STUDY",
+  "research_start_commit": "a0e4a8082cd29eee1b0c61533f16a33f0b0dfce7",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "responses_endpoint": "https://api.openai.com/v1/responses",
+  "input_token_counter": {
+    "endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "timeout_seconds": 30,
+    "estimate_bytes_per_token": 1
+  },
+  "limits": {
+    "max_generation_requests": 24,
+    "max_tool_calls": 80,
+    "total_token_budget": 240000,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "wall_seconds": 1800,
+    "request_timeout_seconds": 180,
+    "concurrency": 1,
+    "max_post_edit_check_delivery_utf8_bytes": 16384,
+    "max_outline_utf8_bytes": 8192,
+    "max_outline_provider_tokens": 2000
+  },
+  "conditions": {
+    "C0": "RAW_SOURCE_PLUS_IMMEDIATE_POST_EDIT_CHECK",
+    "C1": "RAW_SOURCE_PLUS_COMPACT_PROJECT_OUTLINE_PLUS_IMMEDIATE_POST_EDIT_CHECK"
+  },
+  "tool_surface": ["revision", "read", "search", "edit", "check", "test", "finish"],
+  "raw_source_authority": true,
+  "automatic_retries": false,
+  "replacement_runs": false,
+  "additional_runs": false,
+  "execution_order": [
+    {"ordinal": 1, "id": "CLM03-W02-1-C0", "task": "W02-1", "language": "ALVA", "condition": "C0"},
+    {"ordinal": 2, "id": "CLM03-W02-1-C1", "task": "W02-1", "language": "ALVA", "condition": "C1"},
+    {"ordinal": 3, "id": "CLM03-W02-2-C1", "task": "W02-2", "language": "ALVA", "condition": "C1"},
+    {"ordinal": 4, "id": "CLM03-W02-2-C0", "task": "W02-2", "language": "ALVA", "condition": "C0"},
+    {"ordinal": 5, "id": "CLM03-W02-3-C0", "task": "W02-3", "language": "ALVA", "condition": "C0"},
+    {"ordinal": 6, "id": "CLM03-W02-3-C1", "task": "W02-3", "language": "ALVA", "condition": "C1"}
+  ],
+  "significance_test": false
+}

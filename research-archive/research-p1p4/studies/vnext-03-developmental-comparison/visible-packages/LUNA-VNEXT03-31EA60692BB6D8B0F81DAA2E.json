@@ -1,0 +1,98 @@
+{
+  "agent_role": "WRITER_2",
+  "arm": "OLD",
+  "budget": {
+    "session_output_tokens_max": 32768,
+    "session_total_tokens_max": 120000,
+    "session_wallclock_seconds": 1200
+  },
+  "candidate_id": "SS3-V2R1-S07-C004",
+  "common_instructions": "You are an autonomous coding agent in a developmental software-modification comparison.\n\nComplete only your public writer assignment using the project state and local tools exposed in this session. Inspect before editing, make the smallest correct change, check the project, and continue through a stale-commit recovery when one is reported. Do not use external network access or assume access to another writer's assignment, hidden intentions, reference states, or evaluator material. When complete, call finish with a concise status.\n",
+  "developmental_only": true,
+  "execution_ordinal": 166,
+  "interleaving": "CONCURRENT",
+  "model": "gpt-5.6-luna",
+  "obligation_extraction": "verbatim_public_writer_assignment",
+  "original_obligations": [
+    "Implement only the following requested change in your isolated workspace:\n\n- change function demo.app.run semantic output at input 0 from 3 to 9\n\nDo not inspect or depend on the other writer's subtask.\n"
+  ],
+  "original_target": "demo.app.run",
+  "reasoning_effort": "high",
+  "session_id": "LUNA-VNEXT03-31EA60692BB6D8B0F81DAA2E",
+  "stratum": 7,
+  "study": "VNext-03",
+  "tools": [
+    {
+      "description": "Read all public ALVA source files and run the project check.",
+      "name": "inspect_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Transactionally replace one complete public source file; an invalid result is rolled back.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Run the compiler/project check on the current visible state.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Seal the writer's proposed state. Integration may report a stale conflict later.",
+      "name": "commit",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Finish this writer session.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    }
+  ],
+  "writer_assignment": "Implement only the following requested change in your isolated workspace:\n\n- change function demo.app.run semantic output at input 0 from 3 to 9\n\nDo not inspect or depend on the other writer's subtask.\n"
+}

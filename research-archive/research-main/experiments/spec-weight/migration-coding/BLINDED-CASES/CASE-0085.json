@@ -1,0 +1,69 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0085",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CONFLICT": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 2,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 5,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 27,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 1,
+  "E_CALL_001": 2,
+  "E_DIAG": 1,
+  "E_EXPERIMENTAL_A1": 2,
+  "E_STORAGE_002": 12,
+  "E_STORAGE_003": 2,
+  "E_T05_ILLEGAL": 12,
+  "E_T05_UNKNOWN_EVENT": 5
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43651 replace_expression parent=06f83743897df80c7d8e4b6fb1f2d6875b32b09724a7ca33bc71216230cde7ec child=d45042d784f1ade5298bacc880209ab016cb1db27bcbc70526fcf941bc481c33 position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43651 replace_expression parent=06f83743897df80c7d8e4b6fb1f2d6875b32b09724a7ca33bc71216230cde7ec child=d45042d784f1ade5298bacc880209ab016cb1db27bcbc70526fcf941bc481c33 position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":62,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"06f83743897df80c7d8e4b6fb1f2d6875b32b09724a7ca33bc71216230cde7ec\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43651 replace_expression parent=06f83743897df80c7d8e4b6fb1f2d6875b32b09724a7ca33bc71216230cde7ec child=6ea4d35bad36957e8918653a01545c3d93e1570a6575a2265cca7e8ead631f3d position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43651 replace_expression parent=06f83743897df80c7d8e4b6fb1f2d6875b32b09724a7ca33bc71216230cde7ec child=6ea4d35bad36957e8918653a01545c3d93e1570a6575a2265cca7e8ead631f3d position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":72,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"06f83743897df80c7d8e4b6fb1f2d6875b32b09724a7ca33bc71216230cde7ec\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43651 replace_expression parent=017f04ffff3233bf2d76694469413541da4c4d6608e1290a9a90caec702d1a39 child=95d95fef715e03f65c521a0abbc59869d540dc7ac15cc94b31f8c4186ca3db37 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 43651 replace_expression parent=017f04ffff3233bf2d76694469413541da4c4d6608e1290a9a90caec702d1a39 child=95d95fef715e03f65c521a0abbc59869d540dc7ac15cc94b31f8c4186ca3db37 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":80,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"017f04ffff3233bf2d76694469413541da4c4d6608e1290a9a90caec702d1a39\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 239,
+ "task_text": "# Task: TASKID \u2014 Warehouse inspection: add a recheck transition to the state machine\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: state-machine change.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic warehouse-inspection module\n(`TASKID.inspect`). Each inspection has an `id` and a `state`:\n\n```text\npending -> checked -> approved\n                  -> rejected\n```\n\nAn inspection is driven by a sequence of events, processed one at a time:\n\n- `start` moves `pending` to `checked`;\n- `pass` moves `checked` to `approved`;\n- `fail` moves `checked` to `rejected`;\n- any event in any other state is **rejected** (the inspection stays in its\n  current state), and an unknown event is rejected as well.\n\nThe driver prints `STATE <id> <state>` after each accepted event and\n`REJECT <event>` after the first rejected event (then stops). The program is\ndriven by the environment variable `T05_SCENARIO` and prints deterministic\nlines.\n\n## Required change\n\nIntroduce a **recheck transition**: a `rejected` inspection may be sent back\nto `checked` via a new event `recheck`.\n\nAll existing rules must keep their exact behavior:\n\n- `start` on `pending` is the only legal `start`;\n- `pass` is legal **only** on `checked` \u2014 in particular a `rejected`\n  inspection must still reject `pass` (no jump to `approved`);\n- `fail` is legal **only** on `checked`;\n- `recheck` is legal **only** on `rejected` \u2014 it must be rejected on\n  `pending` and on `approved`;\n- unknown events are still rejected.\n\nThe `STATE <id> <state>` / `REJECT <event>` output formats and the\nstop-on-first-rejection behavior must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through event sequences via\n`T05_SCENARIO` and checks exact output lines: a valid chain, preserved\nillegal jumps (including rejected -> approved), the new recheck chain\n(rejected -> checked -> approved), a recheck loop, and recheck rejection on\nnon-rejected states.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "CONSTRUCT": 26,
+  "INSPECT": 88,
+  "MUTATE": 10,
+  "OTHER": 6
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

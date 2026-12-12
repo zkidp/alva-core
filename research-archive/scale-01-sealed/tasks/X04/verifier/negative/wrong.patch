@@ -1,0 +1,35 @@
+--- a/core/store_split/src/storage_commit.alva
++++ b/core/store_split/src/storage_commit.alva
+@@ -16,5 +16,30 @@
+ fn first_meta(objects_root: string, dir: string) -> result<string, string> eff io { let full = concat(objects_root, concat("/", dir)); let names = split(store.storage_fs.list_dir(full) catch e { "" }, "\n"); for i in range(0, len(names)) with found: string = "" { if !(found == "") { found } else { let name = get(names, i); if ends_with(name, ".json") { store.storage_fs.read_string(concat(full, concat("/", name))) catch e { "" } } else { found } } } }
+-fn list_buckets(data_root: string) -> result<string, store.storage_model.StorageError> eff io { let objects_root = concat(data_root, "/objects"); if !store.storage_fs.exists(objects_root) { ok("") } else { let dirs = store.storage_fs.list_dir(objects_root) catch e { raise storage_error("E_STORAGE_002", "list_buckets", "", "", "list_dir", e) }; let parts = split(dirs, "\n"); ok(for i in range(0, len(parts)) with out: string = "" { let d = get(parts, i); let first = first_meta(objects_root, d) catch e { "" }; if first == "" { out } else { let bn = store.storage_model.meta_bucket(first); if bn == "" { out } else { concat(out, concat(bn, "\n")) } } }) } }
++fn list_buckets(data_root: string) -> result<string, store.storage_model.StorageError> eff io { let objects_root = concat(data_root, "/objects"); if !store.storage_fs.exists(objects_root) { ok("") } else { let dirs = store.storage_fs.list_dir(objects_root) catch e { raise storage_error("E_STORAGE_002", "list_buckets", "", "", "list_dir", e) }; let parts = split(dirs, "\n"); ok(for i in range(0, len(parts)) with out: string = "" { let d = get(parts, i); 
++    if d == "" { out } else {
++      let marker = concat(objects_root, concat("/", concat(d, "/.bucket-name")));
++      let named = store.storage_fs.read_string(marker) catch e { "" };
++      let bn = if named == "" {
++        let first = first_meta(objects_root, d) catch e { "" };
++        store.storage_model.meta_bucket(first)
++      } else { named };
++      if bn == "" { out } else { concat(out, concat(bn, "\n")) }
++    }
++  }) } }
+ fn bucket_exists(data_root: string, bucket: string) -> bool eff io { store.storage_fs.exists(store.storage_model.bucket_dir(data_root, bucket)) }
+-fn create_bucket(data_root: string, bucket: string) -> result<nil, store.storage_model.StorageError> eff io { let objects_root = concat(data_root, "/objects"); store.storage_fs.mkdir_p(objects_root) catch e { raise storage_error("E_STORAGE_002", "create_bucket", bucket, "", "mkdir_objects", e) }; store.storage_fs.mkdir_p(store.storage_model.bucket_dir(data_root, bucket)) catch e { raise storage_error("E_STORAGE_002", "create_bucket", bucket, "", "mkdir_bucket", e) }; store.storage_fs.fsync_dir(objects_root) catch e { raise storage_error("E_STORAGE_003", "create_bucket", bucket, "", "fsync_objects", e) }; ok(nil) }
++fn create_bucket(data_root: string, bucket: string) -> result<nil, store.storage_model.StorageError> eff io { let objects_root = concat(data_root, "/objects"); store.storage_fs.mkdir_p(objects_root) catch e { raise storage_error("E_STORAGE_002", "create_bucket", bucket, "", "mkdir_objects", e) }; store.storage_fs.mkdir_p(store.storage_model.bucket_dir(data_root, bucket)) catch e { raise storage_error("E_STORAGE_002", "create_bucket", bucket, "", "mkdir_bucket", e) }; 
++  let dir = store.storage_model.bucket_dir(data_root, bucket);
++  let marker = concat(dir, "/.bucket-name");
++  if !store.storage_fs.exists(marker) {
++    block {
++      do {
++        let pending = store.storage_fs.create_temp(dir, "bucket-name-") catch e { raise storage_error("E_STORAGE_002", "create_bucket", bucket, "", "stage_bucket_name", e) };
++        store.storage_fs.write_bytes(pending, to_bytes(bucket)) catch e { raise storage_error("E_STORAGE_002", "create_bucket", bucket, "", "write_bucket_name", e) };
++        store.storage_fs.fsync_file(pending) catch e { raise storage_error("E_STORAGE_003", "create_bucket", bucket, "", "fsync_bucket_name", e) };
++        store.storage_fs.rename(pending, marker) catch e { raise storage_error("E_STORAGE_004", "create_bucket", bucket, "", "commit_bucket_name", e) };
++        0
++      }
++    }
++  } else { 0 };
++  store.storage_fs.fsync_dir(dir) catch e { raise storage_error("E_STORAGE_003", "create_bucket", bucket, "", "fsync_bucket_dir", e) };
++  store.storage_fs.fsync_dir(objects_root) catch e { raise storage_error("E_STORAGE_003", "create_bucket", bucket, "", "fsync_objects", e) }; ok(nil) }
+ fn delete_bucket(data_root: string, bucket: string) -> result<nil, store.storage_model.StorageError> eff io { let objects_root = concat(data_root, "/objects"); let bdir = store.storage_model.bucket_dir(data_root, bucket); if !store.storage_fs.exists(bdir) { err(storage_error("E_STORAGE_009", "delete_bucket", bucket, "", "delete_bucket", "bucket not found")) } else { let objs = list_objects(data_root, bucket)?; if !(objs == "") { err(storage_error("E_STORAGE_010", "delete_bucket", bucket, "", "delete_bucket", "bucket not empty")) } else { store.storage_fs.remove_dir(bdir) catch e { raise storage_error("E_STORAGE_002", "delete_bucket", bucket, "", "remove_dir", e) }; store.storage_fs.fsync_dir(objects_root) catch e { raise storage_error("E_STORAGE_003", "delete_bucket", bucket, "", "fsync_objects", e) }; ok(nil) } } }

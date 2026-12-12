@@ -1,0 +1,74 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0043",
+ "diagnostics": {
+  "E_AEP_001": 1,
+  "E_AEP_002": 4,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 1,
+  "E_AEP_CONFLICT": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 19,
+  "E_AEP_LOCK_TIMEOUT": 2,
+  "E_AEP_NO_TRANSACTION": 7,
+  "E_AEP_OP": 18,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 51,
+  "E_AIR_DANGLING_CHILD": 1,
+  "E_AIR_INPUT": 2,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_H11_UNKNOWN_SCENARIO": 2,
+  "E_NAME_001": 5,
+  "E_QUERY_PREDICATE_MISSING": 2,
+  "E_QUERY_TARGET_MISSING": 1,
+  "E_RECORD_UPDATE_EMPTY": 5,
+  "E_RECORD_UPDATE_TYPE_MISSING": 1,
+  "E_TYPE_001": 4
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38967 replace_expression parent=9713d8f739fd2e94564388d21d75656048e38410999bdaa1b645222fec2c52d1 child=efaf0fc087981efe16b74097257d5f0ece573fae5bad598534014c37475ed5e6 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38967 replace_expression parent=9713d8f739fd2e94564388d21d75656048e38410999bdaa1b645222fec2c52d1 child=efaf0fc087981efe16b74097257d5f0ece573fae5bad598534014c37475ed5e6 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":371,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"9713d8f739fd2e94564388d21d75656048e38410999bdaa1b645222fec2c52d1\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38967 replace_expression parent=06e21963fb2d416ab58093ccaaaedfe7d97ca3ea1cc8fba20fc26de5d374033c child=9713d8f739fd2e94564388d21d75656048e38410999bdaa1b645222fec2c52d1 position=cond'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38967 replace_expression parent=06e21963fb2d416ab58093ccaaaedfe7d97ca3ea1cc8fba20fc26de5d374033c child=9713d8f739fd2e94564388d21d75656048e38410999bdaa1b645222fec2c52d1 position=cond'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":373,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"06e21963fb2d416ab58093ccaaaedfe7d97ca3ea1cc8fba20fc26de5d374033c\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38967 replace_expression parent=d453213b527d9527f05324fe9062158653aaead0ef18e3ca9cf017f39c8e8e96 child=8832296997676c1a4dcf3d679da89e46f2bcde06fd320332ce2a86594dd48e1e position=step'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38967 replace_expression parent=d453213b527d9527f05324fe9062158653aaead0ef18e3ca9cf017f39c8e8e96 child=8832296997676c1a4dcf3d679da89e46f2bcde06fd320332ce2a86594dd48e1e position=step'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":375,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"d453213b527d9527f05324fe9062158653aaead0ef18e3ca9cf017f39c8e8e96\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 873,
+ "task_text": "# Task: TASKID \u2014 Candidate normalization: stable filter + dedup + ordering\n\n> Held-out RFC suite \u00b7 Shape: Collection/data transformation (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic candidate-normalization\nmodule (`TASKID.dispatch`). Candidates have `id`, `zone`, `score`, `seq`, and\n`active`. The current `normalize` keeps only active candidates and sorts them\nby score descending (ties keep input order); it does **not** remove duplicate\nids and does not apply a secondary tie-break. The program is driven by the\nenvironment variable `H11_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nExtend `normalize` to the full contract:\n\n1. keep only `active = true`;\n2. when the same `id` appears more than once, keep only the **best** record\n   (higher `score` wins; equal score -> smaller `seq` wins; fully identical\n   records -> first occurrence);\n3. order the result by `score` **descending**;\n4. on equal score, order by `seq` **ascending**;\n5. records that rank fully equal must keep their **original stable order**.\n\nThe result still contains multiple distinct ids (this is not a\nbest-candidate pick). Empty input produces the fixed output `EMPTY`.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios (including\npermuted input arrangements) and checks exact output lines: filtering,\ndedup identity, dedup winner selection, primary ordering, tie-break ordering,\nstability, and empty behavior.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 8,
+  "CONSTRUCT": 114,
+  "INSPECT": 344,
+  "MUTATE": 106,
+  "OTHER": 96
+ },
+ "trajectory_first_last": [
+  "OTHER",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

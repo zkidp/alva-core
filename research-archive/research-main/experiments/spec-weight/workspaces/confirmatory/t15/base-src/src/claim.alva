@@ -1,0 +1,108 @@
+(module
+  (name "t15.claim")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Claim check process main)
+
+  ;; T15 base v1: single generic rejection E_T15_REJECT for any invalid
+  ;; claim. The task splits it into a distinct error taxonomy while keeping
+  ;; Result propagation and output formats.
+
+  (type Claim
+    (record
+      (field id (prim string))
+      (field body (prim string))
+      (field amount (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; v1: all invalid classes collapse to one error
+  (fn check
+    (params (param c Claim))
+    (returns (result Claim (prim string)))
+    (pure)
+    (body
+      (if (== (field (ref c) "id") (string ""))
+        (err (string "E_T15_REJECT"))
+        (if (== (field (ref c) "body") (string ""))
+          (err (string "E_T15_REJECT"))
+          (if (< (field (ref c) "amount") (int 1))
+            (err (string "E_T15_REJECT"))
+            (if (> (field (ref c) "amount") (int 1000))
+              (err (string "E_T15_REJECT"))
+              (ok (ref c))))))))
+
+  (fn process
+    (params (param claims (vec Claim)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref claims)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (let c (call get (ref claims) (ref i))
+          (let r (call check (ref c))
+            (if (call is-ok (ref r))
+              (block
+                (call io.print (call concat (string "OK ") (field (ref c) "id")))
+                (ref out))
+              (block
+                (call io.print
+                  (call concat (string "REJECT ")
+                    (call concat (field (ref c) "id")
+                      (call concat (string " ") (err-value (ref r))))))
+                (ref out))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_claim
+    (params (param id (prim string)) (param body (prim string))
+            (param amount (prim i64)))
+    (returns Claim)
+    (pure)
+    (body
+      (record Claim
+        (id (ref id))
+        (body (ref body))
+        (amount (ref amount)))))
+
+  (fn scenario_valid
+    (params)
+    (returns (vec Claim))
+    (pure)
+    (body
+      (vec Claim
+        (call mk_claim (string "v1") (string "note") (int 100))
+        (call mk_claim (string "v2") (string "note") (int 1000)))))
+
+  (fn scenario_invalid
+    (params)
+    (returns (vec Claim))
+    (pure)
+    (body
+      (vec Claim
+        (call mk_claim (string "") (string "note") (int 100))
+        (call mk_claim (string "i2") (string "") (int 100))
+        (call mk_claim (string "i3") (string "note") (int 0))
+        (call mk_claim (string "i4") (string "note") (int 2000))
+        (call mk_claim (string "i5") (string "note") (int 100)))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T15_SCENARIO") (string "valid"))
+        (if (== (ref scenario) (string "valid"))
+          (call process (call scenario_valid))
+          (if (== (ref scenario) (string "invalid"))
+            (call process (call scenario_invalid))
+            (err (call concat (string "E_T15_UNKNOWN_SCENARIO: ") (ref scenario)))))))))

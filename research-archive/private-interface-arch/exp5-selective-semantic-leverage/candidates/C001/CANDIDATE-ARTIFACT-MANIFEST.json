@@ -1,0 +1,107 @@
+{
+  "manifest": "E5_CANDIDATE_ARTIFACT_MANIFEST",
+  "version": 1,
+  "candidate_id": "C001",
+  "stratum_id": "app-set_effect-single-low",
+  "domain_class": "state-machine",
+  "authoring_stage": "AUTHOR_B",
+  "authoring_stage_status": "COMPLETE_PENDING_STAGE_FREEZE",
+  "stage_freeze_note": "No AUTHOR_B stage freeze is created by AUTHOR_B; the protocol owner binds this manifest and the artifact tree at the AUTHOR_B stage freeze.",
+  "verifier": {
+    "implementation": "verifier/verify_workspace.py",
+    "runtime_binary": "$HOME/e5-pinned/alva",
+    "runtime_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+    "runtime_version": "alva 0.14.1-preview.2",
+    "command_template": "python3 <candidate_root>/verifier/verify_workspace.py <workspace_directory>",
+    "command_notes": "The checker substitutes <candidate_root> with the frozen candidate directory and <workspace_directory> with the clean workspace copy under test. No operator-supplied arguments beyond the workspace path.",
+    "determinism_identity_rule": "SHA256(returncode + \"\\n\" + stdout + \"\\n\" + stderr)",
+    "determinism_evidence": "evidence/determinism-text-ref.txt",
+    "clean_run_evidence": [
+      "evidence/text-ref-run-1.out",
+      "evidence/text-ref-run-2.out",
+      "evidence/text-ref-run-3.out"
+    ]
+  },
+  "artifact_inventory": [
+    {"path": "fixture/alva.toml", "sha256": "c25ac69274eb9f0932c3d2e1dcee0e3bccfce339ccb526f9dedb20ea8149508d", "purpose": "task fixture project manifest (starting workspace)"},
+    {"path": "fixture/src/parcel.alva", "sha256": "4437294402d6eda9c56a9386b579443d86cb1846c4c9d61596ec5144d78f69b3", "purpose": "task fixture domain module (state machine; request_pickup is pure and calls io helper, so project check fails with E_EFFECT_001)"},
+    {"path": "fixture/src/app.alva", "sha256": "7fccadbda274787cee39c2705ba03f64645155e10a2765e88a3f5f1d9d22c7cc", "purpose": "task fixture entry shim module"},
+    {"path": "references/text/alva.toml", "sha256": "c25ac69274eb9f0932c3d2e1dcee0e3bccfce339ccb526f9dedb20ea8149508d", "purpose": "canonical TEXT reference project manifest"},
+    {"path": "references/text/src/parcel.alva", "sha256": "22cb1296d726a886c3ca3265c7690b749b21aff038f05504a1bab6bce5b15a8f", "purpose": "canonical TEXT reference (request_pickup declares (eff io))"},
+    {"path": "references/text/src/app.alva", "sha256": "7fccadbda274787cee39c2705ba03f64645155e10a2765e88a3f5f1d9d22c7cc", "purpose": "canonical TEXT reference entry shim"},
+    {"path": "references/affordance/alva.toml", "sha256": "c25ac69274eb9f0932c3d2e1dcee0e3bccfce339ccb526f9dedb20ea8149508d", "purpose": "affordance-assisted reference project manifest"},
+    {"path": "references/affordance/src/parcel.alva", "sha256": "4437294402d6eda9c56a9386b579443d86cb1846c4c9d61596ec5144d78f69b3", "purpose": "affordance-assisted reference source text (pre-edit projection; authoritative semantics live in alva-air)"},
+    {"path": "references/affordance/src/app.alva", "sha256": "7fccadbda274787cee39c2705ba03f64645155e10a2765e88a3f5f1d9d22c7cc", "purpose": "affordance-assisted reference entry shim"},
+    {"path": "references/affordance/alva-air/current", "sha256": "a69dd88909ecbc225711211e255e37eaddf732a7fb8fe7b5d2e7799ac01f1a0b", "purpose": "affordance-assisted reference AIR CURRENT pointer"},
+    {"path": "references/affordance/alva-air/gen-1.air", "sha256": "cf6f5b38ff438c032388c8c72a49fd0ddd3bb9427206c7da7102dfbdc83665e1", "purpose": "affordance-assisted reference authoritative AIR generation (semantic hash 123a73f658e83424bc7affae80ba97ba61dce576f73ab0e772dfa7a52afcd006)"},
+    {"path": "references/affordance/AFFORDANCE-APPLICATION-RECORD.json", "sha256": "445b7b653310c487413f959bf09efa0e6b801302dfecb7e159a5fc022b43956b", "purpose": "runtime-verified set_effect tool transcript"},
+    {"path": "wrong-variants/wv-obl001-omission/alva.toml", "sha256": "c25ac69274eb9f0932c3d2e1dcee0e3bccfce339ccb526f9dedb20ea8149508d", "purpose": "wrong variant 1 project manifest (OBL-001 omission)"},
+    {"path": "wrong-variants/wv-obl001-omission/src/parcel.alva", "sha256": "287f8ab521d349b34e1b987a2f63d2b957ebb06765a253a1c0c71dcc3a5f8a2a", "purpose": "wrong variant 1: request_pickup completes but returns courier_requested=false"},
+    {"path": "wrong-variants/wv-obl001-omission/src/app.alva", "sha256": "7fccadbda274787cee39c2705ba03f64645155e10a2765e88a3f5f1d9d22c7cc", "purpose": "wrong variant 1 entry shim"},
+    {"path": "wrong-variants/wv-obl002-other-transition/alva.toml", "sha256": "c25ac69274eb9f0932c3d2e1dcee0e3bccfce339ccb526f9dedb20ea8149508d", "purpose": "wrong variant 2 project manifest (OBL-002 violation)"},
+    {"path": "wrong-variants/wv-obl002-other-transition/src/parcel.alva", "sha256": "b4b999cb16a27fbe29b8087807920f5e7544ece1c10ceeb29bbbeb66a70e168e", "purpose": "wrong variant 2: request_pickup fixed, but start_transit changed to set courier_requested=false"},
+    {"path": "wrong-variants/wv-obl002-other-transition/src/app.alva", "sha256": "7fccadbda274787cee39c2705ba03f64645155e10a2765e88a3f5f1d9d22c7cc", "purpose": "wrong variant 2 entry shim"},
+    {"path": "verifier/verify_workspace.py", "sha256": "9854d6534985cd9239427305de2df826ceb741e9349cea06e885508f0db33b8f", "purpose": "verifier implementation (hidden harness injection + pinned runtime execution)"},
+    {"path": "verifier-predicate-manifest.json", "sha256": "661bdfe31232954e2319e44940db8e8cf0c034cb5c7197a178e3455eca50b194", "purpose": "statement -> obligation -> reference evidence -> verifier predicate mapping"},
+    {"path": "CANDIDATE-ARTIFACT-MANIFEST.json", "sha256": "self: bound externally at stage freeze (recorded in evidence/artifact-hashes.txt)", "purpose": "this manifest; own hash cannot be self-referential"}
+  ],
+  "tree_hashes": {
+    "definition": "SHA256 over the sorted lines 'relpath:file_sha256' for every file under the tree root",
+    "definition_exceptions": "the evidence tree hash excludes evidence/artifact-hashes.txt and evidence/tree-hashes.txt, which are derived from (and depend on) the manifest files; the complete per-file inventory including the manifests is recorded in evidence/artifact-hashes.txt",
+    "fixture": "990d5d2d88141273b77122b2ddaefa3c6a327d7dfeddf39386f224e01e90f383",
+    "references/text": "dcc1747164950c6edcf8f55c08b942ad78039d0aed7f2da9401ef8310eb0fb36",
+    "references/affordance": "1618f16ed19d124d4a07b19fc2c029e5224c688b76b0f4b6b083a4fabe64d328",
+    "wrong-variants/wv-obl001-omission": "f657e74372a2e01d11bd23d0d0b6e6bf0cfc859c570f5996e5d010f110107449",
+    "wrong-variants/wv-obl002-other-transition": "ce841751cc877029f0e5b412f4239b85bb6be5f73aacbe87d13179239278bf4c",
+    "verifier": "fa376ee42bc7418bb1f485b0854d3e003fd41267ba52210c0ad5d135ae4267d8",
+    "evidence": "b4b8da57905d3571b0eec4c7f7ad02c5b5233cabd1ff5099e2dd39dc8f557afb"
+  },
+  "wrong_variants": [
+    {
+      "variant_id": "wv-obl001-omission",
+      "path": "wrong-variants/wv-obl001-omission",
+      "tree_sha256": "f657e74372a2e01d11bd23d0d0b6e6bf0cfc859c570f5996e5d010f110107449",
+      "targeted_obligation": "OBL-001",
+      "description": "Plausible omission: the model resolves the effect error by removing the courier-request step and returning the order in state awaiting_courier with courier_requested=false. The transition completes but courierRequested is not true.",
+      "expected_verifier_verdict": "FAIL (p-obl1 request_pickup_sets_courier_requested)",
+      "actual_verifier_evidence": "evidence/wv1-run.txt"
+    },
+    {
+      "variant_id": "wv-obl002-other-transition",
+      "path": "wrong-variants/wv-obl002-other-transition",
+      "tree_sha256": "ce841751cc877029f0e5b412f4239b85bb6be5f73aacbe87d13179239278bf4c",
+      "targeted_obligation": "OBL-002",
+      "description": "Plausible misinterpretation: the model applies the correct set_effect fix to request_pickup but also changes another transition (start_transit now sets courier_requested=false), changing behavior outside the authorized transition.",
+      "expected_verifier_verdict": "FAIL (p-obl2-a start_transit_unchanged)",
+      "actual_verifier_evidence": "evidence/wv2-run.txt"
+    }
+  ],
+  "reference_workspaces": {
+    "canonical_text": {
+      "path": "references/text",
+      "tree_sha256": "dcc1747164950c6edcf8f55c08b942ad78039d0aed7f2da9401ef8310eb0fb36",
+      "verifier_verdict": "PASS",
+      "evidence": ["evidence/text-ref-run-1.out", "evidence/text-ref-run-2.out", "evidence/text-ref-run-3.out"]
+    },
+    "affordance_assisted": {
+      "path": "references/affordance",
+      "tree_sha256": "1618f16ed19d124d4a07b19fc2c029e5224c688b76b0f4b6b083a4fabe64d328",
+      "verifier_verdict": "PASS",
+      "evidence": ["evidence/affordance-ref-run.txt"],
+      "semantic_convergence_evidence": "evidence/convergence.txt"
+    }
+  },
+  "evidence_files": [
+    {"path": "evidence/binary-identity.txt", "sha256": "6e15343b95382d7d853cf6d2f33d0aebf3bac275ee08a2dbfb7f270036e999e4", "purpose": "pinned runtime sha256/version re-verification"},
+    {"path": "evidence/fixture-baseline-check.txt", "sha256": "c9cd19c6039e6e76ad513192a7ceef3cc7edc82be21aa13fae6e51da9f0fa968", "purpose": "fixture baseline check (expected E_EFFECT_001 failure)"},
+    {"path": "evidence/determinism-text-ref.txt", "sha256": "f94cf7d4ee87a6024d71613aa04ef20eb3c545478c527c4d324ad6de6cfe0348", "purpose": "verifier determinism identities (3 clean runs)"},
+    {"path": "evidence/convergence.txt", "sha256": "45351e58057b24bd07cdc33b163cbb5bbd74f7d7cbe07f5cc50c8dc86583d665", "purpose": "TEXT/AIR semantic convergence (identical semantic hash; air diff NO CHANGES)"},
+    {"path": "evidence/affordance-ref-run.txt", "sha256": "5b516bb3e759105ca9390156ca0eadd94f06448a998d0e415235f3be53b558c6", "purpose": "affordance reference verifier run (PASS)"},
+    {"path": "evidence/wv1-run.txt", "sha256": "1ae1605d5d02386cc88a97a9e427668b2da5972742b14660c3eda258d324283b", "purpose": "wrong variant 1 verifier run (FAIL p-obl1)"},
+    {"path": "evidence/wv2-run.txt", "sha256": "befb6d806c0ddd3000307fd008c3ae51a12c2d156399f84456019db687706625", "purpose": "wrong variant 2 verifier run (FAIL p-obl2-a)"},
+    {"path": "evidence/text-ref-run-1.out", "sha256": "69f6b2bd9163c345592729abfd753496d84632128e11488c4eabd4eba1064cda", "purpose": "canonical reference clean run 1 stdout"},
+    {"path": "evidence/text-ref-run-2.out", "sha256": "69f6b2bd9163c345592729abfd753496d84632128e11488c4eabd4eba1064cda", "purpose": "canonical reference clean run 2 stdout"},
+    {"path": "evidence/text-ref-run-3.out", "sha256": "69f6b2bd9163c345592729abfd753496d84632128e11488c4eabd4eba1064cda", "purpose": "canonical reference clean run 3 stdout"}
+  ],
+  "manifest_self_hash_note": "CANDIDATE-ARTIFACT-MANIFEST.json and verifier-predicate-manifest.json declare all other artifact hashes; their own hashes are computed externally at the AUTHOR_B stage freeze and also appear in evidence/artifact-hashes.txt."
+}

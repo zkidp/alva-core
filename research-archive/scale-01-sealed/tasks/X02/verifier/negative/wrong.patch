@@ -1,0 +1,24 @@
+--- a/core/build_system/src/engine.alva
++++ b/core/build_system/src/engine.alva
+@@ -18 +18,12 @@
+ fn run_build(root: string) -> result<string, string> eff io { build.store.ensure_dirs(root)?; let pkgs0 = load_manifests(root)?; let pkgs = merge_state(root, pkgs0)?; if build.model.has_cycle(pkgs) { err("cycle detected in build graph") } else { let order = build.model.topo_order(pkgs)?; let built = build_all(root, pkgs, order)?; ok(build_report(order, built)) } }
++export plan_build;
++fn plan_build(root: string) -> result<string, string> eff io {
++  build.store.ensure_dirs(root)?;
++  let pkgs = load_manifests(root)?;
++  if build.model.has_cycle(pkgs) { err("cycle detected in build graph") } else {
++    let order = build.model.topo_order(pkgs)?;
++    ok(for i in range(0, len(order)) with report: string = "" {
++      concat(report, concat(get(order, i), " PLANNED\n"))
++    })
++  }
++}
+--- a/core/build_system/src/main.alva
++++ b/core/build_system/src/main.alva
+@@ -5,2 +5,5 @@
+ export main;
+-fn main() -> result<nil, string> eff io { let root = build.fs.env_string("ALVA_BUILD_ROOT", "./build-data"); let report = build.engine.run_build(root)?; io.print(report); ok(nil) }
++fn main() -> result<nil, string> eff io { let root = build.fs.env_string("ALVA_BUILD_ROOT", "./build-data"); 
++  let mode = build.fs.env_string("ALVA_BUILD_MODE", "");
++  let report = if mode == "plan" { build.engine.plan_build(root)? } else { build.engine.run_build(root)? };
++  io.print(report); ok(nil) }

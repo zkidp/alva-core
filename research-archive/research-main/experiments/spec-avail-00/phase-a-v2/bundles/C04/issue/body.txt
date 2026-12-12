@@ -1,0 +1,82 @@
+Consider a test:
+
+```go
+package main
+
+import (
+	"log"
+	"github.com/BurntSushi/toml"
+) 
+
+type Test struct {
+	a A
+}
+
+type A struct {
+	b string
+	c string
+}
+
+func main() {
+	var test Test
+	_, err := toml.DecodeFile("./test.toml", &test)
+	if err != nil {
+		log.Fatalf("%v", err)
+	}
+}
+```
+
+File *./test.toml*:
+
+```toml
+a.b = "hello"
+a = 7
+```
+
+This unexpectedly passes.
+
+```ShellSession
+$ ./main 
+$ echo $?
+0
+```
+
+Note that `a` as a direct ancestor of `a.b` was redefined as a number, but the library did not detect this.
+
+When we add an extra record in *./test.toml*:
+
+```toml
+a.b = "hello"
+a.c = "hello"
+a = 7
+```
+
+the library detects the error.
+
+```ShellSession
+$ ./main 
+2025/08/24 15:38:10 toml: line 3 (last key "a"): Key 'a' has already been defined.
+$ echo $?
+1
+```
+
+Why did I distinguish between the single and the double record cases: I found this comment in *parse.go*:
+
+```go
+		// Normally redefining keys isn't allowed, but the key could have been
+		// defined implicitly and it's allowed to be redefined concretely. (See
+		// the `valid/implicit-and-explicit-after.toml` in toml-test)
+		//
+		// But we have to make sure to stop marking it as an implicit. (So that
+		// another redefinition provokes an error.)
+```
+
+Note that in *valid/implicit-and-explicit-after.toml* there is no direct ancestor's re-definition, which is comletely ok:
+
+```toml
+[a.b.c]
+answer = 42
+
+[a]
+better = 43
+```

@@ -1,0 +1,41 @@
+{
+  "schema_version": "alva-substrate-studies-v2-randomness-derivation-v2",
+  "status": "FROZEN_PROSPECTIVE_EVENT_NOT_YET_OCCURRED",
+  "supersedes": "RANDOMNESS-DERIVATION-SPEC.json",
+  "authorized_change": "EVENT_TIME_ONLY",
+  "entropy_source": {
+    "operator": "NIST",
+    "service": "Randomness Beacon Version 2.0 Beta",
+    "official_specification": "https://csrc.nist.gov/projects/interoperable-randomness-beacons/beacon-20",
+    "event_time_utc": "2026-09-06T04:00:00.000Z",
+    "event_time_unix_milliseconds": 1788667200000,
+    "selection_rule": "the first valid signed pulse strictly after the event time",
+    "retrieval_url": "https://beacon.nist.gov/beacon/2.0/pulse/time/next/1788667200000",
+    "entropy_json_pointer": "/pulse/outputValue",
+    "expected_entropy_encoding": "128 uppercase hexadecimal characters representing 512 bits"
+  },
+  "pre_event_requirements": [
+    "R2 design-package manifest raw SHA-256 is committed and pushed",
+    "generator/templates/qualification/population capacity are separately reviewer-closed and byte-frozen",
+    "this randomness derivation specification is byte-frozen"
+  ],
+  "pulse_validation": [
+    "HTTP response is preserved byte-for-byte",
+    "pulse timeStamp is strictly after 2026-09-06T04:00:00.000Z",
+    "pulse statusCode equals 0",
+    "certificate and signature verify under the NIST beacon chain",
+    "outputValue matches the required 512-bit encoding"
+  ],
+  "r2_design_package_manifest_raw_sha256": "9815106a8a14cf708730a96fb295d173d2fbc4321f462b0fef9de32a5d56bffa",
+  "seed_material_utf8": "lowercase(R2_design_package_manifest_raw_sha256) + LF + uppercase(pulse.outputValue) + LF + study_id",
+  "seed_derivation": "SHA256(seed_material_utf8)",
+  "candidate_seed_material_utf8": "lowercase(study_seed) + LF + decimal(stratum) + LF + zero-padded six-digit candidate index",
+  "candidate_seed_derivation": "SHA256(candidate_seed_material_utf8)",
+  "study_ids": ["SS1-V2", "SS2-V2", "SS3-V2"],
+  "failure_rule": "HOLD_V2_PUBLIC_ENTROPY_UNAVAILABLE_OR_INVALID",
+  "fallback_entropy_source": "NONE_WITHOUT_PROSPECTIVE_REVIEWER_AMENDMENT",
+  "researcher_selected_seed": "PROHIBITED",
+  "pre_event_local_candidate_generation": "PROHIBITED",
+  "task_generation": "NOT_AUTHORIZED",
+  "model_calls": 0
+}

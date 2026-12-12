@@ -1,0 +1,34 @@
+{
+  "schema_version": "ss2-v2-population-r0-closure-v1",
+  "status": "CLOSED_FROZEN_HOLD_BENCHMARK_CONSTRUCTION_FAILURE",
+  "r0_head": "ce8ecb1c793fddddc2a81e5b2d26b0358459deca",
+  "evaluated_model_outcomes": 0,
+  "defects": {
+    "A": {
+      "affected_strata": [3, 5, 8],
+      "class": "qualification_semantics",
+      "finding": "R0 incorrectly required post-repair declarative edges to exist in root-only D_t even though dependent propagation was intentionally withheld.",
+      "correct_validation": [
+        "P0 actual AIR contains the pre-root caller/dependency path",
+        "D_t actual AIR contains the post-projection root",
+        "dependent/caller sites are unchanged in D_t",
+        "stale pre-root references remain observable where applicable",
+        "canonical diagnostic is consistent with the broken dependency",
+        "MIO traverses actual AIR and does not copy graph_motif truth"
+      ]
+    },
+    "B": {
+      "affected_strata": [4, 6],
+      "class": "construction",
+      "finding": {
+        "S04": "R0 reference did not update a real dependent contract site.",
+        "S06": "R0 P0/reference invariant postconditions were identical; change_invariant was not materialized."
+      },
+      "classification": "BENCHMARK_CONSTRUCTION_DEFECT_NOT_MODEL_OUTCOME"
+    }
+  },
+  "r0_preservation": "APPEND_ONLY_NO_R0_REPAIR",
+  "model_calls": 0,
+  "pilot": "NOT_AUTHORIZED",
+  "formal": "NOT_AUTHORIZED"
+}

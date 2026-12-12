@@ -1,0 +1,253 @@
+(module
+  (name "h11.dispatch")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Candidate filter_active sort_by_score normalize main)
+
+  ;; H11 v1 base: candidate normalization (simple rules).
+  ;;   filter active=true; sort by score descending (ties keep input order);
+  ;;   NO dedup. Correct system; the task adds dedup + seq tie-break +
+  ;;   full-tie stability across the whole pipeline.
+
+  (type Candidate
+    (record
+      (field id (prim string))
+      (field zone (prim string))
+      (field score (prim i64))
+      (field seq (prim i64))
+      (field active (prim bool))))
+
+  (type SortState
+    (record
+      (field out (vec Candidate))
+      (field inserted (prim bool))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  ;; v1 comparator: score descending; ties are stable (input order)
+  (fn better
+    (params (param a Candidate) (param b Candidate))
+    (returns (prim bool))
+    (pure)
+    (body
+      (> (field (ref a) "score") (field (ref b) "score"))))
+
+  (fn filter_active
+    (params (param items (vec Candidate)))
+    (returns (vec Candidate))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref items)))
+        (acc out (vec Candidate) (vec Candidate))
+        (let c (call get (ref items) (ref i))
+          (if (field (ref c) "active")
+            (call append (ref out) (ref c))
+            (ref out))))))
+
+  ;; stable insertion sort (best-first) via fold
+  (fn insert_one
+    (params (param st SortState) (param item Candidate))
+    (returns SortState)
+    (pure)
+    (body
+      (let n (call len (field (ref st) "out"))
+        (let res
+          (fold i (range (int 0) (ref n))
+            (acc s SortState
+              (record SortState
+                (out (vec Candidate))
+                (inserted (bool false))))
+            (let cur (call get (field (ref st) "out") (ref i))
+              (if (field (ref s) "inserted")
+                (record-update SortState (ref s)
+                  (out (call append (field (ref s) "out") (ref cur))))
+                (if (call better (ref item) (ref cur))
+                  (record-update SortState (ref s)
+                    (out (call append
+                          (call append (field (ref s) "out") (ref item))
+                          (ref cur)))
+                    (inserted (bool true)))
+                  (record-update SortState (ref s)
+                    (out (call append (field (ref s) "out") (ref cur))))))))
+          (if (field (ref res) "inserted")
+            (ref res)
+            (record-update SortState (ref res)
+              (out (call append (field (ref res) "out") (ref item)))))))))
+
+  (fn sort_by_score
+    (params (param items (vec Candidate)))
+    (returns (vec Candidate))
+    (pure)
+    (body
+      (let st
+        (fold i (range (int 0) (call len (ref items)))
+          (acc s SortState
+            (record SortState
+              (out (vec Candidate))
+              (inserted (bool false))))
+          (call insert_one (ref s) (call get (ref items) (ref i))))
+        (field (ref st) "out"))))
+
+  (fn normalize
+    (params (param items (vec Candidate)))
+    (returns (vec Candidate))
+    (pure)
+    (body
+      (call sort_by_score (call filter_active (ref items)))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_cand
+    (params (param id (prim string)) (param zone (prim string))
+            (param score (prim i64)) (param seq (prim i64))
+            (param active (prim bool)))
+    (returns Candidate)
+    (pure)
+    (body
+      (record Candidate
+        (id (ref id))
+        (zone (ref zone))
+        (score (ref score))
+        (seq (ref seq))
+        (active (ref active)))))
+
+  (fn print_list
+    (params (param items (vec Candidate)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (== (call len (ref items)) (int 0))
+        (block
+          (call io.print (string "EMPTY"))
+          (ok (nil)))
+        (fold i (range (int 0) (call len (ref items)))
+          (acc out (result (prim nil) (prim string)) (ok (nil)))
+          (let c (call get (ref items) (ref i))
+            (block
+              (call io.print
+                (call concat (string "CAND=")
+                  (call concat (field (ref c) "id")
+                    (call concat (string " score=")
+                      (call to-string (field (ref c) "score"))))))
+              (ref out)))))))
+
+  (fn sc_filter_basic
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "a") (string "n") (int 5) (int 1) (bool true))
+            (call mk_cand (string "b") (string "s") (int 9) (int 2) (bool false))
+            (call mk_cand (string "c") (string "e") (int 3) (int 3) (bool true)))))))
+
+  (fn sc_score_order
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "x") (string "n") (int 1) (int 1) (bool true))
+            (call mk_cand (string "y") (string "s") (int 9) (int 2) (bool true))
+            (call mk_cand (string "z") (string "e") (int 5) (int 3) (bool true)))))))
+
+  (fn sc_dedup_basic
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "a") (string "n") (int 5) (int 1) (bool true))
+            (call mk_cand (string "a") (string "s") (int 3) (int 2) (bool true))
+            (call mk_cand (string "b") (string "e") (int 7) (int 3) (bool true)))))))
+
+  (fn sc_dedup_winner
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "a") (string "n") (int 3) (int 1) (bool true))
+            (call mk_cand (string "a") (string "s") (int 5) (int 2) (bool true)))))))
+
+  (fn sc_tie_seq
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "a") (string "n") (int 5) (int 2) (bool true))
+            (call mk_cand (string "b") (string "s") (int 5) (int 1) (bool true)))))))
+
+  (fn sc_stable_tie
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "a") (string "n") (int 5) (int 7) (bool true))
+            (call mk_cand (string "b") (string "s") (int 5) (int 7) (bool true)))))))
+
+  (fn sc_permuted
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list
+        (call normalize
+          (vec Candidate
+            (call mk_cand (string "p") (string "n") (int 4) (int 1) (bool true))
+            (call mk_cand (string "q") (string "s") (int 8) (int 2) (bool true))
+            (call mk_cand (string "r") (string "e") (int 2) (int 3) (bool true)))))))
+
+  (fn sc_empty
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (call print_list (call normalize (vec Candidate)))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H11_SCENARIO") (string "filter_basic"))
+        (if (== (ref scenario) (string "filter_basic"))
+          (call sc_filter_basic)
+          (if (== (ref scenario) (string "score_order"))
+            (call sc_score_order)
+            (if (== (ref scenario) (string "dedup_basic"))
+              (call sc_dedup_basic)
+              (if (== (ref scenario) (string "dedup_winner"))
+                (call sc_dedup_winner)
+                (if (== (ref scenario) (string "tie_seq"))
+                  (call sc_tie_seq)
+                  (if (== (ref scenario) (string "stable_tie"))
+                    (call sc_stable_tie)
+                    (if (== (ref scenario) (string "permuted"))
+                      (call sc_permuted)
+                      (if (== (ref scenario) (string "empty"))
+                        (call sc_empty)
+                        (err (call concat (string "E_H11_UNKNOWN_SCENARIO: ") (ref scenario)))))))))))))))

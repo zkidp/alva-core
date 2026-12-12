@@ -1,0 +1,270 @@
+{
+  "B066": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B066-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Currently, using **any** feeder will cause the `env`, `dotenv`, `yaml`, and `toml` modules to be included as dependencies."
+          }
+        ],
+        "proposition": "Using any feeder currently pulls env, dotenv, yaml, and toml modules as dependencies.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B066-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Consider moving feeders to separate packages"
+          },
+          {
+            "source": "body",
+            "exact_text": "If they are in separate packages, while all the dependencies will show up in this module's `go.mod`, a dependent package will only get the dependencies for the feeder they use."
+          }
+        ],
+        "proposition": "Feeders should be moved to separate packages so a dependent package only gets the dependencies of the feeder it uses.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'Consider' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B066-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B066-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: dependency resolution when a consumer imports a feeder package."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: the existing feeders (env, dotenv, yaml, toml) split into separate packages."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The packaging/import layout of the split (package names, import paths, public API relocation) is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Proposed packaging restructure whose module/API layout is unspecified."
+  },
+  "B067": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B067-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "- Rewrite tests using TableDrivenTests for Unthread Safe Sets.\n- Using assertion library ([testify](github.com/stretchr/testify/assert))."
+          }
+        ],
+        "proposition": "The thread-unsafe set tests should be rewritten as table-driven tests using the testify assertion library.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'I will propose' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with example tests"
+        ],
+        "alternative_solution_note": "The offer to create a PR is an offer, not itself an obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B067-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B067-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the test suite for thread-unsafe sets."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of methods/tests to rewrite is not enumerated (examples cover Add, Append, AppendFrom; the rest are unspecified)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The deliverable is specified: table-driven tests using testify, with concrete example patterns."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Test-rewrite proposal with concrete patterns but an unbounded set of tests to convert."
+  },
+  "B068": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B068-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "We need help probing and finding strong deque candidates to include in the tests."
+          },
+          {
+            "source": "body",
+            "exact_text": "Please post the results for the deques you tested as comments in this issue."
+          }
+        ],
+        "proposition": "Community members should probe deque implementations and post benchmark results in the issue.",
+        "modality": "REQUEST",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a community help/participation request does not create a correctness-relevant semantic obligation for the repository"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Community benchmark contest announcement; participation request is not a correctness-relevant obligation."
+  },
+  "B069": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B069-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The author of that package responded that there is a conflict in the 128-bit byte sequence on little-endian machines that is creating the incompatibility"
+          }
+        ],
+        "proposition": "There is currently a 128-bit byte-sequence conflict on little-endian machines between this package and Python mmh3.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B069-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I was wondering if you would be interested in my opening a PR into this repository to help resolve the compatibility issue?"
+          }
+        ],
+        "proposition": "A PR should be opened to resolve the mmh3 compatibility issue.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question/offer does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Descriptive compatibility report plus an inquiry about opening a PR; no obligation asserted."
+  },
+  "B070": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B070-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "In #77 I'm adding support for seeds in a way that's backward compatible with the v2 API."
+          }
+        ],
+        "proposition": "Seed support is being added backward-compatibly with the v2 API.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of ongoing work does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B070-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Reconsider the API around seeds"
+          },
+          {
+            "source": "body",
+            "exact_text": "For v3, we should think through whether we want to support seeds a little more deeply."
+          },
+          {
+            "source": "body",
+            "exact_text": "Should `New` and `Reset` just take seeds rather than having separate `WithSeed` variants?"
+          },
+          {
+            "source": "body",
+            "exact_text": "Should the seed be stored in the `Digest` so that a Reset uses the same seed value?"
+          },
+          {
+            "source": "body",
+            "exact_text": "Should the one-shot hash functions (`Sum64`/`Sum64String`) accept seeds, either by adding seed parameters or `Sum64WithSeed` variants?"
+          }
+        ],
+        "proposition": "The v3 seed API should be reconsidered (New/Reset signatures, seed persistence, one-shot seed variants).",
+        "modality": "CONSIDERATION",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: the issue poses design questions rather than asserting required behaviors",
+          "rule4: 'should think through' consideration modality is preserved",
+          "rule6: no concrete required or proposed target-state proposition is asserted"
+        ],
+        "alternative_solution_note": "The three bullets are open design questions, not committed changes."
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Design reconsideration issue posed as open questions; no target-state obligation asserted."
+  }
+}

@@ -1,0 +1,10 @@
+(module
+  (name "demo.app")
+  (version "0.1.0")
+  (dep "demo.logic" "0.1.0")
+  (cap io)
+  (export run)
+  (fn run (params ) (returns (prim i64))
+    (eff io)
+    (body (call demo.logic.compute (int 2))))
+)

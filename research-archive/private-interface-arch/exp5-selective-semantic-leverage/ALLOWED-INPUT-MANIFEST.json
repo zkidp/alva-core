@@ -1,0 +1,193 @@
+{
+  "schema_version": "e5-allowed-input-manifest-v5",
+  "status": "FROZEN",
+  "phase": "PRE_AUTHORING",
+  "candidate_slot_range": "C001-C216",
+  "draft_history": {
+    "draft_v1": {
+      "commit": "9be95885dc213ea18ed6be27686b5d71809e94dc",
+      "content_sha256": "bf7c3945735aa14d151abe4f47c79f0cc2854bb2945ec83309b36081c231e103",
+      "note": "superseded by draft v2: the historical aggregate-outcome exception was revised to a prospectively NOT-EXERCISED policy; draft_v1 SHA remains as the draft-v1 identity, not a freeze SHA"
+    },
+    "draft_v2": {
+      "commit": "9a61c77eec77bb86b65c95c0e0236c9739e88e1c",
+      "raw_content_sha256": "3c3e588d2c4bfac15167f19ecd8680c8e7019556034331610a0e067d7e022a7f",
+      "git_blob_object_id": "46e7fe46aee05fb33ee532d79b9b512db30eecba",
+      "note": "superseded by draft v3 to close P0-49a/b/c; raw-content SHA-256 and Git blob object ID are distinct identities"
+    },
+    "draft_v3": {
+      "commit": "b546f75961196e6ca430ba412cf468b3b65ce560",
+      "raw_content_sha256": "20e9c469e29991ff41bf8e8d12cdfe8a154550d34cf873ec1f7e010b39e02e33",
+      "git_blob_object_id": "eff8d0ca706b9060af4ad7f7ada51c262006835d",
+      "note": "superseded by draft v4 only to close AUTHOR_B language/runtime input pinning; the P0-49a/b/c content accepted in draft v3 is unchanged"
+    },
+    "draft_v4": {
+      "commit": "d65292caf916f116891ce2c4550b4133543ff71b",
+      "raw_content_sha256": "5a9880cc5294a0bebedc485ddc6a179044e2fffd321044a703b4219d8e60d031",
+      "git_blob_object_id": "b8b6415af985c37d87b3fadcbf85891baa39ec4f",
+      "note": "superseded by draft v5 only to grant REVIEWER_C the same pinned semantic/runtime basis for independent G6 audit; AUTHOR_A, AUTHOR_B, P0-49, and forbidden-input content are unchanged"
+    }
+  },
+  "pinned_prospective_inputs": {
+    "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md": "95FB1F17BEAEC2DA51B673C0DFB10E2E3336CD28EBB1C2E5C958522BF40C5427",
+    "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE-RECORD.json": "0879F2CE3D1366315D6F792C354D5546DABDF8A68D4CBA21E0F008696E9D975F",
+    "TASK-SLOT-MANIFEST.json": "3CB3DAD7F265F168B6EEB5E1729EB0DE4378246EB0778253E0C4E20B0224AEEC",
+    "CANDIDATE-ID-MANIFEST.json": "F40DF092D6CB24B61A0573CC454E2B8EFBD22912E6DF2CD9136CC1DE1910B5A7",
+    "DOMAIN-CATALOG.json": "8846DF58E753C15C1321EC50BE1824722902E1579EC8C2D88F85D14BDEF0B9F6",
+    "DOMAIN-POOL-MANIFEST.json": "3B1C431430363B7BDBE70B1F5A08B2BDD7CDBAD9BEE6C8927B68BB8038440487",
+    "TASK-STATEMENT-SCHEMA.json": "1F528D147F00C9B12ECEB36B67A1838A03B9FF99B9536A0423C163B6367F3035",
+    "GATE-CHECKER-SPEC.md": "3A2C59CC321EBBFFC0938D54564C4E2E0A086847F8ED5E5B6F6CF1F84D8254C0",
+    "ALLOWED-INPUT-MANIFEST.json": "SELF_EXTERNAL_BINDING: raw content SHA-256 is recorded by the outer freeze record; no self-hash field"
+  },
+  "pinned_external_inputs": {
+    "ALVA_E4_RUNTIME_BINARY": {
+      "kind": "runtime_binary",
+      "repository": "https://github.com/zkidp/alva-core.git",
+      "source_commit": "a2aff35ace5b853b4ba8a7190ffc708833c5faeb",
+      "package_version": "0.14.1-preview.2",
+      "platform": "linux (E4 frozen execution binary)",
+      "raw_content_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+      "scope": "normative executable language, checker, transaction, and affordance semantics; exact binary bytes only",
+      "floating_revision_forbidden": true
+    },
+    "ALVA_LANGUAGE_TOOLCHAIN_GUIDE": {
+      "kind": "repository_file",
+      "repository": "https://github.com/zkidp/alva-core.git",
+      "commit": "a2aff35ace5b853b4ba8a7190ffc708833c5faeb",
+      "path": "alva/README.md",
+      "raw_content_sha256": "eec946ff1dae35a622fe107d3e1325aef26c1f50450524be24e3bfa18412d0be",
+      "git_blob_object_id": "06aa44bbd152b1919d190f715865ff4f47cd23bb",
+      "scope": "human-readable language and toolchain orientation for the exact pinned developer-preview revision",
+      "floating_revision_forbidden": true
+    },
+    "E5_HYBRID_TOOL_SCHEMA": {
+      "kind": "repository_file",
+      "repository": "https://github.com/zkidp/alva-core.git",
+      "commit": "730307e9b0e096f15d6d54923aaef00eed8b18ba",
+      "path": "tests/e4/runner/tool-schemas/TOOLS-HYBRID.json",
+      "raw_content_sha256": "aae3a3f123b1cae5755e6540688dd524ead4102e789e5e14f699d8d6da9350aa",
+      "git_blob_object_id": "b72fd4980a97fff7f2073cba63e68e080ba2cd9a",
+      "affordance_families": [
+        "set_effect",
+        "rename_entity",
+        "migrate_signature"
+      ],
+      "scope": "exact Author-B-visible interface names, descriptions, argument schemas, and tool surface for the three E5 affordance families",
+      "floating_revision_forbidden": true
+    }
+  },
+  "roles": {
+    "AUTHOR_A": {
+      "allowed_inputs": [
+        {"kind": "pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md"},
+        {"kind": "pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE-RECORD.json"},
+        {"kind": "pinned_file", "file": "TASK-SLOT-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "CANDIDATE-ID-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "DOMAIN-CATALOG.json"},
+        {"kind": "pinned_file", "file": "DOMAIN-POOL-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "TASK-STATEMENT-SCHEMA.json"},
+        {"kind": "pinned_file", "file": "GATE-CHECKER-SPEC.md"},
+        {"kind": "pinned_file", "file": "ALLOWED-INPUT-MANIFEST.json"},
+        {"kind": "section_in_pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md", "section": "applicability / intent / stratum definitions"},
+        {"kind": "section_in_pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md", "section": "lexical non-cueing rules (G8)"}
+      ],
+      "allowed_purpose": "author the authoritative task statement and obligation set for assigned candidate slots",
+      "stage_outputs_produced": ["TASK-STATEMENT.json + obligation set, frozen at AUTHOR_A stage"]
+    },
+    "AUTHOR_B": {
+      "allowed_inputs": [
+        {"kind": "pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md"},
+        {"kind": "pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE-RECORD.json"},
+        {"kind": "pinned_file", "file": "TASK-SLOT-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "CANDIDATE-ID-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "DOMAIN-CATALOG.json"},
+        {"kind": "pinned_file", "file": "DOMAIN-POOL-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "TASK-STATEMENT-SCHEMA.json"},
+        {"kind": "pinned_file", "file": "GATE-CHECKER-SPEC.md"},
+        {"kind": "pinned_file", "file": "ALLOWED-INPUT-MANIFEST.json"},
+        {"kind": "pinned_external_input", "input_id": "ALVA_E4_RUNTIME_BINARY"},
+        {"kind": "pinned_external_input", "input_id": "ALVA_LANGUAGE_TOOLCHAIN_GUIDE"},
+        {"kind": "pinned_external_input", "input_id": "E5_HYBRID_TOOL_SCHEMA"},
+        {"kind": "same_candidate_stage_output", "producer": "AUTHOR_A", "stage": "AUTHOR_A_STAGE_FREEZE", "rule": "AUTHOR_B may read only the same-candidate AUTHOR_A output (TASK-STATEMENT.json + obligation set) whose bytes have passed the required A-stage freeze and whose identity/hash is recorded in that candidate's frozen stage record"}
+      ],
+      "language_runtime_specs": {
+        "status": "PINNED",
+        "input_ids": [
+          "ALVA_E4_RUNTIME_BINARY",
+          "ALVA_LANGUAGE_TOOLCHAIN_GUIDE",
+          "E5_HYBRID_TOOL_SCHEMA"
+        ],
+        "normative_precedence": [
+          "ALVA_E4_RUNTIME_BINARY",
+          "E5_HYBRID_TOOL_SCHEMA",
+          "ALVA_LANGUAGE_TOOLCHAIN_GUIDE"
+        ],
+        "closure_rule": "the exact frozen runtime binary is normative for executable behavior; the exact HYBRID schema is normative for the exposed interface; the pinned guide is orientation only and cannot override either",
+        "minimality_rule": "no other alva-core file, source tree, branch head, release alias, E4 task artifact, trajectory, outcome, or repair record is authorized",
+        "amendment_rule": "any additional language/runtime input requires a later reviewed manifest amendment with immutable revision, exact path or binary identity, and raw-content SHA-256 before AUTHOR_B may read it"
+      },
+      "allowed_purpose": "produce fixture, canonical TEXT reference, affordance-assisted reference, verifier implementation and verifier-predicate manifest",
+      "stage_outputs_produced": ["fixture / references / verifier + verifier-predicate manifest, frozen at AUTHOR_B stage"]
+    },
+    "REVIEWER_C": {
+      "allowed_inputs": [
+        {"kind": "pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md"},
+        {"kind": "pinned_file", "file": "E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE-RECORD.json"},
+        {"kind": "pinned_file", "file": "TASK-SLOT-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "CANDIDATE-ID-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "DOMAIN-CATALOG.json"},
+        {"kind": "pinned_file", "file": "DOMAIN-POOL-MANIFEST.json"},
+        {"kind": "pinned_file", "file": "TASK-STATEMENT-SCHEMA.json"},
+        {"kind": "pinned_file", "file": "GATE-CHECKER-SPEC.md"},
+        {"kind": "pinned_file", "file": "ALLOWED-INPUT-MANIFEST.json"},
+        {"kind": "pinned_external_input", "input_id": "ALVA_E4_RUNTIME_BINARY"},
+        {"kind": "pinned_external_input", "input_id": "ALVA_LANGUAGE_TOOLCHAIN_GUIDE"},
+        {"kind": "pinned_external_input", "input_id": "E5_HYBRID_TOOL_SCHEMA"},
+        {"kind": "same_candidate_stage_output", "producer": "AUTHOR_A", "stage": "AUTHOR_A_STAGE_FREEZE", "rule": "frozen same-candidate AUTHOR_A output (TASK-STATEMENT.json + obligation set), identity/hash from the candidate's frozen stage record"},
+        {"kind": "same_candidate_stage_output", "producer": "AUTHOR_B", "stage": "AUTHOR_B_STAGE_FREEZE", "rule": "frozen same-candidate AUTHOR_B output (fixture, references, verifier implementation, verifier-predicate manifest, wrong variants, artifact hashes, determinism evidence), identity/hash from the candidate's frozen stage record"}
+      ],
+      "semantic_runtime_audit_inputs": {
+        "status": "PINNED_AUDIT_ONLY",
+        "input_ids": [
+          "ALVA_E4_RUNTIME_BINARY",
+          "ALVA_LANGUAGE_TOOLCHAIN_GUIDE",
+          "E5_HYBRID_TOOL_SCHEMA"
+        ],
+        "normative_precedence": [
+          "ALVA_E4_RUNTIME_BINARY",
+          "E5_HYBRID_TOOL_SCHEMA",
+          "ALVA_LANGUAGE_TOOLCHAIN_GUIDE"
+        ],
+        "scope": "REVIEWER_C may use these inputs only to perform independent semantic, concordance, and affordance-applicability audit, including G6; they are not construction inputs",
+        "closure_rule": "the exact frozen runtime binary is normative for executable behavior; the exact HYBRID schema is normative for the exposed interface; the pinned guide is orientation only and cannot override either"
+      },
+      "allowed_purpose": "audit the complete concordance chain statement -> obligation map -> fixture -> reference -> verifier predicate",
+      "note": "Reviewer C is not blind to A/B products by design; independence comes from a separate execution context and non-participation in A/B construction"
+    }
+  },
+  "stage_output_binding_rule": "AUTHOR_B may read only the same-candidate AUTHOR_A output whose bytes have passed the required A-stage freeze and whose identity/hash is recorded in that candidate's frozen stage record. REVIEWER_C may read the same-candidate AUTHOR_A and AUTHOR_B outputs only after their respective stage freezes, with identity/hash from the frozen stage records. Future stage outputs are bound by this rule; concrete bytes are pinned in each candidate's frozen stage record.",
+  "global_forbidden_inputs": [
+    "secret seed",
+    "seed commitment internals beyond the public commitment artifact",
+    "seed ranking / formal-selection information",
+    "unrevealed selection results",
+    "pre-existing, externally supplied, or previously generated qualification outcomes; REVIEWER_C must derive the current-candidate qualification decision de novo",
+    "future E5 model outcomes",
+    "task-level E5 outcomes",
+    "E4 trajectories",
+    "E4 failed-run traces",
+    "agent mistakes",
+    "task-specific repair patterns",
+    "task-level repair information",
+    "historical aggregate outcome findings (E4 / Paper-1) - see historical_aggregate_outcomes"
+  ],
+  "historical_aggregate_outcomes": {
+    "execution_status": "FORBIDDEN",
+    "roles": [
+      "AUTHOR_A",
+      "AUTHOR_B",
+      "REVIEWER_C"
+    ],
+    "governance_note": "E5-PREREGISTRATION-DRAFT.md Section 5 permits use of aggregate E4 findings already reported in Paper 1. This permission is prospectively NOT EXERCISED for candidate construction or concordance review; a stricter isolation policy than the preregistration ceiling is adopted before any candidate content exists."
+  }
+}

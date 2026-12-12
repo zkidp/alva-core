@@ -1,0 +1,155 @@
+module operations.workflow version "1";
+dep operations.scheduler "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Step, Workflow, Transition, validate, ready, start, finish, fail, retry, status, smoke;
+type Step = record { id: string, requires: vec<string>, state: string, attempts: i64, max_attempts: i64, owner: string, output: string, error: string };
+type Workflow = record { id: string, steps: vec<Step>, revision: i64, cancelled: bool };
+type Transition = record { workflow: string, step: string, from_state: string, to_state: string, revision: i64 };
+type Summary = record { total: i64, waiting: i64, running: i64, succeeded: i64, failed: i64, blocked: i64 };
+fn step_index(workflow: Workflow, id: string) -> i64 pure {
+  for i in range(0, len(workflow.steps)) with found: i64 = 0 - 1 { if get(workflow.steps, i).id == id { i } else { found } }
+}
+fn valid_state(state: string) -> bool pure { state == "waiting" || state == "running" || state == "succeeded" || state == "failed" || state == "blocked" }
+fn dependency_complete(workflow: Workflow, id: string) -> bool pure {
+  let index = step_index(workflow, id);
+  index >= 0 && get(workflow.steps, index).state == "succeeded"
+}
+fn dependency_failed(workflow: Workflow, id: string) -> bool pure {
+  let index = step_index(workflow, id);
+  if index < 0 { true } else { let step = get(workflow.steps, index); step.state == "blocked" || (step.state == "failed" && step.attempts >= step.max_attempts) }
+}
+fn ready_step(workflow: Workflow, step: Step) -> bool pure {
+  !workflow.cancelled && step.state == "waiting" && all id in step.requires { dependency_complete(workflow, id) }
+}
+fn ready(workflow: Workflow) -> vec<string> pure {
+  for i in range(0, len(workflow.steps)) with ids: vec<string> = vec<string>[] {
+    let step = get(workflow.steps, i);
+    if ready_step(workflow, step) { append(ids, step.id) } else { ids }
+  }
+}
+fn reachable_from(workflow: Workflow, origin: string) -> vec<string> pure {
+  for pass in range(0, len(workflow.steps)) with reached: vec<string> = vec<string>[origin] {
+    for i in range(0, len(workflow.steps)) with found: vec<string> = reached {
+      let step = get(workflow.steps, i);
+      if any id in found { id == step.id } {
+        for j in range(0, len(step.requires)) with expanded: vec<string> = found {
+          let dependency = get(step.requires, j);
+          if any id in expanded { id == dependency } { expanded } else { append(expanded, dependency) }
+        }
+      } else { found }
+    }
+  }
+}
+fn validate(workflow: Workflow) -> result<nil, string> pure {
+  if workflow.id == "" { err("workflow id required") } else {
+    for i in range(0, len(workflow.steps)) with checked: result<nil, string> = ok(nil) {
+      checked?;
+      let step = get(workflow.steps, i);
+      if step.id == "" || !valid_state(step.state) || step.max_attempts <= 0 || step.attempts < 0 || step.attempts > step.max_attempts { err("invalid step") } else {
+        let duplicate = for j in range(0, i) with found: bool = false { found || get(workflow.steps, j).id == step.id };
+        if duplicate { err("duplicate step") } else {
+          if any id in step.requires { step_index(workflow, id) < 0 || id == step.id } { err("invalid dependency") } else {
+            if any id in step.requires { any ancestor in reachable_from(workflow, id) { ancestor == step.id } } { err("dependency cycle") } else { ok(nil) }
+          }
+        }
+      }
+    }
+  }
+}
+fn replace(workflow: Workflow, index: i64, step: Step) -> Workflow pure {
+  let steps = for i in range(0, len(workflow.steps)) with values: vec<Step> = vec<Step>[] {
+    append(values, if i == index { step } else { get(workflow.steps, i) })
+  };
+  Workflow { ..workflow, steps: steps, revision: workflow.revision + 1 }
+}
+fn start(workflow: Workflow, id: string, owner: string, expected: i64) -> result<Workflow, string> pure {
+  validate(workflow)?;
+  if expected != workflow.revision || owner == "" { err("stale or invalid claim") } else {
+    let index = step_index(workflow, id);
+    if index < 0 { err("step missing") } else {
+      let step = get(workflow.steps, index);
+      if !ready_step(workflow, step) || step.attempts >= step.max_attempts { err("step unavailable") } else {
+        ok(replace(workflow, index, Step { ..step, state: "running", owner: owner, attempts: step.attempts + 1, error: "" }))
+      }
+    }
+  }
+}
+fn finish(workflow: Workflow, id: string, owner: string, output: string, expected: i64) -> result<Workflow, string> pure {
+  if expected != workflow.revision || workflow.cancelled { err("stale workflow") } else {
+    let index = step_index(workflow, id);
+    if index < 0 { err("step missing") } else {
+      let step = get(workflow.steps, index);
+      if step.state != "running" || step.owner != owner || owner == "" { err("step ownership lost") } else {
+        ok(replace(workflow, index, Step { ..step, state: "succeeded", output: output, owner: "" }))
+      }
+    }
+  }
+}
+fn propagate_blocks(workflow: Workflow) -> Workflow pure {
+  for pass in range(0, len(workflow.steps)) with current: Workflow = workflow {
+    for i in range(0, len(current.steps)) with updated: Workflow = current {
+      let step = get(updated.steps, i);
+      if step.state == "waiting" && any id in step.requires { dependency_failed(updated, id) } {
+        replace(updated, i, Step { ..step, state: "blocked", error: "dependency failed" })
+      } else { updated }
+    }
+  }
+}
+fn fail(workflow: Workflow, id: string, owner: string, message: string, expected: i64) -> result<Workflow, string> pure {
+  if expected != workflow.revision || message == "" { err("stale or invalid failure") } else {
+    let index = step_index(workflow, id);
+    if index < 0 { err("step missing") } else {
+      let step = get(workflow.steps, index);
+      if step.state != "running" || step.owner != owner || owner == "" { err("step ownership lost") } else {
+        ok(propagate_blocks(replace(workflow, index, Step { ..step, state: "failed", error: message, owner: "" })))
+      }
+    }
+  }
+}
+fn retry(workflow: Workflow, id: string, expected: i64) -> result<Workflow, string> pure {
+  let index = step_index(workflow, id);
+  if index < 0 || expected != workflow.revision || workflow.cancelled { err("step unavailable") } else {
+    let step = get(workflow.steps, index);
+    if step.state != "failed" || step.attempts >= step.max_attempts { err("retry exhausted") } else {
+      ok(replace(workflow, index, Step { ..step, state: "waiting", error: "" }))
+    }
+  }
+}
+fn cancel(workflow: Workflow) -> Workflow pure {
+  let steps = for i in range(0, len(workflow.steps)) with values: vec<Step> = vec<Step>[] {
+    let step = get(workflow.steps, i);
+    append(values, if step.state == "waiting" || step.state == "running" { Step { ..step, state: "blocked", owner: "", error: "workflow cancelled" } } else { step })
+  };
+  Workflow { ..workflow, steps: steps, cancelled: true, revision: workflow.revision + 1 }
+}
+fn count_state(workflow: Workflow, state: string) -> i64 pure {
+  for i in range(0, len(workflow.steps)) with count: i64 = 0 { count + if get(workflow.steps, i).state == state { 1 } else { 0 } }
+}
+fn summarize(workflow: Workflow) -> Summary pure {
+  Summary { total: len(workflow.steps), waiting: count_state(workflow, "waiting"), running: count_state(workflow, "running"), succeeded: count_state(workflow, "succeeded"), failed: count_state(workflow, "failed"), blocked: count_state(workflow, "blocked") }
+}
+fn status(workflow: Workflow) -> string pure {
+  let summary = summarize(workflow);
+  if workflow.cancelled { "cancelled" } else {
+    if summary.failed > 0 || summary.blocked > 0 { "failed" } else {
+      if summary.succeeded == summary.total { "succeeded" } else { if summary.running > 0 { "running" } else { "waiting" } }
+    }
+  }
+}
+fn package_step(package: build.model.Package) -> Step pure {
+  Step { id: package.name, requires: package.deps, state: match build.model.BuildState package.state { pending => "waiting", built => "succeeded", cached => "succeeded", failed => "failed" }, attempts: 0, max_attempts: 3, owner: "", output: package.output_hash, error: "" }
+}
+fn response(workflow: Workflow) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(status(workflow))) }
+fn step(id: string, requires: vec<string>) -> Step pure { Step { id: id, requires: requires, state: "waiting", attempts: 0, max_attempts: 2, owner: "", output: "", error: "" } }
+fn fixture() -> Workflow pure { Workflow { id: "W", steps: vec<Step>[step("compile", vec<string>[]), step("test", vec<string>["compile"]), step("publish", vec<string>["test"])], revision: 0, cancelled: false } }
+fn smoke() -> bool pure { len(ready(fixture())) == 1 && is_ok(validate(fixture())) }
+test ready_dependency { smoke() }
+test child_blocked { !is_ok(start(fixture(), "test", "worker", 0)) }
+test complete_unlocks { let w = unwrap(finish(unwrap(start(fixture(), "compile", "worker", 0)), "compile", "worker", "hash", 1)); get(ready(w), 0) == "test" }
+test retry { let w = unwrap(fail(unwrap(start(fixture(), "compile", "worker", 0)), "compile", "worker", "error", 1)); is_ok(retry(w, "compile", w.revision)) }
+test cancel_stops { len(ready(cancel(fixture()))) == 0 }
+test wrong_owner { !is_ok(finish(unwrap(start(fixture(), "compile", "worker", 0)), "compile", "other", "hash", 1)) }
+test cycle { !is_ok(validate(Workflow { ..fixture(), steps: vec<Step>[step("A", vec<string>["B"]), step("B", vec<string>["A"])] })) }
+test unknown_dependency { !is_ok(validate(Workflow { ..fixture(), steps: vec<Step>[step("A", vec<string>["missing"])] })) }
+test duplicate_step { !is_ok(validate(Workflow { ..fixture(), steps: vec<Step>[step("A", vec<string>[]), step("A", vec<string>[])] })) }

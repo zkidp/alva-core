@@ -1,0 +1,218 @@
+{
+  "adjudication_note": "Canonical resolution: DateTime<Utc>::from(SystemTime) should either document the panic on out-of-range SystemTime or expose a fallible conversion path. (+4 more); class C; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "8faca7b5a80dfe4da5ca4c2bd161043d335067965011364cea76ebac03698250",
+  "authoritative_title_sha256": "2fc30a6e2aff1148a3c41d5106a5fabe9e67cf69c2606e5b2837f18248a8f0aa",
+  "bundle_manifest_sha256": "6146fd4cf2413c3a8ce7463b3a15f95d8f807f2f82613a93f574ebc1496dcbf8",
+  "candidate_id": "B115",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "I found a few `chrono` panic paths that look worth either hardening or documenting more directly.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "Several chrono conversion/arithmetic paths can panic on extreme inputs.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Either document the panic on out-of-range `SystemTime`, or expose/point users to a fallible conversion path so callers can handle values outside Chrono's representable range without unwinding.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "DateTime<Utc>::from(SystemTime) should either document the panic on out-of-range SystemTime or expose a fallible conversion path.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the document-vs-fallible-path alternatives form one disjunctive obligation",
+        "rule4: proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "`checked_sub` should return `None` for this overflow case, or its docs should say it can panic on internal `i64` arithmetic overflow.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O3",
+      "proposition": "TimeDelta::checked_sub should return None on overflow, or its docs should state it can panic on internal i64 overflow.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the two outcomes form a single disjunctive obligation",
+        "rule6: required target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 4,
+      "evidence_spans": [
+        {
+          "exact_text": "Malformed TZif data should be rejected with an error/fallback path instead of panicking during section-size arithmetic.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O4",
+      "proposition": "Malformed TZif data should be rejected with an error or fallback path instead of panicking during section-size arithmetic.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: expected behavior asserts a required target-state semantic proposition"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 5,
+      "evidence_spans": [
+        {
+          "exact_text": "Expected: return a parse error such as `OUT_OF_RANGE` / `IMPOSSIBLE`, or document that manually inconsistent `Parsed` values can panic.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O5",
+      "proposition": "Parsed::to_naive_date should return a parse error on week-date overflow, or document that manually inconsistent Parsed values can panic.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the two outcomes form one disjunctive obligation",
+        "rule4: secondary-item proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 6,
+      "evidence_spans": [
+        {
+          "exact_text": "Expected: return `RoundingError` for out-of-range rounded results, or document the remaining panic path.",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O6",
+      "proposition": "duration_trunc/duration_round_up should return RoundingError for out-of-range rounded results, or document the remaining panic path.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule3: the two outcomes form one disjunctive obligation",
+        "rule4: secondary-item proposal modality preserved",
+        "rule6: proposed target-state proposition asserted"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+  "domain": "date-time",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The outcome contract is underdetermined: documenting the panic vs exposing a fallible conversion are distinct contracts with no basis to choose.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: SystemTime values outside Chrono's representable range.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: converting extreme but representable SystemTime values to DateTime<Utc>."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O3",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The contract is underdetermined: returning None vs documenting the panic are distinct outcomes with no basis to choose.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: checked_sub overflow cases.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: TimeDelta::checked_sub with overflow-inducing extreme operands."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O4",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The observable contract is stated: malformed TZif data must be rejected with an error/fallback rather than panic.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: TZif parser section-size arithmetic.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: parsing TZif data with malformed/overflowing header counts."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O5",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The contract is underdetermined: returning a parse error vs documenting the panic are distinct outcomes.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: week-date resolution overflow.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: to_naive_date with manually constructed extreme week values."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_YES",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O6",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The contract is underdetermined: returning RoundingError vs documenting the panic are distinct outcomes.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: duration_trunc/duration_round_up overflow cases.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: duration rounding near timestamp limits."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 1802,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "chronotope/chrono",
+  "repository_id": 18210201,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "C",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 5,
+  "valid_obligation_ids": [
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6"
+  ],
+  "workload_id": "B097"
+}

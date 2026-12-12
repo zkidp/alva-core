@@ -1,0 +1,148 @@
+{
+  "level": "JSV-L4b",
+  "denominator": 42,
+  "status_counts": {
+    "PASS": 42
+  },
+  "per_file": {
+    "dynamicRef.json": {
+      "PASS": 42
+    }
+  },
+  "failures": [],
+  "representation_burden": {
+    "json_values_instantiated": 912,
+    "values_by_kind": {
+      "obj": 373,
+      "str": 440,
+      "arr": 44,
+      "number": 29,
+      "null": 1,
+      "bool": 25
+    },
+    "irrelevant_field_initializations": 3620,
+    "irrelevant_per_value": 3.969
+  },
+  "language_pressure": {
+    "validator_functions": [
+      "json_kind",
+      "json_bool",
+      "json_num",
+      "json_str",
+      "json_arr",
+      "json_obj",
+      "json_eq",
+      "json_arr_eq",
+      "json_obj_eq",
+      "num_is_int",
+      "str_len_cp",
+      "has_scheme",
+      "uri_dir",
+      "uri_authority",
+      "resolve_uri",
+      "pointer_decode",
+      "deref_step",
+      "deref",
+      "resource_of",
+      "collect_map",
+      "collect_arr",
+      "collect_key",
+      "collect",
+      "enter",
+      "apply_uri",
+      "apply_frag",
+      "apply_pointer",
+      "apply_anchor",
+      "is_plain_name",
+      "dyn_scan",
+      "apply_dref",
+      "apply_ref",
+      "type_matches",
+      "kw_type",
+      "kw_enum",
+      "kw_const",
+      "is_num",
+      "kw_min",
+      "kw_max",
+      "kw_excl_min",
+      "kw_excl_max",
+      "kw_multiple_of",
+      "kw_min_length",
+      "kw_max_length",
+      "kw_min_items",
+      "kw_max_items",
+      "kw_required",
+      "kw_properties",
+      "extra_check",
+      "kw_additional_properties",
+      "items_check",
+      "kw_items",
+      "kw_prefix_items",
+      "kw_contains",
+      "unique_check",
+      "kw_unique_items",
+      "kw_min_properties",
+      "kw_max_properties",
+      "kw_all_of",
+      "kw_any_of",
+      "count_valid",
+      "kw_one_of",
+      "kw_not",
+      "kw_if",
+      "valid",
+      "validate",
+      "run_case",
+      "jsv_registry"
+    ],
+    "dynamic_scope": {
+      "representation": "vec (prim string) (resource URIs, root-first)",
+      "dan_representation": "map (prim string) Json (resource#name -> schema)",
+      "fields_added": [
+        "dyn",
+        "dan"
+      ],
+      "push_sites": 4,
+      "pop_mechanism": "immutable record-update -> unwind is automatic (no explicit pop)",
+      "scope_scan": "dyn_scan recursive index scan (outermost first)"
+    },
+    "context_delta": {
+      "ctx_fields_before": 4,
+      "ctx_fields_after": 6,
+      "validate_params": 3,
+      "record_update_ctx_sites": 13,
+      "enter_sites": 16
+    },
+    "scope_search_burden": {
+      "dyn_scan_definitions": 1,
+      "dyn_scan_call_sites": 2,
+      "dan_lookup_sites": 2,
+      "dan_contains_sites": 2,
+      "anchor_name_concat_sites": 5
+    },
+    "uri_incremental": {
+      "l4b_only_helpers": [
+        "is_plain_name",
+        "dyn_scan",
+        "apply_dref"
+      ],
+      "incremental_split": 1,
+      "incremental_concat": 23,
+      "incremental_before": -1
+    },
+    "adt_domain_count": 1,
+    "adt_note": "dyn = vec string, dan = map string Json -> no second tagged-union domain; L4b again does not independently replicate payload-enum pressure"
+  },
+  "dynamic_path_classification": {
+    "dynamic_eligible_plain_fragment": 13,
+    "no_dynamicRef": 5,
+    "static_only_path": 2
+  },
+  "groups": 20,
+  "secondary_optional": {
+    "tests": 2,
+    "lines": [
+      "CASE optional_dynamicRef__g00__t00 true",
+      "CASE optional_dynamicRef__g00__t01 false"
+    ]
+  }
+}

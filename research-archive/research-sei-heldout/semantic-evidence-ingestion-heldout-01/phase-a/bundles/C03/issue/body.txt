@@ -1,0 +1,51 @@
+if I set a type alias of basic type,like `[]string` ,then, I neet to add two function,such as ( value and scan ,mysql json need this)， the bug is appened.
+the entire code under: 
+```golang
+package main
+
+import (
+	"database/sql/driver"
+	"encoding/json"
+	"fmt"
+
+	validation "github.com/go-ozzo/ozzo-validation"
+)
+
+type Tags []string
+
+// mysql 8.0 json need value and scan function, so I need type alias
+type Courses struct {
+	Tag Tags `gorm:"type:json;comment:体系名是json格式" json:"tag"`
+}
+
+// !!!!!! IF YOU REMOVE THIS FUNCTION, IT IS VALIDETED !!!!!
+// !!!!!! IF YOU ADD PONITER IN P, IT IS VALIDETED  !!!!
+func (p Tags) Value() (driver.Value, error) {
+	b, err := json.Marshal(p)
+	return b, err
+}
+
+
+func (p *Tags) Scan(input any) error {
+	return json.Unmarshal(input.([]byte), p)
+}
+
+func main() {
+
+	var courseDto Courses
+	courseDto.Tag = Tags{"student", "engineer"}
+	err := validation.ValidateStruct(&courseDto,
+		validation.Field(&courseDto.Tag, validation.Required, validation.Length(1, 3)),
+	)
+	fmt.Println(err)
+}
+```
+Something strange is coming  in  function value !!!
+If  `p` without pointer  can't pass validate! 
+```golang
+func (p Tags) Value() (driver.Value, error) {
+	//b, err := json.Marshal(p)
+	return nil, nil
+}
+```
+But, if add pointer, it pass!

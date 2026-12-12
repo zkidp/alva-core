@@ -1,0 +1,14 @@
+(module
+  (name "checkout.quote")
+  (version "0.1.0")
+  (dep "pricing.rules" "0.1.0")
+  (export compute_quote)
+
+  (fn compute_quote
+    (params
+      (param base (prim i64))
+      (param pct (prim i64)))
+    (returns (prim i64))
+    (pure)
+    (body
+      (call pricing.rules.adjust_price (ref base) (ref pct)))))

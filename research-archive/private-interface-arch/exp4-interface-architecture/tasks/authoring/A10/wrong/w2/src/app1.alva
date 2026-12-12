@@ -1,0 +1,7 @@
+(module
+  (name "app1")
+  (version "0.1.0")
+(dep "core" "0.1.0")
+  (export run1 run2)
+  (fn run1 (params) (returns (prim i64)) (pure) (body (call core.save (int 1) (int 2))))
+  (fn run2 (params) (returns (prim i64)) (pure) (body (call core.save (int 2) (int 1)))))

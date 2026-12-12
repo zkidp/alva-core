@@ -1,0 +1,11 @@
+(module
+  (name "demo.logic")
+  (version "0.1.0")
+  (cap io)
+  (export compute)
+  (fn compute (params (param x (prim i64))) (returns (prim i64))
+    (eff io)
+    (pre (>= (ref x) (int 2)))
+    (body (+ (ref x) (int 3))))
+)
+

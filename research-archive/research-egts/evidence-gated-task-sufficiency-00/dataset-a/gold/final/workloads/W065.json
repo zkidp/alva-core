@@ -1,0 +1,901 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "03f629a752ad94f5fdaae3918e34f0b4e2cc130e25534b6bb0929f73b5eb213e",
+  "authoritative_title_sha256": "9fc36c64f8f187391fd04708900b9963c497073f82ff9f130c9ebbb498e5e83f",
+  "bundle_manifest_sha256": "95c1705dd5eb65f01768964a1e49645b9b6761716f466ec280c097dd544ee923",
+  "candidate_id": "C078",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O01",
+      "proposition": "Add test coverage for the explicitly identified branch: `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Struct field loop: error returned from recursive `deepMerge` (line 93)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O02",
+      "proposition": "Add test coverage for the explicitly identified branch: Struct field loop: error returned from recursive `deepMerge` (line 93)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Map value (struct/ptr/map kind): error from `deepMerge` (line 151)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O03",
+      "proposition": "Add test coverage for the explicitly identified branch: Map value (struct/ptr/map kind): error from `deepMerge` (line 151)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 4,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O04",
+      "proposition": "Add test coverage for the explicitly identified branch: Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 5,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O05",
+      "proposition": "Add test coverage for the explicitly identified branch: Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 6,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O06",
+      "proposition": "Add test coverage for the explicitly identified branch: Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 7,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O07",
+      "proposition": "Add test coverage for the explicitly identified branch: `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 8,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O08",
+      "proposition": "Add test coverage for the explicitly identified branch: `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 9,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O09",
+      "proposition": "Add test coverage for the explicitly identified branch: Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 10,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O10",
+      "proposition": "Add test coverage for the explicitly identified branch: `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 11,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O11",
+      "proposition": "Add test coverage for the explicitly identified branch: `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 12,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O12",
+      "proposition": "Add test coverage for the explicitly identified branch: Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 13,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O13",
+      "proposition": "Add test coverage for the explicitly identified branch: `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 14,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O14",
+      "proposition": "Add test coverage for the explicitly identified branch: `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 15,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O15",
+      "proposition": "Add test coverage for the explicitly identified branch: `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 16,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O16",
+      "proposition": "Add test coverage for the explicitly identified branch: `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 17,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O17",
+      "proposition": "Add test coverage for the explicitly identified branch: `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 18,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O18",
+      "proposition": "Add test coverage for the explicitly identified branch: `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 19,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O19",
+      "proposition": "Add test coverage for the explicitly identified branch: Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 20,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Cycle detection (line 41–44) — no self-referential struct tests",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O20",
+      "proposition": "Add test coverage for the explicitly identified branch: Cycle detection (line 41–44) — no self-referential struct tests",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 21,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `!srcElement.IsValid()` for nil map values (line 98–100)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O21",
+      "proposition": "Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` for nil map values (line 98–100)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 22,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `dstKind == Interface` branch (line 105–108)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O22",
+      "proposition": "Add test coverage for the explicitly identified branch: `dstKind == Interface` branch (line 105–108)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 23,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O23",
+      "proposition": "Add test coverage for the explicitly identified branch: `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 24,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] Error from `deepMerge` in struct case (line 102–104)",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O24",
+      "proposition": "Add test coverage for the explicitly identified branch: Error from `deepMerge` in struct case (line 102–104)",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 25,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O25",
+      "proposition": "Add test coverage for the explicitly identified branch: `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 26,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O26",
+      "proposition": "Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 27,
+      "evidence_spans": [
+        {
+          "exact_text": "- [ ] `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable",
+          "source": "body"
+        }
+      ],
+      "modality": "test-coverage task",
+      "obligation_id": "W065-O27",
+      "proposition": "Add test coverage for the explicitly identified branch: `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_OBLIGATIONS_ALL_GATES_DETERMINATE_NO_OR_NOT_APPLICABLE",
+  "domain": "configuration",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O02",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Struct field loop: error returned from recursive `deepMerge` (line 93)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Struct field loop: error returned from recursive `deepMerge` (line 93)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Struct field loop: error returned from recursive `deepMerge` (line 93)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O03",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Map value (struct/ptr/map kind): error from `deepMerge` (line 151)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Map value (struct/ptr/map kind): error from `deepMerge` (line 151)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Map value (struct/ptr/map kind): error from `deepMerge` (line 151)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O04",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Map value (`sliceDeepCopy` loop): error from `deepMerge` (line 187)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O05",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Top-level slice (`sliceDeepCopy` loop): error from `deepMerge` (line 245)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O06",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Pointer dereference: error from `deepMerge(dst.Elem(), src.Elem())` (line 267)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O07",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `AppendSlice` type-mismatch for top-level slices — `\"cannot append two slice with different type\"` (line 230–232); only reachable by calling `deepMerge` directly, not via the public API (which rejects mismatched types earlier in `resolveValues`)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O08",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `sliceDeepCopy` for slices stored as map values (line 174–192) — tested for struct fields but not map values"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O09",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Re-initialise nil dst map before `SetMapIndex` when both src and dst enter as nil (line 207–209)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O10",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dst.Elem().Type() == src.Type()` branch: interface dst, non-pointer src of matching concrete type (line 275–278)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O11",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrDifferentArgumentsTypes` inside pointer/interface handling (line 279–281)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O12",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Both dst and src are `reflect.Interface`, non-nil, no overwrite, same element kind (line 292–296)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O13",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNotSupported`: pointer-to-primitive passed to `_map` (line 71–73)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O14",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNonPointerArgument` for `Map()` (line 144–146) — tested for `Merge()` but not `Map()`"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O15",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `resolveValues` error in `_map`: nil dst or src passed to `Map()` (line 157–159)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O16",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrExpectedMapAsDestination`: struct src, non-map dst (e.g. a slice) (line 167–169)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O17",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrExpectedStructAsDestination`: map src, non-struct dst (e.g. a slice) (line 171–173)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O18",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `ErrNotSupported` in `_map`: src is neither struct nor map (line 174–175)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O19",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Empty-string guard in `changeInitialCase` (line 19–21) — no empty-string map keys in existing tests"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O20",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Cycle detection (line 41–44) — no self-referential struct tests",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Cycle detection (line 41–44) — no self-referential struct tests",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Cycle detection (line 41–44) — no self-referential struct tests"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O21",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` for nil map values (line 98–100)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` for nil map values (line 98–100)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` for nil map values (line 98–100)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O22",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dstKind == Interface` branch (line 105–108)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dstKind == Interface` branch (line 105–108)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dstKind == Interface` branch (line 105–108)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O23",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `srcKind == Map` recursive `deepMap` branch for nested map→struct (line 109–112)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O24",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Error from `deepMerge` in struct case (line 102–104)",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Error from `deepMerge` in struct case (line 102–104)",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: Error from `deepMerge` in struct case (line 102–104)"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O25",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `dstKind == Ptr && srcElement.CanAddr()` (line 91–95) — likely unreachable; map values are never addressable in Go (the comment in the source says \"Can this work? I guess it can't.\")"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O26",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.IsValid()` inside map key iteration (line 120) — map keys always produce valid values"
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W065-O27",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Add test coverage for the explicitly identified branch: `!srcElement.CanInterface()` for map elements (line 134) — map values are always interfaceable"
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 303,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "darccio/mergo",
+  "repository_id": 8715072,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Add test coverage for the explicitly identified branch: `case reflect.Ptr/Interface` + `shouldDereference=false` → `return false` (line 55–56) — non-nil pointer with `WithoutDereference`” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W065-O01",
+    "W065-O02",
+    "W065-O03",
+    "W065-O04",
+    "W065-O05",
+    "W065-O06",
+    "W065-O07",
+    "W065-O08",
+    "W065-O09",
+    "W065-O10",
+    "W065-O11",
+    "W065-O12",
+    "W065-O13",
+    "W065-O14",
+    "W065-O15",
+    "W065-O16",
+    "W065-O17",
+    "W065-O18",
+    "W065-O19",
+    "W065-O20",
+    "W065-O21",
+    "W065-O22",
+    "W065-O23",
+    "W065-O24",
+    "W065-O25",
+    "W065-O26",
+    "W065-O27"
+  ],
+  "workload_id": "W065"
+}

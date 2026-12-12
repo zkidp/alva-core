@@ -1,0 +1,140 @@
+module identity.quotas version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Limit, Usage, Budget, Lease, charge, release, reserve, commit, available, response, smoke;
+type Limit = record { resource: string, hard: i64, soft: i64, burst: i64, window: i64 };
+type Usage = record { tenant: string, resource: string, used: i64, reserved: i64, period_start: i64 };
+type Lease = record { id: string, tenant: string, resource: string, amount: i64, expires: i64, state: string };
+type Budget = record { limits: vec<Limit>, usages: vec<Usage>, leases: vec<Lease>, revision: i64 };
+fn limit_index(budget: Budget, resource: string) -> i64 pure {
+  for i in range(0, len(budget.limits)) with selected: i64 = 0 - 1 { if get(budget.limits, i).resource == resource { i } else { selected } }
+}
+fn usage_index(budget: Budget, tenant: string, resource: string) -> i64 pure {
+  for i in range(0, len(budget.usages)) with selected: i64 = 0 - 1 {
+    let usage = get(budget.usages, i);
+    if usage.tenant == tenant && usage.resource == resource { i } else { selected }
+  }
+}
+fn lease_index(budget: Budget, id: string) -> i64 pure {
+  for i in range(0, len(budget.leases)) with selected: i64 = 0 - 1 { if get(budget.leases, i).id == id { i } else { selected } }
+}
+fn validate_limit(limit: Limit) -> result<nil, string> pure {
+  if limit.resource == "" || limit.hard < 0 || limit.soft < 0 || limit.soft > limit.hard || limit.burst < 0 || limit.window <= 0 { err("invalid limit") } else { ok(nil) }
+}
+fn period(limit: Limit, now: i64) -> i64 pure { now - now % limit.window }
+fn usage(budget: Budget, tenant: string, resource: string, now: i64) -> result<Usage, string> pure {
+  let index = limit_index(budget, resource);
+  if index < 0 || tenant == "" || now < 0 { err("unknown quota") } else {
+    let limit = get(budget.limits, index);
+    validate_limit(limit)?;
+    let found = usage_index(budget, tenant, resource);
+    let start = period(limit, now);
+    if found < 0 { ok(Usage { tenant: tenant, resource: resource, used: 0, reserved: 0, period_start: start }) } else {
+      let current = get(budget.usages, found);
+      if current.period_start == start { ok(current) } else { ok(Usage { ..current, used: 0, reserved: 0, period_start: start }) }
+    }
+  }
+}
+fn replace_usage(budget: Budget, value: Usage) -> Budget pure {
+  let index = usage_index(budget, value.tenant, value.resource);
+  let usages = if index < 0 { append(budget.usages, value) } else {
+    for i in range(0, len(budget.usages)) with values: vec<Usage> = vec<Usage>[] { append(values, if i == index { value } else { get(budget.usages, i) }) }
+  };
+  Budget { ..budget, usages: usages, revision: budget.revision + 1 }
+}
+fn replace_lease(budget: Budget, index: i64, lease: Lease) -> Budget pure {
+  let leases = for i in range(0, len(budget.leases)) with values: vec<Lease> = vec<Lease>[] { append(values, if i == index { lease } else { get(budget.leases, i) }) };
+  Budget { ..budget, leases: leases }
+}
+fn available(budget: Budget, tenant: string, resource: string, now: i64, allow_burst: bool) -> result<i64, string> pure {
+  let current = usage(budget, tenant, resource, now)?;
+  let limit = get(budget.limits, limit_index(budget, resource));
+  let maximum = limit.hard + if allow_burst { limit.burst } else { 0 };
+  let remaining = maximum - current.used - current.reserved;
+  ok(if remaining < 0 { 0 } else { remaining })
+}
+fn charge(budget: Budget, tenant: string, resource: string, amount: i64, now: i64, expected: i64) -> result<Budget, string> pure {
+  if expected != budget.revision { err("stale quota") } else {
+    if amount <= 0 { err("invalid charge") } else {
+      let remaining = available(budget, tenant, resource, now, false)?;
+      if amount > remaining { err("quota exceeded") } else {
+        let current = usage(budget, tenant, resource, now)?;
+        ok(replace_usage(budget, Usage { ..current, used: current.used + amount }))
+      }
+    }
+  }
+}
+fn release(budget: Budget, tenant: string, resource: string, amount: i64, now: i64) -> result<Budget, string> pure {
+  let current = usage(budget, tenant, resource, now)?;
+  if amount <= 0 || amount > current.used { err("invalid release") } else { ok(replace_usage(budget, Usage { ..current, used: current.used - amount })) }
+}
+fn reserve(budget: Budget, id: string, tenant: string, resource: string, amount: i64, now: i64, ttl: i64) -> result<Budget, string> pure {
+  if id == "" || ttl <= 0 || amount <= 0 || lease_index(budget, id) >= 0 { err("invalid lease") } else {
+    let current = usage(budget, tenant, resource, now)?;
+    let limit = get(budget.limits, limit_index(budget, resource));
+    if now + ttl > current.period_start + limit.window { err("lease crosses period") } else {
+      if amount > available(budget, tenant, resource, now, false)? { err("quota exceeded") } else {
+        let charged = replace_usage(budget, Usage { ..current, reserved: current.reserved + amount });
+        ok(Budget { ..charged, leases: append(charged.leases, Lease { id: id, tenant: tenant, resource: resource, amount: amount, expires: now + ttl, state: "reserved" }) })
+      }
+    }
+  }
+}
+fn commit(budget: Budget, id: string, actual: i64, now: i64) -> result<Budget, string> pure {
+  let index = lease_index(budget, id);
+  if index < 0 { err("lease missing") } else {
+    let lease = get(budget.leases, index);
+    if lease.state != "reserved" || lease.expires <= now || actual < 0 || actual > lease.amount { err("lease unavailable") } else {
+      let current = usage(budget, lease.tenant, lease.resource, now)?;
+      let updated = replace_usage(budget, Usage { ..current, used: current.used + actual, reserved: current.reserved - lease.amount });
+      ok(replace_lease(updated, index, Lease { ..lease, state: "committed" }))
+    }
+  }
+}
+fn cancel(budget: Budget, id: string, now: i64) -> result<Budget, string> pure {
+  let index = lease_index(budget, id);
+  if index < 0 { err("lease missing") } else {
+    let lease = get(budget.leases, index);
+    if lease.state == "cancelled" { ok(budget) } else {
+      if lease.state != "reserved" { err("lease already consumed") } else {
+        let current = usage(budget, lease.tenant, lease.resource, now)?;
+        let same_period = lease.expires > current.period_start;
+        let updated = if same_period { replace_usage(budget, Usage { ..current, reserved: current.reserved - lease.amount }) } else { replace_usage(budget, current) };
+        ok(replace_lease(updated, index, Lease { ..lease, state: "cancelled" }))
+      }
+    }
+  }
+}
+fn expire(budget: Budget, now: i64) -> result<Budget, string> pure {
+  for i in range(0, len(budget.leases)) with current: result<Budget, string> = ok(budget) {
+    let previous = current?;
+    let lease = get(previous.leases, i);
+    if lease.state == "reserved" && lease.expires <= now { cancel(previous, lease.id, now) } else { ok(previous) }
+  }
+}
+fn soft_exceeded(budget: Budget, tenant: string, resource: string, now: i64) -> result<bool, string> pure {
+  let current = usage(budget, tenant, resource, now)?;
+  let limit = get(budget.limits, limit_index(budget, resource));
+  ok(current.used + current.reserved > limit.soft)
+}
+fn package_usage(package: build.model.Package, now: i64) -> Usage pure {
+  Usage { tenant: package.name, resource: "build", used: match build.model.BuildState package.state { pending => 0, built => 1, cached => 0, failed => 1 }, reserved: 0, period_start: now }
+}
+fn response(budget: Budget, tenant: string, resource: string, now: i64) -> store.model.RouteResult pure {
+  let remaining = available(budget, tenant, resource, now, false);
+  if is_ok(remaining) { store.model.text_response(200, to_bytes(to_string(unwrap(remaining)))) } else { store.model.text_response(404, to_bytes("quota missing")) }
+}
+fn fixture() -> Budget pure {
+  Budget { limits: vec<Limit>[Limit { resource: "build", hard: 100, soft: 80, burst: 20, window: 1000 }], usages: vec<Usage>[], leases: vec<Lease>[], revision: 0 }
+}
+fn smoke() -> bool pure { unwrap(available(unwrap(charge(fixture(), "T", "build", 20, 0, 0)), "T", "build", 1, false)) == 80 }
+test charge_ok { smoke() }
+test hard_limit { !is_ok(charge(fixture(), "T", "build", 101, 0, 0)) }
+test isolation { unwrap(available(unwrap(charge(fixture(), "T", "build", 100, 0, 0)), "U", "build", 1, false)) == 100 }
+test period_reset { unwrap(available(unwrap(charge(fixture(), "T", "build", 100, 0, 0)), "T", "build", 1000, false)) == 100 }
+test reservation_consumes { unwrap(available(unwrap(reserve(fixture(), "L", "T", "build", 10, 0, 100)), "T", "build", 1, false)) == 90 }
+test commit_actual { unwrap(available(unwrap(commit(unwrap(reserve(fixture(), "L", "T", "build", 10, 0, 100)), "L", 3, 1)), "T", "build", 2, false)) == 97 }
+test expire_release { unwrap(available(unwrap(expire(unwrap(reserve(fixture(), "L", "T", "build", 10, 0, 100)), 100)), "T", "build", 100, false)) == 100 }
+test expired_commit { !is_ok(commit(unwrap(reserve(fixture(), "L", "T", "build", 10, 0, 100)), "L", 1, 100)) }
+test cross_period_lease { !is_ok(reserve(fixture(), "L", "T", "build", 10, 990, 20)) }
+test soft_boundary { !unwrap(soft_exceeded(unwrap(charge(fixture(), "T", "build", 80, 0, 0)), "T", "build", 1)) }

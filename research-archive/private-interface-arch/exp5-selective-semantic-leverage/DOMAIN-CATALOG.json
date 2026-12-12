@@ -1,0 +1,69 @@
+{
+  "domains": [
+    {
+      "allowed_constructs": "sequence/collection operations, transforms, joins",
+      "domain_class": "data-pipeline",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "batch or streaming data transformation with ordering/aggregation semantics",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "state enums, transition tables, guards",
+      "domain_class": "state-machine",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "multi-state transition system with explicit transition constraints",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "versioned records, decode/upgrade paths",
+      "domain_class": "schema-migration",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "persisted schema evolution with backward-compatible decoding",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "storage records, transactional writes",
+      "domain_class": "persistence",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "durable storage with read/write consistency obligations",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "framed messages, validation predicates",
+      "domain_class": "protocol",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "message or request/response exchange with framing/validation rules",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "events, metrics, structured logs",
+      "domain_class": "observability",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "instrumentation and metric/event emission tied to behavior",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "step declarations, dependencies, retries",
+      "domain_class": "workflow",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "multi-step orchestration with dependency and failure semantics",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "handles, ownership markers, cleanup paths",
+      "domain_class": "resource-lifecycle",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "acquire/use/release lifecycle with cleanup obligations",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    },
+    {
+      "allowed_constructs": "subjects, roles, permission predicates",
+      "domain_class": "authz-boundary",
+      "prohibited_outcome_information": "no E5 simulation, sensitivity, or expected-outcome content",
+      "semantic_setting": "permission/authorization checks on protected operations",
+      "source_provenance_rule": "real workload or maintenance scenario; no manufactured tasks; no E4 trajectories, failed-run traces, or task-specific repair patterns"
+    }
+  ],
+  "manifest": "E5_DOMAIN_CATALOG",
+  "version": 1
+}

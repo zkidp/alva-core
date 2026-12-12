@@ -1,0 +1,289 @@
+{
+  "B061": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B061-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Currently, `adrg/xdg` sets:\n- **macOS → `~/Library/Application Support/`**\n- **Windows → `%LOCALAPPDATA%`**"
+          }
+        ],
+        "proposition": "adrg/xdg currently maps XDG_RUNTIME_DIR to ~/Library/Application Support on macOS and %LOCALAPPDATA% on Windows.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B061-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "1. **Follow `platformdirs`:** Use\n   - **macOS** → `~/Library/Caches/TemporaryItems`\n   - **Windows** → `%TEMP%`\n2. **Follow `dirs`:** Return `nil` for macOS/Windows.\n\nEither would be better than the current behavior."
+          }
+        ],
+        "proposition": "The XDG_RUNTIME_DIR mapping on macOS and Windows should be corrected: either follow platformdirs (cache/temp directories) or follow dirs (return nil).",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the two listed fixes form a single disjunctive proposal",
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "Both fix options are acceptable within the single obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B061-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B061-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when XDG_RUNTIME_DIR is resolved on macOS or Windows."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: macOS and Windows XDG_RUNTIME_DIR resolution."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The observable contract is underdetermined: returning a cache/temp path vs returning nil are distinct contracts with no basis to choose."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Proposed mapping correction with a disjunctive contract; either remedy would satisfy it."
+  },
+  "B062": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B062-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The `nil` value is stored as the concrete value for the singleton and is returned on subsequent `Resolve(...)` calls."
+          }
+        ],
+        "proposition": "Failed singleton resolutions currently cache the nil value, which is returned on subsequent Resolve calls.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B062-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Singleton resolvers that return error during resolution should not cache the concrete instance"
+          },
+          {
+            "source": "body",
+            "exact_text": "The registered singleton resolver should run again since the original resolution failed and return an error"
+          }
+        ],
+        "proposition": "Singleton resolvers that return an error during resolution must not cache the failed (nil) instance; subsequent resolves should run the resolver again.",
+        "modality": "REQUIRED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule6: expected behavior asserts a required target-state semantic proposition"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B062-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B062-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when a singleton resolver returns an error during resolution."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is bounded: singleton resolvers that can fail; the failed outcome must not be cached."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The observable contract is stated: erroring resolution is not cached, and the resolver reruns on the next Resolve call."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "B",
+    "class_name": "B_DETERMINATE_SUFFICIENT",
+    "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+    "adjudication_note": "Bug report with explicit expected behavior; descriptive actual behavior excluded per rule 1."
+  },
+  "B063": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B063-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Use extending glob syntax"
+          },
+          {
+            "source": "body",
+            "exact_text": "http://www.linuxjournal.com/content/bash-extended-globbing"
+          }
+        ],
+        "proposition": "The glob library should support bash extended globbing syntax.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted by the title (supported by the referenced syntax)"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [
+      "B063-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B063-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: glob pattern matching with extended glob syntax."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The set of extended glob constructs to support (?, *, +, @, ! patterns) is not enumerated in the issue."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "How extended syntax integrates with the library's API and matching semantics is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Title-only feature request (with reference link); syntax scope and API integration unspecified."
+  },
+  "B064": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B064-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "fatal error: checkptr: converted pointer straddles multiple allocations"
+          },
+          {
+            "source": "body",
+            "exact_text": "I have encountered a fatal error \"checkptr: converted pointer straddles multiple allocations\" when I upgraded my go version to go1.23.6 in macos M1(arm64 arch)."
+          }
+        ],
+        "proposition": "go-zglob currently triggers a checkptr fatal error on Go 1.23.6 (macOS arm64).",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Crash report without an explicit expected-behavior statement; describes the fatal error and stack trace but asserts no target-state proposition."
+  },
+  "B065": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B065-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I'd love to be able to extract the key-value pairs from this file, while ignoring the rest of it."
+          },
+          {
+            "source": "body",
+            "exact_text": "A permissive parse mode allows `FOO` and `BAR` to be extracted, while paying no attention to all the bash-specific lines in the file."
+          }
+        ],
+        "proposition": "The library should support a permissive parse mode that extracts key-value pairs while ignoring other (e.g., bash-specific) lines.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'I'd love to be able to' proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with a proof-of-concept"
+        ],
+        "alternative_solution_note": "The proof-of-concept fork is offered as a starting point; the PR offer is not itself an obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B065-O1"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B065-O1",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: parsing a file that mixes key-value lines with non-env content."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The boundary of what the permissive mode ignores vs parses is not fully determined (bash examples sketch it, but the complete rule set is unspecified)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The permissive-mode interface (option name, parse semantics, error behavior) is not specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature request for a permissive parse mode with an underdetermined boundary and interface."
+  }
+}

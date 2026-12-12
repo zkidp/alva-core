@@ -1,0 +1,14 @@
+Available tools:
+
+open_project({}) opens the current project view.
+continue_reply({reply_id, offset}) continues a previous tool reply.
+list_files({offset?}) lists project files.
+read_lines({path, start, count, offset?}) reads a file range. start is a one-based line number; count must be between 1 and 120.
+search_text({pattern, offset?}) searches project lines using a regular expression. pattern must contain 1 to 256 UTF-8 bytes. Results include paths and one-based line numbers.
+definitions({symbol, offset?}) returns compiler-indexed definitions matching a symbol exactly, including source positions, declaration kinds, and names.
+references({symbol, kind, offset?}) returns compiler-indexed references to a symbol. kind is function or type. Results include source positions and owning declarations.
+outline({module, offset?}) returns the compiler-indexed declarations of a module, including source positions, declaration kinds, and names.
+prepare_change({view_id, replacements: [{path, old, new}]}) submits an ordered batch of exact text replacements. Each nonempty old fragment must occur exactly once in the file at that step of the batch. The batch is evaluated together through the shared pipeline. Only authorized ALVA source paths can be changed.
+publish_change({proposal_id}) publishes a prepared candidate.
+
+An optional offset defaults to zero and continues the same named result. Tool schemas specify the exact JSON argument structure.

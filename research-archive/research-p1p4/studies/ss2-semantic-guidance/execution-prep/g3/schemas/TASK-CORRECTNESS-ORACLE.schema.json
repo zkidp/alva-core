@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "author_a_raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "final_state_predicates": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "hidden_from_generator_and_arms": {
+      "const": true
+    },
+    "obligations": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "ss2-task-correctness-oracle-v1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "author_a_raw_sha256",
+    "obligations",
+    "final_state_predicates",
+    "hidden_from_generator_and_arms"
+  ],
+  "type": "object"
+}

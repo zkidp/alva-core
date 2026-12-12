@@ -1,0 +1,197 @@
+(module
+  (name "t07.store")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Record load save due report roundtrip main)
+
+  ;; T07 base v1: maintenance store, 3-field line format id:hours:status.
+  ;; due = active AND hours >= 200. Malformed lines rejected with
+  ;; E_T07_BAD_LINE. The task adds a `last_service` field (4-field format)
+  ;; with full backward compatibility for legacy 3-field lines.
+
+  (type Record
+    (record
+      (field id (prim string))
+      (field hours (prim i64))
+      (field status (prim string))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn parse_hours
+    (params (param s (prim string)))
+    (returns (result (prim i64) (prim string)))
+    (pure)
+    (body
+      (let r (parse-int (ref s))
+        (if (call is-ok (ref r))
+          (let v (call unwrap (ref r))
+            (if (>= (ref v) (int 0))
+              (ok (ref v))
+              (err (string "negative"))))
+          (err (err-value (ref r)))))))
+
+  (fn bad_line
+    (params (param line (prim string)))
+    (returns (result (vec Record) (prim string)))
+    (pure)
+    (body
+      (err (call concat (string "E_T07_BAD_LINE: ") (ref line)))))
+
+  ;; v1: exactly 3 fields per line.
+  (fn parse_line
+    (params (param line (prim string)))
+    (returns (result Record (prim string)))
+    (pure)
+    (body
+      (let parts (call split (ref line) (string ":"))
+        (if (== (call len (ref parts)) (int 3))
+          (let id (call get (ref parts) (int 0))
+            (if (== (ref id) (string ""))
+              (err (string "E_T07_BAD_LINE"))
+              (let h (call parse_hours (call get (ref parts) (int 1)))
+                (if (call is-ok (ref h))
+                  (let st (call get (ref parts) (int 2))
+                    (if (or (== (ref st) (string "active"))
+                          (== (ref st) (string "retired")))
+                      (ok (record Record
+                            (id (ref id))
+                            (hours (call unwrap (ref h)))
+                              (status (ref st))))
+                      (err (string "E_T07_BAD_LINE"))))
+                    (err (string "E_T07_BAD_LINE"))))))
+              (err (string "E_T07_BAD_LINE"))))))
+
+  (fn load
+    (params (param text (prim string)))
+    (returns (result (vec Record) (prim string)))
+    (pure)
+    (body
+      (let lines (call split (ref text) (string "\n"))
+        (fold i (range (int 0) (call len (ref lines)))
+          (acc out (result (vec Record) (prim string)) (ok (vec Record)))
+          (let ln (call get (ref lines) (ref i))
+            (if (== (ref ln) (string ""))
+              (ref out)
+              (if (call is-ok (ref out))
+                (let pr (call parse_line (ref ln))
+                  (if (call is-ok (ref pr))
+                    (ok (call append (call unwrap (ref out)) (call unwrap (ref pr))))
+                    (err (call concat (string "E_T07_BAD_LINE: ") (ref ln)))))
+                (ref out))))))))
+
+  (fn save
+    (params (param records (vec Record)))
+    (returns (prim string))
+    (pure)
+    (body
+      (let lines
+        (fold i (range (int 0) (call len (ref records)))
+          (acc out (vec (prim string)) (vec (prim string)))
+          (let r (call get (ref records) (ref i))
+            (call append (ref out)
+              (call concat (field (ref r) "id")
+                (call concat (string ":")
+                  (call concat (call to-string (field (ref r) "hours"))
+                    (call concat (string ":") (field (ref r) "status"))))))))
+        (call join (ref lines) (string "\n")))))
+
+  ;; v1 due rule: active AND hours >= 200
+  (fn due
+    (params (param r Record))
+    (returns (prim bool))
+    (pure)
+    (body
+      (and (== (field (ref r) "status") (string "active"))
+        (>= (field (ref r) "hours") (int 200)))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn print_records
+    (params (param records (vec Record)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (if (== (call len (ref records)) (int 0))
+        (block
+          (call io.print (string "EMPTY"))
+          (ok (nil)))
+        (block
+          (fold i (range (int 0) (call len (ref records)))
+            (acc out (result (prim nil) (prim string)) (ok (nil)))
+            (let r (call get (ref records) (ref i))
+              (block
+                (call io.print
+                  (call concat (string "REC ")
+                    (call concat (field (ref r) "id")
+                      (call concat (string " ")
+                        (call concat (call to-string (field (ref r) "hours"))
+                          (call concat (string " ") (field (ref r) "status")))))))
+                (call io.print
+                  (call concat (string "DUE ")
+                    (call concat (field (ref r) "id")
+                      (call concat (string " ")
+                        (if (call due (ref r))
+                          (string "yes")
+                          (string "no"))))))
+                (ref out))))
+          (call io.print
+            (call concat (string "TOTAL ")
+              (call to-string (call len (ref records)))))
+          (ok (nil))))))
+
+  (fn report
+    (params (param store (prim string)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call load (ref store))
+        (if (call is-ok (ref r))
+          (call print_records (call unwrap (ref r)))
+          (block
+            (call io.print
+              (call concat (string "LOAD_ERROR ") (err-value (ref r))))
+            (ok (nil)))))))
+
+  (fn roundtrip
+    (params (param store (prim string)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call load (ref store))
+        (if (call is-ok (ref r))
+          (let r2 (call load (call save (call unwrap (ref r))))
+            (if (call is-ok (ref r2))
+              (block
+                (call io.print (string "ROUNDTRIP OK"))
+                (call print_records (call unwrap (ref r2)))
+                (ok (nil)))
+              (block
+                (call io.print
+                  (call concat (string "LOAD_ERROR ") (err-value (ref r2))))
+                (ok (nil)))))
+          (block
+            (call io.print
+              (call concat (string "LOAD_ERROR ") (err-value (ref r))))
+            (ok (nil)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T07_SCENARIO") (string "report"))
+        (let store (call fs.env_string (string "T07_STORE") (string ""))
+          (if (== (ref scenario) (string "report"))
+            (call report (ref store))
+            (if (== (ref scenario) (string "roundtrip"))
+              (call roundtrip (ref store))
+              (err (call concat (string "E_T07_UNKNOWN_SCENARIO: ") (ref scenario))))))))))

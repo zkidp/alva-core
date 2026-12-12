@@ -1,0 +1,79 @@
+{
+  "behavior_source": "demo.logic.dependent",
+  "behavior_sources": [
+    "demo.logic.evolve",
+    "demo.logic.dependent"
+  ],
+  "candidate_id": "SS2-V2R1-S08-C000",
+  "candidate_seed_sha256": null,
+  "control_seed_sha256": "1ff4c4f827d94c337211aaa7bec057662700ff199cd1fc3dd2cd70b6ab970055",
+  "dependent_entities": [
+    "demo.app.run",
+    "demo.bridge.forward"
+  ],
+  "entry_function": "demo.logic.evolve",
+  "expected_increment": 4,
+  "family": "mixed_coordination",
+  "family_contract": {
+    "cross_module": true,
+    "definition": "demo.logic.evolve",
+    "effect": "io",
+    "implemented_operations": [
+      "change_effect",
+      "change_signature",
+      "rename_entity"
+    ],
+    "module_count": 3,
+    "operation_family": "mixed_rename_signature_effect",
+    "signature_arity": 2
+  },
+  "graph_motif": {
+    "changed_node": "demo.logic.evolve",
+    "edges": [
+      [
+        "demo.app.run",
+        "demo.bridge.forward"
+      ],
+      [
+        "demo.bridge.forward",
+        "demo.logic.evolve"
+      ]
+    ],
+    "mechanically_impacted_nodes": [
+      "demo.logic.evolve",
+      "demo.app.run",
+      "demo.bridge.forward"
+    ],
+    "nodes": [
+      "demo.logic.evolve",
+      "demo.app.run",
+      "demo.bridge.forward"
+    ]
+  },
+  "index": 0,
+  "motif": "effect/signature/rename coordination",
+  "obligations": [
+    "project_check_passes",
+    "family_structural_contract_holds",
+    "independent_behavioral_oracle_holds",
+    "treatment_fidelity_holds"
+  ],
+  "population_revision": "R1",
+  "root_projection": {
+    "operation": "change_effect+change_signature+rename_entity",
+    "post_entity": "demo.logic.evolve",
+    "pre_entity": "demo.logic.compute"
+  },
+  "schema_version": "alva-v2-ss2-population-r1-transform-v1",
+  "stratum": 8,
+  "structural_required": {
+    "arity": 2,
+    "effect": "io",
+    "function": "demo.logic.evolve",
+    "pre_literal": 0
+  },
+  "study": "SS2-V2",
+  "study_seed_sha256": null,
+  "target": 4,
+  "toy_permanently_excluded": true
+}

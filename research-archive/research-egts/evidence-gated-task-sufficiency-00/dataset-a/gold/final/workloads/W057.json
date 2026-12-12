@@ -1,0 +1,76 @@
+{
+  "adjudication_note": "Independent initial judgment using title/body only; supporting material was not consulted.",
+  "authoritative_body_sha256": "dd64896fed3673f52bfd85fc5f287122319af0b3bdafb8058986361959a724b6",
+  "authoritative_title_sha256": "404e8a1d6658a00eb6968ebde91c945ecdf499b0122e26d4a121aae14528712b",
+  "bundle_manifest_sha256": "727b5ad1f73b4624253c381647c9eb9c2851448b072c0be0fe2c0e83fe17e8a8",
+  "candidate_id": "C067",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "NONE",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Bug: mage tab completion breaks for namespaced targets (zsh)",
+          "source": "title"
+        },
+        {
+          "exact_text": "I was expecting tab completion to produce this instead (newlines vs. spaces notwithstanding):",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "W057-O1",
+      "proposition": "Zsh completion must preserve and complete every namespaced Mage target rather than treating the first target as a description and dropping the rest.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "Rule 6: authoritative title/body state a correctness-relevant target-state proposition without inventing an outcome."
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_AND_ALL_GATES_NO_OR_NOT_APPLICABLE",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "The relevant externally observable operation and required outcome are sufficiently determined; missing implementation detail alone is not an API-contract gap under rule 5.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "The obligation is scoped to the named operation/case rather than an unspecified conceptual case universe.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "The obligation does not depend on an incompletely enumerated application state machine.",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "The authoritative evidence identifies the relevant operation, input, event, or an unconditional target behavior.",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "W057-O1"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 558,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "magefile/mage",
+  "repository_id": 104261253,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Zsh completion must preserve and complete every namespaced Mage target rather than treating the first target as a description and dropping the rest.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W057-O1"
+  ],
+  "workload_id": "W057"
+}

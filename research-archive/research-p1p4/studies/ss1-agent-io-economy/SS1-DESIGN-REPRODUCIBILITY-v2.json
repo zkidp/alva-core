@@ -1,0 +1,33 @@
+{
+  "schema_version": "ss1-design-reproducibility-v2",
+  "study": "SS1_AGENT_IO_ECONOMY",
+  "replay_status": "PASS_BYTE_IDENTICAL",
+  "replayed_commit": "3ab57e021c44292f528b3b03ee49a5bad0747797",
+  "git_archive_sha256": "0a3f6b4affa5aaacf51104e9809378adb4f00e69a3613617b142d591e492a36b",
+  "replay_timestamp_utc": "2026-09-04T17:05:15Z",
+  "environment": {
+    "host": "independent Linux execution server",
+    "container_image": "python:3.12-slim",
+    "python": "3.12.14",
+    "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.41",
+    "numpy": "2.3.3",
+    "scipy": "1.16.2"
+  },
+  "simulation": {
+    "grid_simulations_per_scenario": 5000,
+    "primary_null_boundary_simulations": 50000,
+    "validator_checks_passed": 13,
+    "validator_checks_total": 13
+  },
+  "byte_identical_outputs": {
+    "derived/SS1-POWER-CORRECTNESS.csv": "c4099239196a6ef302412bd4727c8fa926a6fb0f659fe9e3ddfb1e68cbdb1e3a",
+    "derived/SS1-POWER-TOKENS.csv": "c7271e828702dd024714169d15502399a2ee330e19aa94f9632186ec7b27ba76",
+    "derived/SS1-POWER-JOINT.csv": "7adfea82aeca90958b0fb6080df1e9dcf0bc7491fa50226174e2458d67bc3cc6",
+    "derived/SS1-POWER-SUMMARY.json": "4027d9e7a15c5559e4a81df405bd9452e361d978118441bec510c9cb9aea99c4",
+    "derived/SS1-PRIMARY-SIZE-VALIDATION.json": "81310586078629d3b075e1bec81109e17306e149b9af55c642d612ce9dbf2b25",
+    "SS1-DESIGN-VALIDATOR.json": "e9606bf89f2ef7628eeb64f68d0406d4682dc382f0200aae28c221f51306b0a9"
+  },
+  "portability_erratum": "SS1-REPLAY-PORTABILITY-ERRATUM-01.md",
+  "model_calls": 0,
+  "authorization_effect": "NONE; design replay only"
+}

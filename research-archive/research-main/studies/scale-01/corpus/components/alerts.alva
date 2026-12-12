@@ -1,0 +1,105 @@
+module observability.alerts version "1";
+dep observability.telemetry "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Rule, State, Notification, evaluate, acknowledge, silence, resolve, notifications, smoke;
+type Rule = record { id: string, threshold: i64, recovery: i64, consecutive: i64, minimum_samples: i64, cooldown: i64, severity: string, enabled: bool };
+type State = record { rule: string, phase: string, failures: i64, successes: i64, since: i64, last_notification: i64, acknowledged_by: string, silenced_until: i64 };
+type Notification = record { rule: string, at: i64, severity: string, kind: string, observed: i64, recipient: string };
+type Evaluation = record { state: State, messages: vec<Notification> };
+type Route = record { severity: string, recipient: string, enabled: bool, starts: i64, ends: i64 };
+fn validate_rule(rule: Rule) -> result<nil, string> pure {
+  if rule.id == "" || rule.recovery > rule.threshold || rule.consecutive <= 0 || rule.minimum_samples <= 0 || rule.cooldown < 0 { err("invalid alert rule") } else {
+    if rule.severity != "info" && rule.severity != "warning" && rule.severity != "critical" { err("invalid severity") } else { ok(nil) }
+  }
+}
+fn initial(rule: Rule, now: i64) -> State pure {
+  State { rule: rule.id, phase: "healthy", failures: 0, successes: 0, since: now, last_notification: 0 - 1, acknowledged_by: "", silenced_until: 0 }
+}
+fn notify_allowed(rule: Rule, state: State, now: i64) -> bool pure {
+  state.silenced_until <= now && state.acknowledged_by == "" && (state.last_notification < 0 || now - state.last_notification >= rule.cooldown)
+}
+fn notifications(rule: Rule, state: State, routes: vec<Route>, now: i64, kind: string, observed: i64) -> vec<Notification> pure {
+  if !notify_allowed(rule, state, now) { vec<Notification>[] } else {
+    for i in range(0, len(routes)) with messages: vec<Notification> = vec<Notification>[] {
+      let route = get(routes, i);
+      if route.enabled && (route.severity == "*" || route.severity == rule.severity) && route.starts <= now && (route.ends == 0 || route.ends > now) {
+        let duplicate = any message in messages { message.recipient == route.recipient };
+        if duplicate || route.recipient == "" { messages } else {
+          append(messages, Notification { rule: rule.id, at: now, severity: rule.severity, kind: kind, observed: observed, recipient: route.recipient })
+        }
+      } else { messages }
+    }
+  }
+}
+fn firing(rule: Rule, state: State, routes: vec<Route>, value: i64, now: i64) -> Evaluation pure {
+  let failures = state.failures + 1;
+  let phase = if failures >= rule.consecutive { "firing" } else { "pending" };
+  let since = if state.phase == "healthy" || state.phase == "no_data" { now } else { state.since };
+  let next = State { ..state, phase: phase, failures: failures, successes: 0, since: since };
+  let messages = if phase == "firing" { notifications(rule, next, routes, now, "firing", value) } else { vec<Notification>[] };
+  Evaluation { state: State { ..next, last_notification: if len(messages) > 0 { now } else { state.last_notification } }, messages: messages }
+}
+fn recovering(rule: Rule, state: State, routes: vec<Route>, value: i64, now: i64) -> Evaluation pure {
+  let successes = state.successes + 1;
+  let healthy = successes >= rule.consecutive || state.phase == "pending" || state.phase == "no_data";
+  let phase = if healthy { "healthy" } else { state.phase };
+  let next = State { ..state, phase: phase, failures: 0, successes: successes, since: if healthy { now } else { state.since } };
+  let messages = if healthy && state.phase == "firing" { notifications(rule, State { ..next, acknowledged_by: "" }, routes, now, "resolved", value) } else { vec<Notification>[] };
+  Evaluation { state: State { ..next, acknowledged_by: if healthy { "" } else { state.acknowledged_by }, last_notification: if len(messages) > 0 { now } else { state.last_notification } }, messages: messages }
+}
+fn evaluate(rule: Rule, state: State, samples: vec<observability.telemetry.Sample>, routes: vec<Route>, now: i64) -> result<Evaluation, string> pure {
+  validate_rule(rule)?;
+  if state.rule != rule.id || now < state.since { err("alert state mismatch") } else {
+    if !rule.enabled { ok(Evaluation { state: initial(rule, now), messages: vec<Notification>[] }) } else {
+      let summary = observability.telemetry.aggregate(samples);
+      if len(samples) < rule.minimum_samples || !is_ok(summary) {
+        ok(Evaluation { state: State { ..state, phase: "no_data", failures: 0, successes: 0, since: now }, messages: vec<Notification>[] })
+      } else {
+        let value = unwrap(summary).mean;
+        if value > rule.threshold { ok(firing(rule, state, routes, value, now)) } else {
+          if value <= rule.recovery { ok(recovering(rule, state, routes, value, now)) } else {
+            ok(Evaluation { state: State { ..state, successes: 0, failures: 0 }, messages: vec<Notification>[] })
+          }
+        }
+      }
+    }
+  }
+}
+fn acknowledge(state: State, user: string) -> result<State, string> pure {
+  if state.phase != "firing" || user == "" { err("alert cannot be acknowledged") } else { ok(State { ..state, acknowledged_by: user }) }
+}
+fn silence(state: State, until: i64, now: i64) -> result<State, string> pure {
+  if until <= now { err("silence must end in future") } else { ok(State { ..state, silenced_until: until }) }
+}
+fn unsilence(state: State) -> State pure { State { ..state, silenced_until: 0 } }
+fn resolve(state: State, now: i64) -> result<State, string> pure {
+  if now < state.since { err("time moved backwards") } else { ok(State { ..state, phase: "healthy", failures: 0, successes: 0, since: now, acknowledged_by: "" }) }
+}
+fn severity_rank(severity: string) -> i64 pure { if severity == "critical" { 3 } else { if severity == "warning" { 2 } else { if severity == "info" { 1 } else { 0 } } } }
+fn deduplicate(messages: vec<Notification>) -> vec<Notification> pure {
+  for i in range(0, len(messages)) with output: vec<Notification> = vec<Notification>[] {
+    let message = get(messages, i);
+    if any previous in output { previous.rule == message.rule && previous.recipient == message.recipient && previous.kind == message.kind } { output } else { append(output, message) }
+  }
+}
+fn package_rule(package: build.model.Package) -> Rule pure {
+  Rule { id: concat("build:", package.name), threshold: 0, recovery: 0, consecutive: 2, minimum_samples: 1, cooldown: 60, severity: "critical", enabled: true }
+}
+fn response(state: State) -> store.model.RouteResult pure { store.model.text_response(200, to_bytes(concat(state.rule, concat(":", state.phase)))) }
+fn rule() -> Rule pure { Rule { id: "cpu", threshold: 80, recovery: 60, consecutive: 2, minimum_samples: 1, cooldown: 0, severity: "warning", enabled: true } }
+fn routes() -> vec<Route> pure { vec<Route>[Route { severity: "*", recipient: "ops", enabled: true, starts: 0, ends: 0 }] }
+fn samples(value: i64) -> vec<observability.telemetry.Sample> pure { vec<observability.telemetry.Sample>[observability.telemetry.Sample { at: 1, value: value, host: "host", label: "cpu" }] }
+fn pending() -> State pure { unwrap(evaluate(rule(), initial(rule(), 0), samples(90), routes(), 1)).state }
+fn active() -> State pure { unwrap(evaluate(rule(), pending(), samples(90), routes(), 2)).state }
+fn smoke() -> bool pure { pending().phase == "pending" && active().phase == "firing" }
+test debounce { smoke() }
+test first_notification { len(unwrap(evaluate(rule(), pending(), samples(90), routes(), 2)).messages) == 1 }
+test recovery_debounce { unwrap(evaluate(rule(), active(), samples(50), routes(), 3)).state.phase == "firing" }
+test recovery { let state = unwrap(evaluate(rule(), active(), samples(50), routes(), 3)).state; unwrap(evaluate(rule(), state, samples(50), routes(), 4)).state.phase == "healthy" }
+test acknowledgment_suppresses { len(unwrap(evaluate(rule(), unwrap(acknowledge(active(), "alice")), samples(90), routes(), 3)).messages) == 0 }
+test silence_suppresses { len(unwrap(evaluate(rule(), unwrap(silence(active(), 10, 2)), samples(90), routes(), 3)).messages) == 0 }
+test silence_boundary { len(unwrap(evaluate(rule(), unwrap(silence(active(), 10, 2)), samples(90), routes(), 10)).messages) == 1 }
+test missing_data { unwrap(evaluate(rule(), active(), vec<observability.telemetry.Sample>[], routes(), 3)).state.phase == "no_data" }
+test invalid_hysteresis { !is_ok(validate_rule(Rule { ..rule(), recovery: 81 })) }
+test disabled { unwrap(evaluate(Rule { ..rule(), enabled: false }, active(), samples(90), routes(), 3)).state.phase == "healthy" }

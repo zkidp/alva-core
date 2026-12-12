@@ -1,0 +1,34 @@
+{
+  "schema_version": "alva-substrate-studies-v2-power-repro-validation-v1",
+  "status": "DESIGN_CONSISTENCY_PASS_STATISTICAL_REQUALIFICATION_PENDING",
+  "model_calls": 0,
+  "session_arithmetic": {
+    "SS1_V2": {"formal": 720, "pilot": 64, "formula_formal": "120*2*3", "formula_pilot": "16*2*2"},
+    "SS2_V2": {"formal": 864, "pilot": 96, "formula_formal": "96*3*3", "formula_pilot": "16*3*2"},
+    "SS3_V2": {"formal": 864, "pilot": 96, "formula_formal": "72*3*2*2", "formula_pilot": "8*3*2*2"}
+  },
+  "candidate_capacity": {
+    "SS1_V2": {"strata": 8, "per_stratum": 25, "total": 200},
+    "SS2_V2": {"strata": 8, "per_stratum": 22, "total": 176},
+    "SS3_V2": {"strata": 8, "per_stratum": 16, "total": 128}
+  },
+  "primary_rules": {
+    "SS1_V2": "IUT: correctness NI margin 0.075 AND token ratio below 0.90; nominal one-sided alpha 0.04 each",
+    "SS2_V2": "R-S mean correctness gain above 0.05; one-sided alpha 0.05",
+    "SS3_V2": "A-G mean safe-integration gain above 0.10; one-sided alpha 0.05"
+  },
+  "carry_forward": {
+    "SS1_power": "NOT_VALID_FOR_EXECUTION_RECALIBRATE_FOR_TRANSACTIONAL_TEXT_V2",
+    "SS2_power": "PLANNING_ONLY_REVALIDATE_AFTER_GENERATED_POPULATION_PARAMETERS_FREEZE",
+    "SS3_power": "PLANNING_ONLY_REVALIDATE_AFTER_GENERATED_POPULATION_PARAMETERS_FREEZE"
+  },
+  "required_before_pilot": [
+    "freeze final V2 population distribution assumptions",
+    "rerun deterministic power grids",
+    "run expanded null-boundary primary-test size simulations",
+    "freeze scripts, configs, environment and outputs by SHA-256",
+    "independent reviewer closure"
+  ],
+  "pilot": "NOT_AUTHORIZED",
+  "formal": "NOT_AUTHORIZED"
+}

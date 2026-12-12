@@ -1,0 +1,41 @@
+{
+  "schema_version": "alva-v2-formal-harness-repair-01-v1",
+  "status": "PROOF_PASS",
+  "repair_timing": "POST_FORMAL_START_PRE_FORMAL_COMPLETION",
+  "repair_type": "PROSPECTIVE_PROVIDER_COMPATIBILITY_REPAIR",
+  "defect_classification": "PROVIDER-COMPATIBILITY / BUDGET-BOUNDARY HARNESS DEFECT",
+  "historical_head": "d50c72c92fc3bd646693802a8a6c9689f4b8798c",
+  "package_freeze_commit": "ce87741ff15f1d375aa1845d7f0f434f038f47b9",
+  "affected_session_id": "LUNA-V2-FORMAL-CF1720F24AB0A18AFD29454E",
+  "provider_min_max_output_tokens": 16,
+  "termination_disposition": "SESSION_BUDGET_EXHAUSTED",
+  "termination_reason_code": "PROVIDER_MINIMUM_UNREACHABLE_WITHIN_FROZEN_BUDGET",
+  "binding_budget": "TOTAL_TOKEN",
+  "proof": {
+    "A": {"status": "PASS", "statement": "Historical remaining output budget is 25,988.", "calculation": "32768 - 6780 = 25988"},
+    "B": {"status": "PASS", "statement": "Historical remaining total-token budget is 3.", "calculation": "120000 - 119997 = 3"},
+    "C": {"status": "PASS", "statement": "Historical effective next-request cap is 3.", "calculation": "min(25988, 3) = 3"},
+    "D": {"status": "PASS", "statement": "The preserved provider error requires max_output_tokens >= 16.", "evidence_sha256": "753852bef561d340d0d221517afb5203e29bdd51c6c48f17129902b89e3d035c"},
+    "E": {"status": "PASS", "statement": "No provider-valid request can be formed within the two frozen remaining budget constraints."},
+    "F": {"status": "PASS", "statement": "Setting max_output_tokens to 16 would exceed the effective frozen cap by 13 and is forbidden."},
+    "G": {"status": "PASS", "statement": "The first 24 requests and their tool effects are evaluated evidence; replay from request 1 would violate exactly-once semantics."},
+    "H": {"status": "PASS", "statement": "The defect is confined to request admission; task, treatment, population, verifier, endpoint, SESOI, formal statistics, and hypothesis are unchanged."}
+  },
+  "declarations": {
+    "scientific_outcome_dependent": false,
+    "changes_population": false,
+    "changes_membership": false,
+    "changes_treatment": false,
+    "changes_task": false,
+    "changes_verifier": false,
+    "changes_endpoint": false,
+    "changes_sesoi": false,
+    "changes_formal_statistics": false,
+    "changes_output_budget": false,
+    "changes_total_token_budget": false,
+    "changes_model": false,
+    "changes_reasoning_effort": false,
+    "reruns_valid_sessions": false,
+    "historical_incomplete_freeze_overwritten": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "alva.bcm.prototype-demonstrations.v1",
+  "command": "python -m unittest discover prototype/tests -v",
+  "tests": 10,
+  "passed": 10,
+  "scenarios": [
+    {"scenario":"legal behavior-preserving modification","expected":"old receipt stale; new verification PASS","actual":"PASS"},
+    {"scenario":"behavioral error","expected":"FAIL receipt retained as current failure","actual":"PASS"},
+    {"scenario":"unrelated selected-file modification","expected":"STALE_EVIDENCE","actual":"PASS","limitation":"full selected-tree binding is conservative"},
+    {"scenario":"unauthorized contract weakening","expected":"SPEC_CHANGED_REVIEW_REQUIRED","actual":"PASS"},
+    {"scenario":"verification timeout","expected":"UNKNOWN_TIMEOUT","actual":"PASS"},
+    {"scenario":"unsupported verifier","expected":"UNKNOWN_UNSUPPORTED","actual":"PASS"},
+    {"scenario":"non-contract verifier exit","expected":"UNKNOWN_VERIFIER_ERROR","actual":"PASS"},
+    {"scenario":"expired evidence after source edit","expected":"STALE_EVIDENCE","actual":"PASS"},
+    {"scenario":"receipt modification","expected":"INVALID_RECEIPT_DIGEST","actual":"PASS"},
+    {"scenario":"verifier identity changed","expected":"VERIFIER_CHANGED_REVERIFY_REQUIRED","actual":"PASS"}
+  ],
+  "public_case_demo": "PUBLIC-RECEIPT-DEMO.json",
+  "experimental_provider_generation_calls": 0,
+  "codex_development_assistance": true,
+  "paid_batch_experiments": 0
+}

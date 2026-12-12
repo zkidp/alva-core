@@ -1,0 +1,2351 @@
+== B001 | gorilla/mux#781 | dims=['candidate_obligations']
+TITLE: [BUG] Semicolon unduly acts as separator for query parameters (thereby creating a parser differential)
+BODY: ### Is there an existing issue for this?
+
+- [x] I have searched the existing issues
+
+### Current Behavior
+
+[The `(*Router).Queries` method](https://pkg.go.dev/github.com/gorilla/mux#Router.Queries) splits query-parameter pairs on both ampersands and semicolons.
+
+### Expected Behavior
+
+Up to (excl.) commit 75dcda0896e109a2a22c9315bca3bb21b87b2ba5, gorilla/mux to relied on net/url (Go 1.12, at that time of that commit) for parsing the query string. That commit introduced a query-string parser based on net/url but modified for performance.
+
+net/url used to split query params on both ampersands and semicolons, but it now ([since Go 1.17](https://go.dev/doc/go1.17#semicolons)) only splits query-param pairs on ampersands, in compliance with [the URL Living Standard](https://url.spec.whatwg.org/#urlencoded-parsing).
+
+I expect gorilla/mux to follow suit, and the sooner the better.
+
+### Steps To Reproduce
+
+Run the following server locally:
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+
+	"github.com/gorilla/mux"
+)
+
+func main() {
+	r := mux.NewRouter()
+	r.HandleFunc("/", handle).Queries("foo", "{foo}", "bar", "{bar}")
+	http.Handle("/", r)
+	if err := http.ListenAndServe(":8080", r); err != http.ErrServerClosed {
+		log.Fatal(err)
+	}
+}
+
+func handle(w http.ResponseWriter, r *http.Request) {
+	vars := mux.Vars(r)
+	fmt.Fprintln(w, vars["foo"], vars["bar"])
+}
+```
+
+Then run the following command in your shell:
+
+```shell
+curl -v 'localhost:8080/?foo=foo;bar=bar'
+```
+
+Actual output:
+
+```http
+HTTP/1.1 200 OK
+-snip-
+ 
+foo bar
+```
+
+Expected output:
+
+```http
+HTTP/1.1 404 Not Found
+-snip-
+```
+
+### Anything else?
+
+Although splitting query-param pairs on both ampersands and semicolons is harmless in isolation, it creates interoperability issues when gorilla/mux is used in conjunction with other tools that only split query-param pairs on ampersands (and not on semicolons). Such a _parser differential_ can indeed open the door to security vulnerabilities, such as [Web cache poisoning](https://portswigger.net/web-security/web-cache-poisoning) (via [query-parameter cloaking](https://www.youtube.com/watch?v=bDxYWGxuVqE&t=25m40s)) and [broken access control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/).
+
+Broken access control, in particular, is a real risk for programmes that rely on both net/url and mux.Vars for parsing the query string; you may believe that such programmes are rare, but take a look at the Minio project, which does [rely on such a mix](https://github.com/minio/minio/blob/42d4ab2a0ab56bf4953e6fb77a8268d478d2df32/cmd/bucket-replication-handlers.go#L453). For instance, consider the simple server below:
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+	"strings"
+
+	"github.com/gorilla/mux"
+)
+
+func main() {
+	r := mux.NewRouter()
+	r.HandleFunc("/delete", handleDelete).Methods(http.MethodDelete).Queries("id", "{id:[0-9]+}")
+	http.Handle("/", r)
+	if err := http.ListenAndServe(":8080", r); err != http.ErrServerClosed {
+		log.Fatal(err)
+	}
+}
+
+func handleDelete(w http.ResponseWriter, r *http.Request) {
+	if !isAuthorized(w, r) {
+		return
+	}
+	id := mux.Vars(r)["id"]
+	fmt.Fprintf(w, "resource %s deleted\n", id)
+}
+
+func isAuthorized(w http.ResponseWriter, r *http.Request) bool {
+	token, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+	if !ok {
+		w.WriteHeader(http.StatusUnauthorized)
+		return false
+	}
+	id := r.URL.Query().Get("id")
+	// simplified auth implementation (for the sake of this example)
+	const authorizedId = "1" // ID of the only resource that users are allowed to interact with
+	if id != authorizedId || id != token {
+		w.WriteHeader(http.StatusForbidden)
+		return false
+	}
+	return true
+}
+```
+
+Here, the intention is to only allow access to the resource identified by `1`. Let's try it:
+
+```shell
+$ curl -w "%{http_code}\n" \
+  -X DELETE \
+  -H 'Authorization: Bearer 1' 'localhost:8080/delete?id=1'
+resource 1 deleted
+200
+$ curl -w "%{http_code}\n" \
+  -X DELETE \
+  -H 'Authorization: Bearer 2' 'localhost:8080/delete?id=2'
+403
+```
+
+So far, so good. But an attacker could delete a resource he or she doesn't own (e.g. the resource of ID `42`) like this:
+
+```shell
+$ curl -w "%{http_code}\n" \
+  -X DELETE \
+  -H 'Authorization: Bearer 1' 'localhost:8080/delete?a;id=42&id=1'
+resource 42 deleted
+200
+```
+
+The problem is that `r.URL.Query().Get("id") == "1"`, whereas `mux.Vars(r)["id"] == "42"`. 😬 
+
+---
+
+Reasons why I'm not reporting this as a security vulnerability:
+- As pointed out above, this behaviour is harmless as far as gorilla/mux is used strictly in isolation; it only becomes problematic if gorilla/mux is used with other tools.
+- I filed a security advisory about [gorilla/handlers](https://github.com/gorilla/handlers) on GitHub as far back as last December but never heard back from the maintainers. Filing an issue on GitHub and opening a PR may be my best shot at raising awareness of this specific problem with gorilla/mux and fixing it.
+
+---
+
+Regarding remediation, you have several possible approaches: 
+
+1. Do nothing, other than warning your users about the risk of such a parser differential.
+2. Release a new minor version that introduces a router option (perhaps one named `StrictQueryParamSep`) for only using ampersands (as opposed to ampersands _and_ semicolons) as query-param separators. Use `false` as the default value for the time being. Give gorilla/mux users some time to migrate their clients (to no longer rely on semicolons as a query-param separators). Then, in a subsequent minor version, switch the option's default value to `true`.
+3. Same as 2, but use `true` as the option's default value straight away, without any transition period.
+4. Release a new minor version that outright drops all support for semicolons as query-param separators.
+
+I think option 4 is safest, but breaking existing clients that rely on this behaviour is a risk; similar remark about option 3. On the other hand, option 1 seems callous. The best compromise may be option 2; I have implemented the latter in my local clone of the project and I'm ready to fire a PR.
+
+The only element that gives me pause is that gorilla/mux lacks a changelog. If we go through with this fix, how are users going to be notified that the new version comes with a behavioural change?
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I expect gorilla/mux to follow suit, and the sooner the better.", "prop": "gorilla/mux query-parameter parsing should split pairs on ampersands only (not semicolons), matching net/url since Go 1.17", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B001-O1", "span": "splits query-parameter pairs on both ampersands and semicolons.", "prop": "The (*Router).Queries method currently splits query-parameter pairs on both ampersands and semicolons.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}, {"id": "B001-O2", "span": "I expect gorilla/mux to follow suit, and the sooner the better.", "prop": "gorilla/mux query-string parsing must split query-parameter pairs only on ampersands (not semicolons), following net/url's post-Go-1.17 behavior.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: title/body assert a correctness-relevant required target-state semantic proposition (expected behavior) that preserves its modality without inventing an outcome"]}]
+ADJ2BLIND gates: {"B001-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B002 | gorilla/handlers#253 | dims=['candidate_obligations']
+TITLE: [BUG] Allowing methods that are not uppercase should be possible but isn't 
+BODY: ### Is there an existing issue for this?
+
+- [X] I have searched the existing issues
+
+### Current Behavior
+
+Although method names are case-sensitive, Gorilla's CORS middleware takes the non-standard approach of [normalising method names by uppercasing them](https://github.com/gorilla/handlers/blob/02b3ca3432ded5ecc34ba10c90017113835a1ec0/cors.go#L215). Such unwarranted case normalisation causes problems for clients that send requests whose method is not uppercase—and not some case-insensitive match for one of `DELETE`, `GET`, `HEAD`, `OPTIONS`, `POST`, or `PUT`, [names for which the Fetch standard carves out an exception](https://fetch.spec.whatwg.org/#concept-method-normalize).
+
+### Expected Behavior
+
+Gorilla should not normalise the case of allowed method names.
+
+### Steps To Reproduce
+
+Here is a (failing) test case that illustrates the problem:
+
+```go
+func TestHandlePreflightLowercaseAllowedMethod(t *testing.T) {
+	const (
+		origin = "https://foo.com"
+		method = "patch"
+	)
+	req, _ := http.NewRequest(http.MethodOptions, "http://example.com/foo", nil)
+	req.Header.Add("Origin", origin)
+	req.Header.Add("Access-Control-Request-Method", method)
+
+	rr := httptest.NewRecorder()
+
+	testHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {})
+
+	cors := CORS(
+		AllowedOrigins([]string{origin}),
+		AllowedMethods([]string{method}),
+	)
+	cors(testHandler).ServeHTTP(rr, req)
+	resp := rr.Result()
+
+	if got, want := resp.StatusCode, http.StatusOK; got != want {
+		t.Errorf("bad status: got %v want %v", got, want)
+	}
+
+	header := resp.Header.Get(corsAllowMethodsHeader)
+	if got, want := header, method; got != want {
+		t.Errorf("bad header: expected %q method header, got %q", want, got)
+	}
+}
+```
+
+Current result:
+
+```shell
+$ go test -run ^TestHandlePreflightLowercaseAllowedMethod$ github.com/gorilla/handlers
+--- FAIL: TestHandlePreflightLowercaseAllowedMethod (0.00s)
+    cors_test.go:210: bad status: got 405 want 200
+    cors_test.go:215: bad header: expected "patch" method header, got ""
+FAIL
+FAIL    github.com/gorilla/handlers     0.790s
+FAIL
+```
+
+### Anything else?
+
+More about this topic in [one of my recent blog posts](https://jub0bs.com/posts/2023-02-08-fearless-cors/#violation-of-the-case-sensitivity-of-method-names).
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Gorilla should not normalise the case of allowed method names.", "prop": "CORS middleware should not uppercase/normalise allowed HTTP method names", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B002-O1", "span": "Although method names are case-sensitive, Gorilla's CORS middleware takes the non-standard approach of [normalising method names by uppercasing them]", "prop": "Gorilla's CORS middleware currently normalizes allowed method names by uppercasing them.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not imply a required inverse behavior"]}, {"id": "B002-O2", "span": "Gorilla should not normalise the case of allowed method names.", "prop": "Gorilla's CORS middleware must not normalize (uppercase) the case of allowed method names.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior states a required target-state semantic proposition (case-sensitive preservation of allowed method names)"]}]
+ADJ2BLIND gates: {"B002-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B003 | connectrpc/connect-go#924 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Possibility to register procedure handlers separately
+BODY: **Is your feature request related to a problem? Please describe.**
+
+This is some example generated code I'm working around:
+
+```go
+func NewCheckServiceHandler(svc CheckServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	checkServiceMethods := v1alpha2.File_ory_keto_relation_tuples_v1alpha2_check_service_proto.Services().ByName("CheckService").Methods()
+	checkServiceCheckHandler := connect.NewUnaryHandler(
+		CheckServiceCheckProcedure,
+		svc.Check,
+		connect.WithSchema(checkServiceMethods.ByName("Check")),
+		connect.WithHandlerOptions(opts...),
+	)
+	checkServiceBatchCheckHandler := connect.NewUnaryHandler(
+		CheckServiceBatchCheckProcedure,
+		svc.BatchCheck,
+		connect.WithSchema(checkServiceMethods.ByName("BatchCheck")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/ory.keto.relation_tuples.v1alpha2.CheckService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case CheckServiceCheckProcedure:
+			checkServiceCheckHandler.ServeHTTP(w, r)
+		case CheckServiceBatchCheckProcedure:
+			checkServiceBatchCheckHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+```
+
+There are multiple problems I currently run into:
+
+1. I have a middleware for collecting prometheus metrics which uses `req.Pattern` as a label. I register the handler in the recommended way: `r.Handle(relationtuplesconnect.NewCheckServiceHandler(h))`. However, this means that the `req.Pattern` will only be the service name _excluding_ the procedure name, therefore it is missing some of the information I need later.
+Note that while the request path could be used for connect endpoints, there is no good way to know if the request will be handled by a connect handler or another one on servers with other handler types.
+2. The not-found handler is hard-coded to `http.NotFound`, but that is not compatible with my already existing clients.
+
+**Describe the solution you'd like**
+
+Ideally there would be a way to easily register the `*connect.Handler`s for each procedure directly on the mux, without a separate routing level in the generated code.
+
+**Describe alternatives you've considered**
+
+The obvious alternative is to duplicate the generated code and directly registering the handlers, or fork the generator to produce my own variant of the server setup boilerplate.
+
+**Additional context**
+
+-
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Ideally there would be a way to easily register the `*connect.Handler`s for each procedure directly on the mux, without a separate routing level in the generated code.", "prop": "connect should provide a way to register per-procedure handlers directly on the mux", "modality": "conditional", "validity": "NO", "rules": ["2", "4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B003-O1", "span": "this means that the `req.Pattern` will only be the service name _excluding_ the procedure name, therefore it is missing some of the information I need later.", "prop": "The generated handler registers the whole service such that req.Pattern excludes the procedure name.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: description of current behavior does not by itself create a required obligation"]}, {"id": "B003-O2", "span": "The not-found handler is hard-coded to `http.NotFound`, but that is not compatible with my already existing clients.", "prop": "The generated server boilerplate hard-codes the not-found handler to http.NotFound.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B003-O3", "span": "Ideally there would be a way to easily register the `*connect.Handler`s for each procedure directly on the mux, without a separate routing level in the generated code.", "prop": "There should be a way to easily register connect.Handlers for each procedure directly on the mux without a separate routing level in generated code.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: provisional/ideal modality is preserved as a proposed target state", "rule6: title/body assert a proposed target-state semantic proposition (feature request) without inventing an outcome"]}]
+ADJ2BLIND gates: {"B003-O3": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B004 | twitchtv/twirp#330 | dims=['candidate_obligations']
+TITLE: Go package imported twice if proto package split into multiple files
+BODY: If this is intended behavior, my bad. I tried searching through issues and I couldn't find much.
+
+I have the following proto file (where I have just services defined):
+```proto
+// file services.proto
+syntax = "proto3";
+
+package rpc;
+option go_package = "github.com/lrstanley/spectrograph/internal/rpc";
+
+import "google/protobuf/empty.proto";
+import "internal/models/protos/servers.proto";
+import "internal/models/protos/worker.proto";
+
+service Worker {
+    rpc Health(google.protobuf.Empty) returns (models.WorkerHealth); // models.WorkerHealth being from worker.proto
+    rpc UpdateServer(models.ServerDiscordData) returns (google.protobuf.Empty); // models.ServerDiscordData being from servers.proto
+    rpc UpdateServerStatus(models.ServerStatus) returns (google.protobuf.Empty); // models.ServerStatus being from servers.proto
+}
+```
+
+It has two imports:
+
+```proto
+import "internal/models/protos/servers.proto";
+import "internal/models/protos/worker.proto";
+```
+
+Both of these imports are within the same directory of eachother, but not in the directory of the services/twirp files, and both actually specify the same `go_package` and `package` line, as they're only split into multiple files given the size and specific-scope of the messages:
+
+```proto
+// file: servers.proto
+syntax = "proto3";
+
+package models;
+option go_package = "github.com/lrstanley/spectrograph/internal/models";
+
+[... server-specific messages defined below...]
+```
+
+```proto
+// file: worker.proto
+syntax = "proto3";
+
+package models;
+option go_package = "github.com/lrstanley/spectrograph/internal/models";
+
+[... worker-specific messages defined below...]
+```
+
+I am able to import both and use them successfully. However, I noticed the generated `*.twirp.go` files have:
+```go
+import models "github.com/lrstanley/spectrograph/internal/models"
+import models1 "github.com/lrstanley/spectrograph/internal/models"
+```
+
+And reference the same `go_package` as multiple imports throughout the file, which can be rather confusing.
+
+This works successfully (it's supported behavior by protobuf, and from my understanding, not discouraged), however I'm wondering if we can add some logic that ensures if there are multiple imports with the same exact go package name and path, that only one line is imported?
+
+The more serious issue I suspect is: if the current behavior could cause issues for those that use `init()` functions in their Go packages, where the `*.pb.go` files are generated, as I suspect these would get executed twice. I.e. if variables or similar are initialized, this could cause weird state issues for users, where two sets of initialized state are used.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I'm wondering if we can add some logic that ensures if there are multiple imports with the same exact go package name and path, that only one line is imported?", "prop": "generated twirp code should deduplicate identical go imports", "modality": "conditional", "validity": "NO", "rules": ["2", "4"]}, {"id": "O2", "span": "The more serious issue I suspect is: if the current behavior could cause issues for those that use `init()` functions in their Go packages, where the `*.pb.go` files are generated, as I suspect these would get executed twice.", "prop": "duplicate imports could double-execute init() and should be avoided", "modality": "conditional", "validity": "NO", "rules": ["1", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B004-O1", "span": "I noticed the generated `*.twirp.go` files have:\r\n```go\r\nimport models \"github.com/lrstanley/spectrograph/internal/models\"\r\nimport models1 \"github.com/lrstanley/spectrograph/internal/models\"", "prop": "Generated twirp.go files currently emit duplicate imports for the same go package when a proto package is split across files.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B004-O2", "span": "however I'm wondering if we can add some logic that ensures if there are multiple imports with the same exact go package name and path, that only one line is imported?", "prop": "The generator should ensure that multiple imports with the same go package name and path produce only one import line.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: an implementation inquiry does not by itself create a correctness-relevant semantic obligation", "rule4: conditional/provisional phrasing ('I'm wondering if we can') is preserved and not elevated to a requirement"]}, {"id": "B004-O3", "span": "The more serious issue I suspect is: if the current behavior could cause issues for those that use `init()` functions in their Go packages, where the `*.pb.go` files are generated, as I suspect these would get executed twice.", "prop": "Duplicate imports may cause init() functions in generated pb.go packages to execute twice, creating state issues.", "modality": "SPECULATIVE", "validity": "NO", "rules": ["rule2: a speculative suspicion/question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B005 | go-kratos/kratos#3868 | dims=['candidate_obligations']
+TITLE: Kratos 命令行工具创建的模板与自身版本不匹配
+BODY: <!--
+Please answer these questions before submitting your issue. Thanks!
+For questions please use one of our forums: https://go-kratos.dev/docs/getting-started/faq
+-->
+
+#### What happened:
+使用 v2.9.2 版本的 kratos 命令行工具创建项目（kratos new）时，得到的项目模板是 kratos v3 版本的。
+
+#### What you expected to happen:
+kratos 版本应与使用的模板版本相匹配。
+
+
+#### How to reproduce it (as minimally and precisely as possible):
+1. 下载kratos: go install github.com/go-kratos/kratos/cmd/kratos/v2@latest
+2. 创建项目， 选择 service ：kratos new user
+3. 检查 main.go , 发现 import 的是 kratos v3
+
+
+#### Anything else we need to know?:
+
+<img width="1005" height="767" alt="Image" src="https://github.com/user-attachments/assets/91666252-d48d-43bb-ae91-c3fa4ea98793" />
+
+#### Environment:
+- Kratos version (use `kratos -v`):   v2.9.2
+- Go version (use `go version`):  1.26.5
+- OS (e.g: `cat /etc/os-release`): windows 10
+- Others:
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "kratos 版本应与使用的模板版本相匹配。", "prop": "kratos CLI version should match the version of the project template it generates", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B005-O1", "span": "使用 v2.9.2 版本的 kratos 命令行工具创建项目（kratos new）时，得到的项目模板是 kratos v3 版本的。", "prop": "The kratos v2.9.2 CLI currently generates projects from a v3 template.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B005-O2", "span": "kratos 版本应与使用的模板版本相匹配。", "prop": "The kratos version used by the CLI must match the version of the project template used to create the project.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition (CLI/template version match) without inventing an outcome"]}]
+ADJ2BLIND gates: {"B005-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B006 | juju/errors#64 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Juju Errors V2 Proposal 🎉
+BODY: # Introduction
+Since `juju/errors` was first concieved a lot of changes have happened in the Go errors space that are starting to be in conflict with the design of this library. We have a chance to cut a new v2 implementation of this library building on top of what is on offer in std `errors`.
+
+This issue aims to both document my thoughts around what this new library might look like and solicit further design feedback and consensus before proceeding. Being a v2 of this library there will be a number of breaking changes, the migration plan for how we move Juju to this new library if it is adopted is also documented below.
+
+This work should be considered out of band to the current concerns we have going on for Juju and it is my plan to offer up the changes to the library while traveling to get the work done and dusted.
+
+# New Design
+The new design being proposed below is taking an opinionated design on how to deal with errors that occur during program execution. Some of these opinionated elements may end up being left out of this change based on feed back recieved.
+
+## Removal Of Utility Error Types
+The first opionated change being proposed is the removal of the const error types defined in v1 of this library such as `NotFound` & `Timeout`. While these error types are useful they are far to broad in the problem they are describing and don't clearly indicate to the users of the error which specific part has failed or a reliable way to assert exact problems.
+
+If you recieve a NotFound error what exactly wasn't found and at which level in the error chain is the NotFound error located at? As apposed to package level errors that are communicating specific NotFound instances. For example:
+```go
+func PackageFunc() error {
+  if err := operation1(); err != nil {
+    return err
+  }
+  
+  if err := operation2(); err != nil {
+    return err
+  }
+}
+```
+If both `operation1` and `operation2` return errors that satisfy `errors.NotFound` then how do we know specifically what wasn't found? As opposed to:
+```go
+func operation1() error { return ErrorThingXNotFound }
+func operation2() error { return ErrorThingYNotFound }
+```
+Now with package specific errors the caller can both assert exactly what wasn't found and even produce better error message for the end user on how to rectify the situation.
+
+What I would like to see is the error types such as `NotFound` and `Timeout` moved into a new package in `Juju` as `core/errors` and have their respective usages decline over time. Moving them to Juju allows us to both keep using the error types where they make sense and provide better package level errors. This idea is discussed a little more further down.
+
+## Removal Of High Level Tracing Funcs
+A common pattern we have in Juju is tracing returned errors up a call stack till a caller wishes to process the error and deal with it. Example of how this works:
+```go
+func One() error {
+  return errors.Trace(Two())
+}
+
+func Two() error {
+  return errors.Trace(Three())
+}
+
+func Three() error {
+  return errors.New("some error")
+}
+
+err := One()
+fmt.Println(err)
+// some error
+fmt.Println(ErrorStack(err))
+// github.com/juju/juju/mypackage/test.go:10: some error
+// github.com/juju/juju/mypackage/test.go:15: some error
+// github.com/juju/juju/mypackage/test.go:20: some error
+```
+
+The ability to trace errors allows for a debuging perspective later on to take an error and figure out where it has originated from. Adding `Trace()` at each level annotates the error with the last known place something touched the error.
+
+The problem that I see with this approach is it's very coarse and seems to be hiding two problems that we face when dealing with errors. The first is that errors generated don't contain enough information and context for what has gone wrong and the second is we aren't annotating errors well as they traverse a call stack in Juju.
+
+With this tracing we might know where an error originated from but we don't have enough context for what was the precondition into the error. With traced errors we also have to have the forsight to dump the stack for the error with `ErrorStack` as they aren't naturally surfaced.
+
+The new design of this library explicitly takes away the high level `Trace()` function from the user until an operation is performed that first enriches the error with more context. This is a deliberate design decision to promote better error annotating first before tracing. As an example:
+
+```go
+func One() error {
+  return errors.Errorf("executing api request for user %q to update model metadata: %w", "bob", Two()).Trace()
+}
+
+func Two() error {
+  return errors.Errorf("performing model metadata update: %w", Three()).Trace()
+}
+
+func Three() error {
+  return errors.Errorf("model %q constraint failed precondition %q", uuid, precondition).Trace()
+}
+
+err := One()
+fmt.Println(One())
+// executing api request for user "bob" to update model metadata: performing model metadata update: model "123" constraint failed precondition "some-key"
+fmt.Println(ErrorStack(err))
+// github.com/juju/juju/mypackage/test.go:10: executing api request for user "bob" to update model metadata: performing model metadata update: model "123" constraint failed precondition "some-key"
+// github.com/juju/juju/mypackage/test.go:15: performing model metadata update: model "123" constraint failed precondition "some-key"
+// github.com/juju/juju/mypackage/test.go:20: model "123" constraint failed precondition "some-key"
+```
+
+From the example above you can see that tracing is not performed automatically like it is for most calls to the current errors library. It would be an explicit decision by the user. Forcing the error to first be enriched makes us as developers add more context to the errors first removing one of the main use cases for `Trace()`.
+
+The new ideas demonstrated above are discussed more below. The new approach is not perfect in every aspect and will produce much more verbose error strings.
+
+## Core Idea
+With this new design I would like to have it focus around two central types.
+
+### Const Error
+This is the same new type introduced in v1 with no additional changes. The following properties will still remain true about the error.
+
+```go
+type ConstError string
+
+const ErrorDoohickey = ConstError("doohickey failure")
+
+const ErrorOther = ConstError("doohickey failure")
+
+const ErrorNoMatch = ConstError("no match for doohickey")
+
+fmt.Println(ErrorDoohickey == ErrOther)
+// True
+
+fmt.Println(ErrorNoMatch == ErrOther)
+// False
+
+newErr := fmt.Errorf("foo bar %w", ErrorDoohickey)
+fmt.Println(newErr)
+// foo bar doohickey failure
+
+fmt.Println(errors.Is(newErr, ErrDoohickey))
+// True
+
+fmt.Println(errors.Is(newErr, ErrNoMatch))
+// False
+```
+
+### Error
+A new type introduced into this library and not to be confused with any existing `Error` types that exist in v1. The idea of this type is to introduce a builder pattern where by once you have a variable of this type you can further build on the error.
+
+Errors are to be formed in chains like `err1 -> err2 -> err3` where each new `error` in the chain is offering a new piece of information to help the end user make better decisions.
+
+The following type `Error` is proposed.
+
+```go
+// Error represents a Go error generated by this library that can further be built on. All Errors are immutable.
+type Error interface {
+  // error represents the Go error encapsulated by this type and makes clear that
+  // Error conforms to the error interface as well.
+  error
+  
+  // Add adds the error to this error returning an error chain that satisfies the
+  // added error. The newly constructed chain will be origError -> addedError. The
+  // new Error returned by add does not change the original error.Error() message.
+  // This is useful in cases where the producer of the error would like the error to
+  // satisfy some existing error type but not have the added errors Error() string
+  // pollute the message of the original error.
+  // In v1 of this library this functionality was similar to errors.Hide()
+  //
+  // Example:
+  // const ErrorInvalid = ConstError("invalid operation")
+  //
+  // e := errors.Errorf("user id %q is not understood", userId).Add(ErrorInvalid)
+  //
+  // fmt.Println(e.Error())
+  // // user id "bluey" is not understood
+  //
+  // fmt.Println(errors.Is(e, ErrorInvalid))
+  // // True
+  Add(error) Error
+  
+  // Trace returns a new error indicating the source code file and line number where
+  // the Error.Trace() function was called from.
+  // See ErrorStack for usage.
+  Trace() Error
+  
+  // Unwrap implements stderrors.Unwrap().
+  Unwrap() error
+}
+```
+
+Deliberate design has been made in designing `Error` so that it cannot be directly constructed by the end user and can only be obtained by using the global functions of this library. At the moment this new design is pushing the idea that errors should be handled an enriched instead of just annotated with debugging information and passed up the stack blindly. 
+
+## Static Functions
+This section documents the Global static functions on the package and their purpose.
+
+### std errors
+The following new functions will be added to the library to maintain comptability with std `errors`.
+
+*Join* adds the currently missing std `errors.Join()` function, altering it to now return the `Error` type offered by this package so the error can be further enriched.
+
+```go
+// Join returns an error that wraps the given errors. Any nil error values are
+// discarded. Join returns nil if every value in errs is nil. The error formats as
+// the concatenation of the strings obtained by calling the Error method of each
+// element of errs, with a newline between each string.
+//
+// A non-nil error returned by Join implements the Unwrap() []error method.
+func Join(errs ...error) Error
+```
+
+The remaining functions already exist in this package with proposed changes indicated.
+
+```go
+// As is a 1:1 implementation of errors.As
+func As(error, any) bool
+
+// Is is a 1:1 implementation of errors.Is
+func Is(error, error) bool
+
+// New is a 1:1 implementation of errors.New with the difference being that a
+// Error is returned as the resulting type so that the error can further be
+// enriched.
+//
+// Changes from v1: New will no longer return either a caused based error or
+// a error that has been traced. If the caller wishes to trace the error they
+// can perform New("my error").Trace()
+func New(string) Error
+
+// Unwrap is a 1:1 implementation of errors.Unwrap
+func Unwrap(error) error
+```
+
+### std errors Helpers
+In v1 of this library we introduced the following std errors helpers to extend the functionality. This library will retain their functionality.
+
+*AsType*
+```go
+// AsType finds the first error in err's chain that is assignable to type T, and if a match is found, returns that error value and true. Otherwise, it returns T's zero value and false.
+// AsType is equivalent to errors.As, but uses a type parameter and returns the target, to avoid having to define a variable before the call.
+func AsType[T error](err error) (T, bool)
+```
+
+*HasType*
+```go
+// HasType is a function wrapper around AsType dropping the where return value from AsType().
+func HasType[T error](err error) bool
+```
+
+### fmt errors
+The following `fmt` functions will be included in the set of static functions offered by this package.
+
+```go
+// Errorf is a 1:1 implementation of fmt.Errorf with the difference being that
+// Error is returned as the resulting type so that the error can further be
+// enriched.
+//
+// Changes from v1: Errorf will no longer return either a caused based error
+// or a error that has been traced. If the caller wishes to trace the error they
+// can perform Errorf("id %q not found", id).Trace()
+func Errorf(string, ...any) Error
+```
+
+### Tracing errors
+To maintain tracing support in the library we will maintain the following functions.
+
+```go
+// ErrorStack returns a string with a new line for each error in the chain. If the error contains tracing information that will also be printed with the error.
+func ErrorStack(error) string
+```
+
+## Removals
+The following sections list the types and functions I would like to see removed from this package. With each removal a justification has been provided.
+
+### Annotation Funcs
+The following annotation functions should be removed with justification.
+
+```go
+// Wrap* based functions are confusing in their signature and offer no real
+// added benefit. They can be directly replaced with calls to Errorf() using
+// %w masks for the format string or combined using Join(). By not using Wrap
+// we avoid the potential pitfuls of Caused based errors currently introduced
+// Wrap.
+func Wrap(other, newDescriptive error) error
+func Wrapf(other, newDescriptive error, format string, args ...interface{}) error
+```
+
+```go
+// WithType was introduced as part of the support for the new std errors
+// package in go. It offered a way to maintain an already established error
+// but now make it also satisfy Is for a ConstError type without introducing
+// a tree structure of error chains.
+//
+// We don't have this limitation anymore and can safely use the new Errors.Add()
+// method for adding new error types into the chain.
+func WithType(error, ConstError) error
+```
+
+```go
+// Maskf is used to produce a new error with the format string and args
+// hiding the original error from both the error.Error() string and the
+// error type. This resultant error needs Cause() called on it to unpack
+// the hidden error.
+//
+// We have 2 uses of this func inside of Juju and they can be replaced with
+// the same effect using Errorf("", args...).Add(otherError)
+func Maskf(error, string, ...any) error
+```
+
+```go
+// Hide was introduced as part of the upgrade to std errors. It's purpose
+// was to hide printing of an errors Error message in calls to fmt.Errorf
+// but still have the error available in the error chain so calls to Is
+// and As still worked.
+//
+// These calls can be replaced with Errors.Add() for the same effect now.
+func Hide(error) error
+```
+
+### IsError funcs
+All of the `Is*()` error of this type functions. They have been deprecated for a while now and we have now moved off using them in the latest versions of Juju. All of these calls should now be aligned on to the go std errors pkg `error.Is()` idiom.
+
+```go
+func IsAlreadyExists(err error) bool {...}
+func IsBadRequest(err error) bool {}
+func IsForbidden(err error) bool
+func IsMethodNotAllowed(err error) bool
+func IsNotAssigned(err error) bool
+func IsNotFound(err error) bool
+func IsNotImplemented(err error) bool
+func IsNotProvisioned(err error) bool
+func IsNotSupported(err error) bool
+func IsNotValid(err error) bool
+func IsNotYetAvailable(err error) bool
+func IsQuotaLimitExceeded(err error) bool
+func IsTimeout(err error) bool
+func IsUnauthorized(err error) bool
+func IsUserNotFound(err error) bool
+```
+
+### Error Type Codes
+Currently this library has a pre-existing list of common error types that we offer to the user to communicate common error scenarios. For example `errors.NotFound`, largely these are both based off of common HTTP status codes and Juju's own requirements.
+
+From my point of view I think they offer the following problems:
+- They're specific to a single domain, being that of Juju
+- They are far too wide in the scope they describe. For example if you returned a NotFound error from a function what specifically wasn't found? That is to say we may want to still check if an error is a type of `NotFound` error but I think we should be actively moving away from describing problems with such high level types and opting for usage of package level errors.
+
+What I would like to propose is the following:
+
+#### Deprecate The Following Types in V1
+This would see the following types and functions deprecated in v1 of this library.
+```go
+const (
+	Timeout = ConstError("timeout")
+	NotFound = ConstError("not found")
+	UserNotFound = ConstError("user not found")
+	Unauthorized = ConstError("unauthorized")
+	NotImplemented = ConstError("not implemented")
+	AlreadyExists = ConstError("already exists")
+	NotSupported = ConstError("not supported")
+	NotValid = ConstError("not valid")
+	NotProvisioned = ConstError("not provisioned")
+	NotAssigned = ConstError("not assigned")
+	BadRequest = ConstError("bad request")
+	MethodNotAllowed = ConstError("method not allowed")
+	Forbidden = ConstError("forbidden")
+	QuotaLimitExceeded = ConstError("quota limit exceeded")
+	NotYetAvailable = ConstError("not yet available")
+)
+
+func AlreadyExistsf(format string, args ...interface{}) error
+func BadRequestf(format string, args ...interface{}) error
+func Forbiddenf(format string, args ...interface{}) error
+func MethodNotAllowedf(format string, args ...interface{}) error
+func NewAlreadyExists(err error, msg string) error
+func NewBadRequest(err error, msg string) error
+func NewForbidden(err error, msg string) error
+func NewMethodNotAllowed(err error, msg string) error
+func NewNotAssigned(err error, msg string) error
+func NewNotFound(err error, msg string) error
+func NewNotImplemented(err error, msg string) error
+func NewNotProvisioned(err error, msg string) error
+func NewNotSupported(err error, msg string) error
+func NewNotValid(err error, msg string) error
+func NewNotYetAvailable(err error, msg string) error
+func NewQuotaLimitExceeded(err error, msg string) error
+func NewTimeout(err error, msg string) error
+func NewUnauthorized(err error, msg string) error
+func NewUserNotFound(err error, msg string) error
+func NotAssignedf(format string, args ...interface{}) error
+func NotFoundf(format string, args ...interface{}) error
+func NotImplementedf(format string, args ...interface{}) error
+func NotProvisionedf(format string, args ...interface{}) error
+func NotSupportedf(format string, args ...interface{}) error
+func NotValidf(format string, args ...interface{}) error
+func NotYetAvailablef(format string, args ...interface{}) error
+func QuotaLimitExceededf(format string, args ...interface{}) error
+func Timeoutf(format string, args ...interface{}) error
+func Trace(other error) error
+func Unauthorizedf(format string, args ...interface{}) error
+func Unwrap(err error) error
+func UserNotFoundf(format string, args ...interface{}) error
+```
+
+#### Reimplement The Deprecated Types
+With the types above being deprecated we would move them into the Juju code based under `core/errors`. To aid in the transition these types can be set to their deprecated counter parts from the `juju/errors` package.
+
+```go
+const (
+  Timeout = errors.Timeout
+  ...
+)
+
+var (
+  AlreadyExistsf = errors.AlreadyExistsf
+  NewAlreadyExists = errors.NewAlreadyExists
+  ...
+)
+```
+
+# Transition
+With breaking changes being introduced we need a way to transition to the v2 errors module should this proposal be adopted. My current plan for doing this is as follows:
+
+- Introduce `errors/v2` changes in `juju` main only. Our older branches for released versions can stay on `errors/v1`. We will have to take on some associated merge forward overhead if the `juju` main branch ever fully cuts off of `errors/v1`.
+- Have both `github.com/juju/errors` and `github.com/juju/errors/v2` modules imports in our `go.mod` file. All new code written should be written against `v2` and when modifying the errors of an existing file the author should take the time to move that file over to the new package where it makes sense.
+- We would need to transition all of our libraries that rely on `juju/errors` over to `v2`. The main hassle here based on the proposal is library usage of ConstErrors defined in `v1` such as `NotFound` or `Timeout`. Ideally we would force our libraries to make public const errors that describe their own errors and move Juju over to using domain specific errors from the respective library. As an example this would be a common case we have today:  
+  ```go
+  // Library code
+  func MyLibraryFuncCheckThingX() error {
+     // ...
+    return errors.NotFound
+  }
+
+  // Juju Code
+  err := MyLibraryFuncCheckThingX()
+  fmt.Println(errors.Is(err, errors.NotFound))
+  // True
+  ```
+  The first way we can aid this transition is to make our libaries return errors that satisfy both the original error value and the new const errors defined by the library. This would allow us to not have major version bumps in our libraries for the change. Example:
+  ```go
+  const ErrorThingNotFound = errors.ConstError("thing not found")
+  func MyLibraryFuncCheckThingX() error {
+    // ...
+    return errors.Errorf("%w some id", ErrorThingNotFound).Add(errorsv1.NotFound) 
+  }
+
+  // Juju Code
+  err := MyLibraryFuncCheckThingX()
+  fmt.Println(errors.Is(err, errors.NotFound))
+  // True
+  fmt.Println(errors.Is(err, mylib.ErrorThingNotFound))
+  // True
+  ```
+  The second approach is perform a wholesale cut over to library based errors and bump the major version number of each library. The down side to this approach is bug fixes to our libraries will need to be integrated into multiple branches and forward merges will be a bit painful for new uses of any libraries. Example:
+  ```go
+  const ErrorThingNotFound = errors.ConstError("thing not found")
+  func MyLibraryFuncCheckThingX() error {
+    // ...
+    return errors.Errorf("%w some id", ErrorThingNotFound) 
+  }
+
+  // Juju Code
+  err := MyLibraryFuncCheckThingX()
+  fmt.Println(errors.Is(err, errors.NotFound))
+  // False
+  fmt.Println(errors.Is(err, mylib.ErrorThingNotFound))
+  // True
+  ```
+  
+# Proposed New V2 Interface
+The following is the proposed complete interface for the new v2 package:
+
+```go
+type ConstError string
+
+func (c ConstError) Error() string {}
+
+type Error interface {
+  error
+  Add(error) Error
+  Trace() Error
+  Unwrap() error
+}
+
+func As(error, any) bool
+func AsType[T error](err error) (T, bool) {}
+func Errorf(string, ...any) Error {}
+func ErrorStack(error) string {}
+func HasType[T error](err error) bool {}
+func Is(error, error) bool {}
+func New(string) Error {}
+func Join(errs ...error) Error {}
+func Unwrap(error) error {}
+```
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "This issue aims to both document my thoughts around what this new library might look like and solicit further design feedback and consensus before proceeding.", "prop": "design a v2 errors library with removals and a new Error builder type", "modality": "conditional", "validity": "NO", "rules": ["2", "4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=13
+ADJ2BLIND obligations: [{"id": "B006-O1", "span": "Since `juju/errors` was first concieved a lot of changes have happened in the Go errors space that are starting to be in conflict with the design of this library.", "prop": "Changes in the Go errors space conflict with the current design of juju/errors.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive background statement does not create a required obligation"]}, {"id": "B006-O2", "span": "The first opionated change being proposed is the removal of the const error types defined in v1 of this library such as `NotFound` & `Timeout`.", "prop": "The v2 library should remove the const error types (e.g., NotFound, Timeout) defined in v1.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality is preserved", "rule6: body asserts a proposed target-state semantic proposition for the v2 design"]}, {"id": "B006-O3", "span": "What I would like to see is the error types such as `NotFound` and `Timeout` moved into a new package in `Juju` as `core/errors` and have their respective usages decline over time.", "prop": "Error types such as NotFound and Timeout should be moved into a new Juju package core/errors with their usages declining over time.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'would like to see' modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B006-O4", "span": "The new design of this library explicitly takes away the high level `Trace()` function from the user until an operation is performed that first enriches the error with more context.", "prop": "The high-level Trace() function should be removed from user-accessible API; tracing should only be available after an error-enriching operation.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: design-decision proposal preserved as provisional", "rule6: proposed target-state proposition asserted"]}, {"id": "B006-O5", "span": "The following type `Error` is proposed.", "prop": "A new Error interface type should be introduced with Add, Trace, and Unwrap methods, immutable, and only obtainable via the library's global functions.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposed design preserved", "rule6: proposed target-state proposition asserted with a concrete interface sketch"]}, {"id": "B006-O6", "span": "The following new functions will be added to the library to maintain comptability with std `errors`.", "prop": "Std errors compatibility functions should be added/kept: Join (returning Error), As/Is/Unwrap as 1:1 implementations, and New returning Error that is no longer cause-based or traced.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state propositions with specified signatures"]}, {"id": "B006-O7", "span": "In v1 of this library we introduced the following std errors helpers to extend the functionality. This library will retain their functionality.", "prop": "The std errors helpers AsType and HasType should be retained in the new library.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B006-O8", "span": "Errorf is a 1:1 implementation of fmt.Errorf with the difference being that\r\n// Error is returned as the resulting type so that the error can further be\r\n// enriched.", "prop": "Errorf should return the Error type and no longer return cause-based or traced errors.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B006-O9", "span": "To maintain tracing support in the library we will maintain the following functions.", "prop": "The ErrorStack function should be maintained for tracing support.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B006-O10", "span": "The following annotation functions should be removed with justification.", "prop": "Annotation functions Wrap, Wrapf, WithType, Maskf, and Hide should be removed from the library.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with enumerated functions"]}, {"id": "B006-O11", "span": "All of the `Is*()` error of this type functions. They have been deprecated for a while now and we have now moved off using them in the latest versions of Juju. All of these calls should now be aligned on to the go std errors pkg `error.Is()` idiom.", "prop": "All Is*() error-type functions should be removed and callers should align on the std errors.Is idiom.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with enumerated functions"]}, {"id": "B006-O12", "span": "What I would like to propose is the following:", "prop": "The common error types (Timeout, NotFound, etc.) and their constructor/format functions should be deprecated in v1.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with a complete enumeration"]}, {"id": "B006-O13", "span": "With the types above being deprecated we would move them into the Juju code based under `core/errors`. To aid in the transition these types can be set to their deprecated counter parts from the `juju/errors` package.", "prop": "The deprecated types should be reimplemented in Juju's core/errors package, aliased to their juju/errors counterparts to aid transition.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B006-O14", "span": "With breaking changes being introduced we need a way to transition to the v2 errors module should this proposal be adopted.", "prop": "On adoption, the transition should introduce errors/v2 in juju main only, write all new code against v2, migrate existing files where it makes sense, and transition all libraries that rely on juju/errors to v2.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: conditional on adoption; proposal modality preserved", "rule6: proposed target-state transition proposition asserted"]}]
+ADJ2BLIND gates: {"B006-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O4": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O5": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O6": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O7": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O8": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O9": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O10": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O11": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O12": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O13": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B006-O14": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B007 | joomcode/errorx#40 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Decorate misbehave if err==nil
+BODY: What happens? `errorx.Decorate` returns an error with the following properties:
+* `e.IsOfType(...)` always returns `false`
+* `e.Type()` returns `synthetic.foreign`
+
+I suggest that `errorx.Decorate(nil, "")` should either return nil or panic.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I suggest that `errorx.Decorate(nil, \"\")` should either return nil or panic.", "prop": "errorx.Decorate(nil,...) should return nil or panic rather than the current misbehaving error", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B007-O1", "span": "What happens? `errorx.Decorate` returns an error with the following properties:", "prop": "errorx.Decorate(nil, \"\") currently returns an error whose IsOfType is false and Type is synthetic.foreign.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B007-O2", "span": "I suggest that `errorx.Decorate(nil, \"\")` should either return nil or panic.", "prop": "errorx.Decorate(nil, \"\") should return nil or panic rather than returning a misleading synthetic error.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: the nil-return and panic branches are one disjunctive remedy, not two independent obligations", "rule4: suggestion modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B007-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B008 | grpc-ecosystem/go-grpc-middleware#704 | dims=['candidate_obligations']
+TITLE: Use of golang.org/x/net/trace prevents dead code elimination
+BODY: Would it be possible to include a build tag that disables traces, similar to what was done in https://github.com/grpc/grpc-go/pull/6954?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Would it be possible to include a build tag that disables traces, similar to what was done in https://github.com/grpc/grpc-go/pull/6954?", "prop": "add a build tag to disable traces", "modality": "question", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B008-O1", "span": "Use of golang.org/x/net/trace prevents dead code elimination", "prop": "Use of golang.org/x/net/trace prevents dead code elimination in the project.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive observation does not create a required obligation"]}, {"id": "B008-O2", "span": "Would it be possible to include a build tag that disables traces, similar to what was done in https://github.com/grpc/grpc-go/pull/6954?", "prop": "The project should include a build tag that disables traces.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B009 | go-openapi/runtime#53 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Enhancement: Simple swagger validation HTTP middleware
+BODY: As mentioned in #44 I would like to submit a PR to make it easy to create a simple validation middleware for HTTP requests, which can be used with any mux library. 
+
+Before I start with the implementation, I wanted to share some ideas and run them past you, to make sure I am moving into the right direction.
+
+**Current State (simplified)**
+
+- `Context` requires a `RoutableAPI` object to find an appropriate handler for each request.
+- At the moment it uses an internal `routableUntypedAPI`, which wraps around `untyped.API` and calls `runtime.OperationHandler` for each request after validation.
+- It also uses other functions of `untyped.API` for content negotiation, etc.
+- `OperationHandler` accepts `body` parameter, read from request, and returns a response object, which is then written into http response
+
+With this implementation there is currently no easy way to bypass `OperationHandlers`, i.e. consumers of the library are forced to use `untyped.API` to specify handlers for each path and method. 
+
+**Implementation suggestion**
+
+- create a new method in `Context` `NewRoutableProxyContext`.
+- reuse `untyped.API` to allow to specify consumers, producers, authenticators
+  - question, why can't consumers and producers be read from swagger spec?
+- reuse internal `routableUntypedAPI` struct, but add a new factory function `newRoutableProxyAPI`, which will create http handlers for each operation/method, but instead of calling `OperationHandler`, they will call a provided proxy `http.Handler`, if validation succeeds
+
+Caveats (at least the ones I thought about)
+- in order to validate request body, it has to be read, which makes it unavailable in subsequent http handlers. One possible way to solve it, is to copy it and reset on the request when passing it to the proxy handler. Depending on the size of the body, this could consume too much memory.
+- response validation is no longer possible 
+- any others ????
+
+As an alternative I could add a completely new implementation of `RoutableAPI` without any references to `untyped.API`. I am just not quite sure, if it is still required in other modules.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Before I start with the implementation, I wanted to share some ideas and run them past you, to make sure I am moving into the right direction.", "prop": "add NewRoutableProxyContext or a new RoutableAPI implementation for validation middleware", "modality": "conditional", "validity": "NO", "rules": ["2", "4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B009-O1", "span": "`Context` requires a `RoutableAPI` object to find an appropriate handler for each request.", "prop": "The library currently forces consumers to use untyped.API to specify handlers, with no easy way to bypass OperationHandlers.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current state does not create a required obligation"]}, {"id": "B009-O2", "span": "As mentioned in #44 I would like to submit a PR to make it easy to create a simple validation middleware for HTTP requests, which can be used with any mux library.", "prop": "The library should make it easy to create a simple validation middleware for HTTP requests that can be used with any mux library.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state feature proposition asserted"]}, {"id": "B009-O3", "span": "question, why can't consumers and producers be read from swagger spec?", "prop": "Consumers and producers should be readable from the swagger spec.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}, {"id": "B009-O4", "span": "As an alternative I could add a completely new implementation of `RoutableAPI` without any references to `untyped.API`.", "prop": "A completely new implementation of RoutableAPI without references to untyped.API should be added.", "modality": "ALTERNATIVE", "validity": "NO", "rules": ["rule3: alternative remedy is not an independent required obligation unless separately required"]}]
+ADJ2BLIND gates: {"B009-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B010 | kataras/iris#2604 | dims=['candidate_obligations']
+TITLE: HTTP/2
+BODY: Is there an example for upgrading a current connection to a HTTP/2 connection ?
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Is there an example for upgrading a current connection to a HTTP/2 connection ?", "prop": "provide an HTTP/2 upgrade example", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B010-O1", "span": "Is there an example for upgrading a current connection to a HTTP/2 connection ?", "prop": "An example for upgrading a current connection to HTTP/2 should be provided.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B011 | gobuffalo/buffalo#2320 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: `buffalo dev --debug` does not work with the current version of Delve
+BODY: ### Description
+
+I just wanted to create a fresh buffalo REST API app using SQLite on Linux. That failed pretty early.
+
+### Steps to Reproduce the Problem
+
+1. `buffalo new --api --skip-docker --skip-webpack --vcs none --verbose --db-type sqlite3 myapp`
+2. `cd myapp`
+3. `buffalo pop create -a`
+4. `buffalo dev --debug`
+
+### Expected Behavior
+
+A running REST service listening on `http://127.0.0.1:3000` for HTTP requests and a message in the terminal informing me about this.
+
+### Actual Behavior
+
+I got the error message:
+`Stderr is not a terminal, use '-r' to specify redirects for the target process or --allow-non-terminal-interactive=true if you really want to specify a redirect for Delve`
+
+Can you please point out what I need to do differently?
+Thanks a lot!
+
+Btw. Buffalo is a GREAT piece of work!
+`buffalo version`: `INFO[0000] Buffalo version is: v0.18.8`
+
+### Info
+
+<details>
+```
+-> Go: Checking installation
+✓ The `go` executable was found on your system at: ~/opt/go/bin/go
+
+-> Go: Checking minimum version requirements
+✓ Your version of Go, 1.18, meets the minimum requirements.
+
+-> Go: Checking Package Management
+✓ You are using Go Modules (`go`) for package management.
+
+-> Go: Checking PATH
+✓ Your PATH contains ~/go/bin.
+
+-> Node: Checking installation
+✘ The `node` executable could not be found on your system.
+For help setting up your Node environment please follow the instructions for you platform at:
+
+https://nodejs.org/en/download/
+
+-> NPM: Checking installation
+✘ The `npm` executable could not be found on your system.
+For help setting up your NPM environment please follow the instructions for you platform at:
+
+https://docs.npmjs.com/getting-started/configuring-your-local-environment
+
+-> Yarn: Checking installation
+✘ The `yarnpkg` executable could not be found on your system.
+For help setting up your Yarn environment please follow the instructions for you platform at:
+
+https://yarnpkg.com/en/docs/install
+
+-> PostgreSQL: Checking installation
+✘ The `postgres` executable could not be found on your system.
+For help setting up your Postgres environment please follow the instructions for you platform at:
+
+https://www.postgresql.org/download/
+
+-> MySQL: Checking installation
+✘ The `mysql` executable could not be found on your system.
+For help setting up your MySQL environment please follow the instructions for you platform at:
+
+https://www.mysql.com/downloads/
+
+-> SQLite3: Checking installation
+✘ The `sqlite3` executable could not be found on your system.
+For help setting up your SQLite3 environment please follow the instructions for you platform at:
+
+https://www.sqlite.org/download.html
+
+-> Cockroach: Checking installation
+✘ The `cockroach` executable could not be found on your system.
+For help setting up your Cockroach environment please follow the instructions for you platform at:
+
+https://www.cockroachlabs.com/docs/stable/
+
+-> Buffalo (CLI): Checking installation
+✓ The `buffalo` executable was found on your system at: /usr/local/bin/buffalo
+
+-> Buffalo (CLI): Checking minimum version requirements
+✓ Your version of Buffalo (CLI), v0.18.8, meets the minimum requirements.
+
+-> Buffalo: Application Details
+Pwd         ~/pr/dedup.work/myapp
+Root        ~/pr/dedup.work/myapp
+GoPath      ~/go
+PackagePkg  myapp
+ActionsPkg  myapp/actions
+ModelsPkg   myapp/models
+GriftsPkg   myapp/grifts
+WithModules true
+Name        dedup-api
+Bin         bin/dedup-api
+VCS         none
+WithPop     true
+WithSQLite  true
+WithDep     false
+WithWebpack false
+WithNodeJs  false
+WithYarn    false
+WithDocker  false
+WithGrifts  true
+AsWeb       false
+AsAPI       true
+InApp       true
+PackageJSON {map[]}
+
+-> Buffalo: config/buffalo-app.toml
+name = "dedup-api"
+bin = "bin/dedup-api"
+vcs = "none"
+with_pop = true
+with_sqlite = true
+with_dep = false
+with_webpack = false
+with_nodejs = false
+with_yarn = false
+with_docker = false
+with_grifts = true
+as_web = false
+as_api = true
+
+-> Buffalo: config/buffalo-plugins.toml
+[[plugin]]
+  binary = "buffalo-pop"
+  go_get = "github.com/gobuffalo/buffalo-pop/v3@latest"
+  tags = ["sqlite"]
+
+-> Buffalo: go.mod
+module myapp
+
+go 1.18
+
+require (
+	github.com/gobuffalo/buffalo v1.0.0
+	github.com/gobuffalo/buffalo-pop/v3 v3.0.6
+	github.com/gobuffalo/envy v1.10.2
+	github.com/gobuffalo/grift v1.5.2
+	github.com/gobuffalo/mw-contenttype v1.0.1
+	github.com/gobuffalo/mw-forcessl v1.0.1
+	github.com/gobuffalo/mw-i18n/v2 v2.0.2
+	github.com/gobuffalo/mw-paramlogger v1.0.1
+	github.com/gobuffalo/pop/v6 v6.0.6
+	github.com/gobuffalo/suite/v4 v4.0.3
+	github.com/gobuffalo/x v0.1.0
+	github.com/rs/cors v1.8.2
+	github.com/unrolled/secure v1.13.0
+)
+
+require (
+	github.com/BurntSushi/toml v1.2.0 // indirect
+	github.com/Masterminds/semver/v3 v3.1.1 // indirect
+	github.com/aymerick/douceur v0.2.0 // indirect
+	github.com/davecgh/go-spew v1.1.1 // indirect
+	github.com/dustin/go-humanize v1.0.0 // indirect
+	github.com/fatih/color v1.13.0 // indirect
+	github.com/fatih/structs v1.1.0 // indirect
+	github.com/felixge/httpsnoop v1.0.1 // indirect
+	github.com/fsnotify/fsnotify v1.5.4 // indirect
+	github.com/go-sql-driver/mysql v1.6.0 // indirect
+	github.com/gobuffalo/events v1.4.2 // indirect
+	github.com/gobuffalo/fizz v1.14.2 // indirect
+	github.com/gobuffalo/flect v0.2.5 // indirect
+	github.com/gobuffalo/github_flavored_markdown v1.1.1 // indirect
+	github.com/gobuffalo/helpers v0.6.5 // indirect
+	github.com/gobuffalo/httptest v1.5.1 // indirect
+	github.com/gobuffalo/logger v1.0.6 // indirect
+	github.com/gobuffalo/meta v0.3.2 // indirect
+	github.com/gobuffalo/mw-csrf v1.0.1 // indirect
+	github.com/gobuffalo/nulls v0.4.1 // indirect
+	github.com/gobuffalo/plush/v4 v4.1.14 // indirect
+	github.com/gobuffalo/refresh v1.13.1 // indirect
+	github.com/gobuffalo/tags/v3 v3.1.3 // indirect
+	github.com/gobuffalo/validate/v3 v3.3.2 // indirect
+	github.com/gofrs/uuid v4.2.0+incompatible // indirect
+	github.com/gorilla/css v1.0.0 // indirect
+	github.com/gorilla/handlers v1.5.1 // indirect
+	github.com/gorilla/mux v1.8.0 // indirect
+	github.com/gorilla/securecookie v1.1.1 // indirect
+	github.com/gorilla/sessions v1.2.1 // indirect
+	github.com/inconshreveable/mousetrap v1.0.0 // indirect
+	github.com/jackc/chunkreader/v2 v2.0.1 // indirect
+	github.com/jackc/pgconn v1.12.1 // indirect
+	github.com/jackc/pgio v1.0.0 // indirect
+	github.com/jackc/pgpassfile v1.0.0 // indirect
+	github.com/jackc/pgproto3/v2 v2.3.0 // indirect
+	github.com/jackc/pgservicefile v0.0.0-20200714003250-2b9c44734f2b // indirect
+	github.com/jackc/pgtype v1.11.0 // indirect
+	github.com/jackc/pgx/v4 v4.16.1 // indirect
+	github.com/jmoiron/sqlx v1.3.5 // indirect
+	github.com/joho/godotenv v1.4.0 // indirect
+	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 // indirect
+	github.com/luna-duclos/instrumentedsql v1.1.3 // indirect
+	github.com/mattn/go-colorable v0.1.9 // indirect
+	github.com/mattn/go-isatty v0.0.14 // indirect
+	github.com/mattn/go-sqlite3 v1.14.14 // indirect
+	github.com/microcosm-cc/bluemonday v1.0.16 // indirect
+	github.com/mitchellh/go-homedir v1.1.0 // indirect
+	github.com/monoculum/formam v3.5.5+incompatible // indirect
+	github.com/nicksnyder/go-i18n v1.10.1 // indirect
+	github.com/pelletier/go-toml v1.2.0 // indirect
+	github.com/pkg/errors v0.9.1 // indirect
+	github.com/pmezard/go-difflib v1.0.0 // indirect
+	github.com/rogpeppe/go-internal v1.9.0 // indirect
+	github.com/sergi/go-diff v1.2.0 // indirect
+	github.com/sirupsen/logrus v1.9.0 // indirect
+	github.com/sourcegraph/annotate v0.0.0-20160123013949-f4cad6c6324d // indirect
+	github.com/sourcegraph/syntaxhighlight v0.0.0-20170531221838-bd320f5d308e // indirect
+	github.com/spf13/cobra v1.5.0 // indirect
+	github.com/spf13/pflag v1.0.5 // indirect
+	github.com/stretchr/testify v1.8.0 // indirect
+	golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d // indirect
+	golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2 // indirect
+	golang.org/x/sync v0.0.0-20220601150217-0de741cfad7f // indirect
+	golang.org/x/sys v0.0.0-20220715151400-c0bba94af5f8 // indirect
+	golang.org/x/term v0.0.0-20210927222741-03fcf44c2211 // indirect
+	golang.org/x/text v0.3.7 // indirect
+	gopkg.in/yaml.v2 v2.4.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
+)
+```
+
+</details>
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Can you please point out what I need to do differently?", "prop": "buffalo dev --debug should run the service with Delve", "modality": "question", "validity": "NO", "rules": ["2", "1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B011-O1", "span": "I got the error message:\r\n`Stderr is not a terminal, use '-r' to specify redirects for the target process or --allow-non-terminal-interactive=true if you really want to specify a redirect for Delve`", "prop": "buffalo dev --debug currently fails with a Delve stderr-not-a-terminal error.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current failure does not create a required obligation"]}, {"id": "B011-O2", "span": "A running REST service listening on `http://127.0.0.1:3000` for HTTP requests and a message in the terminal informing me about this.", "prop": "buffalo dev --debug should start a running REST service listening on http://127.0.0.1:3000 and print a terminal message informing the user.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the Expected Behavior section asserts a required target-state semantic proposition (the dev --debug command must work and report its endpoint)"]}, {"id": "B011-O3", "span": "Can you please point out what I need to do differently?", "prop": "The maintainers should point out what the user needs to do differently.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {"B011-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B012 | beego/beego#5911 | dims=['candidate_obligations']
+TITLE: gbase8s v8.8_363 adpter by go-gci
+BODY: 
+ADJ1 class=A count=0
+ADJ1 obligations: []
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B012-O1", "span": "gbase8s v8.8_363 adpter by go-gci", "prop": "A gbase8s v8.8_363 adapter by go-gci exists or should be added.", "modality": "UNSPECIFIED", "validity": "NO", "rules": ["rule6: with an empty body, the bare noun-phrase title does not assert any correctness-relevant required or proposed target-state proposition; inferring a request would require guessing"]}]
+ADJ2BLIND gates: {}
+
+== B013 | go-swagger/go-swagger#3275 | dims=['candidate_obligations']
+TITLE: question(generate spec) : generating spec from go types, specify required without explicit comment
+BODY: I was experimenting with the swagger output generated using `go-swagger` in a repository, and I combined it with [swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) to generate typescript types, however I noticed that everything is optional by default. Making the generated types pretty unusable.
+
+However, the `go-swagger generate spec` is nicely adding the `x-nullable` to all properties that may be null; moreover the go struct use nicely the json synthax ``json:"<name>,omitempty"`` to specify if something may be missing. Isn't it enough to specify in the other cases that something is required?
+
+I understand that we can add the `// required:true` annotation, but in a codebase with hundreds of struct, this may takes some time, so asking for guidance. Thanks !
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Isn't it enough to specify in the other cases that something is required?", "prop": "generate spec should infer required fields from omitempty", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B013-O1", "span": "however I noticed that everything is optional by default. Making the generated types pretty unusable.", "prop": "go-swagger generate spec currently marks everything optional by default.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive observation of current behavior does not create a required obligation"]}, {"id": "B013-O2", "span": "the `go-swagger generate spec` is nicely adding the `x-nullable` to all properties that may be null; moreover the go struct use nicely the json synthax ``json:\"<name>,omitempty\"`` to specify if something may be missing.", "prop": "go-swagger generate spec adds x-nullable to nullable properties and honors omitempty.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive observation of current behavior does not create a required obligation"]}, {"id": "B013-O3", "span": "Isn't it enough to specify in the other cases that something is required?", "prop": "The spec generator should infer required from the absence of omitempty.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}, {"id": "B013-O4", "span": "I understand that we can add the `// required:true` annotation, but in a codebase with hundreds of struct, this may takes some time, so asking for guidance.", "prop": "The user is asking for guidance on marking fields required without explicit annotations.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a help request/guidance question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B014 | oapi-codegen/oapi-codegen#2536 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Go 1.27 produces different answer for the embedded spec
+BODY: See https://github.com/oapi-codegen/oapi-codegen/pull/2534 - when we run in Go 1.27, we see i.e.
+
+```diff
+diff --git examples/go.mod examples/go.mod
+index 6f0d0f8a..176a3ddb 100644
+--- examples/go.mod
++++ examples/go.mod
+@@ -2,6 +2,8 @@ module github.com/oapi-codegen/oapi-codegen/v2/examples
+ 
+ go 1.25.0
+ 
++toolchain go1.27.0
++
+ replace github.com/oapi-codegen/oapi-codegen/v2 => ../
+ 
+ require (
+diff --git examples/overlay/api/ping.gen.go examples/overlay/api/ping.gen.go
+index 8c2cfb4a..f2caa365 100644
+--- examples/overlay/api/ping.gen.go
++++ examples/overlay/api/ping.gen.go
+@@ -177,13 +177,13 @@ func HandlerWithOptions(si ServerInterface, options GorillaServerOptions) http.H
+ // const string: with thousands of chunks the chained `+` fold is several
+ // times slower for the Go compiler than parsing a slice literal.
+ var swaggerSpec = []string{
+-       "XFLBbtQwEP0Va+AAUna97YqLbxVCaMVhV4Jb1YPrTGKXxGPsSWlV+d/ROLsUepp48uz33sx7AUdzooiR",
+-       "C5gXKM7jbNvnieIoNWVKmDlg66awdvHJzmlCMJAE1wE/JzkVzoKotYOMv5aQsQdzu167+4ui+wd0DB08",
+-       "bUbaRDtL8/iIOYe+x9ioq7wR4kBCx4Eb2ZeVVjGpEPvgLKPy9FvOS0HFHtUxYbw5HZQ8N9lnVRK6MAg0",
+-       "UFQfPHMqRusxsF/ut45mfbw56DN68/1f9Efo4BFzCRTBwNV2t901zXQG25SmIAbF9uJ4ydhffkLtgBJG",
+-       "mwIY2J/vJsu+zVHbfg5R24WpODutU60d6MuAR2QpPRaXQ+JVwmeP7qdib7lZFZuhqLzEGOKojt+gceYm",
+-       "/iC6viKfQttPxpIolnWL17udFEeRMTaeZmV1rR+KkF3CIF/vMw5g4J1+TYs+R0W/Lut/rSfMA+VZWSWW",
+-       "lKQBC7dkFMwyVjC3bw3+8Kh6HOwysVpRW+hgyRMYkM0ZrSdydvJU2Ow/XV3vod7VWuufAAAA//8=",
++       "XFJBb1MxDP4rkeEA0mvTreKS24QQqji0EtymHbI8t8l4Lw6J39g05b8jJx2FnZw4X/x9n+0XcDQnihi5",
++       "gHmB4jzOth0PFE8SU6aEmQO2bAo9i092ThOCgSS4Afg5ya1wFkStA2T8tYSMI5jb/u3uL4ruH9AxDPC0",
++       "OtEq2lmS+0fMOYwjxkZdpUaIRxI6DtzIvnRaxaRCHIOzjMrTb7kvBRV7VPuE8eawU1Juss+qJHThKNBA",
++       "UX3wzKkYrU+B/XK/djTr/c1On9Gr7/+iP8IAj5hLoAgGrtab9aZppjPYpjQFHLvtxfGScXx9hDoAJYw2",
++       "BTCwPf9Nln3ro7bjHKK2C1NxdupdrQPo1wafkCWMWFwOibuEzx7dT8XecrMqNkNReYkxxJPaf4PGmZv4",
++       "nej6inwIbT4ZS6JY+hSvNxsJjiJjbDzNSnetHwrFyzLI6X3GIxh4py/bovtr0Zdh/a/1gPlIeVZWiSUl",
++       "24CF22YUzNJWMLdvDf7wqEY82mVi1VFrGGDJExiQyRmtJ3J28lTYbD9dXW+h3tVa658BAA==",
+ }
+```
+
+At least for our CI, this should be made stable across versions - possibly with a Compatibility Option.
+
+For users, it could be there's a valid reason this is happening, and they may want what looks like potentially better compression
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "At least for our CI, this should be made stable across versions - possibly with a Compatibility Option.", "prop": "generated embedded spec should be stable across Go versions (possibly via a compatibility option)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B014-O1", "span": "Go 1.27 produces different answer for the embedded spec", "prop": "Go 1.27 currently produces a different embedded spec output than earlier Go versions.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B014-O2", "span": "At least for our CI, this should be made stable across versions - possibly with a Compatibility Option.", "prop": "The generated embedded spec should be stable across Go versions (the compatibility-option mechanism is a provisional means to that end).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule4: 'possibly with a Compatibility Option' preserves the provisional implementation modality", "rule6: 'should be made stable across versions' asserts a required target-state proposition"]}, {"id": "B014-O3", "span": "For users, it could be there's a valid reason this is happening, and they may want what looks like potentially better compression", "prop": "Users may want the Go-1.27 behavior because it may provide better compression.", "modality": "SPECULATIVE", "validity": "NO", "rules": ["rule4: speculative/provisional observation is preserved as non-obligatory", "rule6: no required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {"B014-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B015 | tokio-rs/axum#3846 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Replace the `cookie` crate for ease of use
+BODY: - [x] I have looked for existing issues (including closed) about this
+
+## Feature Request
+
+### Motivation
+I have looked through other issues/PRs related to this, and im still not fully aware of the reasoning behind this implementation, but i decided to bring this proposal as it might help more people
+
+At the moment the `cookie` crate (https://github.com/rwf2/cookie-rs), used on `axum-extra` to create cookies, has a dependency with the `time` crate to set the cookie's max_age and expires, which creates the issue that you can't just set a cookie's expires or max_age without having to add an extra crate to your project (related https://github.com/tokio-rs/axum/issues/1881 https://github.com/tokio-rs/axum/pull/918 https://github.com/tokio-rs/axum/pull/2217)
+
+Besides this being a overkill considering that the `std::time` already provides the necessary to do the same, and it's far more convinient to use, there has been issues related to the `time` crate before https://github.com/rwf2/cookie-rs/issues/255
+
+People have tried to replaced the `time` crate on `cookie` for a while now, but no PR went through so far
+
+### Proposal
+
+Replace `cookie` with `cookie-rs` https://github.com/magwoo/cookie-rs (or internalize it)
+
+The `cookie-rs` crate has a pretty similar contract as `cookie`, the main trade-off (and breaking change) would be the loss of the signed cookie jar, but the basic features `.max_age()` and `.expires()` would be far more convenient to use out of the box, since they use the `std::time` by default
+
+### Alternatives
+An alternative would be to remove the `time` dependency in the `cookie` crate, but there have been multiple attempts, and none of which went forward
+
+https://github.com/rwf2/cookie-rs/issues/109
+https://github.com/rwf2/cookie-rs/pull/217
+https://github.com/rwf2/cookie-rs/pull/213
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Replace `cookie` with `cookie-rs` https://github.com/magwoo/cookie-rs (or internalize it)", "prop": "cookie expires/max_age should be usable via std::time without requiring the time crate dependency", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B015-O1", "span": "At the moment the `cookie` crate (https://github.com/rwf2/cookie-rs), used on `axum-extra` to create cookies, has a dependency with the `time` crate to set the cookie's max_age and expires, which creates the issue that you can't just set a cookie's expires or max_age without having to add an extra crate to your project", "prop": "The cookie crate's time dependency makes setting cookie expires/max_age require an extra crate.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive motivation does not create a required obligation"]}, {"id": "B015-O2", "span": "Replace `cookie` with `cookie-rs` https://github.com/magwoo/cookie-rs (or internalize it)", "prop": "axum-extra should replace the cookie crate with cookie-rs, or internalize cookie functionality.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: 'replace with cookie-rs' and 'internalize it' form a single disjunctive remedy, not two independent obligations", "rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B015-O3", "span": "An alternative would be to remove the `time` dependency in the `cookie` crate, but there have been multiple attempts, and none of which went forward", "prop": "The time dependency should be removed from the cookie crate.", "modality": "ALTERNATIVE", "validity": "NO", "rules": ["rule3: alternative remedy is not an independent required obligation unless separately required"]}]
+ADJ2BLIND gates: {"B015-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B016 | actix/actix-web#4188 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Feature request: improve support for Tokio's local runtime and single-threaded servers
+BODY: I've got a simpler web server that is best run using a single-threaded runtime (it's a local server), and about the only thing standing between me and using `Rc` for some of my app state internals is the fact they aren't `!Send`, and `HttpServer::new` requires its closure to be `Send + Sync`.
+
+Here's what I want:
+
+- A single-threaded local-only variant of `HttpServer::new` that uses only one worker and uses `tokio::task::spawn_local` to spawn whatever helpers it may need.
+- An `Rc`-backed version of `web::Data` and `web::ThinData`.
+
+I may have missed other `Send`-requiring types as well - those would also be included in this.
+ADJ1 class=C count=3
+ADJ1 obligations: [{"id": "O1", "span": "A single-threaded local-only variant of `HttpServer::new` that uses only one worker and uses `tokio::task::spawn_local` to spawn whatever helpers it may need.", "prop": "actix-web should provide a single-threaded local-only variant of HttpServer::new using spawn_local", "modality": "required", "validity": "YES", "rules": ["6"]}, {"id": "O2", "span": "An `Rc`-backed version of `web::Data` and `web::ThinData`.", "prop": "web::Data and web::ThinData should have Rc-backed versions", "modality": "required", "validity": "YES", "rules": ["6"]}, {"id": "O3", "span": "I may have missed other `Send`-requiring types as well - those would also be included in this.", "prop": "other Send-requiring types should also get Rc-backed variants", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B016-O1", "span": "about the only thing standing between me and using `Rc` for some of my app state internals is the fact they aren't `!Send`, and `HttpServer::new` requires its closure to be `Send + Sync`.", "prop": "HttpServer::new currently requires a Send + Sync closure, preventing Rc-based app state.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B016-O2", "span": "A single-threaded local-only variant of `HttpServer::new` that uses only one worker and uses `tokio::task::spawn_local` to spawn whatever helpers it may need.", "prop": "A single-threaded local-only variant of HttpServer::new should be provided, using one worker and tokio::task::spawn_local for helpers.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: feature-request modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B016-O3", "span": "An `Rc`-backed version of `web::Data` and `web::ThinData`.", "prop": "Rc-backed versions of web::Data and web::ThinData should be provided, along with any other Send-requiring types that support local runtimes.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: feature-request modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B016-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B016-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B017 | expressjs/express#7350 | dims=['candidate_obligations']
+TITLE: res.render()/app.render() throws opaque TypeError for a view name ending in "."
+BODY: A view name ending in "." causes Express to call require("") in the View constructor, throwing an opaque error instead of resolving the view or reporting a clean lookup error.
+
+Reproduction:
+
+    const express = require('express')
+    const app = express()
+    app.set('view engine', 'ejs')
+
+    // callback is never invoked — throws synchronously:
+    app.render('index.', (err, html) => {})
+    // TypeError [ERR_INVALID_ARG_VALUE]: The argument 'id' must be a non-empty string. Received ''
+
+Via res.render('index.') inside a route the same error surfaces as an opaque 500 in the error handler, instead of the usual `Failed to lookup view "index."` error.
+
+Root cause: path.extname('index.') returns '.', which is truthy, so the "no extension -> use default engine" fallback in lib/view.js is skipped. this.ext stays '.', and this.ext.slice(1) becomes '', so require('') is called.
+
+Expected: a view name ending in "." should be handled like any unresolved view — the callback should receive a normal "Failed to lookup view" error, not an opaque require("") TypeError, and app.render() must never throw past its callback.
+
+I have a fix + regression test ready and will open a PR.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "a view name ending in \".\" should be handled like any unresolved view — the callback should receive a normal \"Failed to lookup view\" error, not an opaque require(\"\") TypeError, and app.render() must never throw past its callback.", "prop": "view names ending in '.' should produce the normal lookup error via callback; app.render must not throw past its callback", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B017-O1", "span": "A view name ending in \".\" causes Express to call require(\"\") in the View constructor, throwing an opaque error instead of resolving the view or reporting a clean lookup error.", "prop": "Express currently throws an opaque TypeError for view names ending in '.', due to the extname fallback logic.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior and root cause does not create a required obligation"]}, {"id": "B017-O2", "span": "Expected: a view name ending in \".\" should be handled like any unresolved view — the callback should receive a normal \"Failed to lookup view\" error, not an opaque require(\"\") TypeError, and app.render() must never throw past its callback.", "prop": "A view name ending in '.' should be handled like any unresolved view: the callback should receive a normal 'Failed to lookup view' error, and app.render() must never throw past its callback.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition without inventing an outcome"]}]
+ADJ2BLIND gates: {"B017-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B018 | fastify/fastify#6043 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Enable Plugin-Driven Server Configuration
+BODY: While this feature may land, I would like to catch this opportunity to write down a thought.
+
+We have the `disableRequestLogging` flag already but the user to replicate the same feature and change the log message should:
+
+1. set the `disableRequestLogging`
+2. add 3 hooks (onRequest, onResponse, onError)
+3. eventually configure some serializers
+
+I think we need to find a new API to let a plugin to set the server's configuration in order to avoid such syntax:
+
+```
+const companyFastifyLogger = myLogger()
+
+const app = Fastify({ ...companyFastifyLogger.serverConfig })
+app.register(companyFastifyLogger.plugin)
+```
+
+This would help other server's config too ([one example is the `schemaCompiler`](https://github.com/Eomm/joi-compiler?tab=readme-ov-file#usage)).
+
+This PR shows that it is something necessary and we can build a more long term feature.
+
+---
+
+That said, the `disableRequestLogging` flag should allow a dev from achieving the same result, so my general opinion about the proposed option is that it is too specific. If there are not real blockers I would work on them and I would keep the core slimmer
+
+_Originally posted by @Eomm in https://github.com/fastify/fastify/pull/5801#pullrequestreview-2408564390_
+            
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I think we need to find a new API to let a plugin to set the server's configuration in order to avoid such syntax", "prop": "add a plugin-driven server configuration API", "modality": "conditional", "validity": "NO", "rules": ["2", "4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B018-O1", "span": "We have the `disableRequestLogging` flag already but the user to replicate the same feature and change the log message should:", "prop": "Replicating the disableRequestLogging feature with a custom message currently requires several manual steps.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current usage does not create a required obligation"]}, {"id": "B018-O2", "span": "I think we need to find a new API to let a plugin to set the server's configuration in order to avoid such syntax", "prop": "A new API should let a plugin set the server's configuration, avoiding the manual spread syntax.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B018-O3", "span": "the `disableRequestLogging` flag should allow a dev from achieving the same result, so my general opinion about the proposed option is that it is too specific. If there are not real blockers I would work on them and I would keep the core slimmer", "prop": "The disableRequestLogging option is too specific; the core should stay slimmer, and work would be conditional on there being no real blockers.", "modality": "OPINION", "validity": "NO", "rules": ["rule4: conditional/provisional opinion is preserved as non-obligatory", "rule6: no required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {"B018-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B019 | koajs/koa#1973 | dims=['class', 'gate_states']
+TITLE: [feat] HTTP singleton header validations
+BODY: ## Describe the feature
+
+follow-up to https://github.com/koajs/koa/pull/1899
+
+if an HTTP header is a singleton, we should have stricter validations and disallow setting multiple fields.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "if an HTTP header is a singleton, we should have stricter validations and disallow setting multiple fields.", "prop": "koa should disallow setting multiple fields for singleton HTTP headers", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B019-O1", "span": "if an HTTP header is a singleton, we should have stricter validations and disallow setting multiple fields.", "prop": "For singleton HTTP headers, validations should be stricter and setting multiple fields should be disallowed.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'we should have' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B019-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B020 | eclipse-ee4j/jersey#6101 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: jersey-mp-rest-client 3.1.11 nondeterministically copies inbound provider headers into outbound requests
+BODY: ## Summary
+
+Since jersey-mp-rest-client 3.1.11, headers returned by a registered InboundHeadersProvider can be copied automatically into an outbound request—even when no ClientHeadersFactory is registered.
+
+The behavior is nondeterministic: different Rest Client instances in the same JVM can either propagate or omit the headers.
+
+This may expose inbound Authorization, Cookie, forwarding, or gateway headers to a different destination.
+
+## Expected behavior
+
+Inbound headers should only be available as the first argument to an explicitly configured ClientHeadersFactory. Without such a factory, they should not be propagated.
+
+Headers added with `RestClientBuilder.header(...)` should remain separate from inbound headers.
+
+## Actual behavior
+
+Jersey 3.1.11 stores the internal DefaultInboundHeaderProvider and application-provided InboundHeadersProvider instances in the same HashSet.
+
+MethodModel.resolveCustomHeaders() accumulates provider results into one map. When DefaultInboundHeaderProvider is encountered, its update() method copies that entire accumulated map into outbound headers.
+
+Therefore:
+
+- Application provider first: inbound headers are copied outbound.
+- Default provider first: only builder-provided headers are copied.
+
+## Reproducer
+
+```java
+import java.net.URI;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.client.ClientRequestContext;
+import jakarta.ws.rs.client.ClientRequestFilter;
+import jakarta.ws.rs.core.Response;
+
+import org.eclipse.microprofile.rest.client.RestClientBuilder;
+import org.glassfish.jersey.microprofile.restclient.InboundHeadersProvider;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class InboundHeadersProviderTest {
+    private static final String HEADER = "X-Inbound-Only";
+    private static final String RESULT = "X-Test-Leaked";
+
+    @Test
+    void inboundHeadersMustNotBeCopiedAutomatically() throws Exception {
+        Set<Boolean> observed = new HashSet<>();
+
+        for (int i = 0; i < 100; i++) {
+            TestClient client = RestClientBuilder.newBuilder()
+                    .baseUri(URI.create("http://example.invalid"))
+                    .register(new TestInboundHeadersProvider())
+                    .register(new InspectingFilter())
+                    .build(TestClient.class);
+
+            try {
+                try (Response response = client.invoke()) {
+                    observed.add(Boolean.parseBoolean(
+                            response.getHeaderString(RESULT)));
+                }
+            } finally {
+                ((AutoCloseable) client).close();
+            }
+        }
+
+        assertEquals(Set.of(false), observed,
+                     () -> "observed=" + observed);
+    }
+
+    @Path("/")
+    interface TestClient {
+        @GET
+        Response invoke();
+    }
+
+    static final class TestInboundHeadersProvider
+            implements InboundHeadersProvider {
+        @Override
+        public Map<String, List<String>> inboundHeaders() {
+            return Map.of(HEADER, List.of("must-not-be-sent"));
+        }
+
+        @Override
+        public int hashCode() {
+            return 0;
+        }
+    }
+
+    static final class InspectingFilter implements ClientRequestFilter {
+        @Override
+        public void filter(ClientRequestContext context) {
+            boolean leaked = context.getHeaders().containsKey(HEADER);
+            context.abortWith(Response.ok()
+                                      .header(RESULT, leaked)
+                                      .build());
+        }
+    }
+}
+```
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Inbound headers should only be available as the first argument to an explicitly configured ClientHeadersFactory. Without such a factory, they should not be propagated.", "prop": "inbound headers should not be copied to outbound requests unless a ClientHeadersFactory is explicitly configured", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=2
+ADJ2BLIND obligations: [{"id": "B020-O1", "span": "Since jersey-mp-rest-client 3.1.11, headers returned by a registered InboundHeadersProvider can be copied automatically into an outbound request—even when no ClientHeadersFactory is registered.", "prop": "jersey-mp-rest-client currently nondeterministically copies inbound provider headers into outbound requests without a ClientHeadersFactory.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B020-O2", "span": "Inbound headers should only be available as the first argument to an explicitly configured ClientHeadersFactory. Without such a factory, they should not be propagated.", "prop": "Inbound headers should only be available as the first argument to an explicitly configured ClientHeadersFactory; without such a factory they should not be propagated.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}, {"id": "B020-O3", "span": "Headers added with `RestClientBuilder.header(...)` should remain separate from inbound headers.", "prop": "Headers added with RestClientBuilder.header(...) should remain separate from inbound headers.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B020-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B020-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B021 | spring-projects/spring-boot#51367 | dims=['candidate_obligations']
+TITLE: Add extract support for executable war files
+BODY: ## Summary
+
+Running the `tools` jarmode `extract` command against an executable Spring Boot WAR fails with `IllegalStateException: Invalid library location WEB-INF/lib-provided/...`. The extractor assumes every entry listed in `WEB-INF/classpath.idx` lives under the single `Spring-Boot-Lib` directory (`WEB-INF/lib/`), but an executable WAR legitimately also places the provided / embedded-container dependencies under `WEB-INF/lib-provided/` and records them in the classpath index. The first `lib-provided` entry encountered aborts the command.
+
+## Environment
+
+- Spring Boot: 4.1.0
+- Packaging: WAR (executable, `WarLauncher`)
+- Java (runtime): 25
+- Build: Maven WAR Plugin 3.5.1
+
+## Steps to reproduce
+
+A minimal project generated from start.spring.io reproduces the problem. 
+The key factors are WAR packaging plus the `web` dependency, which places the embedded Tomcat and `spring-boot-web-server` artifacts in `WEB-INF/lib-provided/`.
+
+1. Generate a project (Maven, Java, WAR packaging, Java 25, Spring Boot 4.1.0,
+   `web` dependency):
+
+   https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.1.0&packaging=war&configurationFileFormat=properties&jvmVersion=25&groupId=com.example&artifactId=demo&packageName=com.example.demo&dependencies=web
+
+2. Build the WAR: `./mvnw package`
+3. Run the `tools` jarmode `extract` command: `java -Djarmode=tools -jar target/demo-0.0.1-SNAPSHOT.war extract`
+
+The command fails with the stack trace shown below.
+
+## Actual behavior
+
+```
+java.lang.IllegalStateException: java.lang.IllegalStateException: Invalid library location WEB-INF/lib-provided/spring-boot-web-server-4.1.0.jar
+        at org.springframework.boot.jarmode.tools.ToolsJarMode.run(ToolsJarMode.java:58)
+        at org.springframework.boot.loader.launch.JarModeRunner.runJarMode(JarModeRunner.java:64)
+        at org.springframework.boot.loader.launch.JarModeRunner.main(JarModeRunner.java:44)
+        ...
+Caused by: java.lang.IllegalStateException: Invalid library location WEB-INF/lib-provided/spring-boot-web-server-4.1.0.jar
+        at org.springframework.util.Assert.state(Assert.java:102)
+        at org.springframework.boot.jarmode.tools.IndexedJarStructure.toStructureDependency(IndexedJarStructure.java:133)
+        at org.springframework.boot.jarmode.tools.IndexedJarStructure.resolve(IndexedJarStructure.java:102)
+        at org.springframework.boot.jarmode.tools.JarStructure.resolve(JarStructure.java:40)
+        at org.springframework.boot.jarmode.tools.ExtractCommand.lambda$extractLibraries$0(ExtractCommand.java:162)
+        ...
+```
+
+## Expected behavior
+
+`extract` completes and lays out the archive contents, treating `WEB-INF/lib-provided/` entries as libraries (or otherwise handling them) instead of asserting on the `Spring-Boot-Lib` prefix.
+
+## Analysis
+
+The WAR is internally consistent. Manifest, `WEB-INF/layers.idx`, and `WEB-INF/classpath.idx` all agree that `WEB-INF/lib-provided/` exists and is on the runtime classpath. Relevant manifest attributes:
+
+```
+Spring-Boot-Version: 4.1.0
+Spring-Boot-Lib: WEB-INF/lib/
+Spring-Boot-Classpath-Index: WEB-INF/classpath.idx
+Spring-Boot-Layers-Index: WEB-INF/layers.idx
+Main-Class: org.springframework.boot.loader.launch.WarLauncher
+```
+
+During extraction, `IndexedJarStructure.resolve(String)` classifies every archive entry. 
+Any entry present in `classpathEntries` (loaded verbatim from `classpath.idx`) is treated as a library and passed to `toStructureDependency`, which asserts on the `Spring-Boot-Lib` prefix:
+
+```java
+private String toStructureDependency(String location) {
+    Assert.state(location.startsWith(this.libLocation),   // libLocation = "WEB-INF/lib/"
+            () -> "Invalid library location " + location);
+    return location.substring(this.libLocation.length());
+}
+```
+
+## Our context
+
+We are transitioning from traditional WAR deployments to running Spring Boot applications with the embedded Tomcat. During this transition we need to keep producing WAR files, while still using the `tools` jarmode to build layered container images. Hence, we would welcome a fix that allows `tools extract` to work with executable WARs as well.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "`extract` completes and lays out the archive contents, treating `WEB-INF/lib-provided/` entries as libraries (or otherwise handling them) instead of asserting on the `Spring-Boot-Lib` prefix.", "prop": "tools jarmode extract should handle executable WAR lib-provided entries instead of failing", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B021-O1", "span": "Running the `tools` jarmode `extract` command against an executable Spring Boot WAR fails with `IllegalStateException: Invalid library location WEB-INF/lib-provided/...`.", "prop": "The tools jarmode extract command currently fails on executable WARs because lib-provided entries are not under the Spring-Boot-Lib directory.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B021-O2", "span": "`extract` completes and lays out the archive contents, treating `WEB-INF/lib-provided/` entries as libraries (or otherwise handling them) instead of asserting on the `Spring-Boot-Lib` prefix.", "prop": "The tools jarmode extract command should complete on executable WARs, laying out archive contents and handling WEB-INF/lib-provided entries instead of asserting on the Spring-Boot-Lib prefix.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule4: '(or otherwise handling them)' preserves the provisional handling modality", "rule6: expected behavior asserts a required target-state proposition"]}]
+ADJ2BLIND gates: {"B021-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B022 | cli/cli#14214 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: `issue view --comments --json` silently ignores `--comments`
+BODY: ### Describe the bug
+
+Combining `gh issue view --comments` with `--json` silently ignores the `--comments` flag unless `comments` is also explicitly included in the JSON field list.
+
+`--comments` is documented as “View issue comments,” so accepting the combination without an error or warning makes it appear that comments were fetched and included when they were not.
+
+### Steps to reproduce
+
+Using `gh` 2.96.0:
+
+```bash
+gh issue view 14209 --repo cli/cli --comments \
+  --json number,title,body
+```
+
+The resulting JSON contains only `number`, `title`, and `body`; it does not contain `comments`.
+
+### Expected behavior
+
+Either:
+
+1. `--comments` should add `comments` to the requested JSON fields, or
+2. `--comments` and `--json` should be mutually exclusive and the command should return a clear validation error.
+
+Silently treating `--comments` as a no-op is surprising and can cause scripts or agents to proceed without issue comments.
+
+### Workaround
+
+Explicitly include `comments`:
+
+```bash
+gh issue view 14209 --repo cli/cli \
+  --json number,title,body,comments
+```
+
+### Additional context
+
+`--comments` is a human-readable output mode rather than shorthand for the JSON `comments` field. In the current implementation, the JSON exporter determines the lookup fields and takes precedence, leaving the parsed comments flag unused.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Either:\n\n1. `--comments` should add `comments` to the requested JSON fields, or\n2. `--comments` and `--json` should be mutually exclusive and the command should return a clear validation error.", "prop": "gh issue view --comments --json should not silently ignore --comments (add comments field or reject the combination)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B022-O1", "span": "Combining `gh issue view --comments` with `--json` silently ignores the `--comments` flag unless `comments` is also explicitly included in the JSON field list.", "prop": "gh issue view --comments --json currently silently ignores --comments unless comments is in the JSON field list.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B022-O2", "span": "Either:\n\n1. `--comments` should add `comments` to the requested JSON fields, or\n2. `--comments` and `--json` should be mutually exclusive and the command should return a clear validation error.", "prop": "The combination of --comments with --json must not silently ignore --comments: either --comments should add comments to the requested JSON fields, or the flags should be mutually exclusive with a clear validation error.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the two listed remedies form a single disjunctive obligation, not two independent obligations", "rule6: required target-state proposition asserted (silent no-op must be eliminated)"]}, {"id": "B022-O3", "span": "Explicitly include `comments`:\n\n```bash\ngh issue view 14209 --repo cli/cli \\\n  --json number,title,body,comments\n```", "prop": "Users can work around the issue by explicitly including comments in the JSON field list.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive workaround does not create a required obligation"]}]
+ADJ2BLIND gates: {"B022-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B023 | helm/helm#32529 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: OCI dependencies: separate chart identity from registry pull identity (lint + dependency update)
+BODY: ### What happened?
+
+When an OCI chart artifact is stored under a registry path whose **basename differs** from the chart's `Chart.yaml` `name`, `helm dependency update` can still pull the artifact (using `dependencies[].name` as the OCI basename), but `helm lint` then fails with a paired ERROR + WARNING:
+
+```text
+[ERROR]   chart metadata is missing these dependencies: metrics-server-chart,fairwinds-vpa-chart
+[WARNING] chart directory is missing these dependencies: dhi-metrics-server-chart,dhi-fairwinds-vpa-chart
+```
+
+This is one inconsistency reported from both directions:
+
+| Message | Meaning |
+|---|---|
+| ERROR: metadata missing `metrics-server-chart` | `charts/` contains a chart whose `Chart.yaml` `name` is `metrics-server-chart`, but parent `dependencies[]` does not list that name |
+| WARNING: directory missing `dhi-metrics-server-chart` | Parent `dependencies[]` lists `dhi-metrics-server-chart` (OCI basename used to pull), but nothing in `charts/` has that name |
+
+So after `helm dependency update`:
+
+- Chart.yaml `dependencies[].name` = OCI registry basename (required today to form `oci://<repo>/<name>:<version>`)
+- Vendored chart identity = packaged chart's `Chart.yaml` `name`
+
+Lint correctly detects they differ, but there is **no supported Chart.yaml field** to express both identities at once.
+
+### How Helm can reproduce this
+
+1. Publish a chart whose `Chart.yaml` has `name: metrics-server-chart` to an OCI path whose basename is **different**, e.g. `oci://example.com/org/dhi-metrics-server-chart:3.13.1` (common with registry mirroring / org naming prefixes).
+2. In a parent chart:
+
+```yaml
+dependencies:
+  - name: dhi-metrics-server-chart   # must match OCI basename to pull
+    version: 3.13.1
+    repository: oci://example.com/org
+    alias: metrics-server            # values keys
+```
+
+3. Run:
+
+```bash
+helm dependency update
+helm lint .
+```
+
+4. Observe the ERROR/WARNING pair above: pull used `dhi-metrics-server-chart`, vendored chart is still named `metrics-server-chart`.
+
+`helm pull oci://example.com/org/dhi-metrics-server-chart --version 3.13.1` works; the failure is specifically the coupling of pull basename ↔ chart identity ↔ lint.
+
+### What did you expect to happen?
+
+Helm should allow **chart identity** (the packaged chart's `name`, used for `charts/`, lint, alias/values wiring) to differ from **pull identity** (OCI artifact basename / full OCI reference used to fetch).
+
+Concrete expectations:
+
+1. **Chart.yaml** can declare both, e.g. one of:
+   - an optional field such as `ociArtifact` / `artifactName` used only for OCI fetch, while `name` remains the Helm chart identity; or
+   - `repository` may be a full OCI reference to the artifact (without appending `name` again), while `name` stays the chart identity.
+2. **`helm dependency update`** pulls using pull identity, vendors under chart identity (`charts/metrics-server-chart/…` or matching `.tgz`).
+3. **`helm lint`** compares `dependencies[].name` (chart identity) to the vendored chart's `Chart.yaml` `name`, and does **not** require that identity to equal the OCI basename.
+
+This is **not** a request to silently ignore lint mismatches. The current lint output is accurately describing an underspecified model. Softening lint without a pull/identity split would hide broken re-resolve behavior.
+
+### Which Helm version?
+
+Observed with Helm 4.x (also applies to Helm 3 OCI dependency resolution under the [strict naming policy](https://helm.sh/docs/topics/registries/): *"The basename of the registry reference must always match the chart's name"*).
+
+### Related issues
+
+- #9627 — reconsider OCI image name must match chart name (closed; pre-GA OCI discussion)
+- #9386 / #9278 — OCI dependency path vs `name` appending
+- #11127 — strict OCI naming / shared registry namespaces
+- Docs: [Use OCI-based registries — Specifying dependencies](https://helm.sh/docs/topics/registries/#specifying-dependencies)
+
+### Why this matters
+
+Registry mirroring and org conventions often rewrite repository names (e.g. prefixing `dhi-`) while keeping the chart's Helm `name` stable for aliases, conditions, and values keys. Today that forces a choice between:
+
+1. Set `dependencies[].name` to the OCI basename → `helm dependency update` works, `helm lint` fails; or
+2. Set `dependencies[].name` to the chart identity → lint can pass only if you vendor manually and omit `repository` ([manual `charts/` deps](https://helm.sh/docs/topics/charts/#managing-dependencies-manually-via-the-charts-directory)), abandoning OCI `helm dependency update`.
+
+A first-class pull identity vs chart identity split would make OCI dependencies usable in mirrored/renamed registries without requiring a custom vendor step.
+
+### Proposal (for discussion)
+
+Add an optional dependency field (name TBD), for example:
+
+```yaml
+dependencies:
+  - name: metrics-server-chart                 # chart identity (lint, charts/, must match subchart Chart.yaml name)
+    version: 3.13.1
+    repository: oci://example.com/org          # registry/org prefix
+    artifactName: dhi-metrics-server-chart     # optional OCI basename for pull only
+    alias: metrics-server
+    condition: metrics-server.enabled
+```
+
+Semantics:
+
+- Pull: `oci://example.com/org/dhi-metrics-server-chart:3.13.1` (or `@digest` if supported)
+- Vendor / lint: use `name: metrics-server-chart`
+- If `artifactName` (or equivalent) is omitted, keep today's behavior (`name` == OCI basename) for backward compatibility
+
+Happy to adjust naming/`repository` shape to whatever fits Helm's OCI model and a possible HIP.
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "Helm should allow **chart identity** (the packaged chart's `name`, used for `charts/`, lint, alias/values wiring) to differ from **pull identity** (OCI artifact basename / full OCI reference used to fetch).", "prop": "helm should separate chart identity from OCI pull identity", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+ADJ2BLIND class=C count=3
+ADJ2BLIND obligations: [{"id": "B023-O1", "span": "When an OCI chart artifact is stored under a registry path whose **basename differs** from the chart's `Chart.yaml` `name`, `helm dependency update` can still pull the artifact (using `dependencies[].name` as the OCI basename), but `helm lint` then fails with a paired ERROR + WARNING", "prop": "helm lint currently fails with paired ERROR/WARNING when the OCI pull basename differs from the chart identity.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B023-O2", "span": "Helm should allow **chart identity** (the packaged chart's `name`, used for `charts/`, lint, alias/values wiring) to differ from **pull identity** (OCI artifact basename / full OCI reference used to fetch).", "prop": "Helm should allow chart identity to differ from pull identity, with Chart.yaml able to declare both (e.g., an optional artifact field or repository as full OCI reference).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: the field-shape alternatives form one disjunctive proposal", "rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B023-O3", "span": "**`helm dependency update`** pulls using pull identity, vendors under chart identity (`charts/metrics-server-chart/…` or matching `.tgz`).", "prop": "helm dependency update should pull using the pull identity and vendor the chart under the chart identity.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: expectation in a feature proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B023-O4", "span": "**`helm lint`** compares `dependencies[].name` (chart identity) to the vendored chart's `Chart.yaml` `name`, and does **not** require that identity to equal the OCI basename.", "prop": "helm lint should compare dependencies[].name (chart identity) to the vendored chart's name and must not require identity to equal the OCI basename.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: expectation in a feature proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B023-O5", "span": "This is **not** a request to silently ignore lint mismatches.", "prop": "Lint mismatches should not be silently ignored.", "modality": "CLARIFICATION", "validity": "NO", "rules": ["rule4: negative clarification preserved; it does not add a target-state obligation beyond the positive proposal", "rule6: no separate required or proposed proposition is asserted"]}]
+ADJ2BLIND gates: {"B023-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B023-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B023-O4": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B024 | argoproj/argo-cd#29349 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: CMP sidecar: argocd-cmp-server as PID 1 never reaps orphaned children, filling the pids cgroup until all manifest generation fails
+BODY: Checklist:
+
+- [x] I've searched in the docs and FAQ for my answer: https://bit.ly/argocd-faq.
+- [x] I've included steps to reproduce the bug.
+- [x] I've pasted the output of `argocd version`.
+
+**Describe the bug**
+
+`argocd-cmp-server` runs as PID 1 in a CMP sidecar container and never reaps orphaned children. In a container, PID 1 inherits that duty from `init`. Any process the plugin's tooling forks that outlives its direct parent gets reparented to PID 1 and stays a zombie forever, each holding a PID slot in the container's `pids` cgroup.
+
+Given a plugin whose tooling forks a lot — ours is `kustomize build --enable-helm` against kustomizations with remote bases, so it forks `git` heavily — the zombies accumulate until the `pids` cgroup is full. After that **every `fork`/`exec` in the sidecar fails with `EAGAIN`**, and manifest generation stops working entirely.
+
+The failure is quiet in a nasty way. Affected Applications go to sync status `Unknown` while continuing to report their live health as `Healthy`, so nothing looks broken on a dashboard: auto-sync stops, drift goes undetected, and `Unknown/Healthy` is easy to scroll past. In our case 66 of 106 Applications were stuck like that for days before anyone read the Application conditions by hand.
+
+Note this is the same class of bug as #3611 and #3694, which were fixed for the repo-server. The CMP sidecar has the same problem, and the sidecar example in the docs uses the bare `command:`, so it is latent for anyone whose plugin orphans children.
+
+**To Reproduce**
+
+1. Configure a CMP sidecar per the docs, with the documented command:
+
+   ```yaml
+   containers:
+     - name: kustomize-plugin
+       command: [/var/run/argocd/argocd-cmp-server]
+       image: quay.io/argoproj/argocd:v3.5.1
+   ```
+
+2. Point it at a plugin whose generate step forks child processes that can be orphaned. Ours:
+
+   ```yaml
+   generate:
+     command: [sh, -c, "kustomize build --enable-helm\n"]
+   ```
+
+   with kustomizations that pull remote bases (`resources: [github.com/org/repo//path?ref=<sha>]`), so each render forks several `git` processes.
+
+3. Let it serve normal traffic for a few days. Watch zombies accumulate:
+
+   ```
+   kubectl exec <repo-server-pod> -c <cmp-sidecar> -- sh -c \
+     'for d in /proc/[0-9]*; do awk "/^State/{print \$2}" $d/status; done | sort | uniq -c'
+   ```
+
+4. Once the `pids` cgroup is full, all manifest generation fails.
+
+**Expected behavior**
+
+`argocd-cmp-server`, when it is PID 1, should reap orphaned children — or the documented sidecar command should put an init in front of it.
+
+Nothing should accumulate unboundedly during normal operation.
+
+**Version**
+
+```shell
+argocd: v3.5.1
+  quay.io/argoproj/argocd:v3.5.1@sha256:0deb1a1c917629b960ead995ae3b6069450a866992676599658687ef9a641ee8
+```
+
+Reproduced on two independent installs (one on AWS/kops, one on Scaleway Kapsule), both HA, both v3.5.1.
+
+**Logs**
+
+Repo-server, once the cgroup was full — every forked binary, not just `git`:
+
+```
+failed to run '/usr/bin/git init': fork/exec /usr/bin/git: resource temporarily unavailable
+fork/exec /usr/local/bin/helm: resource temporarily unavailable
+fork/exec /usr/bin/sh: resource temporarily unavailable
+```
+
+Surfaced on the Application as:
+
+```
+ComparisonError: Failed to load target state: failed to generate manifest for source 1 of 1:
+rpc error: code = Unknown desc = Manifest generation error (cached): CMP processing failed for
+application "...": error generating manifests in cmp: rpc error: code = Unknown desc = error
+generating manifests: `sh -c "kustomize build --enable-helm\n"` failed exit status 1
+```
+
+It also blocks the container runtime's own exec, so you cannot `kubectl exec` into the sidecar to diagnose it:
+
+```
+OCI runtime exec failed: unable to start container process: procReady not received
+```
+
+**Evidence**
+
+Inside the saturated sidecar:
+
+```
+PID 1 = /var/run/argocd/argocd-cmp-server   (holding only 24 threads)
+
+13571 of 13577 processes in state Z (zombie)
+  13381 git
+    165 kustomize
+     23 helm
+
+parented to PID 1: 13576      ppid != 1: 0
+```
+
+From cadvisor, which counts tasks (so zombies inflate it):
+
+```
+container_threads     = 18510
+container_threads_max = 18515
+```
+
+The rate is proportional to render volume, not uptime — consistent with leaking per manifest generation:
+
+| install | Applications | rate | time to fill the cgroup |
+|---|---|---|---|
+| A | 106 | ~3.2 tasks/min | ~4 days |
+| B | 65 | ~1.8 tasks/min | ~7 days |
+
+Install B was sitting at 13584/18864 (72%) undetected when we went looking, having never been noticed because it had not filled yet.
+
+This is easy to miss for a long time: anything that restarts the repo-server resets the count. Ours was masked for months by image bumps rolling the pods every 1-3 days, and only surfaced when the release cadence slowed past the fill time.
+
+**Workaround**
+
+Put an init in front of the CMP server. `tini` already ships in the `argocd` image, and self-detects PID 1 so it needs no subreaper flag:
+
+```yaml
+command: [/usr/bin/tini, --, /var/run/argocd/argocd-cmp-server]
+```
+
+Deployed to both installs. Zombies went from ~13.5k to 0, and after 144 minutes of live rendering — where the previous rate predicts ~430 — the count is still 0.
+
+That result also narrows the cause. With `tini` in front, `argocd-cmp-server` is no longer PID 1, so any child it failed to `wait()` on directly would still be a zombie under its own PID and `tini` would not touch it. We see none, so the problem is specifically **orphan reaping by PID 1**, not a missing `wait()` on direct children.
+
+Happy to open a PR against the docs' sidecar example, or against the server if you would rather it reap when it detects it is PID 1 — just say which you prefer.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "`argocd-cmp-server`, when it is PID 1, should reap orphaned children — or the documented sidecar command should put an init in front of it.", "prop": "argocd-cmp-server as PID 1 should reap orphans (or docs should put an init in front), preventing unbounded zombie accumulation", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B024-O1", "span": "`argocd-cmp-server` runs as PID 1 in a CMP sidecar container and never reaps orphaned children.", "prop": "argocd-cmp-server as PID 1 currently never reaps orphaned children, accumulating zombies until manifest generation fails.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B024-O2", "span": "`argocd-cmp-server`, when it is PID 1, should reap orphaned children — or the documented sidecar command should put an init in front of it.", "prop": "argocd-cmp-server when PID 1 should reap orphaned children, or the documented sidecar command should put an init in front of it.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the two remedies form a single disjunctive obligation", "rule6: expected behavior asserts a required target-state proposition"]}, {"id": "B024-O3", "span": "Nothing should accumulate unboundedly during normal operation.", "prop": "Zombie processes should not accumulate unboundedly during normal CMP sidecar operation.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state outcome proposition"]}]
+ADJ2BLIND gates: {"B024-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B024-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B025 | hashicorp/packer#13687 | dims=['candidate_obligations']
+TITLE: windows-restart provisioner intermittently loses WinRM session after successful reboot on Azure Windows images
+BODY: #### Overview of the Issue
+
+The `windows-restart` provisioner can lose the WinRM session after a reboot when provisioning Azure Windows images.
+
+In our environment, Packer successfully triggers the reboot and the VM comes back online. However, immediately after WinRM reconnects, the build intermittently fails because the provisioner appears to perform additional communication or cleanup against the previous remote PowerShell session, which no longer exists after the reboot.
+
+The failure occurs before the next provisioner starts. The VM itself is healthy and WinRM is available again.
+
+As a workaround, I replaced the `windows-restart` provisioner with a custom PowerShell-based reboot implementation that schedules the reboot from inside the guest and lets the next PowerShell provisioner handle the reconnect. With this approach, the issue no longer occurs, even after many consecutive reboots.
+
+This suggests the problem is related to the internal implementation of the `windows-restart` provisioner rather than the reboot itself.
+
+#### Reproduction Steps
+
+1. Build an Azure Windows image using the Azure ARM builder.
+2. Use the `windows-restart` provisioner.
+3. Repeat multiple reboot cycles during provisioning.
+4. Eventually, one of the reboot cycles fails after the VM has already restarted successfully.
+5. WinRM becomes available again, but the build terminates before the next provisioner begins.
+
+The issue is intermittent but reproducible in long-running image builds containing many reboots.
+
+### Packer version
+
+```
+Packer v1.12.0
+```
+
+### Simplified Packer Template
+
+```hcl
+provisioner "windows-restart" {
+  restart_command       = "shutdown /r /f /t 0 /c \"Packer restart\""
+  restart_timeout       = "30m"
+  check_registry        = true
+  restart_check_command = "powershell -command \"Write-Output 'WinRM Ready'\""
+}
+```
+
+The issue also occurs when using longer reboot delays and extended timeouts.
+
+### Operating system and Environment details
+
+- Packer v1.12.0
+- Azure ARM builder
+- Windows 11 Enterprise multi-session (Azure Virtual Desktop image)
+- WinRM communicator
+- Provisioning executed from a Linux container
+- Long-running image build with approximately 18 planned reboots
+
+### Log Fragments and crash.log files
+
+The Windows Event Log confirms that the reboot is initiated successfully and the operating system starts normally afterwards.
+
+```
+Event ID 1074
+User32
+Restart initiated by user "packer"
+
+Event ID 6006
+Event Log service stopped
+
+Event ID 109
+Kernel-Power
+Power Action Reboot
+
+Event ID 6005
+Event Log service started
+```
+
+The VM is fully operational after the reboot and WinRM is reachable again.
+
+During the investigation, no scheduled task, MSI installation, Windows Update, or pending reboot was found that could explain the failure.
+
+Additionally, replacing the `windows-restart` provisioner with a custom PowerShell reboot implementation completely eliminates the issue while using the same VM, communicator, and provisioning sequence.
+
+This strongly suggests that the problem is related to the internal handling of the reboot or remote PowerShell session by the `windows-restart` provisioner itself.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "The failure occurs before the next provisioner starts. The VM itself is healthy and WinRM is available again.", "prop": "windows-restart provisioner should not lose the WinRM session after reboot", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B025-O1", "span": "windows-restart provisioner intermittently loses WinRM session after successful reboot on Azure Windows images", "prop": "The windows-restart provisioner currently loses the WinRM session after a reboot, intermittently failing the build.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}, {"id": "B025-O2", "span": "This suggests the problem is related to the internal implementation of the `windows-restart` provisioner rather than the reboot itself.", "prop": "The problem is related to the internal implementation of the windows-restart provisioner.", "modality": "ANALYTICAL", "validity": "NO", "rules": ["rule1: analytical observation does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B026 | podman-container-tools/buildah#7037 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Building FROM a base image with layers but no history silently drops the child's history
+BODY: ### Issue Description
+
+Building an image `FROM` a base image that has layers but an empty/absent `history` (e.g. produced with `buildah build --omit-history` or `buildah commit --squash --omit-history`) currently produces inconsistent and always suboptimal results, depending on the tool and version:
+
+- **Buildah 1.42.x**: the build succeeds, but the child image silently ends up with no history at all (`forceOmitHistory`).
+- **Podman 4.9.5**: the build aborts with an internal consistency error as soon as the child records a history entry of its own.
+- **Docker 24.0** accepts the base and appends the child's history entries without synthesizing records for the inherited layers, so layer-aware tools such as `dive` associate the child's history with the wrong filesystem layers.
+
+I know that the `history` is optional according to the OCI image spec. But omitting a history when `--omit-history` is not passed is unexpected.
+
+### Steps to reproduce the issue
+
+1. Create a base image that has a layer but no history:
+
+   ```console
+   $ echo hello > test.txt
+   $ printf 'FROM scratch\nCOPY test.txt /test.txt\n' > Containerfile.base
+   $ buildah build --omit-history -t localhost/base:nohistory -f Containerfile.base .
+   $ skopeo inspect --config containers-storage:localhost/base:nohistory | jq '{layers: (.rootfs.diff_ids|length), history: .history}'
+   # 1 layer, empty/absent history
+   ```
+
+2. Build a child that records a metadata step before adding a layer:
+
+   ```console
+   $ printf 'FROM localhost/base:nohistory\nARG SOURCE_DATE_EPOCH=315532800\nCOPY test.txt /test2.txt\n' > Containerfile.child
+   $ buildah build -t localhost/child -f Containerfile.child .
+   $ # resp. podman and docker build
+   ```
+
+
+### Describe the results you received
+
+**Podman 4.9.5**: hard failure:
+
+```
+STEP 2/3: ARG SOURCE_DATE_EPOCH=315532800
+--> c577ce811744
+STEP 3/3: COPY test.txt /test2.txt
+Error: committing container for step {... Command:copy Args:[test.txt /test2.txt] ...}:
+copying layers and metadata for container "...": initializing source
+containers-storage:c577ce811744-working-container: internal error:
+history lists 1 non-empty layers, but we have 2 layers on disk
+```
+
+**Buildah 1.42.x**: the build succeeds, but the child has no history:
+
+```console
+$ skopeo inspect --config containers-storage:localhost/child | jq '.history'
+null
+```
+
+**Docker 24.0**: the build succeeds, but the child's history entries are appended without placeholder records for the inherited base layer(s), so `dive` (and similar layer-aware tools) attribute the child's history to the wrong layers.
+
+### Describe the results you expected
+
+A consistent, documented, and structurally correct behavior, ideally:
+
+- The build succeeds and synthesizes blank placeholder history entries for the base image's filesystem layers, so the child's history stays consistent and effectively "starts with its own layers" (preferred), or failing that,
+- A clear, actionable error at the `FROM` step stating that the base image has layers but no history, so the user explicitly needs to add `--omit-history`.
+
+Not silent history loss (Buildah), an internal error (Podman 4.9.5), or silently misaligned history (Docker).
+
+### Root cause (from `image.go`)
+
+`makeContainerImageRef` sets `forceOmitHistory = true` when the parent's history is *completely* empty (`len(b.OCIv1.History) == 0 && len(b.OCIv1.RootFS.DiffIDs) != 0`). The code comment says this avoids "an image with multiple layers, only some of which have history entries."
+
+### Possible solutions
+
+Ranked:
+
+1. **Synthesize blank placeholder history entries for the base image's filesystem layers** (`empty_layer` absent/false, blank fields), so the child's history stays consistent and consumers can append correctly. Buildah already appends structured entries via `preEmptyLayers`/`postEmptyLayers`. This avoids both the Docker problem (misaligned history) and the Buildah problem (dropped history).
+2. **Fail fast at `FROM`** with a clear, actionable error, so the user explicitly needs to add `--omit-history`, if Buildah deliberately refuses to repair third-party images.
+3. **Force-omit history** (current Buildah behavior): last resort, ideally explicit/opt-in, since it silently discards history for all descendants.
+4. **Append without padding** (Docker's behavior): avoids the failed build but demonstrably misleads layer-aware tools; avoid.
+
+### buildah version output
+
+```yaml
+Version:         1.43.1
+Go Version:      go1.26.1-X:nodwarf5
+Image Spec:      1.1.1
+Runtime Spec:    1.2.1
+CNI Spec:        1.1.0
+libcni Version:  
+image Version:   5.39.2
+Git Commit:      
+Built:           Wed Apr  8 19:37:51 2026
+OS/Arch:         linux/arm64
+BuildPlatform:   linux/arm64/v8
+```
+
+### buildah info output
+
+```yaml
+{
+    "host": {
+        "CgroupVersion": "v2",
+        "Distribution": {
+            "distribution": "fedora",
+            "version": "44"
+        },
+        "MemFree": 181133312,
+        "MemTotal": 2036867072,
+        "OCIRuntime": "crun",
+        "SwapFree": 0,
+        "SwapTotal": 0,
+        "arch": "arm64",
+        "cpus": 6,
+        "hostname": "d1b12df9c461",
+        "kernel": "6.17.7-300.fc43.aarch64",
+        "os": "linux",
+        "rootless": true,
+        "uptime": "10h 18m 57.17s (Approximately 0.42 days)",
+        "variant": ""
+    },
+    "store": {
+        "ContainerStore": {
+            "number": 0
+        },
+        "GraphDriverName": "overlay",
+        "GraphImageStore": "",
+        "GraphOptions": [
+            "overlay.imagestore=/var/lib/shared",
+            "overlay.imagestore=/usr/lib/containers/storage",
+            "overlay.mount_program=/usr/bin/fuse-overlayfs",
+            "overlay.mountopt=nodev,fsync=0"
+        ],
+        "GraphRoot": "/var/lib/containers/storage",
+        "GraphStatus": {
+            "Backing Filesystem": "xfs",
+            "Native Overlay Diff": "false",
+            "Supports d_type": "true",
+            "Supports shifting": "true",
+            "Supports volatile": "true",
+            "Using metacopy": "false"
+        },
+        "GraphTransientStore": false,
+        "ImageStore": {
+            "number": 0
+        },
+        "RunRoot": "/run/containers/storage"
+    }
+}
+```
+
+### Provide your storage.conf
+
+```toml
+[storage]
+driver = "overlay"
+runroot = "/run/containers/storage"
+graphroot = "/var/lib/containers/storage"
+
+[storage.options]
+additionalimagestores = [
+"/usr/lib/containers/storage",
+]
+pull_options = {enable_partial_images = "true", use_hard_links = "false", ostree_repos=""}
+
+[storage.options.overlay]
+mountopt = "nodev,metacopy=on"
+```
+
+### Upstream Latest Release
+
+No
+
+### Additional environment details
+
+Tested in a GitLab Pipeline with Docker Runners on Linux and using podman on macOS (via podman machine).
+
+### Additional information
+
+- Arose in a reproducible-builds pipeline (`--source-date-epoch` + `--rewrite-timestamp` + caching), where `--omit-history` is currently the only way to avoid non-static history content.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "A consistent, documented, and structurally correct behavior, ideally:\n\n- The build succeeds and synthesizes blank placeholder history entries for the base image's filesystem layers, so the child's history stays consistent and effectively \"starts with its own layers\" (preferred), or failing that,\n- A clear, actionable error at the `FROM` step stating that the base image has layers but no history, so the user explicitly needs to add `--omit-history`.", "prop": "building FROM a base with layers but no history should not silently drop history (synthesize placeholders or fail clearly)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B026-O1", "span": "Building an image `FROM` a base image that has layers but an empty/absent `history` (e.g. produced with `buildah build --omit-history` or `buildah commit --squash --omit-history`) currently produces inconsistent and always suboptimal results, depending on the tool and version", "prop": "Building FROM a base image with layers but no history currently produces inconsistent results across buildah, podman, and docker.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B026-O2", "span": "A consistent, documented, and structurally correct behavior, ideally:\n\n- The build succeeds and synthesizes blank placeholder history entries for the base image's filesystem layers, so the child's history stays consistent and effectively \"starts with its own layers\" (preferred), or failing that,\n- A clear, actionable error at the `FROM` step stating that the base image has layers but no history, so the user explicitly needs to add `--omit-history`.", "prop": "Building FROM a base image with layers but no history must have consistent, documented, structurally correct behavior: either synthesize blank placeholder history entries for the base layers, or fail with a clear actionable error at the FROM step.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the two preferred behaviors form a single disjunctive obligation", "rule6: expected behavior asserts a required target-state proposition"]}, {"id": "B026-O3", "span": "Possible solutions\n\nRanked:\n\n1. **Synthesize blank placeholder history entries for the base image's filesystem layers** (`empty_layer` absent/false, blank fields), so the child's history stays consistent and consumers can append correctly. Buildah already appends structured entries via `preEmptyLayers`/`postEmptyLayers`. This avoids both the Docker problem (misaligned history) and the Buildah problem (dropped history).\n2. **Fail fast at `FROM`** with a clear, actionable error, so the user explicitly needs to add `--omit-history`, if Buildah deliberately refuses to repair third-party images.\n3. **Force-omit history** (current Buildah behavior): last resort, ideally explicit/opt-in, since it silently discards history for all descendants.\n4. **Append without padding** (Docker's behavior): avoids the failed build but demonstrably misleads layer-aware tools; avoid.", "prop": "The ranked remediation options (synthesize placeholders, fail fast, force-omit, append without padding) should be evaluated as possible solutions.", "modality": "ALTERNATIVE", "validity": "NO", "rules": ["rule3: ranked alternative remedies are not independent obligations unless separately required"]}]
+ADJ2BLIND gates: {"B026-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B027 | podman-container-tools/skopeo#2793 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Add an example for skopeo inspect --override-os
+BODY: tl;dr - Is there a supported way to tell skopeo inspect to use a specific architecture and os? I don't see anything in `skopeo inspect --help` that points towards it.
+
+---
+
+I am not calling skopeo manually, but through terraform via incus provider. It runs `skopeo --insecure-policy inspect docker://docker.io/linuxserver/jellyfin` and errors out. Indeed running `skopeo --insecure-policy inspect docker://docker.io/linuxserver/jellyfin` manually gives the same error:
+
+```
+FATA[0000] Error parsing manifest for image: choosing image instance: no image found in image index for architecture "arm64", variant "v8", OS "darwin"
+```
+
+Thing is, my default_remote is set to an x86_64 machine, I am not sure if
+* the inspect command is not set to the remote machine (os: incus-os, architecture: x86_64), and if it can be set
+or
+* the inspect command should work on macOS at all, and if not, should it be hidden 
+or
+* the incus provider is not setting the architecture to the remote correctly
+
+So I am asking here and in incus to figure out where the source of the problem lies and how to solve it.
+
+(separately, is there any way to have `skopeo inspect` on macOS just work out of the box instead of having to learn that these things need to be overridden?)
+
+Thanks
+
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "So I am asking here and in incus to figure out where the source of the problem lies and how to solve it.", "prop": "skopeo inspect should support specifying architecture/os", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B027-O1", "span": "tl;dr - Is there a supported way to tell skopeo inspect to use a specific architecture and os? I don't see anything in `skopeo inspect --help` that points towards it.", "prop": "There should be a supported way to tell skopeo inspect to use a specific architecture and OS.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}, {"id": "B027-O2", "span": "Add an example for skopeo inspect --override-os", "prop": "An example for skopeo inspect --override-os should be added to the documentation.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: feature-request modality preserved", "rule6: the imperative title asserts a proposed target-state proposition (documentation example)"]}, {"id": "B027-O3", "span": "is there any way to have `skopeo inspect` on macOS just work out of the box instead of having to learn that these things need to be overridden?", "prop": "skopeo inspect on macOS should work out of the box without needing architecture/OS overrides.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {"B027-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B028 | evanw/esbuild#4520 | dims=['candidate_obligations']
+TITLE: [Bug]: generated `var` from object-rest lowering collides with an existing module variable when bundling
+BODY: See this bug for yourself here: [esbuild playground reproduction](https://esbuild.github.io/try/#YgAwLjI4LjIALS1idW5kbGUgLS1zdXBwb3J0ZWQ6b2JqZWN0LXJlc3Qtc3ByZWFkPWZhbHNlAGUAZW50cnkuanMAaW1wb3J0IHsgQyB9IGZyb20gJy4vbW9kdWxlQS5qcyc7CmltcG9ydCB7IHJlc3QgfSBmcm9tICcuL21vZHVsZUIuanMnOwpjb25zb2xlLmxvZyhDLm1ha2UoKSwgcmVzdCk7AABtb2R1bGVBLmpzAHZhciBfYTsKZXhwb3J0IGNsYXNzIEMgewogIHN0YXRpYyBtYWtlKCkgewogICAgcmV0dXJuIG5ldyBfYSgpOwogIH0KfQpfYSA9IEM7AABtb2R1bGVCLmpzAGNvbnN0IHZhbHVlID0geyBhOiAxLCBiOiAyIH07CmV4cG9ydCBjb25zdCB7IGEsIC4uLnJlc3QgfSA9IHZhbHVlOw)
+
+This appears related to #4471, which was fixed in esbuild 0.28.1. However, the collision still occurs in esbuild 0.28.2 when one of the conflicting `var` declarations is generated by esbuild while lowering object-rest syntax.
+
+Give the following three modules:
+
+`entry.js`:
+
+```js
+import { C } from './moduleA.js';
+import { rest } from './moduleB.js';
+
+console.log(C.make(), rest);
+```
+
+`moduleA.js`:
+
+```js
+var _a;
+export class C {
+  static make() {
+    return new _a();
+  }
+}
+_a = C;
+```
+
+`moduleB.js`:
+
+```js
+const value = { a: 1, b: 2 };
+export const { a, ...rest } = value;
+```
+
+And then bundle them with this command:
+
+```
+esbuild entry.js --bundle --supported:object-rest-spread=false
+```
+
+Output:
+```js
+(() => {
+  // ... spread helpers omitted for clarity
+
+  // moduleA.js
+  var _a;
+  var C = class {
+    static make() {
+      return new _a();
+    }
+  };
+  _a = C;
+
+  // moduleB.js
+  var value = { a: 1, b: 2 };
+  var _a = value, { a } = _a, rest = __objRest(_a, ["a"]);
+
+  // entry.js
+  console.log(C.make(), rest);
+})();
+```
+
+Notice how the object rest spread has created a temporary variable `_a` in `moduleB.js` which conflicts with the identically named variable in `moduleA.js`. Calling `C.make()` then results in `TypeError: _a is not a constructor` as `_a` has been overwritten. The expected behavior is that the `_a` variable in `moduleB.js` would be given a different unique name.
+
+For a little context, the pattern in `moduleA.js` is sometimes produced by TypeScript/ng-packagr when compiling self-referential classes. Minification seems to mask the collision by renaming the bindings.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The expected behavior is that the `_a` variable in `moduleB.js` would be given a different unique name.", "prop": "esbuild object-rest lowering should generate non-colliding temporary variable names when bundling", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B028-O1", "span": "Notice how the object rest spread has created a temporary variable `_a` in `moduleB.js` which conflicts with the identically named variable in `moduleA.js`. Calling `C.make()` then results in `TypeError: _a is not a constructor` as `_a` has been overwritten.", "prop": "esbuild's object-rest lowering currently generates a temporary var that can collide with an existing module variable when bundling.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B028-O2", "span": "The expected behavior is that the `_a` variable in `moduleB.js` would be given a different unique name.", "prop": "Generated temporaries from object-rest lowering must be given unique names that do not collide with existing module variables when bundling.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B028-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B029 | swc-project/swc#11468 | dims=['gate_states']
+TITLE: Make ES parser less strict
+BODY: ### Describe the feature
+
+We should recover from all recoverable errors
+
+### Babel plugin or link to the feature description
+
+_No response_
+
+### Additional context
+
+_No response_
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "We should recover from all recoverable errors", "prop": "ES parser should recover from all recoverable errors", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B029-O1", "span": "We should recover from all recoverable errors", "prop": "The ES parser should recover from all recoverable errors.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'We should recover' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B029-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B030 | rhysd/actionlint#609 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Add a `secrets` configuration option and check much like `config-variables`
+BODY: Hello,
+
+I've been using actionlint which is a great tool and I particularly like the fact that we can list the variables available at the repo level within the `config-variables` array in `.github/actionlint.yml`. I think it would be great to have the same option to create an allow-list of `secrets` for repository secrets.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I think it would be great to have the same option to create an allow-list of `secrets` for repository secrets.", "prop": "actionlint should support a secrets allow-list option analogous to config-variables", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B030-O1", "span": "I particularly like the fact that we can list the variables available at the repo level within the `config-variables` array in `.github/actionlint.yml`.", "prop": "actionlint currently supports listing repo-level variables via the config-variables array in .github/actionlint.yml.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of existing functionality does not create a required obligation"]}, {"id": "B030-O2", "span": "I think it would be great to have the same option to create an allow-list of `secrets` for repository secrets.", "prop": "actionlint should add a secrets configuration option that allow-lists repository secrets, checked like config-variables.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B030-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B031 | renovatebot/renovate#45421 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Support GitLab fine-grained access token scopes instead of requiring full `api`
+BODY: 
+### Discussed in https://github.com/renovatebot/renovate/discussions/43874
+
+<div type='discussions-op-text'>
+
+<sup>Originally posted by **yasp-pland** June  8, 2026</sup>
+The GitLab platform module currently requires a token with the `api` scope:
+
+> https://docs.renovatebot.com/modules/platform/gitlab/
+> "You must use a Personal Access Token (or Project/Group access token), and configure it with the `api` scope."
+
+`api` is GitLab's most permissive scope — it grants full read/write access to *every* API endpoint the user can reach (admin endpoints, group settings, package registry pushes, runner registration, etc.). For organizations with security policies that mandate least-privilege tokens, this is a non-starter, and forces teams to either:
+
+- Provision a dedicated bot user with no access to anything else (extra cost on paid tiers), or
+- Skip self-hosted Renovate entirely.
+
+Since last year, GitLab will now switch to **fine-grained Personal/Project Access Token permissions** (https://about.gitlab.com/blog/fine-grained-job-tokens-ga/) covering individual resources.
+
+### Proposed change
+
+1. **Document** the minimum set of fine-grained permissions needed to avoid experimentation
+2. Enable less permissive scopes to avoid an attack vector
+  - Possibly make use of Gitlab's `CI_JOB_TOKEN` (#34320) 
+
+### References
+
+- GitLab fine-grained access token scopes: https://docs.gitlab.com/auth/tokens/fine_grained_access_tokens/
+- Similar issue for Github: #18459</div>
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "Enable less permissive scopes to avoid an attack vector", "prop": "Renovate GitLab platform module should support fine-grained/less-permissive token scopes", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B031-O1", "span": "The GitLab platform module currently requires a token with the `api` scope", "prop": "The GitLab platform module currently requires the most permissive api scope, forcing least-privilege organizations to provision bot users or skip Renovate.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B031-O2", "span": "**Document** the minimum set of fine-grained permissions needed to avoid experimentation", "prop": "Renovate should document the minimum set of fine-grained GitLab permissions needed.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B031-O3", "span": "Enable less permissive scopes to avoid an attack vector\r\n  - Possibly make use of Gitlab's `CI_JOB_TOKEN` (#34320)", "prop": "Renovate should enable less permissive GitLab scopes, possibly including CI_JOB_TOKEN support.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved (including the provisional CI_JOB_TOKEN avenue)", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B031-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B031-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}

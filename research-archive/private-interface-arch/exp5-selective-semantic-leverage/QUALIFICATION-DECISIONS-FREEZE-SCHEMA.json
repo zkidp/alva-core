@@ -1,0 +1,25 @@
+{
+  "$schema": "E5 qualification decisions freeze (outer batch record)",
+  "version": 1,
+  "required_fields": [
+    "qualification_decisions_sha256",
+    "candidate_bytes_freeze_sha256",
+    "gate_checker_sha256",
+    "gate_checker_spec_sha256",
+    "record_count",
+    "timestamp"
+  ],
+  "field_semantics": {
+    "qualification_decisions_sha256": "SHA-256 of QUALIFICATION-DECISIONS.json (the 216 individual records)",
+    "candidate_bytes_freeze_sha256": "SHA-256 of the frozen candidate-byte batch",
+    "gate_checker_sha256": "SHA-256 of the frozen gate-checker implementation",
+    "gate_checker_spec_sha256": "SHA-256 of GATE-CHECKER-SPEC.md",
+    "record_count": "number of qualification records (expected 216)",
+    "timestamp": "ISO-8601 UTC timestamp"
+  },
+  "constraints": {
+    "freeze_record_is_separate_from_individual_records": true,
+    "individual_records_do_not_self_hash_batch": true,
+    "freeze_must_precede_seed_reveal": true
+  }
+}

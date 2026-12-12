@@ -1,0 +1,55 @@
+{
+  "adjudication_note": "Canonical resolution: no valid obligations; class A; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "dd40ada4d0c66308244ef021b95e8f08a2e03b85e860fd53b823e59a01c16db3",
+  "authoritative_title_sha256": "ff975e28e559d10fa1e273facc8fb700715159a05d0564a1fc6a7bd869dfe8fd",
+  "bundle_manifest_sha256": "23063618c5fe2e9962ad79d91f66ce67989809559aae4bf5f27e73fd9a7a04df",
+  "candidate_id": "B173",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Unable to run minify 2.24.15 on DHI Docker images (permission denied on cpu)",
+          "source": "title"
+        },
+        {
+          "exact_text": "It seems that the 2.24.14 is trying to create a \"cpu\" file for no reason.\n\nIt looks like the bug is in `cmd/minify/main.go`, starting from commit d956d5f  at line 193.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "minify currently tries to open/create a 'cpu' file, failing with permission denied in non-privileged images.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    }
+  ],
+  "class": "A",
+  "class_name": "NO_VALID_SEMANTIC_OBLIGATION",
+  "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+  "domain": "serialization/parsing",
+  "gate_traces": [],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 1017,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "tdewolff/minify",
+  "repository_id": 20015012,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "A",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 0,
+  "valid_obligation_ids": [],
+  "workload_id": "B149"
+}

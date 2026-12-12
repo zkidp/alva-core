@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claim_boundary": {
+      "minLength": 20,
+      "type": "string"
+    },
+    "private_human_bindings_confirmed": {
+      "maximum": 3,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "roles": {
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "ss2-g3-human-execution-identity-binding-v1"
+    },
+    "status": {
+      "enum": [
+        "PENDING_PRIVATE_LEDGER_CONFIRMATION",
+        "SIGNED_FROZEN"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "roles",
+    "private_human_bindings_confirmed",
+    "claim_boundary"
+  ],
+  "type": "object"
+}

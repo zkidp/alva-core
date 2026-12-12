@@ -1,0 +1,22 @@
+{
+  "task_id": "A03",
+  "module": "a03",
+  "title": "add pure helper and change one call site",
+  "affordance": "NEUTRAL",
+  "coordination": {
+    "fan_out": 1,
+    "affected_modules": 1,
+    "dependent_sites": 2,
+    "level": "low"
+  },
+  "functions": [
+    "a03.save",
+    "a03.run1"
+  ],
+  "repair": "TASK-CONCORDANCE-REPAIR-01",
+  "repair_note": "checkspec realigned to the frozen statement: keep the save call, replace the (int 1) argument with (call inc (int 1)).",
+  "wrong_variants": {
+    "w1": "inc added but run1 still calls save with (int 1) and never calls inc",
+    "w2": "run1 calls inc(1) but inc body returns just x"
+  }
+}

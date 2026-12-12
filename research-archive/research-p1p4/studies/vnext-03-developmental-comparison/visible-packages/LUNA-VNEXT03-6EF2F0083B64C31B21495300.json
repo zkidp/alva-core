@@ -1,0 +1,120 @@
+{
+  "agent_role": "WRITER_2",
+  "arm": "NEW",
+  "budget": {
+    "session_output_tokens_max": 32768,
+    "session_total_tokens_max": 120000,
+    "session_wallclock_seconds": 1200
+  },
+  "candidate_id": "SS3-V2R1-S06-C001",
+  "common_instructions": "You are an autonomous coding agent in a developmental software-modification comparison.\n\nComplete only your public writer assignment using the project state and local tools exposed in this session. Inspect before editing, make the smallest correct change, check the project, and continue through a stale-commit recovery when one is reported. Do not use external network access or assume access to another writer's assignment, hidden intentions, reference states, or evaluator material. When complete, call finish with a concise status.\n",
+  "developmental_only": true,
+  "execution_ordinal": 16,
+  "interleaving": "W1_THEN_W2",
+  "model": "gpt-5.6-luna",
+  "obligation_extraction": "verbatim_public_writer_assignment",
+  "original_obligations": [
+    "Implement only the following requested change in your isolated workspace:\n\n- change function demo.logic.old_name semantic output at input 0 from 3 to 19\n\nDo not inspect or depend on the other writer's subtask.\n"
+  ],
+  "original_target": "demo.logic.old_name",
+  "reasoning_effort": "high",
+  "session_id": "LUNA-VNEXT03-6EF2F0083B64C31B21495300",
+  "stratum": 6,
+  "study": "VNext-03",
+  "tools": [
+    {
+      "description": "Read all public ALVA source files and run the project check.",
+      "name": "inspect_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Transactionally replace one complete public source file; an invalid result is rolled back.",
+      "name": "apply_text_patch",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Run the compiler/project check on the current visible state.",
+      "name": "check_project",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Seal the writer's proposed state. Integration may report a stale conflict later.",
+      "name": "commit",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Finish this writer session.",
+      "name": "finish",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Inspect the bounded context created after this writer's stale commit.",
+      "name": "inspect_recovery_context",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    },
+    {
+      "description": "Rebind recovery to the current authoritative revision without claiming verification.",
+      "name": "begin_recovery",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "type": "function"
+    }
+  ],
+  "writer_assignment": "Implement only the following requested change in your isolated workspace:\n\n- change function demo.logic.old_name semantic output at input 0 from 3 to 19\n\nDo not inspect or depend on the other writer's subtask.\n"
+}

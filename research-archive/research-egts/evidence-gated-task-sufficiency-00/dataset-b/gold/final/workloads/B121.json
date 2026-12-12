@@ -1,0 +1,92 @@
+{
+  "adjudication_note": "Canonical resolution: The gopherjs prelude should support registering to globalThis (e.g., by setting $global = globalThis in the environment-detection chain).; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "a09478f659a34be5024485493c5b56d1c67b93ad902659ab5ef219f1dfbdf469",
+  "authoritative_title_sha256": "6bd399b0abdd289e76e2feebda2cdf778795ee6869d0af1fe40c6db5c80008c2",
+  "bundle_manifest_sha256": "3a87ae3b688582a077ef143c71618df6be4fdf2f75fdf2b90bb9fb9063e37dce",
+  "candidate_id": "B142",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "I am using a gopherjs binary with [QuickJS](https://github.com/bellard/quickjs), which uses `globalThis` for its global.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "QuickJS uses globalThis as its global object, which the current gopherjs prelude does not handle.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    },
+    {
+      "alternative_solution_note": "A shim is noted as an alternative workaround.",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Support registering to globalThis",
+          "source": "title"
+        },
+        {
+          "exact_text": "} else if (typeof globalThis !== \"undefined\") { /* QuickJS */\r\n  $global = globalThis;\r\n} else { /* others (e.g. Nashorn) */\r\n    $global = this;",
+          "source": "body"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "O2",
+      "proposition": "The gopherjs prelude should support registering to globalThis (e.g., by setting $global = globalThis in the environment-detection chain).",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule4: tentative proposal modality preserved",
+        "rule6: the imperative title and concrete snippet assert a proposed target-state proposition"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "other",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O2",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The change is concretely specified by the snippet: $global is set to globalThis when available.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: the prelude environment-detection chain, with the globalThis branch specified.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: when the compiled binary runs in an environment where globalThis is the global object."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 1316,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "gopherjs/gopherjs",
+  "repository_id": 12418999,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states",
+      "valid_obligation_count"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (class,candidate_obligations,gate_states,valid_obligation_count), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O2"
+  ],
+  "workload_id": "B121"
+}

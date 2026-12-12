@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dataset B B-original third-adjudication resolution records",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "resolver_id",
+    "instruction_sha256",
+    "input_manifest_sha256",
+    "adjudicator_1_sha256",
+    "adjudicator_2_sha256",
+    "comparison_sha256",
+    "model_experiment_outputs_consulted",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "model_experiment_outputs_consulted": {"const": "NO"},
+    "records": {
+      "type": "array",
+      "minItems": 186,
+      "maxItems": 186,
+      "items": {
+        "type": "object",
+        "required": [
+          "workload_id", "candidate_id", "repository", "issue_number",
+          "authoritative_title_sha256", "authoritative_body_sha256",
+          "candidate_obligations", "valid_obligation_ids",
+          "valid_obligation_count", "gate_traces",
+          "unresolved_outcome_changing_judgments", "class", "class_name",
+          "decision_branch", "supporting_material_consulted", "adjudication_note",
+          "initial_adjudicator_1_class", "initial_adjudicator_2_blind_class",
+          "disagreement_dimensions", "resolution_disposition", "resolution_basis"
+        ],
+        "properties": {
+          "class": {"enum": ["A", "B", "C", "D"]},
+          "valid_obligation_count": {"type": "integer", "minimum": 0},
+          "resolution_disposition": {
+            "enum": [
+              "ADOPT_ADJUDICATOR_1",
+              "ADOPT_ADJUDICATOR_2_BLIND",
+              "THIRD_SYNTHESIS"
+            ]
+          },
+          "supporting_material_consulted": {"const": "NO"}
+        }
+      }
+    }
+  }
+}

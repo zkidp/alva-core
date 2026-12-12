@@ -1,0 +1,10 @@
+--- a/core/store_split/src/storage_model.alva
++++ b/core/store_split/src/storage_model.alva
+@@ -22,3 +22,6 @@
+ fn meta_bucket(meta: string) -> string pure { extract_str_field(meta, "bucket") }
+-fn meta_key(meta: string) -> string pure { extract_str_field(meta, "key") }
++fn meta_key(meta: string) -> string pure {
++  let key = extract_str_field(meta, "key");
++  join(split(key, "\\\\"), "\\")
++}
+ fn meta_sha(meta: string) -> string pure { extract_str_field(meta, "blob_sha256") }

@@ -1,0 +1,55 @@
+{
+  "adjudication_note": "Canonical resolution: no valid obligations; class A; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "9f12c1b8b4ff104878d72e858a38d2f1f278cbe9c228ed6f091f493318999bf8",
+  "authoritative_title_sha256": "34d385702c0753f59c72a579fdaaf4aca73370ae30c9465df5572cf725c9581b",
+  "bundle_manifest_sha256": "31a50465452540a02bdd242058c6a39090b30fc4cee01216dca974bd5cafebd0",
+  "candidate_id": "B047",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Skymeld: external repository package roots are dropped on a warm server, causing spurious \"undeclared inclusion(s)\" after an analysis cache discard",
+          "source": "title"
+        },
+        {
+          "exact_text": "a build fails with `undeclared inclusion(s)` for headers that come from an external repository, but only when an earlier build in the same Bazel server already loaded that repository's packages and the second build discards the analysis cache.",
+          "source": "body"
+        }
+      ],
+      "modality": "DESCRIPTIVE",
+      "obligation_id": "O1",
+      "proposition": "With Skymeld enabled, a second build on a warm server fails with undeclared inclusion(s) for external-repository headers after an analysis cache discard.",
+      "validity": "NO",
+      "validity_rule_trace": [
+        "rule1: descriptive statement of current behavior does not create a required obligation"
+      ]
+    }
+  ],
+  "class": "A",
+  "class_name": "NO_VALID_SEMANTIC_OBLIGATION",
+  "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+  "domain": "build/tooling",
+  "gate_traces": [],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 30800,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "bazelbuild/bazel",
+  "repository_id": 20773773,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "A",
+    "initial_adjudicator_2_blind_class": "A",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 0,
+  "valid_obligation_ids": [],
+  "workload_id": "B044"
+}

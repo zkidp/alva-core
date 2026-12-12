@@ -1,0 +1,132 @@
+(module
+  (name "t11.codes")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export normalize main)
+
+  ;; T11 base v1: order-code normalization accepts ONLY the canonical form
+  ;; (A/B/C + 3 digits). Separator variants are rejected. The task adds
+  ;; canonicalization of dash/space variants while keeping strict rejection.
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn suffix_of
+    (params (param code (prim string)) (param letter (prim string)))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (let s (call strip-prefix (ref code) (ref letter))
+        (if (== (ref s) (ref code))
+          (err (string "no"))
+          (ok (ref s))))))
+
+  (fn check_suffix
+    (params (param suffix (prim string)) (param code (prim string)))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (let v (parse-int (ref suffix))
+        (if (and (call is-ok (ref v))
+              (>= (call unwrap (ref v)) (int 0)))
+          (ok (ref code))
+          (err (string "bad"))))))
+
+  ;; v1: no separator handling — canonical form only
+  (fn is_valid
+    (params (param code (prim string)))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (if (== (call len (ref code)) (int 4))
+        (let s1 (call suffix_of (ref code) (string "A"))
+          (if (call is-ok (ref s1))
+            (call check_suffix (call unwrap (ref s1)) (ref code))
+            (let s2 (call suffix_of (ref code) (string "B"))
+              (if (call is-ok (ref s2))
+                (call check_suffix (call unwrap (ref s2)) (ref code))
+                (let s3 (call suffix_of (ref code) (string "C"))
+                  (if (call is-ok (ref s3))
+                    (call check_suffix (call unwrap (ref s3)) (ref code))
+                      (err (string "bad"))))))))
+        (err (string "bad")))))
+
+  (fn normalize
+    (params (param code (prim string)))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (let r (call is_valid (ref code))
+        (if (call is-ok (ref r))
+          (ok (call unwrap (ref r)))
+          (err (call concat (string "E_T11_INVALID: ") (ref code)))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn print_batch
+    (params (param codes (vec (prim string))))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref codes)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (let c (call get (ref codes) (ref i))
+          (let r (call normalize (ref c))
+            (if (call is-ok (ref r))
+              (block
+                (call io.print
+                  (call concat (string "NORM ")
+                    (call concat (ref c)
+                      (call concat (string " ") (call unwrap (ref r))))))
+                (ref out))
+              (block
+                (call io.print (call concat (string "BAD ") (ref c)))
+                (ref out))))))))
+
+  (fn scenario_canonical
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "A123")
+        (string "B007")
+        (string "C999")
+        (string "")
+        (string "A12")
+        (string "1234")
+        (string "Z123")
+        (string "A12x"))))
+
+  (fn scenario_variants
+    (params)
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (vec (prim string)
+        (string "A-123")
+        (string "B 007")
+        (string "C-999")
+        (string "A-12")
+        (string "A 1 2 3")
+        (string "AB-12"))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T11_SCENARIO") (string "canonical"))
+        (if (== (ref scenario) (string "canonical"))
+          (call print_batch (call scenario_canonical))
+          (if (== (ref scenario) (string "variants"))
+            (call print_batch (call scenario_variants))
+            (err (call concat (string "E_T11_UNKNOWN_SCENARIO: ") (ref scenario)))))))))

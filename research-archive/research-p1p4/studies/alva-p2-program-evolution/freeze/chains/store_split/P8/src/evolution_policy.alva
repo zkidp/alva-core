@@ -1,0 +1,23 @@
+(module
+  (name "store.evolution_policy")
+  (version "0.1.0")
+
+  (export status_core status_label retry_limit)
+  (fn status_core
+    (params (param status (prim i64))) (returns (prim string)) (pure)
+    (body (if (== (ref status) (int 201)) (string "CREATED") (if (== (ref status) (int 204)) (string "DELETED") (string "OK")))))
+
+  (fn status_label
+    (params (param status (prim i64)) (param verbose (prim bool))) (returns (prim string)) (pure)
+    (body (if (ref verbose) (call concat (string "HTTP ") (call status_core (ref status))) (call status_core (ref status)))))
+
+  (fn retry_limit
+    (params (param status (prim i64))) (returns (prim i64)) (pure)
+    (body (if (== (ref status) (int 503)) (int 3) (int 0))))
+
+  (test created_example (body (== (call status_label (int 201) (bool false)) (string "CREATED"))))
+
+  (test deleted_example (body (== (call status_label (int 204) (bool false)) (string "DELETED"))))
+
+  (test retry_example (body (== (call retry_limit (int 503)) (int 3))))
+)

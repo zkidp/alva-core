@@ -1,0 +1,1227 @@
+== B156 | antchfx/xmlquery#108 | dims=['candidate_obligations']
+TITLE: Missing AttributeNode prefix and namespace URI
+BODY: Hi,
+
+I'm trying to find attribute values within a XML document but the returned data seems erroneous.
+
+### Description
+
+When I query an XML to get a specific node attribute with namespace (for instance `//@xlink:href`), the returned `xmlquery.Node` is missing the prefix and namespace URI.
+
+### Steps to reproduce
+
+```
+package main
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/antchfx/xmlquery"
+)
+
+func main() {
+	xml := `<?xml version="1.0"?>
+<root xmlns:xlink="http://www.w3.org/1999/xlink">
+	<node xlink:href="http://www.github.com">Some text...</node>
+</root>`
+
+	root, _ := xmlquery.Parse(strings.NewReader(xml))
+	node, _ := xmlquery.Query(root, "//@xlink:href")
+	fmt.Println("NamespaceURI:", node.NamespaceURI)
+	fmt.Println("Prefix:", node.Prefix)
+	fmt.Println("Data:", node.Data)
+}
+```
+
+### Expected result
+
+```
+NamespaceURI: http://www.w3.org/1999/xlink
+Prefix: xlink
+Data: href
+```
+
+### Actual result
+
+```
+NamespaceURI:
+Prefix:
+Data: href
+```
+
+### Solution proposal
+
+In `github.com/antchfx/xmlquery/query.go#getCurrentNode`:
+
+```
+func getCurrentNode(it *xpath.NodeIterator) *Node {
+	n := it.Current().(*NodeNavigator)
+	if n.NodeType() == xpath.AttributeNode {
+		childNode := &Node{
+			Type: TextNode,
+			Data: n.Value(),
+		}
+		return &Node{
+			Parent:       n.curr,
+			Type:         AttributeNode,
+			// START MODIFICATION
+			NamespaceURI: n.NamespaceURL(),
+			Prefix:       n.Prefix(),
+			// END MODIFICATION
+			Data:         n.LocalName(),
+			FirstChild:   childNode,
+			LastChild:    childNode,
+		}
+	}
+	return n.curr
+}
+```
+
+### Additional information
+
+If it appears that I just misused the library, what is the correct way to do please ?
+My main use case is as follows:
+- find all the `@xlink:href` attributes in the document;
+- reset the attribute value to another value.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Expected result\r\n\r\n```\r\nNamespaceURI: http://www.w3.org/1999/xlink\r\nPrefix: xlink\r\nData: href\r\n```", "prop": "xmlquery attribute nodes should carry prefix and namespace URI", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B156-O1", "span": "When I query an XML to get a specific node attribute with namespace (for instance `//@xlink:href`), the returned `xmlquery.Node` is missing the prefix and namespace URI.", "prop": "Attribute nodes queried via namespaced paths currently lack prefix and namespace URI.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B156-O2", "span": "NamespaceURI: http://www.w3.org/1999/xlink\r\nPrefix: xlink\r\nData: href", "prop": "Attribute nodes returned for namespaced attributes should carry the correct NamespaceURI, Prefix, and Data.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the explicitly stated expected result asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B156-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B157 | antchfx/xpath#110 | dims=['candidate_obligations']
+TITLE: Example code on pkg.go.dev site fails in playground
+BODY: Hello, I just noticed something that may be a problem, and I thought it could be useful if I let somebody know. I tried to run the example code snippet on the Go documentation website, but it failed in the playground with this error
+
+![Image](https://github.com/user-attachments/assets/690496cd-5c9b-461b-83e7-6dc4f03c91c0)
+https://pkg.go.dev/github.com/antchfx/xpath#example-package
+
+I attempted to run the same piece of code on my local machine and got the same error.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I just noticed something that may be a problem, and I thought it could be useful if I let somebody know.", "prop": "fix the failing example code on pkg.go.dev", "modality": "descriptive", "validity": "NO", "rules": ["1", "2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B157-O1", "span": "Example code on pkg.go.dev site fails in playground", "prop": "The pkg.go.dev example code currently fails to run in the Go playground.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B158 | dlclark/regexp2#10 | dims=['candidate_obligations']
+TITLE: FYI: a new "absent operator" on Ruby 2.4.1
+BODY: This is NOT an issue and just to let you know that a new "absent operator" has been implemented on Ruby's regexp lib named Onigmo. Sorry for this if this'd disturb you. 
+
+* https://medium.com/rubyinside/the-new-absent-operator-in-ruby-s-regular-expressions-7c3ef6cd0b99#.mmo5txduy
+
+Note that the implementation of the operator has a rigid background theory: https://staff.aist.go.jp/tanaka-akira/pub/prosym49-akr-paper.pdf
+
+> I recognize that your Regexp2 is based upon .NET Framework and extending your lib like that might not be good in some cases. 
+> Note that I don't mean I need the operator right now.
+> I just wrote that for the case you'd have any interests in the new operator.
+
+Cheers,
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "This is NOT an issue and just to let you know that a new \"absent operator\" has been implemented on Ruby's regexp lib named Onigmo.", "prop": "add an absent operator to regexp2", "modality": "conditional", "validity": "NO", "rules": ["4", "2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B158-O1", "span": "This is NOT an issue and just to let you know that a new \"absent operator\" has been implemented on Ruby's regexp lib named Onigmo.", "prop": "The library should consider supporting the Ruby 'absent operator'.", "modality": "INFORMATIONAL", "validity": "NO", "rules": ["rule4: non-committal informational note preserved; the author explicitly does not request the feature", "rule6: no required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B159 | Masterminds/semver#156 | dims=['candidate_obligations']
+TITLE: Issue with tilde constraint
+BODY: It seems that there is an issue with tilde constraints. Version "0.1.0" matches "~0.0.0" although it should not.
+
+Adding the following test cases causes a failure:
+
+https://github.com/cagataygurturk/semver/commit/32e10671da3fbb7110f79679587e6799945c27ef#diff-38863e0a01899c69c60ca35df3a357eb9839bc41ea818352ee5240c728234920
+
+Thanks.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Version \"0.1.0\" matches \"~0.0.0\" although it should not.", "prop": "tilde constraint ~0.0.0 should not match 0.1.0", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B159-O1", "span": "It seems that there is an issue with tilde constraints. Version \"0.1.0\" matches \"~0.0.0\" although it should not.", "prop": "The tilde constraint ~0.0.0 currently matches 0.1.0.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B159-O2", "span": "Version \"0.1.0\" matches \"~0.0.0\" although it should not.", "prop": "The tilde constraint ~0.0.0 must not match version 0.1.0.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'it should not [match]' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B159-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B160 | hashicorp/go-version#106 | dims=['candidate_obligations']
+TITLE: Invalid semver versions are treated as "valid"
+BODY: As discovered by @rclark 
+
+The [semver spec](https://semver.org/) is clear that build or prerelease identifiers MUST come after a `-`.
+
+Versions, such as the following
+
+```
+1.2.-3
+1.2.03
+1.2
+1.2.3.4.5.6
+1.2.3.alpha
+1.2.3-preview.01
+1.2.3-preview..1
+1.2.3-preview!
+1.2.3+one+two
+1.2.3+one.2!
+```
+
+are treated as "valid". I intentionally put valid in quotes because it's clear that the internal representation of such a version is wrong anyway. All the consumer can reliably do with that parsed version is to call `String()` on it to reconstruct the same (invalid) version.
+https://go.dev/play/p/hyp8ZZJQO8- 
+
+The Readme of `go-version` explicitly says
+
+> Versions used with go-version must follow [SemVer](http://semver.org/).
+
+Therefore I would treat this as a bug.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Therefore I would treat this as a bug.", "prop": "go-version should reject invalid semver versions instead of treating them as valid", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B160-O1", "span": "Versions, such as the following\r\n\r\n```\r\n1.2.-3\r\n1.2.03\r\n1.2\r\n1.2.3.4.5.6\r\n1.2.3.alpha\r\n1.2.3-preview.01\r\n1.2.3-preview..1\r\n1.2.3-preview!\r\n1.2.3+one+two\r\n1.2.3+one.2!\r\n```\r\n\r\nare treated as \"valid\".", "prop": "go-version currently treats several invalid semver forms as valid.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B160-O2", "span": "The Readme of `go-version` explicitly says\r\n\r\n> Versions used with go-version must follow [SemVer](http://semver.org/).\r\n\r\nTherefore I would treat this as a bug.", "prop": "go-version must treat versions that do not follow SemVer as invalid.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the README's stated requirement plus the bug framing assert a required target-state proposition"]}]
+ADJ2BLIND gates: {"B160-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B161 | coreos/go-semver#49 | dims=['candidate_obligations']
+TITLE: Violation of the spec for dot-separated identifiers in prerelease label
+BODY: The semver 2.0 spec states that the prerelease label must be composed of dot-separated identifiers, with an identifier being either an alphanumeric identifier, which MUST contain a non-digit character, or a numeric identifier, which MUST NOT have leading zeroes. Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out.", "prop": "go-semver NewVersion should reject prerelease identifiers with leading zeros (0.0.0-01)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B161-O1", "span": "Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out.", "prop": "NewVersion currently accepts 0.0.0-01 despite the numeric identifier having a leading zero.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B161-O2", "span": "Currently, `NewVersion` accepts `0.0.0-01` as a version, which should instead error out.", "prop": "NewVersion should error on versions whose prerelease numeric identifiers have leading zeros (per SemVer 2.0).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'should instead error out' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B161-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B162 | blang/semver#80 | dims=['candidate_obligations']
+TITLE: Not equal expression with wildcards `!=1.0.x` checks failure
+BODY: hi， i want to exclude all the versions in `1.1.x`  and set a  range like this `"!=1.1.x"`,but all the versions are checked failure.
+Here's the test code.
+```golang
+import (
+	"github.com/blang/semver/v4"
+	"testing"
+)
+
+func TestV(t *testing.T) {
+	versionRange := "!=1.0.x"
+	expectedRange, err := semver.ParseRange(versionRange)
+	if err != nil { //wrong range exp
+		t.Fail()
+	}
+	v, _ := semver.Parse("1.1.1")
+	if !expectedRange(v) { // expectedRange(v) == false,want true but got false
+		t.Fail()
+	}
+}
+```
+I noticed that this range will expand to `<1.1.0 and >=1.2.0` ,and it should link with `OR` but not `AND` .
+Is there any plan to fix it ?
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I noticed that this range will expand to `<1.1.0 and >=1.2.0` ,and it should link with `OR` but not `AND` .", "prop": "semver != wildcard range (e.g. !=1.0.x) should behave as OR (exclude only the wildcard range)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B162-O1", "span": "I noticed that this range will expand to `<1.1.0 and >=1.2.0` ,and it should link with `OR` but not `AND` .", "prop": "The !=1.0.x range currently expands with AND semantics, failing all versions.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B162-O2", "span": "i want to exclude all the versions in `1.1.x`  and set a  range like this `\"!=1.1.x\"`,but all the versions are checked failure.", "prop": "The !=1.0.x wildcard range should be evaluated with OR semantics so versions outside the excluded range (e.g., 1.1.1) are accepted.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts the required range-evaluation semantics with a failing test"]}]
+ADJ2BLIND gates: {"B162-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B163 | cockroachdb/apd#151 | dims=['candidate_obligations']
+TITLE: This function is converting any numeric value  with more than 5 decimals into scientific notation
+BODY: https://github.com/cockroachdb/apd/blob/9c2ab8efc9ac66bf4bb79ab6bed4dcd0c709d1b9/decimal.go#L792
+
+Ex: if input is 0.000001 or if a number has. more than 6 decimals. after decimal point, its being converted to scientific notation.
+
+Ex : 0.000001 is converted to 1E-6
+
+The fix will be instead of using "d.String()", it should be d.Text('f')
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The fix will be instead of using \"d.String()\", it should be d.Text('f')", "prop": "apd decimal conversion should not switch to scientific notation for values with more than 5-6 decimals (use plain format)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B163-O1", "span": "This function is converting any numeric value  with more than 5 decimals into scientific notation", "prop": "The function currently converts values like 0.000001 into scientific notation.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B163-O2", "span": "The fix will be instead of using \"d.String()\", it should be d.Text('f')", "prop": "The conversion should use plain (non-scientific) notation for values with many decimals, such as 0.000001.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts the required output behavior with a specified fix"]}]
+ADJ2BLIND gates: {"B163-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B164 | shopspring/decimal#411 | dims=['candidate_obligations']
+TITLE: NewFromFloat loses precision on integers
+BODY: A reopening/restatement of #410, now that I look yet again at the problem:
+
+See this [example](https://goplay.tools/snippet/WUPyGslBHTi):
+```
+package main
+
+import (
+	"math/rand/v2"
+	"testing"
+
+	"github.com/shopspring/decimal"
+)
+
+func Test(t *testing.T) {
+	// This number is exactly representable as a float64:
+	f64 := float64(rand.Int64())
+
+	t.Logf("Number: %f", f64)
+
+	fromInt := decimal.NewFromInt(int64(f64))
+	fromFloat := decimal.NewFromFloat(f64)
+
+	if fromInt.Cmp(fromFloat) != 0 {
+		t.Errorf("from-float (%v) != from-int (%v)", fromFloat, fromInt)
+	}
+}
+```
+The above outputs something like:
+```
+=== RUN   Test
+    prog_test.go:14: Number: 5202671607238904832.000000
+    prog_test.go:21: dec2 (5202671607238905000) != original (5202671607238904832)
+--- FAIL: Test (0.00s)
+FAIL
+```
+The original number is 5202671607238904832, but the NewFromFloat-created Decimal is 5202671607238905000.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The original number is 5202671607238904832, but the NewFromFloat-created Decimal is 5202671607238905000.", "prop": "NewFromFloat should not lose precision for exactly-representable integer float64 values", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B164-O1", "span": "NewFromFloat loses precision on integers", "prop": "NewFromFloat currently produces a Decimal that differs from the exact integer value for representable float64 integers.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B164-O2", "span": "fromInt.Cmp(fromFloat) != 0", "prop": "NewFromFloat must not lose precision for integer-valued float64 inputs (the result must equal NewFromInt(int64(f64)) for exactly representable values).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the failing test asserts the required precision-preserving behavior"]}]
+ADJ2BLIND gates: {"B164-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B165 | microcosm-cc/bluemonday#225 | dims=['candidate_obligations']
+TITLE: Unreasonably long sanitization
+BODY: Reproducible in `1.0.27`
+
+We use this library in production and discovered that our hosts grew in CPU utilization, reaching 100% eventually. The growth was happenning in quick step-like increases and seemingly never dropped back down. We've found and isolated the issue:
+
+```
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"runtime/pprof"
+	"time"
+
+	"github.com/microcosm-cc/bluemonday"
+)
+
+func main() {
+	html := `
+<html>
+<body>
+  <div style="font:
+    normal
+               16px
+    Roboto;"></div>
+</body>
+</html>`
+
+	policy := bluemonday.UGCPolicy().
+		AllowStyles("font").
+		Globally()
+
+	buffer := bytes.NewBuffer(nil)
+	_ = pprof.StartCPUProfile(buffer)
+
+	started := time.Now()
+	_ = policy.Sanitize(html)
+	fmt.Printf("sanitized in %v\n", time.Since(started))
+
+	pprof.StopCPUProfile()
+
+	f, _ := os.Create("./profile.pprof")
+	defer f.Close()
+	_, _ = f.Write(buffer.Bytes())
+}
+```
+
+It takes 2-3 seconds to sanitize for me, and adding one more space before `16px` doubles it. Would run forever on larger files. I've spent some time debugging, and it seems that there is a split by spaces then join back together going on that may be the cause.
+
+We worked around the issue by minifying the input before sanitization, going good for a while now. I failed to find similar reports, so this is at least for that others now can.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "It takes 2-3 seconds to sanitize for me, and adding one more space before `16px` doubles it. Would run forever on larger files.", "prop": "bluemonday sanitization should not have pathological runtime on style values", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B165-O1", "span": "Unreasonably long sanitization", "prop": "Sanitizing certain style inputs currently takes seconds and scales superlinearly with whitespace.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B166 | bufbuild/protoc-gen-validate#1094 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Preserve file comments in generated code
+BODY: My proto file contains a commented copyright header and when generating the validation files it removes the comment 
+<img width="757" alt="image" src="https://github.com/bufbuild/protoc-gen-validate/assets/94496916/e396ebd1-fd41-4d32-a98d-c0513d9f9771">
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "My proto file contains a commented copyright header and when generating the validation files it removes the comment", "prop": "protoc-gen-validate generated files should preserve file comments (e.g. copyright header)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B166-O1", "span": "My proto file contains a commented copyright header and when generating the validation files it removes the comment", "prop": "The generated validation files currently drop the proto file's copyright comment.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B166-O2", "span": "Preserve file comments in generated code", "prop": "File comments (e.g., copyright headers) should be preserved in generated validation code.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: the imperative title asserts a proposed target-state proposition"]}]
+ADJ2BLIND gates: {"B166-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B167 | stoplightio/spectral#2786 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Hyperlinks in the message
+BODY: **Chore summary**
+Is there a way to include hyperlinks in the messages?
+We would like to point to the documentation along with the error/warning message.
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Is there a way to include hyperlinks in the messages?", "prop": "spectral messages should support hyperlinks", "modality": "question", "validity": "NO", "rules": ["2", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B167-O1", "span": "Is there a way to include hyperlinks in the messages?\nWe would like to point to the documentation along with the error/warning message.", "prop": "Messages should support hyperlinks pointing to documentation.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: request preserved as a proposal", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B167-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B168 | marshmallow-code/marshmallow#3019 | dims=['candidate_obligations']
+TITLE: [Bug] Negative POSIX timestamps cannot be deserialized after timestamp serialization
+BODY: ## Bug description
+
+`fields.DateTime(format="timestamp")` can serialize valid datetimes before the Unix epoch (1970) into negative POSIX timestamps, but `marshmallow` then rejects those same negative values when deserializing them.
+
+This creates a round-trip failure where a value produced by Marshmallow cannot be read back by the same field.
+
+## Reproduction
+
+```python
+from datetime import datetime, timezone
+
+from marshmallow import fields
+
+field = fields.DateTime(format="timestamp")
+
+value = datetime(1950, 5, 3, tzinfo=timezone.utc)
+
+serialized = field.serialize("date", {"date": value})
+print(serialized)
+# -620568000.0
+
+field.deserialize(serialized)
+# marshmallow.exceptions.ValidationError:
+# Not a valid datetime.
+```
+
+The underlying Python `datetime.fromtimestamp()` supports negative timestamps, so the negative value itself is valid.
+
+## Expected behavior
+
+A timestamp produced by `fields.DateTime(format="timestamp")` should be accepted by the corresponding deserializer, including valid negative POSIX timestamps representing dates before 1970.
+
+## Actual behavior
+
+Negative POSIX timestamps are rejected during deserialization, even though the serializer can produce them from valid pre-1970 datetimes.
+
+This means timestamp serialization is not reliably round-tripable for dates before the Unix epoch.
+
+## Root cause
+
+`marshmallow.utils.from_timestamp()` explicitly rejects values below zero before calling Python's timestamp conversion.
+
+The underlying `datetime.fromtimestamp()` implementation can correctly handle these negative values, so the explicit negative-value restriction is unnecessarily broad.
+
+Existing `OSError` and `OverflowError` handling can continue to handle genuine platform-specific timestamp conversion failures.
+
+## Proposed fix
+
+Remove the explicit rejection of negative timestamp values from `from_timestamp()` and rely on the existing timestamp conversion and exception handling.
+
+Add regression coverage that:
+
+1. Serializes valid pre-1970 datetimes using both `timestamp` and `timestamp_ms`.
+2. Confirms the serialized values are negative.
+3. Deserializes those values.
+4. Confirms the original datetimes are recovered.
+
+## Validation
+
+I have reproduced the issue on the current development branch.
+
+The regression test fails on the unfixed implementation and passes after the proposed fix.
+
+The full test suite passes with the fix.
+
+I would like to contribute a fix for this issue.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "A timestamp produced by `fields.DateTime(format=\"timestamp\")` should be accepted by the corresponding deserializer, including valid negative POSIX timestamps representing dates before 1970.", "prop": "marshmallow DateTime(timestamp) should round-trip negative POSIX timestamps", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B168-O1", "span": "`fields.DateTime(format=\"timestamp\")` can serialize valid datetimes before the Unix epoch (1970) into negative POSIX timestamps, but `marshmallow` then rejects those same negative values when deserializing them.", "prop": "Negative POSIX timestamps are currently rejected during deserialization despite being producible by the serializer.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B168-O2", "span": "A timestamp produced by `fields.DateTime(format=\"timestamp\")` should be accepted by the corresponding deserializer, including valid negative POSIX timestamps representing dates before 1970.", "prop": "Valid negative POSIX timestamps should be accepted by the timestamp deserializer, making timestamp serialization round-trippable for pre-1970 dates.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B168-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B169 | pyeve/cerberus#545 | dims=['candidate_obligations']
+TITLE: `type` field cause exception
+BODY: <!--
+This issue tracker is dedicated to bugs and feature requests.
+
+**IT IS NOT SUPPOSED FOR ANY USAGE RELATED QUESTIONS.**
+(sorry for that loud but necessary statement.)
+
+Stack Overflow is the go-to place for general questions and general how-tos. On
+SO, questions tagged with the 'cerberus' tag are actively monitored by the
+project author, contributors and users. If consultancy there leads you to the
+conclusion that the documentation should be improved, it is a valid bug report
+here.
+
+When reporting a bug, please post a full code example and make it as simple as
+possible. From your use-case throw everything out that is irrelevant to evoke
+the bug.
+
+**It is mandatory to provide the information in the template below:**
+
+-->
+
+Used Cerberus version / latest commit: 1.3.2
+
+- [ ] I have the capacity to improve the docs when my problem is solved.
+- [ ] I have the capacity to submit a patch when a bug is identified.
+
+- [ x] My question does not concern a practical use-case that I can't figure out
+      to solve.
+
+----
+
+#### Bug report / Feature request
+
+I have a sample schema:
+```
+{'metadata': {'type': 'dict',
+  'nullable': True,
+  'schema': {'image_thumb': {'type': 'list',
+    'required': False,
+    'default': [],
+    'minlength': 0,
+    'maxlength': 10,
+    'schema': {'type': 'dict',
+     'default': None,
+     'nullable': True,
+     'schema': {'width': {'type': 'integer', 'required': True}}}}}}}
+```
+Expected: return `image_thumb` must be a list
+
+it will return an exception when an object was  `{'metadata': {'image_thumb': {'type': 'error'}}}`
+with `type` in the body.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Expected: return `image_thumb` must be a list", "prop": "cerberus should return a validation error (not raise an exception) for dict with reserved 'type' key in the value", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B169-O1", "span": "it will return an exception when an object was  `{'metadata': {'image_thumb': {'type': 'error'}}}`\r\nwith `type` in the body.", "prop": "Validation currently raises an exception when the document contains a 'type' key in that position.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B169-O2", "span": "Expected: return `image_thumb` must be a list", "prop": "Validation should return 'image_thumb must be a list' instead of raising an exception.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B169-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B170 | jquense/yup#1578 | dims=['candidate_obligations']
+TITLE: Inconsistency in returned value for schema with transformation and default value
+BODY: **Describe the bug**
+
+Hi, I've noticed the following unexpected behavior:
+When using `transform()` with `default()` there is inconsistency in returned value between `undefined` and `{}` input.
+
+**To Reproduce**
+
+```ts
+import * as yup from "yup";
+
+const baseSchema = yup
+  .number()
+  .transform(v => v * 1000)
+  .default(1);
+
+console.log(yup.object({ value: baseSchema }).validateSync({})); // { value: 1 }
+console.log(yup.object({ value: baseSchema }).validateSync(undefined)); // { value: 1000 }
+```
+
+Full test suite:
+https://codesandbox.io/s/yup-transform-with-default-inconsistency-3tewl?file=/index.test.ts
+
+**Expected behavior**
+
+The same value for each case - either default value with or without transformation applied.
+
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "The same value for each case - either default value with or without transformation applied.", "prop": "yup transform()+default() should produce consistent results for undefined vs {} input", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B170-O1", "span": "When using `transform()` with `default()` there is inconsistency in returned value between `undefined` and `{}` input.", "prop": "yup currently returns different values for undefined vs {} input when a schema combines transform and default.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B170-O2", "span": "The same value for each case - either default value with or without transformation applied.", "prop": "Schemas combining transform() and default() should return the same value for undefined and {} inputs.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition (consistent output)"]}]
+ADJ2BLIND gates: {"B170-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B171 | colinhacks/zod#4611 | dims=['candidate_obligations']
+TITLE: $ZodPipe: Type instantiation is excessively deep
+BODY: I’m using `3.25.50` and get a `Type instantiation is excessively deep and possibly infinite.` error when defining a recursive type using `$ZodPipe`.
+
+```ts
+type Foo = $ZodPipe<Bar, $ZodTransform>; // Type instantiation is excessively deep and possibly infinite.
+type Bar = $ZodString | Foo;
+```
+
+with other zod types this works fine, e.g. with `$ZodArray`
+
+```ts
+type Foo2 = $ZodArray<Bar2>; // no error
+type Bar2 = $ZodString | Foo2;
+```
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I’m using `3.25.50` and get a `Type instantiation is excessively deep and possibly infinite.` error when defining a recursive type using `$ZodPipe`.", "prop": "$ZodPipe should support recursive types without excessively-deep instantiation errors", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B171-O1", "span": "$ZodPipe: Type instantiation is excessively deep", "prop": "Defining recursive types with $ZodPipe currently triggers an excessively-deep type instantiation error.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B172 | ianstormtaylor/superstruct#1190 | dims=['candidate_obligations']
+TITLE: pattern (regex) does not return consistent output when using the global modifier
+BODY: In this example:
+
+```
+const s = require("superstruct");
+
+const Query = s.object({
+  url: s.pattern(s.string(), /^example/g),
+});
+
+const testQuery = {
+  url: "example",
+};
+
+console.log(s.is(testQuery, Query), s.is(testQuery, Query));
+
+```
+
+It returns the following output:
+
+```
+% node index.js
+true false
+```
+
+I would expect each call to `is` to return the same output. I suspect this is because of the [stateful behaviour of regular expressions](https://stackoverflow.com/questions/3891641/regex-test-only-works-every-other-time).
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I would expect each call to `is` to return the same output.", "prop": "superstruct pattern validation should return consistent results across calls (not stateful regex behavior)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B172-O1", "span": "pattern (regex) does not return consistent output when using the global modifier", "prop": "superstruct pattern validation currently returns inconsistent results across calls when the regex has the global flag.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B172-O2", "span": "I would expect each call to `is` to return the same output.", "prop": "Each call to is() with a pattern regex should return the same output (no stateful regex behavior).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the explicit expectation asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B172-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B173 | jakartaee/validation#345 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: [PROPOSAL] Standardizing annotation-based data correction
+BODY: Jakarta Validation defines a programming model for declaring and evaluating validation constraints.
+
+I was recently working on a use-case where I had a requirement of both validating objects as well as correcting them based on some business rules - **automatically correcting data** before (or after) validation instead of only reporting violations.
+
+Examples include:
+
+* trimming whitespace
+* assigning default values
+* normalizing strings
+* regex-based replacements
+* custom corrections
+
+To explore this idea, I built a working proof-of-concept library called [modak](https://github.com/akash-kansara/modak)
+
+This project's APIs are heavily inspired by Jakarta Validation's concepts & APIs:
+
+* annotation-based declarations
+* extensible annotation
+* groups and group sequences
+* payloads
+* nested object graph traversal
+* container element support
+
+Example of how data correction library can be used:
+
+```java
+public class User {
+    @Trim
+    @DefaultValue(strValue = "Anonymous")
+    public String name;
+
+    @DefaultValue(intValue = 18)
+    public Integer age;
+
+    public String role;
+
+    @RegexReplace(
+            regexPattern = "[^a-zA-Z0-9@._-]",
+            replaceStr = ""
+    )
+    public String email;
+
+    public User(String name, Integer age, String role, String email) {
+        this.name = name;
+        this.age = age;
+        this.role = role;
+        this.email = email;
+    }
+}
+
+User user = new User("  John Doe  ", null, null, "example@com!pany.com");
+corrector.correct(user);
+System.out.println(user); // User{name='John Doe', age=18, role=null, email='<email>'}
+```
+
+## Why I'm opening this issue
+
+I'm **not** proposing that Modak itself be adopted. Instead, I'd like to discuss whether **annotation-based data correction** belongs somewhere within the Jakarta ecosystem.
+
+From my perspective there are two possibilities:
+
+### 1. A future capability of Jakarta Validation
+
+Data correction could become a standardized companion API to validation, sharing many of the same concepts (groups, sequences, metadata, object graph traversal, etc.).
+
+### 2. A Jakarta sister project
+
+If data correction is considered outside the scope of Jakarta Validation itself, it still seems like a natural Jakarta project because it builds directly on the same programming model and integrates closely with the Validation API.
+
+## Why standardization might be valuable
+
+A standardized API would encourage interoperability in the same way Jakarta Validation standardized validation itself.
+
+I'd be interested in hearing thoughts on:
+
+* Is annotation-based data correction considered within the vision of Jakarta Validation?
+* If not, does it seem appropriate as a separate Jakarta project?
+* Has this problem space been discussed previously?
+
+The Modak implementation is intended as a proof of concept and API exploration rather than a proposal to standardize its current API unchanged.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Instead, I'd like to discuss whether **annotation-based data correction** belongs somewhere within the Jakarta ecosystem.", "prop": "standardize annotation-based data correction in the Jakarta ecosystem", "modality": "conditional", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B173-O1", "span": "Jakarta Validation defines a programming model for declaring and evaluating validation constraints.", "prop": "Jakarta Validation defines a programming model for validation constraints.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive context does not create a required obligation"]}, {"id": "B173-O2", "span": "[PROPOSAL] Standardizing annotation-based data correction", "prop": "Annotation-based data correction should be standardized within the Jakarta ecosystem (as a Jakarta Validation capability or a sister project).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal-for-discussion modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B173-O3", "span": "I'd be interested in hearing thoughts on:\n\n* Is annotation-based data correction considered within the vision of Jakarta Validation?\n* If not, does it seem appropriate as a separate Jakarta project?\n* Has this problem space been discussed previously?", "prop": "The maintainers should share thoughts on where annotation-based data correction belongs.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: questions do not by themselves create correctness-relevant semantic obligations"]}]
+ADJ2BLIND gates: {"B173-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B174 | gabriel-vasile/mimetype#701 | dims=['candidate_obligations']
+TITLE: Add support for inode/* MIME types in DetectFile
+BODY: Only for DetectFile, `inode/*` MIME types could be detected.
+
+inode/blockdevice
+inode/chardevice
+inode/directory
+inode/fifo
+inode/mount-point
+inode/socket
+inode/symlink
+
+How to implement: with a call to `stat` before doing actual detection
+https://github.com/file/file/blob/master/src/fsmagic.c
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Only for DetectFile, `inode/*` MIME types could be detected.", "prop": "mimetype DetectFile should detect inode/* MIME types (blockdevice, chardevice, directory, fifo, mount-point, socket, symlink)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B174-O1", "span": "Add support for inode/* MIME types in DetectFile", "prop": "DetectFile should detect inode/* MIME types (blockdevice, chardevice, directory, fifo, mount-point, socket, symlink) via a stat call before detection.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with an enumerated type list"]}]
+ADJ2BLIND gates: {"B174-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B175 | h2non/filetype#40 | dims=['candidate_obligations']
+TITLE: Matches .doc as application/vnd.ms-excel
+BODY: I am trying to detect the MIME type of a .doc file, and the result I get is of type 
+File type: xls. MIME: application/vnd.ms-excel
+or
+ile type: ppt. MIME: application/vnd.ms-powerpoint
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I am trying to detect the MIME type of a .doc file, and the result I get is of type \r\nFile type: xls. MIME: application/vnd.ms-excel", "prop": "filetype should detect .doc as Word document MIME type", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B175-O1", "span": "Matches .doc as application/vnd.ms-excel", "prop": "Detecting a .doc file currently returns xls or ppt MIME types.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B176 | go-validator/validator#103 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Request to update child dependency github.com/kr/pretty to a maintained version
+BODY: Description:
+Our project depends on gopkg.in/validator.v2:v2.0.1, which includes a transitive dependency on github.com/kr/pretty:v0.3.1. The child component may not be the latest maintained version.
+
+We request the maintainers to review and update github.com/kr/pretty to the latest stable release to ensure continued stability, compatibility, and security compliance.
+
+Impact:
+
+Possible maintenance or security concerns with older versions.
+
+Risk of incompatibility with newer Go versions or dependent modules.
+
+References:
+
+Parent library: gopkg.in/validator.v2:v2.0.1
+
+Child library: github.com/kr/pretty:v0.3.1
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "We request the maintainers to review and update github.com/kr/pretty to the latest stable release to ensure continued stability, compatibility, and security compliance.", "prop": "update the kr/pretty transitive dependency to a maintained version", "modality": "conditional", "validity": "NO", "rules": ["6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B176-O1", "span": "Our project depends on gopkg.in/validator.v2:v2.0.1, which includes a transitive dependency on github.com/kr/pretty:v0.3.1. The child component may not be the latest maintained version.", "prop": "The library has a transitive dependency on github.com/kr/pretty v0.3.1.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive dependency statement does not create a required obligation"]}, {"id": "B176-O2", "span": "We request the maintainers to review and update github.com/kr/pretty to the latest stable release to ensure continued stability, compatibility, and security compliance.", "prop": "The github.com/kr/pretty dependency should be reviewed and updated to the latest stable release.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: request preserved as a proposal", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B176-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B177 | expr-lang/expr#895 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Add new builtin for merging maps
+BODY: Expr currently does not have a builtin for merging maps. Adding a new builtin would be useful to merge maps but also to modify nested fields.
+
+For instance:
+
+```javascript
+/*
+Env:
+{
+  "data":{
+    "status": 0,
+    "rows": 32,
+    "signing_keys":[
+      "key1",
+      "key2"
+    ]
+  }
+}
+*/
+
+merge($env["data"], {signing_keys: concat($env["data"]["signing_keys"], ["another"])})
+
+/*
+Output:
+{
+  "data":{
+    "status": 0,
+    "rows": 32,
+    "signing_keys":[
+      "key1",
+      "key2",
+      "another"
+    ]
+  }
+}
+*/
+```
+
+As for the name, "merge" seems natural but I would also consider using "copy" (as used in Go's [maps](https://pkg.go.dev/maps#Copy) package). Other possibility is to modify "concat" to support both arrays and maps.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Adding a new builtin would be useful to merge maps but also to modify nested fields.", "prop": "expr should provide a builtin for merging maps (as demonstrated: merge(map, map) -> map)", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B177-O1", "span": "Expr currently does not have a builtin for merging maps.", "prop": "Expr currently lacks a builtin for merging maps.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B177-O2", "span": "Add new builtin for merging maps", "prop": "A builtin for merging maps (and modifying nested fields) should be added to Expr.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B177-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B178 | ajv-validator/ajv-formats#68 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Take into account ajv `code.esm` option
+BODY: **What version of Ajv are you using? Does the issue happen if you use the latest version?**
+
+`8.11.0` (currently latest)
+
+**Ajv options object**
+
+```javascript
+import Ajv from "ajv"
+import standaloneCode from "ajv/dist/standalone"
+import ajvFormats from "ajv-formats"
+
+const ajv = new Ajv({
+  code: { esm: true, source: true },
+})
+ajvFormats(ajv)
+
+const output = standaloneCode(ajv, validate)
+```
+
+**JSON Schema**
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "example": { "type": "number", "format": "int32" }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema"
+}
+```
+
+**Output**
+
+```javascript
+// ...
+const formats0 = require(`ajv-formats/dist/formats`).fullFormats.int32
+// ...
+```
+
+**What results did you expect?**
+
+```javascript
+// this is kinda awkward, but that's the only way to make it work as of now in pure ESM w/o post-processing
+import { fullFormats } from "ajv-formats/dist/formats"
+const { int32 } = fullFormats
+```
+
+**Are you going to resolve the issue?**
+I've tried to look into it, but it seems to be coupled with many ajv packages, so please let me know your proposal.
+
+I believe the resolution should be done in multiple steps:
+1. the `import` should be used instead of `require` (this issue)
+2. `ajv-formats` should export every function separately, not scoped within `fullFormats`, `fastFormats`, etc. (https://github.com/ajv-validator/ajv-formats/issues/65)
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "the `import` should be used instead of `require` (this issue)", "prop": "ajv-formats standalone code generation should respect code.esm and emit import instead of require", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B178-O1", "span": "**Output**\r\n\r\n```javascript\r\n// ...\r\nconst formats0 = require(`ajv-formats/dist/formats`).fullFormats.int32", "prop": "Standalone code generation currently emits a require() for ajv-formats even when the esm option is enabled.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B178-O2", "span": "**What results did you expect?**\r\n\r\n```javascript\r\n// this is kinda awkward, but that's the only way to make it work as of now in pure ESM w/o post-processing\r\nimport { fullFormats } from \"ajv-formats/dist/formats\"\r\nconst { int32 } = fullFormats", "prop": "Standalone code generation should use an import statement instead of require when ajv's code.esm option is enabled.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the explicitly expected output asserts a required target-state proposition"]}, {"id": "B178-O3", "span": "I believe the resolution should be done in multiple steps:\r\n1. the `import` should be used instead of `require` (this issue)\r\n2. `ajv-formats` should export every function separately, not scoped within `fullFormats`, `fastFormats`, etc.", "prop": "ajv-formats should export every function separately rather than scoped within fullFormats/fastFormats.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: multi-step resolution proposal preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B178-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B178-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B179 | dequelabs/axe-core#5315 | dims=['candidate_obligations']
+TITLE: Customizable <select>'s button and selectedcontent are not treated as inert, causing false button-name violations
+BODY: ### Product
+
+axe-core
+
+### Product Version
+
+4.13.0
+
+### Latest Version
+
+- [x] I have tested the issue with the latest version of the product
+
+### Issue Description
+
+#### Expectation
+
+`axe.run()` should not report a `button-name` violation for the internal `<button>` used by a customizable `<select>` (`<select><button>…</button><option>…</option></select>`). Per the HTML spec, that `<button>` and its `<selectedcontent>` child are inert — excluded from the accessibility tree and not focusable — so `button-name` (and any other rule relying on accessibility-tree visibility or focusability) should treat them as inapplicable, not as a naming violation.
+
+#### Actual
+
+axe-core has no awareness of this select-specific inert rule. `lib/commons/dom/is-inert.js` only accounts for the `inert` attribute and elements outside an open modal `<dialog>`. As a result, the scan sees a `<button>` with no text, no `aria-label`, and no wrapping `<label>`, and reports a `critical` `button-name` violation on it. The same gap can also affect any other rule that depends on `isVisibleToScreenReaders`, `isFocusable`, or `isInert` for this subtree (e.g. `nested-interactive`, `color-contrast`).
+
+#### How to Reproduce
+
+```js
+axe.run(document.body).then(results => {
+  console.log(results.violations);
+});
+```
+
+against this fixture:
+
+```html
+<select>
+  <button><selectedcontent></selectedcontent></button>
+  <option>Apple</option>
+  <option>Banana</option>
+</select>
+```
+
+`results.violations` includes a `button-name` violation for the `<button>`, even though it is spec-inert and never exposed to assistive technology.
+
+#### Additional context
+
+Suggested fix: teach `isInert` (`lib/commons/dom/is-inert.js`) that any `<button>` that is a direct child of a `<select>`, and any `<selectedcontent>` element, are inert per [the HTML spec's `select` element definition](https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element). This should apply regardless of the select's rendered `appearance` (`base-select` vs. the default UA widget) — inertness comes from being a `select`'s button/selectedcontent, not from how it's styled. This propagates automatically to `isVisibleToScreenReaders` and `focusDisabled`/`isFocusable`, which already delegate to `isInert`. `axe.runVirtualRule('button-name', …)` bypasses the gather-time visibility filter, so `button-name`'s `matches` function should also be updated to skip inert nodes directly.
+
+Related: #4836 tracks a separate, complementary ARIA-in-HTML standards update (disallowing ARIA roles/attributes on `selectedcontent`/the select button, plus a `role=generic` fallback for a misused `selectedcontent`) — that issue is about `standards/` data and does not cover this inert/focusability gap.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "`axe.run()` should not report a `button-name` violation for the internal `<button>` used by a customizable `<select>` (`<select><button>…</button><option>…</option></select>`).", "prop": "axe-core should treat customizable-select internal button/selectedcontent as inert and not report button-name violations", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B179-O1", "span": "axe-core has no awareness of this select-specific inert rule. `lib/commons/dom/is-inert.js` only accounts for the `inert` attribute and elements outside an open modal `<dialog>`.", "prop": "axe-core currently reports a button-name violation for the internal button of a customizable select.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B179-O2", "span": "`axe.run()` should not report a `button-name` violation for the internal `<button>` used by a customizable `<select>` (`<select><button>…</button><option>…</option></select>`). Per the HTML spec, that `<button>` and its `<selectedcontent>` child are inert — excluded from the accessibility tree and not focusable — so `button-name` (and any other rule relying on accessibility-tree visibility or focusability) should treat them as inapplicable, not as a naming violation.", "prop": "Select-internal buttons and selectedcontent should be treated as inert, so button-name and related rules treat them as inapplicable.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the stated expectation asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B179-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B180 | go-openapi/validate#114 | dims=['candidate_obligations']
+TITLE: Validating data gives "in body" in errors
+BODY: Hi! I want to validate data against non-swagger schemas. Everything is ok, except this line: https://github.com/go-openapi/validate/blob/master/schema.go#L75
+Is there any recommendations how to change `in: "body"` to something that user can control?
+
+For now, i just fork this repo and change `in: "body"` to `in: ""` to get less confusing error messages ;)
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Is there any recommendations how to change `in: \"body\"` to something that user can control?", "prop": "allow configuring the 'in: body' error location string", "modality": "question", "validity": "NO", "rules": ["2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B180-O1", "span": "Is there any recommendations how to change `in: \"body\"` to something that user can control?", "prop": "The 'in: body' error field should be user-controllable.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B181 | getkin/kin-openapi#369 | dims=['candidate_obligations']
+TITLE: oneOf matches more than one #ref or Property 
+BODY: when i try to test oneOf under reference object, it matches single individual input data with all the schemas under oneOf and giving error as below.
+
+> request body has an error: doesn't match the schema: input matches more than one oneOf schemas
+
+### verrsion i have used 
+github.com/getkin/kin-openapi v0.63.0
+
+### yaml i have used attached 
+
+---
+openapi: 3.0.0
+info:
+  title: test 123
+  description: description
+  contact:
+    email: <email>
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.1
+tags:
+- name: testOneof
+  description: Everything 
+paths:
+  /testOneof:
+    patch:
+      tags:
+      - testOneof
+      summary: modify subscriber in network elements
+      description: |
+        This API is used to create 
+      operationId: testOneof
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModifyData'
+      responses:
+        "202":
+          description: Request for .
+
+components:
+  schemas:
+    ModifyData:
+      required:
+      - '@type'      
+      - neModifyData
+      type: object
+      properties:
+        '@type':
+          maxLength: 64
+          minLength: 2
+          type: string
+          example: neModifyData
+          default: neModifyData
+        neModifyData:
+          $ref: '#/components/schemas/neModifyData'
+    neModifyData:
+      type: object
+      oneOf:
+      - properties:
+          accountStatus:
+            type: string
+            description: Account status of this subscriber
+            example: active
+            default: active
+            enum:
+            - active
+            - suspended
+      - properties:
+          subscriberType:
+            type: string
+            enum:
+            - PRE
+            - POST
+            - POST
+            - HYBRID
+      - properties:
+          oneData :
+            $ref: '#/components/schemas/oneData'       
+      - properties:
+          twoData:
+            $ref: '#/components/schemas/twoData'
+      - properties:
+          threeData:
+            $ref: '#/components/schemas/threeData' 
+
+    oneData:
+      type: object
+      properties:
+        oneDataService: 
+          type: string
+          minLength: 1
+          maxLength: 20
+    twoData:
+      type: object
+      properties:
+        twoDataService: 
+          type: string
+          minLength: 1
+          maxLength: 20
+    threeData:
+      type: object
+      properties:
+        twoDataService: 
+          type: string
+          minLength: 1
+          maxLength: 20
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+### sample inputs used for testing below. for any oneof data it is giving error.
+`{
+  "@type": "neModifyData",
+  "neModifyData": {
+    "accountStatus": "active"
+  }
+}`
+
+`{
+  "@type": "neModifyData",
+  "neModifyData": {
+    "subscriberType": "POST"
+  }
+}`
+
+### Golang server code used 
+`package main
+
+import (
+	"context"
+	"fmt"
+
+	"net/http"
+
+	"github.com/getkin/kin-openapi/openapi3"
+	"github.com/getkin/kin-openapi/openapi3filter"
+	legacyrouter "github.com/getkin/kin-openapi/routers/legacy"
+)
+
+func requestHandler(response http.ResponseWriter, request *http.Request) {
+	fmt.Println("received request")
+	ctx := context.Background()
+	loader := &openapi3.Loader{Context: ctx}
+	doc, _ := loader.LoadFromFile("openapi_modify.yaml")
+	err := doc.Validate(ctx)
+	if err != nil {
+		fmt.Println("doc.Validate Error:", err)
+		return
+	}
+
+	router, _ := legacyrouter.NewRouter(doc)
+
+	// Find route
+	route, pathParams, _ := router.FindRoute(request)
+
+	// Validate request
+	requestValidationInput := &openapi3filter.RequestValidationInput{
+		Request:    request,
+		PathParams: pathParams,
+		Route:      route,
+	}
+
+	if err := openapi3filter.ValidateRequest(ctx, requestValidationInput); err != nil {
+		fmt.Println("Request Validation Failed!!!", err)
+	} else {
+		fmt.Println("Request Validation Success!!!")
+	}
+}
+
+func main() {
+
+	http.HandleFunc("/", requestHandler)
+
+	http.ListenAndServe(":8090", nil)
+}
+`
+
+
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "when i try to test oneOf under reference object, it matches single individual input data with all the schemas under oneOf and giving error as below.", "prop": "kin-openapi oneOf validation should not match single inputs against multiple schemas", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B181-O1", "span": "oneOf matches more than one #ref or Property", "prop": "kin-openapi currently reports 'input matches more than one oneOf schemas' for inputs that appear to match a single oneOf branch.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B182 | cel-expr/cel-spec#149 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Annex the cel.* namespace for language extensions
+BODY: Except for the reserved words, users are free to use whatever identifiers they wish for custom variables, types, and functions. The standard describes the variables, types, and functions provided in the standard environment.  (We leverage the mechanisms of the protocol buffer package namespace to prevent collisions for message names.) User variables and functions will shadow these standard ones, so new additions to the standard won't change the meaning of user programs. However, it means that some users will not be able to access new functionality without potentially changing their user environment to rename things out of the way - which can be burdensome if they have a large library of expressions for that environment.
+
+Proposed that the `cel.*` namespace be reserved for the standard CEL language.  It is unlikely that any users are currently using this namespace, and those that are should not be surprised by this annexation. This will allow new entries to the language standard to be available to all users regardless of their environment.
+
+Perhaps also add new entires to the unqualified namespace for more streamlined use when there is no collision.
+
+Perhaps also copy all existing standard definitions into the `cel.*` namespace for uniformity, and to allow full use of unqualified names.
+
+Perhaps use a modification of the container mechanism to implement the previous two properties.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Proposed that the `cel.*` namespace be reserved for the standard CEL language.", "prop": "reserve the cel.* namespace for the CEL standard (with optional additions)", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=3
+ADJ2BLIND obligations: [{"id": "B182-O1", "span": "User variables and functions will shadow these standard ones, so new additions to the standard won't change the meaning of user programs. However, it means that some users will not be able to access new functionality without potentially changing their user environment to rename things out of the way - which can be burdensome if they have a large library of expressions for that environment.", "prop": "Adding standard definitions can be blocked for users whose environments shadow the names.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive context does not create a required obligation"]}, {"id": "B182-O2", "span": "Annex the cel.* namespace for language extensions", "prop": "The cel.* namespace should be reserved for the standard CEL language.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B182-O3", "span": "Perhaps also add new entires to the unqualified namespace for more streamlined use when there is no collision.", "prop": "New standard entries should also be added to the unqualified namespace for streamlined use when there is no collision.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'Perhaps' provisional proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B182-O4", "span": "Perhaps also copy all existing standard definitions into the `cel.*` namespace for uniformity, and to allow full use of unqualified names.", "prop": "All existing standard definitions should be copied into the cel.* namespace for uniformity.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'Perhaps' provisional proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B182-O5", "span": "Perhaps use a modification of the container mechanism to implement the previous two properties.", "prop": "A modification of the container mechanism should implement the namespace properties.", "modality": "SPECULATIVE", "validity": "NO", "rules": ["rule4: speculative implementation sketch preserved as non-obligatory", "rule6: no distinct target-state proposition beyond the earlier proposals"]}]
+ADJ2BLIND gates: {"B182-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B182-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B182-O4": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B183 | java-json-tools/json-schema-validator#350 | dims=['candidate_obligations']
+TITLE: Fix new errorprone warnings across java-json-tools
+BODY: Spurred by #347 .
+
+Since Google's monorepo has warnings-as-errors turned on, I did the same for the java-json-tools repos so that new errors requiring internal patching would be caught upstream before commit. However, the new https://github.com/dependabot suggestion of pulling in 2.4.0 finds new errorprone issues, which causes the builds to fail.
+
+This is a FR to locally pull in 2.4.0, and commit fixes to the issues so the new error prone is clean.
+
+/cc @huggsboson 
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "This is a FR to locally pull in 2.4.0, and commit fixes to the issues so the new error prone is clean.", "prop": "java-json-tools should update errorprone to 2.4.0 and fix resulting warnings so builds are clean", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B183-O1", "span": "This is a FR to locally pull in 2.4.0, and commit fixes to the issues so the new error prone is clean.", "prop": "The repository should pull in errorprone 2.4.0 locally and commit fixes so the new errorprone is clean.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: FR proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B183-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B184 | Keats/validator#360 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Create one message if length is too short and a different message if too long
+BODY: When I tried to update past 0.16 I now have a "Duplicate field `length`" bug when I try to use duplicate fields like so:
+```rust
+#[validate(
+        length(min = 1, message = "cannot be empty"),
+        length(max = 32, message = "must be <= 32 characters")
+    )]
+    pub name: String,
+```
+where I intentionally use two different length checks to create two different messages.
+
+Is there a way to still create two different messages or will I have to just combine them into one message like: "string was empty or had more than 32 characters"?
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "Create one message if length is too short and a different message if too long", "prop": "validator should allow different validation messages for min-length and max-length violations", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B184-O1", "span": "When I tried to update past 0.16 I now have a \"Duplicate field `length`\" bug when I try to use duplicate fields like so", "prop": "The validator currently rejects duplicate length attributes used to produce different messages.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B184-O2", "span": "Is there a way to still create two different messages or will I have to just combine them into one message like: \"string was empty or had more than 32 characters\"?", "prop": "There should be a way to create different messages for too-short and too-long lengths.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B185 | python-jsonschema/check-jsonschema#574 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Support YAML 1.1
+BODY: It seems check-jsonschema currently does not support any setting to explicitly parse input as YAML 1.1. I understand that the default is YAML 1.2.x, but YAML also supports directives to specifically define the file's YAML version[^0]. This directive seems not to be respected by check-jsonschema.
+
+I looked a bit into it: `ruamel.yaml` generally supports this directive and parses the file accordingly. But this highly depends on the options with which it is invoked. If I got it right, check-jsonschema invokes `ruamel.yaml.YAML` only with `typ="safe"` and `pure=False` or `pure=True`. `pure=True` would actually be helpful, as can be seen in the table below, but it is not necessarily used, as it is only selected as a fallback. For it to be applied, `parsers.yaml.impl2loader.load` requires the first implementation (`pure=False`) to throw an exception when loading the file, but a file might still be valid YAML 1.2 even though YAML 1.1 was targeted. In that case, the returned data will correspond to YAML 1.2 parsing rules which will not match the users expectations.
+
+As a concrete example, consider the following:
+
+- A simple schema, expecting a single boolean value:
+
+  ```json
+  {"type": "boolean"}
+  ```
+- A YAML file **without** `%YAML` directive intended to be interpreted as YAML 1.1, `unmarked.yaml`:
+
+  ```yaml
+  on
+  ```
+- A YAML file **with** `%YAML 1.1` directive intended to be interpreted as YAML 1.1, `marked.yaml`:
+
+  ```yaml
+  %YAML 1.1
+  ---
+  on
+  ```
+
+I tested these files with the various options, that `ruamel.yaml` allows to be passed. The results can be seen in the following table, where each column denotes the `typ` and `pure` parameters applied. `invalid` means, that the value has been parsed as a string and as such does not adhere to the schema. `valid` means, that the value has (correctly) been parsed as boolean and thus matches the schema.
+
+| file          | rt, False | rt, True | safe, False | safe, True | unsafe, False | unsafe, True | base, False | base, True |
+|:--------------|:---------:|:--------:|:-----------:|:----------:|:-------------:|:------------:|:-----------:|:----------:|
+| unmarked.yaml |  invalid  |  invalid |   invalid   |   invalid  |    invalid    |    invalid   |   invalid   |   invalid  |
+| marked.yaml   |   valid   |   valid  |   invalid   |    valid   |    invalid    |     valid    |   invalid   |    valid   |
+
+I am not confident enough to say which of these options is the best to use (or why the current ones are selected), but considering the involved library actually supports this use case, I would be grateful, if it could also be supported by check-jsonschema.
+
+
+[^0]: https://yaml.org/spec/1.1/#id895631, https://yaml.org/spec/1.2.2/#681-yaml-directives
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I would be grateful, if it could also be supported by check-jsonschema.", "prop": "check-jsonschema should support parsing YAML 1.1 (respecting %YAML directives)", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B185-O1", "span": "It seems check-jsonschema currently does not support any setting to explicitly parse input as YAML 1.1.", "prop": "check-jsonschema currently does not respect YAML version directives or offer a YAML 1.1 parsing setting.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B185-O2", "span": "Support YAML 1.1", "prop": "check-jsonschema should support parsing input as YAML 1.1 (e.g., respecting the %YAML directive).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: polite request preserved as a proposal", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B185-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B186 | ajv-validator/ajv-keywords#99 | dims=['candidate_obligations']
+TITLE: Allow adding custom transform filters
+BODY: `dynamicDefaults` allow users to add their own defaults functions by exporting `DEFAULTS` in the keyword, as so: https://github.com/epoberezkin/ajv-keywords/blob/master/keywords/dynamicDefaults.js#L49
+
+However, `transform` does not export the transform variable - https://github.com/epoberezkin/ajv-keywords/blob/master/keywords/transform.js#L4 - and so there's literally no way for users to add custom transformations.
+
+I think you should export the `transform` variable like you do in `dynamicDefaults` and allow people to add their own transformations, rather than bolting in other transformations like in #95 or #66.
+
+Thanks!
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I think you should export the `transform` variable like you do in `dynamicDefaults` and allow people to add their own transformations", "prop": "ajv-keywords transform keyword should export its transforms variable so users can add custom transformations", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B186-O1", "span": "However, `transform` does not export the transform variable - https://github.com/epoberezkin/ajv-keywords/blob/master/keywords/transform.js#L4 - and so there's literally no way for users to add custom transformations.", "prop": "The transform keyword currently provides no way for users to add custom transformations.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B186-O2", "span": "Allow adding custom transform filters", "prop": "The transform keyword should export its transform variable (like dynamicDefaults exports DEFAULTS) so users can add custom transformations.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with a concrete pattern reference"]}]
+ADJ2BLIND gates: {"B186-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}

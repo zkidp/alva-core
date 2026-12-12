@@ -1,0 +1,28 @@
+{
+  "task_id": "A10",
+  "module": "a10",
+  "title": "API evolution: add parameter across two modules",
+  "affordance": "APPLICABLE (migrate_signature)",
+  "coordination": {
+    "fan_out": 4,
+    "affected_modules": 3,
+    "dependent_sites": 5,
+    "level": "high"
+  },
+  "modules": [
+    "core",
+    "app1",
+    "app2"
+  ],
+  "functions": [
+    "core.save",
+    "app1.run1",
+    "app1.run2",
+    "app2.run3",
+    "app2.run4"
+  ],
+  "wrong_variants": {
+    "w1": "missed the entire app2 module",
+    "w2": "wrong arg value at app1.run1 (retries = 2)"
+  }
+}

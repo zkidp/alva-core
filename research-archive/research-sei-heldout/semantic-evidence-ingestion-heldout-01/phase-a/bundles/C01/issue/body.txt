@@ -1,0 +1,77 @@
+### Description
+The internal functions `parseUint` and `parseInt` inside `gjson` parse numeric strings from the raw JSON payload. However, they do not check for integer overflow when multiplying by 10 and adding the next digit.
+
+When calling `Result.Uint()` or `Result.Int()` on a JSON number that exceeds the maximum limit of `uint64` or `int64` respectively (such as `18446744073709551616` which is `2^64`), the parsing function silently overflows and returns a wrapped value (such as `0`) with `ok = true`. This prevents the library from falling back to its float conversion logic and results in corrupted values being returned.
+
+### Root Cause Analysis
+In `gjson.go` inside `parseUint`:
+
+```go
+func parseUint(s string) (n uint64, ok bool) {
+	var i int
+	if i == len(s) {
+		return 0, false
+	}
+	for ; i < len(s); i++ {
+		if s[i] >= '0' && s[i] <= '9' {
+			n = n*10 + uint64(s[i]-'0') // Silent overflow happens here
+		} else {
+			return 0, false
+		}
+	}
+	return n, true
+}
+```
+
+- When `s` is `"18446744073709551616"`, the multiplication and addition overflow `uint64`. Because there is no overflow guard, `n` wraps around to `0` and `ok` is returned as `true`.
+- The caller `Result.Uint()` trusts this successful parse and returns `0` instead of falling back to standard `float64` conversion.
+
+### Reproduction Code
+
+```go
+package main
+
+import (
+	"fmt"
+	"github.com/tidwall/gjson"
+)
+
+func main() {
+	// 2^64 is 18446744073709551616
+	res := gjson.Get(`{"val": 18446744073709551616}`, "val")
+	fmt.Printf("Raw:  %s\n", res.Raw)
+	fmt.Printf("Uint: %d\n", res.Uint())
+	fmt.Printf("Int:  %d\n", res.Int())
+}
+```
+
+#### Output:
+```text
+Raw:  18446744073709551616
+Uint: 0
+Int:  0
+```
+
+### Proposed Fix
+Add overflow checks inside `parseUint` and `parseInt` to ensure that if the number exceeds the representable limits, `ok` is returned as `false`:
+
+```go
+func parseUint(s string) (n uint64, ok bool) {
+	var i int
+	if i == len(s) {
+		return 0, false
+	}
+	for ; i < len(s); i++ {
+		if s[i] >= '0' && s[i] <= '9' {
+			next := n*10 + uint64(s[i]-'0')
+			if next < n { // Simple overflow detection
+				return 0, false
+			}
+			n = next
+		} else {
+			return 0, false
+		}
+	}
+	return n, true
+}
+```

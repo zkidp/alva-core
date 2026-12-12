@@ -1,0 +1,108 @@
+{
+  "attrition_reserve": "one-sided 95% Wilson upper qualification-rejection rate; floor 10%; HOLD above 30%",
+  "balanced_n_grid": [
+    24,
+    32,
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    88,
+    96,
+    104,
+    112,
+    120,
+    128,
+    136,
+    144,
+    152,
+    160
+  ],
+  "candidate_delta_I": [
+    0.1,
+    0.15,
+    0.2
+  ],
+  "configuration_validation": {
+    "alpha_exact": true,
+    "balanced_grid_fits_session_ceiling": true,
+    "balanced_grid_strictly_increasing": true,
+    "candidate_delta_set_preserved": true,
+    "critical_boundary_engine_operates": true,
+    "monte_carlo_precision_met": true,
+    "power_minimum_exact": true,
+    "request_ceiling_consistent": true,
+    "simulation_deterministic": true,
+    "type_i_grid_has_66_simplex_points": true
+  },
+  "delta_I": "NOT_FINAL",
+  "exact_test_implementation_sha256": "44922d1ecb893747f3865cdd80577083346abeaed73d06743cf20323c769aead",
+  "formal_provider_request_ceiling": 11520,
+  "formal_session_ceiling": 960,
+  "implementation_sha256": "de9a5e50e7a80b1bab04c1cacff847d740335d96128255e54dbfa6ea1071bd53",
+  "leave_one_template_family_out": true,
+  "mechanical_examples": {
+    "attrition_reserve": 6,
+    "deterministic_simulation_1000": {
+      "estimate": 0.328,
+      "rejected": 328,
+      "studies": 1000,
+      "wald_95_half_width": 0.02909897086840014
+    },
+    "exact_critical_audit": [
+      {
+        "converged": true,
+        "interaction": 2.0,
+        "optimizer_gap": 0.019702911376953125,
+        "p_value_upper": 0.035327911376953125
+      },
+      {
+        "converged": true,
+        "interaction": 1.666666666666667,
+        "optimizer_gap": 0.019915157042145637,
+        "p_value_upper": 0.03991127014160156
+      },
+      {
+        "converged": true,
+        "interaction": 1.333333333333333,
+        "optimizer_gap": 0.019999261014163494,
+        "p_value_upper": 0.1293742610141635
+      }
+    ],
+    "exact_critical_interaction_n3": 1.666666666666667,
+    "leave_one_family_out_count": 3,
+    "simultaneous_intervals": [
+      [
+        0.04228045781598744,
+        0.41363170189834236
+      ],
+      [
+        0.26402772581574496,
+        0.735972274184255
+      ],
+      [
+        0.15584071897703444,
+        0.6109787780433925
+      ]
+    ]
+  },
+  "model_calls": 0,
+  "monte_carlo_max_95_half_width": 0.005,
+  "monte_carlo_studies_per_scenario": 100000,
+  "n_C_n_B": "NOT_FINAL",
+  "power_result": "NOT_RUN_NO_CALIBRATION_OUTCOMES",
+  "rng": {
+    "algorithm": "SHA256_COUNTER_U64_V1",
+    "seed": "CONF-POWER-V1|b6da3be7f053314b1fd3a21e6f46791e76432eee"
+  },
+  "schema": "alva.conf.power-engine-spec.v1",
+  "simultaneous_uncertainty": "two-sided Bonferroni-Wilson intervals over paired trinomial cells",
+  "status": "FROZEN_NOT_EXECUTED",
+  "type_i_validation": {
+    "alpha": 0.05,
+    "boundary_required": true,
+    "trinomial_grid_step": 0.1
+  }
+}

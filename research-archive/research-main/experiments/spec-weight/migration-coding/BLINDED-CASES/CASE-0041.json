@@ -1,0 +1,82 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0041",
+ "diagnostics": {
+  "E_AEP_001": 6,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_BAD_REQUEST": 3,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 9,
+  "E_AEP_LOCK_TIMEOUT": 6,
+  "E_AEP_NO_TRANSACTION": 8,
+  "E_AEP_OP": 10,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 67,
+  "E_AIR_CYCLE": 3,
+  "E_AIR_DANGLING_CHILD": 3,
+  "E_AIR_INPUT": 6,
+  "E_CALL": 2,
+  "E_CALL_001": 4,
+  "E_CALL_001E_CALL_002E_CALL_003": 5,
+  "E_EXPERIMENTAL_A1": 7,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 3,
+  "E_H12_UNKNOWN_SCENARIO": 1,
+  "E_NAME_001": 3,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 2,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 3,
+  "E_PARSE_004": 1,
+  "E_PARSE_I": 1,
+  "E_QUERY_TARGET_MISSING": 3,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 3,
+  "E_RECORD_UPDATE_TYPE_MISSING": 3,
+  "E_TYPE_001": 2
+ },
+ "final_evidence": {
+  "last_check_output": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":221,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"aborted\":true},\"diagnostics\":[],\"message\":\"aborted\"}\nok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38711 replace_expression parent=b7198be6133d7a86dbf4244e5b233aaf5671284f01a78f1f0d8f283616231055 child=2566c047259053929946a5bd56204f83d5e7a0640fc04d2df8e20f5edb145fb8 position=arg'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38711 replace_expression parent=b7198be6133d7a86dbf4244e5b233aaf5671284f01a78f1f0d8f283616231055 child=2566c047259053929946a5bd56204f83d5e7a0640fc04d2df8e20f5edb145fb8 position=arg'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":170,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"b7198be6133d7a86dbf4244e5b233aaf5671284f01a78f1f0d8f283616231055\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38711 replace_expression parent=a2c1d504bc9da3cb05e12971d9fd9d7c6c7ac654da09bd2129d194ef0f5fbc27 child=4b1abff4c9b489f477ea8d100e90a07598a5e2b35d6caca669cbda38975710ac position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38711 replace_expression parent=a2c1d504bc9da3cb05e12971d9fd9d7c6c7ac654da09bd2129d194ef0f5fbc27 child=4b1abff4c9b489f477ea8d100e90a07598a5e2b35d6caca669cbda38975710ac position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":195,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"a2c1d504bc9da3cb05e12971d9fd9d7c6c7ac654da09bd2129d194ef0f5fbc27\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38711 replace_expression parent=6a3f554c1a65e55c3a5a8e5c729c7b83d12a33acc1ade38c5e490762998a9f3f child=a035cff5dc0b098122b2201e3853b6974b980aa77a2b271dfc653a40b673f9d7 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 38711 replace_expression parent=6a3f554c1a65e55c3a5a8e5c729c7b83d12a33acc1ade38c5e490762998a9f3f child=a035cff5dc0b098122b2201e3853b6974b980aa77a2b271dfc653a40b673f9d7 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":216,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"6a3f554c1a65e55c3a5a8e5c729c7b83d12a33acc1ade38c5e490762998a9f3f\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 509,
+ "task_text": "# Task: TASKID \u2014 Ledger: grouped aggregation with deterministic projection\n\n> Held-out RFC suite \u00b7 Shape: Collection/data transformation (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic ledger module\n(`TASKID.ledger`). Entries have `category`, `amount`, and `valid`. The current\n`report` produces one `<category>:<sum>` line per category in **first-seen\norder** (valid entries only, no counts, no sorted projection). The program is\ndriven by the environment variable `H12_SCENARIO` and prints deterministic\nlines.\n\n## Required change\n\nChange `report` to a **grouped aggregation with a deterministic projection**:\n\n```text\n<category>:<count>:<sum>\n```\n\nRequirements:\n\n- only `valid` entries participate;\n- each category gets its own count and sum;\n- categories are emitted in **lexicographic order** (so the output is\n  deterministic regardless of input order);\n- an empty input (or no valid entries) produces exactly the fixed line\n  `EMPTY`;\n- negative amounts participate with their real value (they are not filtered);\n- multiple entries in the same category accumulate correctly.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios (including\npermuted input arrangements) and checks exact output lines: filtering,\nper-category count and sum, lexicographic projection, empty behavior,\nnegative amounts, and accumulation.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 12,
+  "CONSTRUCT": 20,
+  "INSPECT": 124,
+  "MUTATE": 28,
+  "OTHER": 22
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

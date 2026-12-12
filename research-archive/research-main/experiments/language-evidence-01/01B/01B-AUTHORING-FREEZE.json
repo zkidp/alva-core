@@ -1,0 +1,61 @@
+{
+  "freeze_id": "language-evidence-01b-authoring",
+  "status": "AUTHORING_FROZEN (spec + acceptance only; NO implementation)",
+  "frozen_at": "2026-08-20",
+  "context": "frozen after 01A JSV-L1 (250/250) + JSV-L2 (434/434); independent of JSV-L3..L5 outcomes",
+  "rule": "01A JSV-L3..L5 results must not retroactively modify these specs",
+  "workloads": [
+    {
+      "id": "R1",
+      "name": "package/dependency resolver",
+      "spec": "RESOLVER/SPEC.md",
+      "acceptance": "RESOLVER/RESOLVER-CASES.json",
+      "acceptance_case_count": 11,
+      "pressure_targets": [
+        "graph traversal",
+        "constraint intersection",
+        "topological order",
+        "cycle detection",
+        "deterministic tie-breaking"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "rules/policy engine",
+      "spec": "POLICY/SPEC.md",
+      "acceptance": "POLICY/POLICY-CASES.json",
+      "acceptance_case_count": 12,
+      "pressure_targets": [
+        "condition evaluation",
+        "priority ordering",
+        "deny-overrides",
+        "flag accumulation",
+        "default handling"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "event/log processing pipeline",
+      "spec": "EVENT/SPEC.md",
+      "acceptance": "EVENT/EVENT-CASES.json",
+      "acceptance_case_count": 11,
+      "pressure_targets": [
+        "ordered iteration",
+        "filter",
+        "field extraction",
+        "grouping",
+        "numeric aggregation",
+        "stable sort",
+        "edge inputs"
+      ]
+    }
+  ],
+  "hashes": {
+    "RESOLVER/SPEC.md": "A91027C02F2BC4A21E9477371EFEC4129B025861383DAA6FD6DEECA84FF0A93A",
+    "RESOLVER/RESOLVER-CASES.json": "8CDCE9C9D31CF32B189A2C01C3A2A0F86AD347BAD88BB3EA91272408E750C4FE",
+    "POLICY/SPEC.md": "9EFADD12DAE20B23350C8AAFB3B6E7EC3AB7A789D062DFB82C4AA6AB5B753856",
+    "POLICY/POLICY-CASES.json": "B3AEA94030BD9181197573AC12B4095B38EF166963193CF1E947DE3EFB5640E3",
+    "EVENT/SPEC.md": "68CCA4E355AF05EB55E3965F5B9FC521736929508FF04782AB15139AADF47DAE",
+    "EVENT/EVENT-CASES.json": "C5922FE19FDB1A3BD9366400E936BC7A89A2774D8B39C9ABEB845B16FF4ECDF9"
+  }
+}

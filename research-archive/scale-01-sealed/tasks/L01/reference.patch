@@ -1,0 +1,13 @@
+--- a/core/build_system/src/model.alva
++++ b/core/build_system/src/model.alva
+@@ -21,3 +21,9 @@
+ fn ready_names(pkgs: vec<Package>, state: vec<string>) -> vec<string> pure { for i in range(0, len(pkgs)) with out: vec<string> = vec<string>[] { let p = get(pkgs, i); if !vec_contains(state, p.name) && all_deps_in(p, state) { append(out, p.name) } else { out } } }
+-fn topo_order(pkgs: vec<Package>) -> result<vec<string>, string> pure { let ordered = loop with state: vec<string> = vec<string>[] while do { let ready = ready_names(pkgs, state); len(ready) > 0 } { block { do { let ready = ready_names(pkgs, state); let sorted = sort(ready); for i in range(0, len(sorted)) with s2: vec<string> = state { append(s2, get(sorted, i)) } } } }; ok(ordered) }
++fn topo_order(pkgs: vec<Package>) -> result<vec<string>, string> pure {
++  let ordered = loop with state: vec<string> = vec<string>[] while do { let ready = ready_names(pkgs, state); len(ready) > 0 } {
++    let sorted = sort(ready_names(pkgs, state));
++    for i in range(0, len(sorted)) with s2: vec<string> = state { append(s2, get(sorted, i)) }
++  };
++  if len(ordered) == len(pkgs) { ok(ordered) } else { err("unresolved dependencies") }
++}
+ fn dep_output_changed(p: Package, pkgs: vec<Package>) -> bool pure { let deps = p.deps; for i in range(0, len(deps)) with changed: bool = false { if changed { changed } else { let dep_name = get(deps, i); let dep = find_package(pkgs, dep_name); let recorded = lookup(p.dep_outputs, dep_name); if is_ok(dep) { if is_ok(recorded) { !(unwrap(recorded) == unwrap(dep).output_hash) } else { true } } else { true } } } }

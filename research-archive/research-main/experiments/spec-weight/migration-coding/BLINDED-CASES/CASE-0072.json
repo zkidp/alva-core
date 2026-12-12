@@ -1,0 +1,77 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0072",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CONSTRUCTION_INCOMPLETE": 1,
+  "E_AEP_CONSTRUCTION_NO_SOURCE": 1,
+  "E_AEP_CONSTRUCTION_TYPE_MISMATCH": 2,
+  "E_AEP_CONSTRUCTION_UNKNOWN_KIND": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_AMBIGUOUS": 1,
+  "E_AEP_ENTITY_KIND_MISMATCH": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 4,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 2,
+  "E_AEP_OPERAND_AMBIGUOUS": 2,
+  "E_AEP_OPERAND_NOT_FOUND": 2,
+  "E_AEP_OPERAND_STALE": 2,
+  "E_AEP_OPERAND_TYPE_MISMATCH": 2,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 1,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_T06_UNKNOWN_SCENARIO": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\ncheck_exit=0\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44877 add_call_arg call=1215e42d219021cb2ee86c26be5257ffe0575c07b95f0ad844d317d4b4af20ba arg=f45e24cc26b313279b0be85d8a58c5aef9e08b482cc37fbe71a1e1d5a4e298c3'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":50,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"1215e42d219021cb2ee86c26be5257ffe0575c07b95f0ad844d317d4b4af20ba\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44877 add_call_arg call=26836237f035df4b3b4bb651fff38efde05dd0c2187ec6db1f0ac8a37356ff28 arg=f45e24cc26b313279b0be85d8a58c5aef9e08b482cc37fbe71a1e1d5a4e298c3'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":51,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"26836237f035df4b3b4bb651fff38efde05dd0c2187ec6db1f0ac8a37356ff28\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44877 add_call_arg call=17d53b13287422ffefa9f2725db09d9836bb43d6abfdaa81e01206cf173547ca arg=f45e24cc26b313279b0be85d8a58c5aef9e08b482cc37fbe71a1e1d5a4e298c3'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":52,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"17d53b13287422ffefa9f2725db09d9836bb43d6abfdaa81e01206cf173547ca\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44877 add_call_arg call=b5a1e088ff577324a9936c44954449c297bf686076e530257f5dc0a7a4326808 arg=f45e24cc26b313279b0be85d8a58c5aef9e08b482cc37fbe71a1e1d5a4e298c3'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":53,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"b5a1e088ff577324a9936c44954449c297bf686076e530257f5dc0a7a4326808\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44877 replace_expression parent=c08e16aa3ffda3b3664e05ea71a99fee4292231ce8826f71a82ab86c6bad4afa child=f60ea1c8327713ca5025c4fa481ef9caf95996dd5f1edb749b14ebd60eaa1e64 position=right'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44877 replace_expression parent=c08e16aa3ffda3b3664e05ea71a99fee4292231ce8826f71a82ab86c6bad4afa child=f60ea1c8327713ca5025c4fa481ef9caf95996dd5f1edb749b14ebd60eaa1e64 position=right'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":58,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"c08e16aa3ffda3b3664e05ea71a99fee4292231ce8826f71a82ab86c6bad4afa\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 211,
+ "task_text": "# Task: TASKID \u2014 Session prioritization: select and order by fill ratio\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: collection transformation.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic session-prioritization\nmodule (`TASKID.sessions`). Sessions have an `id`, a `track`, a `seats` count\n(always at least 1), and a `booked` count. `fill` is the percentage\n`booked * 100 / seats` (integer division). The current `select` keeps every\nsession with at least one booking, orders them by `booked` descending\n(equal bookings keep input order), and the driver prints one line per\nselected session (`SESSION <id> <fill> <booked>`), then `TOTAL <n>` and\n`BOOKED <sum>`; an empty selection prints `EMPTY`.\n\nThe program is driven by the environment variable `T06_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nChange the selection and ordering semantics from the raw booking count to\nthe **fill ratio**:\n\n1. `select` takes a required `min_fill` parameter and keeps only sessions\n   whose `fill` is at least `min_fill`;\n2. the selected sessions are ordered by `fill` **descending**; equal fills\n   keep their original input order (stable);\n3. duplicate sessions (same id) are **all** kept \u2014 multiplicity is\n   preserved, nothing is deduplicated;\n4. the output format (`SESSION <id> <fill> <booked>`, `TOTAL <n>`,\n   `BOOKED <sum>`, and `EMPTY`) must not change.\n\nThe `fill` formula and the summary lines must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T06_SCENARIO` and checks exact output lines: an all-selected simple set,\nempty selection, a mixed set with filtered-out and duplicate sessions, a\nthreshold-boundary set, and a single-element set.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 4,
+  "CONSTRUCT": 16,
+  "INSPECT": 78,
+  "MUTATE": 24,
+  "OTHER": 2
+ },
+ "trajectory_first_last": [
+  "OTHER",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

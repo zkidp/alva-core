@@ -1,0 +1,13 @@
+module scale.entry version "0.1.0";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export main;
+fn main() -> result<nil, string> pure { ok(nil) }
+fn core_summary(state: build.model.BuildState, reply: store.model.RouteResult) -> string pure {
+  let label = build.model.state_label(state);
+  let status = to_string(reply.status);
+  concat(label, concat(":", status))
+}
+test bridge {
+  core_summary(build.model.BuildState::pending, store.model.text_response(200, to_bytes("ready"))) == "PENDING:200"
+}

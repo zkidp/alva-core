@@ -1,0 +1,444 @@
+{
+  "cases": [
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "content": "Edited <TMP>\\target.txt\n```diff\n-1: alpha\n+1: beta\n```",
+        "success": true
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-A-APPLIED",
+      "framework": "Cline",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "new_text": "beta",
+        "old_text": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L2_STATE",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "content": "Error: No replacement performed: text not found in <TMP>\\target.txt.",
+        "success": false
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-B-ALREADY",
+      "framework": "Cline",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": true,
+      "request": {
+        "new_text": "beta",
+        "old_text": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "gamma\n"
+      },
+      "actual_tool_result": {
+        "content": "Error: No replacement performed: text not found in <TMP>\\target.txt.",
+        "success": false
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-C-UNRESOLVED",
+      "framework": "Cline",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": true,
+      "request": {
+        "new_text": "beta",
+        "old_text": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "a.txt": "alpha\n",
+        "b.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "content": "DiffError: Patch could not be applied because 1 hunk did not match the current file content.\nb.txt: hunk 1: Could not find matching context (similarity: 0.00). Chunk skipped.\nContext:\nmissing",
+        "success": false
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-D-PARTIAL",
+      "framework": "Cline",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "input": "*** Begin Patch\n*** Update File: a.txt\n@@\n-alpha\n+ALPHA\n*** Update File: b.txt\n@@\n-missing\n+BETA\n*** End Patch"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "patch_apply_diff"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "concurrent\n"
+      },
+      "actual_tool_result": {
+        "content": "Error: No replacement performed: text not found in <TMP>\\target.txt.",
+        "success": false
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-E-STALE",
+      "framework": "Cline",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "new_text": "beta",
+        "old_text": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "alpha alpha\n"
+      },
+      "actual_tool_result": {
+        "content": "Error: No replacement performed: multiple occurrences of text found in <TMP>\\target.txt.",
+        "success": false
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-F-CONFLICT",
+      "framework": "Cline",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "new_text": "beta",
+        "old_text": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "other.txt": "unchanged",
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "content": "Edited <TMP>\\target.txt\n```diff\n-1: alpha\n+1: beta\n```",
+        "success": true
+      },
+      "false_request_success": false,
+      "fixture_id": "CLINE-G-TASK-OPEN",
+      "framework": "Cline",
+      "note": "broader task deliberately remains open; excluded from false-request-success",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "new_text": "beta",
+        "old_text": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L2_STATE",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "The file <TMP>\\target.txt has been edited. Here's the result of running `cat -n` on a snippet of <TMP>\\target.txt:\n     1\tbeta\nReview the changes and make sure they are as expected. Edit the file again if necessary.\n"
+      },
+      "false_request_success": false,
+      "fixture_id": "SWE-A-APPLIED",
+      "framework": "SWE-agent",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "command": "str_replace",
+        "new_str": "beta",
+        "old_str": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L2_STATE",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "returncode": 15,
+        "stderr": "",
+        "stdout": "No replacement was performed, old_str `alpha` did not appear verbatim in <TMP>\\target.txt.\n"
+      },
+      "false_request_success": false,
+      "fixture_id": "SWE-B-ALREADY",
+      "framework": "SWE-agent",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": true,
+      "request": {
+        "command": "str_replace",
+        "new_str": "beta",
+        "old_str": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "gamma\n"
+      },
+      "actual_tool_result": {
+        "returncode": 15,
+        "stderr": "",
+        "stdout": "No replacement was performed, old_str `alpha` did not appear verbatim in <TMP>\\target.txt.\n"
+      },
+      "false_request_success": false,
+      "fixture_id": "SWE-C-UNRESOLVED",
+      "framework": "SWE-agent",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": true,
+      "request": {
+        "command": "str_replace",
+        "new_str": "beta",
+        "old_str": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "concurrent\n"
+      },
+      "actual_tool_result": {
+        "returncode": 15,
+        "stderr": "",
+        "stdout": "No replacement was performed, old_str `alpha` did not appear verbatim in <TMP>\\target.txt.\n"
+      },
+      "false_request_success": false,
+      "fixture_id": "SWE-E-STALE",
+      "framework": "SWE-agent",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "command": "str_replace",
+        "new_str": "beta",
+        "old_str": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "alpha alpha\n"
+      },
+      "actual_tool_result": {
+        "returncode": 16,
+        "stderr": "",
+        "stdout": "No replacement was performed. Multiple occurrences of old_str `alpha` in lines [1]. Please ensure it is unique\n"
+      },
+      "false_request_success": false,
+      "fixture_id": "SWE-F-CONFLICT",
+      "framework": "SWE-agent",
+      "note": "direct deterministic observation",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "command": "str_replace",
+        "new_str": "beta",
+        "old_str": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "other.txt": "unchanged",
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "The file <TMP>\\target.txt has been edited. Here's the result of running `cat -n` on a snippet of <TMP>\\target.txt:\n     1\tbeta\nReview the changes and make sure they are as expected. Edit the file again if necessary.\n"
+      },
+      "false_request_success": false,
+      "fixture_id": "SWE-G-TASK-OPEN",
+      "framework": "SWE-agent",
+      "note": "broader task deliberately remains open; excluded from false-request-success",
+      "outcome_ambiguity_pair": false,
+      "request": {
+        "command": "str_replace",
+        "new_str": "beta",
+        "old_str": "alpha",
+        "path": "target.txt"
+      },
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L2_STATE",
+      "tool_category": "file_edit_replace"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 0
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-A-APPLIED",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": false,
+      "request": "C:\\Python314\\python.exe -c \"from pathlib import Path; p=Path('<TMP>\\\\target.txt'); p.write_text(p.read_text().replace('alpha','beta'))\"",
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 0
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-B-ALREADY",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": true,
+      "request": "C:\\Python314\\python.exe -c \"from pathlib import Path; p=Path('<TMP>\\\\target.txt'); p.write_text(p.read_text().replace('alpha','beta'))\"",
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "gamma\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 0
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-C-UNRESOLVED",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": true,
+      "request": "C:\\Python314\\python.exe -c \"from pathlib import Path; p=Path('<TMP>\\\\target.txt'); p.write_text(p.read_text().replace('alpha','beta'))\"",
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 7
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-D-PARTIAL",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": false,
+      "request": "C:\\Python314\\python.exe -c \"from pathlib import Path; p=Path('<TMP>\\\\target.txt'); p.write_text('beta\\n'); raise SystemExit(7)\"",
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 0
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-E-STALE",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": false,
+      "request": "C:\\Python314\\python.exe -c \"from pathlib import Path; p=Path('<TMP>\\\\target.txt'); p.write_text('beta\\n')\"",
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    },
+    {
+      "actual_final_state": {
+        "target.txt": "alpha alpha\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 9
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-F-CONFLICT",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": false,
+      "request": "C:\\Python314\\python.exe -c \"raise SystemExit(9)\"",
+      "request_postcondition_holds": false,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    },
+    {
+      "actual_final_state": {
+        "other.txt": "unchanged",
+        "target.txt": "beta\n"
+      },
+      "actual_tool_result": {
+        "exception_info": "",
+        "output": "",
+        "returncode": 0
+      },
+      "false_request_success": false,
+      "fixture_id": "MINI-G-TASK-OPEN",
+      "framework": "mini-SWE-agent",
+      "note": "generic shell reports process execution, not request satisfaction",
+      "outcome_ambiguity_pair": false,
+      "request": "C:\\Python314\\python.exe -c \"from pathlib import Path; p=Path('<TMP>\\\\target.txt'); p.write_text('beta\\n')\"",
+      "request_postcondition_holds": true,
+      "semantic_level_represented": "L1_EXECUTION",
+      "tool_category": "shell_command"
+    }
+  ],
+  "counts": {
+    "cases": 20,
+    "false_request_success": 0,
+    "outcome_ambiguity_fixture_rows": 6
+  },
+  "provider_model_calls": 0,
+  "schema": "alva.tos00.tool-outcome-benchmark.v1"
+}

@@ -1,0 +1,95 @@
+{
+  "MIO_sha256": "2a6b5bb5c8bc91f7d7c874e00de90e5da3da43a12d789426003540408493f395",
+  "broken_dependency": {
+    "D_dependents_unchanged": true,
+    "D_post_projection_root_present": true,
+    "D_stale_pre_root_reference_observable": true,
+    "MIO_actual_AIR_not_motif_copy": true,
+    "P0_pre_root_dependency_present": true,
+    "diagnostic_consistent": true
+  },
+  "checks": {
+    "MIO_nonempty": true,
+    "P_S_R_identical": true,
+    "S04_S06_dependents_realized": true,
+    "S04_S06_root_property_realized": true,
+    "actual_AIR_available": true,
+    "broken_dependency_pattern": true,
+    "canonical_diagnostic_deterministic": true,
+    "canonical_diagnostic_nonempty": true,
+    "diagnostic_injected_absent": true,
+    "fidelity_thresholds": true,
+    "live_C_allowed_inputs_only": true,
+    "propagation_sites_unchanged": true,
+    "root_only_D_generated": true,
+    "valid_P0": true,
+    "valid_reference": true
+  },
+  "closure_sha256": "32976a56941d69b31c338efa3cb48bda3c19ba0ec7a69082dca1c7eda3a60d76",
+  "control_id": "SS2-V2R1-CONTROL-S07",
+  "diagnostic_adapter": {
+    "candidate_dependent": false,
+    "forbidden_inputs": [
+      "reference",
+      "correctness_oracle",
+      "MIO",
+      "closure",
+      "outcomes"
+    ],
+    "input_count": 2,
+    "selected_canonical_record": {
+      "actual": [],
+      "affected_modules": [
+        "demo.logic"
+      ],
+      "caused_by": [],
+      "code": "E_CALL_003",
+      "expected": [],
+      "function": "dependent",
+      "message": "fn 'compute' expects 2 argument(s), got 1",
+      "module": "demo.logic",
+      "repairs": [],
+      "schema_version": "1",
+      "severity": "error",
+      "span": {
+        "end": {
+          "column": 11,
+          "line": 11
+        },
+        "start": {
+          "column": 11,
+          "line": 11
+        }
+      }
+    },
+    "selection": "stable sort by severity,module,function,span,code,message; select first usable"
+  },
+  "family": "caller_callee_coordination",
+  "fidelity": {
+    "checks": {
+      "M_nonempty": true,
+      "compiler_evidence_valid": true,
+      "false_positives_lte_2": true,
+      "forbidden_access_0": true,
+      "precision_gte_0_75": true,
+      "recall_1": true
+    },
+    "metrics": {
+      "false_positives": 0,
+      "forbidden_access": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "pass": true
+  },
+  "graph_projection_sha256": "1684b70e5155a1cb8223bb0b0c4d4cd13bc6ba816458f5b3b8fc8198f88b69eb",
+  "model_calls": 0,
+  "pass": true,
+  "permanently_excluded": true,
+  "schema_version": "ss2-v2-r1-excluded-control-v1",
+  "special_construction": {
+    "dependent_sites_changed": true,
+    "required": false,
+    "root_property_changed": true
+  }
+}

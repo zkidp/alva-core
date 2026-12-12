@@ -1,0 +1,49 @@
+"""Fresh-slot runner and completed-response action drain for CAL2."""
+from __future__ import annotations
+import copy,importlib.util,json,shutil,tempfile,time,sys
+from pathlib import Path
+from contract_engine import canonical,materialize,sha,tree_hash
+from hidden_scorer import score
+from provider_contract import build,counter_body
+from tool_dispatcher import Dispatcher,visible_tree
+HERE=Path(__file__).resolve().parent; OLD=HERE.parents[1]/'conf-01-calibration-readiness'/'implementation'
+def load(name):
+ key='conf01_'+name;s=importlib.util.spec_from_file_location(key,OLD/(name+'.py'));m=importlib.util.module_from_spec(s);sys.modules[key]=m;s.loader.exec_module(m);return m
+support_runtime=load('support_runtime');event_runtime=load('event_runtime')
+def write_once(path,value):
+ path.parent.mkdir(parents=True,exist_ok=True)
+ with path.open('xb') as f:f.write(canonical(value)+b'\n')
+class Slot:
+ def __init__(self,package,binary,arm,slot,replicate,audit_root):
+  self.package=package;self.binary=Path(binary);self.arm=arm;self.slot=slot;self.replicate=replicate;self.tmp=tempfile.TemporaryDirectory(prefix=f'conf-cal2-{slot:03d}-');self.root=Path(self.tmp.name);materialize(package['initial_source_tree'],self.root);self.initial=tree_hash(package['initial_source_tree']);self.dispatch=Dispatcher(self.root,self.binary,package['public_behavioral_verifier']);self.common=support_runtime.CommonPathRun(arm);self.events=event_runtime.RunState(12,120000);self.events.revisions=[self.initial];self.history=[];self.archive=Path(audit_root)/f'{slot:03d}';self.archive.mkdir(parents=True,exist_ok=False);write_once(self.archive/'identity.json',{'slot':slot,'template_id':package['template_id'],'replicate':replicate,'arm':arm,'initial_revision':self.initial})
+ def request(self):
+  payload=self.common.next_provider_request();body=build(self.package,self.history,payload);self.history=copy.deepcopy(body['input'])
+  if payload:self.events.support(True,True,len(support_runtime.delivered_bytes(payload)),payload['payload_sha256'])
+  return body,counter_body(body)
+ def action(self,name,args,call_id):
+  before=self.dispatch.revision();result=self.dispatch.call(name,args,call_id);after=self.dispatch.revision()
+  if name=='edit_exact' and result.get('ok') and before!=after:self.events.accepted_mutation(before,after)
+  if name=='check' and result.get('ok'):
+   passed=result['check']['status']=='PASS';self.events.check(after,passed,True)
+   evidence={'current_revision':after,'check_identity':'alva-project-check-v1','exit_status':0 if passed else 2,'diagnostic_code':'CHECK_PASS' if passed else 'CHECK_FAIL','diagnostic_category':'compiler','source_path':'src','location_span':'project','diagnostic_text':result['check'].get('stderr','')[-160:]}
+   if not passed:self.common.accept_mutation_and_check(revision=after,check_pass=False,const_evidence=evidence)
+  if name=='public_verifier' and result.get('ok'):
+   passed=result['verifier']['status']=='PASS';self.events.public_verify(after,passed,True)
+   evidence={'current_revision':after,'verifier_identity':'conf-cal2-public-v1','exit_status':0 if passed else 2,'predicate_ids':[x['case_id'] for x in result['verifier']['cases'] if not x['passed']],'public_input':'frozen public cases','observed_output':result['verifier']['status'],'public_expected_relation':'all cases EQUALS'}
+   self.common.accept_mutation_and_check(revision=after,check_pass=True,public_verify_pass=passed,behav_evidence=evidence)
+  write_once(self.archive/'tools'/f'{len(list((self.archive/"tools").glob("*.json")))+1:03d}.json',{'call_id':call_id,'name':name,'arguments_sha256':sha(canonical(args)),'before':before,'after':after,'result':result})
+  return result
+ def drain(self,response):
+  if response.get('status')!='completed':return {'stop':'MODEL_RESPONSE_INCOMPLETE','records':[]}
+  rows=[]
+  for item in response.get('output',[]):
+   if item.get('type')!='function_call':continue
+   try:args=json.loads(item['arguments']);r=self.action(item['name'],args,item['call_id'])
+   except Exception as e:r={'ok':False,'error':type(e).__name__,'message':str(e)}
+   rows.append(r)
+   if r.get('terminal'):return {'stop':r['terminal'],'records':rows}
+  return {'stop':None,'records':rows}
+ def finish(self,reason='MODEL_FINISHED'):
+  if not self.dispatch.finished:self.dispatch.finished=True
+  self.events.terminate(reason);scores=score(visible_tree(self.root),self.package['hidden_acceptance'],self.package['regression_suite'],terminal=True);self.events.score_post_terminal(scores['hidden_acceptance']['status']=='PASS',scores['regression']['status']=='PASS');result={'terminal':reason,'final_revision':self.dispatch.revision(),'events':self.events.events,'classification':self.events.classify(),'scores':scores};write_once(self.archive/'result.json',result);files={p.relative_to(self.archive).as_posix():sha(p.read_bytes()) for p in sorted(self.archive.rglob('*')) if p.is_file()};write_once(self.archive/'ARCHIVE-MANIFEST.json',{'files':files,'aggregate_sha256':sha(canonical(files))});return result
+ def close(self):self.tmp.cleanup()

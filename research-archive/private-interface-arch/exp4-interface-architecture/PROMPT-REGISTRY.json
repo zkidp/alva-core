@@ -1,0 +1,24 @@
+{
+  "schema_version": "e4-harness-freeze-v1",
+  "freeze_note": "Per-arm instruction prefixes are rendered deterministically from the frozen ARM-DEFINITIONS.json fields (label + editing_path + note). No new semantic content is introduced at freeze time. Formal runs must use exactly these rendered prefixes.",
+  "task_statement_rule": "identical across arms; exact bytes per task pinned at authoring (task_inputs)",
+  "rendering_rule": "prefix(arm) = label + \"; \" + editing_path + \"; \" + note",
+  "arms": {
+    "TEXT": {
+      "prefix": "raw text editing; read/write/patch src/*.alva source text; fair baseline: normal source editing + normal compiler feedback. check_project returns ORDINARY compiler/type/effect diagnostics only (no semantic impact, no entity resolution, no transaction/rollback). Harness re-imports text and runs the hidden verifier after termination.",
+      "schema_sha256": "08f5d436ed9ab748d64c73638b38a7e32a1e186f52fb2c7bef4ca520c640539b"
+    },
+    "TEXT_VERIFY": {
+      "prefix": "text editing under an ALVA semantic control plane; read/write/patch text (default); control plane only: semantic inspection, impact analysis, type/effect check, transactional patch lifecycle; NO structured mutation operations",
+      "schema_sha256": "32e2c63b7d718ed27120e430d2449cd6fb7fb1f87de243de57ed5ab5d30ed274"
+    },
+    "HYBRID": {
+      "prefix": "text default + optional semantic affordances; text by default; agent may choose high-level semantic operations; semantic affordances are optional and agent-selected; adoption is a measured outcome. Affordance vocabulary covers the AFFORDANCE-APPLICABLE task set: migrate_signature (A05/A10), rename_entity (A06/A09), set_effect (A02/A07). HYBRID benefit is judged primarily on AFFORDANCE-APPLICABLE tasks; AFFORDANCE-NEUTRAL tasks are the negative control.",
+      "schema_sha256": "aae3a3f123b1cae5755e6540688dd524ead4102e789e5e14f699d8d6da9350aa"
+    },
+    "FULL_ALVA": {
+      "prefix": "current structured transactional mutation interface; typed transactional operations on the authoritative graph; same E3 agent-facing 42-tool architecture/surface, with CANONICALIZATION-FIX-01 applied uniformly for Experiment A; NOT the E3 binary 512e4e13 - Experiment A binary eeb8d437 (alva-core a2aff35)",
+      "schema_sha256": "223b0214953b8dc470de22769b6e5e13a68d0a1161b5075acf11c11295dfa136"
+    }
+  }
+}

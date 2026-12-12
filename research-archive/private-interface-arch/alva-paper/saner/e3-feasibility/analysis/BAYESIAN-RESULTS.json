@@ -1,0 +1,54 @@
+{
+  "model": "delta_i ~ N(mu_group[i], tau^2); mu ~ N(0,100); tau ~ HalfCauchy(0,5)",
+  "seed": 20260828,
+  "n_iter": 120000,
+  "burn": 20000,
+  "thin": 10,
+  "n_matched_tasks": 12,
+  "n_neutral_tasks": 9,
+  "observed_matched_delta_sd": 6.422026490324082,
+  "mu_matched": {
+    "mean": -2.1396782835460066,
+    "median": -2.1431134692662157,
+    "hdi_95": [
+      -5.7203344303778945,
+      1.409371627047188
+    ]
+  },
+  "mu_neutral": {
+    "mean": 1.0613217304183316,
+    "median": 1.0441296325278726,
+    "hdi_95": [
+      -3.155230123598912,
+      5.028795713520336
+    ]
+  },
+  "difference_matched_minus_neutral": {
+    "mean": -3.201000013964338,
+    "median": -3.220237727553231,
+    "hdi_95": [
+      -8.743487407537371,
+      2.1074163521032387
+    ]
+  },
+  "tau_between_task_sd": {
+    "mean": 6.04955799815312,
+    "median": 5.9191776520504416,
+    "hdi_95": [
+      4.3423572146900105,
+      8.064460260184022
+    ]
+  },
+  "prob_mu_matched_lt_0": 0.89,
+  "prob_diff_lt_0": 0.8812,
+  "new_matched_task_delta_predictive": {
+    "mean": -2.0437207765427914,
+    "median": -2.0926708225129143,
+    "hdi_95": [
+      -14.43916774206254,
+      10.559592872285439
+    ]
+  },
+  "prob_new_matched_task_delta_lt_0": 0.634,
+  "label": "exploratory (post-hoc); primary tests remain the frozen exact permutations in PRIMARY-RESULTS.json"
+}

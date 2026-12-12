@@ -1,0 +1,171 @@
+{
+  "schema_version": "ss1-design-validator-v1",
+  "study": "SS1_AGENT_IO_ECONOMY",
+  "mode": "DESIGN_ONLY",
+  "checks": {
+    "required_artifacts": {
+      "pass": true,
+      "detail": {
+        "missing": [],
+        "required": 18
+      }
+    },
+    "implementation_baseline_bound": {
+      "pass": true,
+      "detail": [
+        "README.md",
+        "SS1-ARM-DIFFERENCE-MANIFEST.md",
+        "SS1-PREREG-DRAFT.md"
+      ]
+    },
+    "arm_isolation_contract": {
+      "pass": true,
+      "detail": [
+        "same operation registry and binary",
+        "identical qualified semantic operation set",
+        "same semantic atoms",
+        "HOLD_SS1_ARM_INFORMATION_NON_EQUIVALENCE"
+      ]
+    },
+    "endpoint_contract": {
+      "pass": true,
+      "detail": [
+        "M = 0.075",
+        "L(t) = log(Tokens(C,t) / Tokens(V,t))",
+        "provider-normalized",
+        "H0_tokens: Theta >= log(0.90)",
+        "SS1_PASS"
+      ]
+    },
+    "api_telemetry_contract": {
+      "pass": true,
+      "detail": [
+        "input_tokens",
+        "cached_input_tokens",
+        "non_cached_input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "provider_total_tokens",
+        "reasoning_relationship",
+        "repeated_input_tokens",
+        "wire bytes"
+      ]
+    },
+    "task_population_contract": {
+      "pass": true,
+      "detail": [
+        "160",
+        "120",
+        "24",
+        "eight strata",
+        "Treatment-blind"
+      ]
+    },
+    "exactly_one_design_decision": {
+      "pass": true,
+      "detail": [
+        "## A. READY FOR TASK AUTHORING / CALIBRATION"
+      ]
+    },
+    "design_only_output_boundary": {
+      "pass": true,
+      "detail": []
+    },
+    "power_design_binding": {
+      "pass": true,
+      "detail": {
+        "simulations": 5000,
+        "proposed": {
+          "tasks": 120,
+          "replicates_per_arm": 3,
+          "formal_sessions": 720,
+          "correctness_margin": 0.075,
+          "design_baseline_correctness": 0.7,
+          "design_paired_token_correlation": 0.6
+        }
+      }
+    },
+    "power_output_hashes": {
+      "pass": true,
+      "detail": {
+        "correctness": "c4099239196a6ef302412bd4727c8fa926a6fb0f659fe9e3ddfb1e68cbdb1e3a",
+        "tokens": "c7271e828702dd024714169d15502399a2ee330e19aa94f9632186ec7b27ba76",
+        "joint": "7adfea82aeca90958b0fb6080df1e9dcf0bc7491fa50226174e2458d67bc3cc6",
+        "primary_size_validation": "81310586078629d3b075e1bec81109e17306e149b9af55c642d612ce9dbf2b25"
+      }
+    },
+    "correctness_operating_characteristics": {
+      "pass": true,
+      "detail": {
+        "power": 0.8416,
+        "null_boundary_rate": 0.0411,
+        "null_boundary_mcse": 0.0008878151834700733
+      }
+    },
+    "token_operating_characteristics": {
+      "pass": true,
+      "detail": {
+        "power_20_percent": {
+          "tasks": "120",
+          "replicates": "3",
+          "paired_token_correlation": "0.6",
+          "relative_token_reduction": "0.2",
+          "token_reduction_rejection_rate": "0.9996",
+          "mcse": "0.0002827861382741226"
+        },
+        "sesoi_boundary": {
+          "tasks": "120",
+          "replicates": "3",
+          "paired_token_correlation": "0.6",
+          "relative_token_reduction": "0.1",
+          "token_reduction_rejection_rate": "0.0386",
+          "mcse": "0.0027243362494376497"
+        },
+        "size_validation": {
+          "rejections": 2086,
+          "rate": 0.04172,
+          "mcse": 0.0008941973115593672
+        }
+      }
+    },
+    "joint_power_sensitivity": {
+      "pass": true,
+      "detail": {
+        "values": [
+          0.8378,
+          0.8288,
+          0.827
+        ],
+        "minimum": 0.827
+      }
+    }
+  },
+  "summary": {
+    "passed": 13,
+    "total": 13
+  },
+  "artifact_sha256": {
+    "README.md": "e84adf9a7bb1687b5039d531a518b6cde282af8e6d9f78fb02b69670436c64a0",
+    "SS1-RESEARCH-QUESTION.md": "3bc2365fcd78a972250e027bdf8b1a527c8b200548e3b8be7a147b0ccb714f6a",
+    "SS1-ARM-DIFFERENCE-MANIFEST.md": "6609d840a75990ab3a512c44ac1fc25e9e429d3f0f6006786a65372bb8b2fe77",
+    "SS1-TASK-BANK-SPEC.md": "cf4c3b0b59265641f5b823be65763e7d5b2ad5ba3233998b6e02648e04b98f27",
+    "SS1-ENDPOINTS-AND-ESTIMANDS.md": "4e5036370c98ad7b6c7cb7028d3c6dea2d39fea6e97cae6287b5b09a66db9d0e",
+    "SS1-MARGIN-UTILITY-JUSTIFICATION.md": "0e3b5ddd836a8479151b35455cbc326c9c73fa1d47b736efdb6e95bb6f70b0dc",
+    "SS1-TELEMETRY-SCHEMA.md": "724f49d6dcd1d23bbe10bee58f936679a7fc66bce6d970dabb5a9b9c20a73301",
+    "SS1-POWER-SIMULATION.py": "c0f20b9fbeeed7add4629128490a3cc18b098e9315d802107f5dfd99ae0a5004",
+    "SS1-POWER-REPORT.md": "ed27d944d9254ed271aaab3447587c7159230de461a3a2c4ee87046525a2d801",
+    "SS1-PREREG-DRAFT.md": "9f248fdc4730113cf380636d7526555470f101921c0d2b888cb629aa278753b3",
+    "SS1-ADMISSION-GATES.md": "6305beb8eb3ab9d2ab3cc6eca5e17e7e65e0ae7671bc9eaead129978d477304c",
+    "SS1-EXECUTION-BUDGET.md": "c1cfc4f31d030ab1ae1c6a7ad19f29264b3e322ddaa589d39a14cc7d96931b61",
+    "SS1-DESIGN-DECISION.md": "b4cd56c49b3104c2090714ca35e33f0b05030fe558361f6a3ea8cbb3978b2fac",
+    "derived/SS1-POWER-CORRECTNESS.csv": "c4099239196a6ef302412bd4727c8fa926a6fb0f659fe9e3ddfb1e68cbdb1e3a",
+    "derived/SS1-POWER-TOKENS.csv": "c7271e828702dd024714169d15502399a2ee330e19aa94f9632186ec7b27ba76",
+    "derived/SS1-POWER-JOINT.csv": "7adfea82aeca90958b0fb6080df1e9dcf0bc7491fa50226174e2458d67bc3cc6",
+    "derived/SS1-POWER-SUMMARY.json": "4027d9e7a15c5559e4a81df405bd9452e361d978118441bec510c9cb9aea99c4",
+    "derived/SS1-PRIMARY-SIZE-VALIDATION.json": "81310586078629d3b075e1bec81109e17306e149b9af55c642d612ce9dbf2b25"
+  },
+  "status": "PASS",
+  "authorized_next_stage": "TASK_AUTHORING_AND_BLINDED_CALIBRATION",
+  "formal_model_execution": "NOT_AUTHORIZED",
+  "ss2_design": "NOT_STARTED"
+}

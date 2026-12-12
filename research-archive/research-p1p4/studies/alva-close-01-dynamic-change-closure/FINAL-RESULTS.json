@@ -1,0 +1,4360 @@
+{
+  "BF_CP": 0,
+  "BP_CF": 4,
+  "executed": 48,
+  "final_correct": {
+    "ALVA_CLOSURE": 19,
+    "BASELINE": 23
+  },
+  "infrastructure_invalid": 0,
+  "planned": 48,
+  "rescued_program_change_families": [],
+  "rescued_task_families": [],
+  "rows": [
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-08-BASELINE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 7842,
+        "actual_input": 14756,
+        "actual_output": 1013,
+        "actual_total": 15769,
+        "failed_edits": 0,
+        "first_relevant_edit": 8,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 1,
+      "program_change_family": "orders",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-08"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-08-ALVA_CLOSURE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.compute"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.process",
+              "id": "7533a92af791e7ad",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "service.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "core.compute",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c52d02e311d3801a7eac4d92a798d729b8f20e3d4e90ab1a579f3d96fe79a6c3"
+        },
+        {
+          "change_root": [
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "d9be5ab7d6b0a1a9",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "api.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "service.process",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7e166370db5fb2a8141d76304abc1b5caa0c3b534a576aa6a1e6e2d4dc93992b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 12675,
+        "actual_input": 20139,
+        "actual_output": 1169,
+        "actual_total": 21308,
+        "failed_edits": 0,
+        "first_relevant_edit": 10,
+        "generation_requests": 15,
+        "input_token_calls": 15,
+        "tool_calls": 15
+      },
+      "ordinal": 2,
+      "program_change_family": "orders",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-08"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "579d7eca97ead7c8f62208198ebd13ed0b6cdd94c35fe9ac9b40405913834b65",
+      "id": "CLOSE-09-ALVA_CLOSURE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.parse"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.normalize",
+              "id": "8b8b3607a5836848",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "service.py:4",
+              "relation": "return annotation changed from int to tuple",
+              "source_entity": "core.parse",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "2db313446e52a12e440011f0eb1b738190f36c92f8c027571f1ab8e766726977"
+        },
+        {
+          "change_root": [
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "440354478959a27d",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "api.py:4",
+              "relation": "return annotation changed from int to tuple",
+              "source_entity": "service.normalize",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "212580e75eeb8f1a5994a5aa71515d2117c70b0e7fbb8bbfed42b5eb20748375"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "579d7eca97ead7c8f62208198ebd13ed0b6cdd94c35fe9ac9b40405913834b65"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 20449,
+        "actual_input": 26965,
+        "actual_output": 2267,
+        "actual_total": 29232,
+        "failed_edits": 0,
+        "first_relevant_edit": 8,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 3,
+      "program_change_family": "alerts",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-09"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "478cba2eaeefb09588c14f93c5a6209cea9efa6462cf1df2f4e68f73cb48714b",
+      "id": "CLOSE-09-BASELINE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11677,
+        "actual_input": 18358,
+        "actual_output": 1559,
+        "actual_total": 19917,
+        "failed_edits": 0,
+        "first_relevant_edit": 8,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 4,
+      "program_change_family": "alerts",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-09"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "49e3039a8af0c03097db6a72d156710c4d0d45a4cb50b678f553b2c8be8a7d32",
+      "id": "CLOSE-10-BASELINE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9558,
+        "actual_input": 15038,
+        "actual_output": 949,
+        "actual_total": 15987,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 5,
+      "program_change_family": "storage",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-10"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "49e3039a8af0c03097db6a72d156710c4d0d45a4cb50b678f553b2c8be8a7d32",
+      "id": "CLOSE-10-ALVA_CLOSURE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "a3304f83185f29774bc60ef5adadde156f6b3784fb57105208674a177207e502"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "69dc72bf4645663c3e0cfc191e0a10613a0cf9f80235c0794b9997fc20820ef0"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "49e3039a8af0c03097db6a72d156710c4d0d45a4cb50b678f553b2c8be8a7d32"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 12398,
+        "actual_input": 18177,
+        "actual_output": 1054,
+        "actual_total": 19231,
+        "failed_edits": 0,
+        "first_relevant_edit": 8,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 6,
+      "program_change_family": "storage",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-10"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "f94eb9e6594a8891d986f745b274f053d38f40ec58bdd40c307f9104935df6e2",
+      "id": "CLOSE-11-ALVA_CLOSURE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "8a274892b2de57b4203878c18fe5d2f340e1456b23dff5e0f1f46c2fc8a8490b"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "476d9e0f03c4befb810e2813321bb4d13e96a9021fa7930931c90f2e9b066a95"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "f94eb9e6594a8891d986f745b274f053d38f40ec58bdd40c307f9104935df6e2"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11113,
+        "actual_input": 16877,
+        "actual_output": 935,
+        "actual_total": 17812,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 7,
+      "program_change_family": "jobs",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-11"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "f94eb9e6594a8891d986f745b274f053d38f40ec58bdd40c307f9104935df6e2",
+      "id": "CLOSE-11-BASELINE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11184,
+        "actual_input": 16666,
+        "actual_output": 997,
+        "actual_total": 17663,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 8,
+      "program_change_family": "jobs",
+      "stage": 1,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-11"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-12-BASELINE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 7439,
+        "actual_input": 13352,
+        "actual_output": 914,
+        "actual_total": 14266,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 9,
+      "program_change_family": "reports",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-12"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-12-ALVA_CLOSURE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.compute"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.process",
+              "id": "7533a92af791e7ad",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "service.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "core.compute",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c52d02e311d3801a7eac4d92a798d729b8f20e3d4e90ab1a579f3d96fe79a6c3"
+        },
+        {
+          "change_root": [
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "d9be5ab7d6b0a1a9",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "api.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "service.process",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7e166370db5fb2a8141d76304abc1b5caa0c3b534a576aa6a1e6e2d4dc93992b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 16977,
+        "actual_input": 24689,
+        "actual_output": 1294,
+        "actual_total": 25983,
+        "failed_edits": 0,
+        "first_relevant_edit": 12,
+        "generation_requests": 17,
+        "input_token_calls": 17,
+        "tool_calls": 17
+      },
+      "ordinal": 10,
+      "program_change_family": "reports",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-12"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "e88beb91d21d21507d4d6225f021ee7165554d953d9885b371041b68bc7d9592",
+      "id": "CLOSE-13-ALVA_CLOSURE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.parse"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.normalize",
+              "id": "31f8730cff8705f8",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "service.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "core.parse",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "83cb6dee67dcfc8dbfb02bf19e730b9ae53b6f43b0c04d68eda4422d9064fcb2"
+        },
+        {
+          "change_root": [
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "4f065ed7b056a113",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "api.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "service.normalize",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "09d97b094813feba2fcaeb9499d6249dd77f21488f9db7d0dcddda6e40fe330f"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "e88beb91d21d21507d4d6225f021ee7165554d953d9885b371041b68bc7d9592"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 14183,
+        "actual_input": 21575,
+        "actual_output": 1626,
+        "actual_total": 23201,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 11,
+      "program_change_family": "access",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-13"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "b11f1946d7b96efba899b7d32264b0a1a2e85a8d82925e3e198ad1679344b390",
+      "id": "CLOSE-13-BASELINE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13953,
+        "actual_input": 19468,
+        "actual_output": 1652,
+        "actual_total": 21120,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 12,
+      "program_change_family": "access",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-13"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "c08b547f8d4058b045346df4ba1647db136a2a89c1a4d3690ba80742a1f84b36",
+      "id": "CLOSE-14-BASELINE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9310,
+        "actual_input": 14730,
+        "actual_output": 966,
+        "actual_total": 15696,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 13,
+      "program_change_family": "queues",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-14"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "c08b547f8d4058b045346df4ba1647db136a2a89c1a4d3690ba80742a1f84b36",
+      "id": "CLOSE-14-ALVA_CLOSURE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "97b41463dfa811dca0803125c9b60f84d67b5651aed89d1726880bdb6ead61ea"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "a707662f091fd4cf1d061f909c56c592028c66c32fe830e0b75e52f2478b05ed"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "c08b547f8d4058b045346df4ba1647db136a2a89c1a4d3690ba80742a1f84b36"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10686,
+        "actual_input": 16536,
+        "actual_output": 947,
+        "actual_total": 17483,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 14,
+      "program_change_family": "queues",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-14"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "f1658af9644422ca973ddb4d71e19dddcf709db5123a0e1420337be41b513c73",
+      "id": "CLOSE-15-ALVA_CLOSURE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "7ba5ac29ec8bda035ac498c3da76f4e2c2b9d3a5c155455c8942c6c61883e2a9"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "e44b7ec6ef836da7bf06b7713eba8b3669381bf61a2507fc25075d63849a5f46"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "f1658af9644422ca973ddb4d71e19dddcf709db5123a0e1420337be41b513c73"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13938,
+        "actual_input": 20623,
+        "actual_output": 1061,
+        "actual_total": 21684,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "ordinal": 15,
+      "program_change_family": "exports",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-15"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "f1658af9644422ca973ddb4d71e19dddcf709db5123a0e1420337be41b513c73",
+      "id": "CLOSE-15-BASELINE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10216,
+        "actual_input": 16598,
+        "actual_output": 962,
+        "actual_total": 17560,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 16,
+      "program_change_family": "exports",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-15"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-16-BASELINE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 7493,
+        "actual_input": 13399,
+        "actual_output": 951,
+        "actual_total": 14350,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 17,
+      "program_change_family": "audit",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-16"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-16-ALVA_CLOSURE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.compute"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.process",
+              "id": "7533a92af791e7ad",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "service.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "core.compute",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c52d02e311d3801a7eac4d92a798d729b8f20e3d4e90ab1a579f3d96fe79a6c3"
+        },
+        {
+          "change_root": [
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "d9be5ab7d6b0a1a9",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "api.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "service.process",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7e166370db5fb2a8141d76304abc1b5caa0c3b534a576aa6a1e6e2d4dc93992b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 8742,
+        "actual_input": 15051,
+        "actual_output": 956,
+        "actual_total": 16007,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 18,
+      "program_change_family": "audit",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-16"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "4eac2557efab7b0a02b62e268eeccb4a496dceb28a68a5beb09e1b2c2ee2ff93",
+      "id": "CLOSE-17-ALVA_CLOSURE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.parse"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.normalize",
+              "id": "31f8730cff8705f8",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "service.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "core.parse",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "09b2ecb128d40b3965667a476224afbf84bb928a8b2f92d2161806bd293cb433"
+        },
+        {
+          "change_root": [
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "4f065ed7b056a113",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "api.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "service.normalize",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "890197f8ffd85e4eb3645841daee6454dacb0b680257483d517678cb789f860b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "4eac2557efab7b0a02b62e268eeccb4a496dceb28a68a5beb09e1b2c2ee2ff93"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10529,
+        "actual_input": 16328,
+        "actual_output": 1751,
+        "actual_total": 18079,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 10,
+        "input_token_calls": 10,
+        "tool_calls": 10
+      },
+      "ordinal": 19,
+      "program_change_family": "tokens",
+      "stage": 2,
+      "stop": "STALE_CONFLICT",
+      "task": "CLOSE-17"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "54b51bdd5cfed95648af92ffdbc96af798504cdb29377d593763264d8210abf2",
+      "id": "CLOSE-17-BASELINE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13276,
+        "actual_input": 20012,
+        "actual_output": 1584,
+        "actual_total": 21596,
+        "failed_edits": 0,
+        "first_relevant_edit": 9,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "ordinal": 20,
+      "program_change_family": "tokens",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-17"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "5efddee0ca77c2f9ec7bd7130ae1e219885d8f289b68156285e6ec160fb9c98b",
+      "id": "CLOSE-18-BASELINE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11619,
+        "actual_input": 17237,
+        "actual_output": 950,
+        "actual_total": 18187,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 21,
+      "program_change_family": "devices",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-18"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "5efddee0ca77c2f9ec7bd7130ae1e219885d8f289b68156285e6ec160fb9c98b",
+      "id": "CLOSE-18-ALVA_CLOSURE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "fd84c8bb6c6004403fd37e03eea5c652f99d51d29cc92b0231903a7544f573f5"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "53bc40fffad24268344dea62fbc0b059deb488ba30327576e81c68b7fb36e4f2"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "5efddee0ca77c2f9ec7bd7130ae1e219885d8f289b68156285e6ec160fb9c98b"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 12111,
+        "actual_input": 16925,
+        "actual_output": 935,
+        "actual_total": 17860,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 22,
+      "program_change_family": "devices",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-18"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "abcc726e50034fa32728e6dfa71694de1118cbdc6a2f2a07529520adb11d2b44",
+      "id": "CLOSE-19-ALVA_CLOSURE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "1d679a990577121673ff40f67f29fd6e0a31cfb7ddab1315f6ddb41030e864bb"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7b2110b1f3e3773ef4deae5d12ef25ec6ac1f2302190c0361cc209833b81fd80"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "abcc726e50034fa32728e6dfa71694de1118cbdc6a2f2a07529520adb11d2b44"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 16970,
+        "actual_input": 24019,
+        "actual_output": 1139,
+        "actual_total": 25158,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 15,
+        "input_token_calls": 15,
+        "tool_calls": 15
+      },
+      "ordinal": 23,
+      "program_change_family": "events",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-19"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "abcc726e50034fa32728e6dfa71694de1118cbdc6a2f2a07529520adb11d2b44",
+      "id": "CLOSE-19-BASELINE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 8194,
+        "actual_input": 14488,
+        "actual_output": 911,
+        "actual_total": 15399,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 24,
+      "program_change_family": "events",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-19"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-20-BASELINE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 6009,
+        "actual_input": 11946,
+        "actual_output": 867,
+        "actual_total": 12813,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 25,
+      "program_change_family": "pricing",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-20"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-20-ALVA_CLOSURE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.compute"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.process",
+              "id": "7533a92af791e7ad",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "service.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "core.compute",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c52d02e311d3801a7eac4d92a798d729b8f20e3d4e90ab1a579f3d96fe79a6c3"
+        },
+        {
+          "change_root": [
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "d9be5ab7d6b0a1a9",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "api.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "service.process",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7e166370db5fb2a8141d76304abc1b5caa0c3b534a576aa6a1e6e2d4dc93992b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 7262,
+        "actual_input": 13593,
+        "actual_output": 874,
+        "actual_total": 14467,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 26,
+      "program_change_family": "pricing",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-20"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "FAIL"
+            },
+            {
+              "id": "H2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "FAIL"
+            },
+            {
+              "id": "P2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "id": "CLOSE-21-ALVA_CLOSURE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 0,
+        "actual_cached": 2432,
+        "actual_input": 8069,
+        "actual_output": 843,
+        "actual_total": 8912,
+        "failed_edits": 0,
+        "first_relevant_edit": null,
+        "generation_requests": 9,
+        "input_token_calls": 9,
+        "tool_calls": 9
+      },
+      "ordinal": 27,
+      "program_change_family": "limits",
+      "stage": 2,
+      "stop": "STALE_CONFLICT",
+      "task": "CLOSE-21"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "b420a93000d900027912f914b019e0cc2b05d14496f8d9cd485914590eb7717b",
+      "id": "CLOSE-21-BASELINE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13482,
+        "actual_input": 20201,
+        "actual_output": 1533,
+        "actual_total": 21734,
+        "failed_edits": 0,
+        "first_relevant_edit": 9,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "ordinal": 28,
+      "program_change_family": "limits",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-21"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "d70809dbba60a94626f09597e2a3e3b139bf839e3808e75216627109a0b7e10d",
+      "id": "CLOSE-22-BASELINE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11862,
+        "actual_input": 17491,
+        "actual_output": 1006,
+        "actual_total": 18497,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 29,
+      "program_change_family": "regions",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-22"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "d70809dbba60a94626f09597e2a3e3b139bf839e3808e75216627109a0b7e10d",
+      "id": "CLOSE-22-ALVA_CLOSURE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "89971194467e7eb9acc737f5b998e26464e310c692c449081b379fa8a39290ac"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "3c59e3d63a7b04ace11204e89377611f812426dbc9f6d8ce78faa8dbb0e81a42"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "d70809dbba60a94626f09597e2a3e3b139bf839e3808e75216627109a0b7e10d"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13478,
+        "actual_input": 19393,
+        "actual_output": 1054,
+        "actual_total": 20447,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 30,
+      "program_change_family": "regions",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-22"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8764369656ef13f65b9fc6754c989b3399f5488d22fcdc77006d7cdf467e0ed8",
+      "id": "CLOSE-23-ALVA_CLOSURE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "44930227ff0d96a84d3f555f26cd189c57f6f72b92501c9479fe333506bf3dc0"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "e721201c86357efee68fe2f7665a202717740ef69b167767a0d4466988e68e72"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8764369656ef13f65b9fc6754c989b3399f5488d22fcdc77006d7cdf467e0ed8"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9865,
+        "actual_input": 16568,
+        "actual_output": 915,
+        "actual_total": 17483,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 31,
+      "program_change_family": "plans",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-23"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8764369656ef13f65b9fc6754c989b3399f5488d22fcdc77006d7cdf467e0ed8",
+      "id": "CLOSE-23-BASELINE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10070,
+        "actual_input": 16461,
+        "actual_output": 989,
+        "actual_total": 17450,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 32,
+      "program_change_family": "plans",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-23"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-24-BASELINE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11322,
+        "actual_input": 18380,
+        "actual_output": 1129,
+        "actual_total": 19509,
+        "failed_edits": 0,
+        "first_relevant_edit": 10,
+        "generation_requests": 15,
+        "input_token_calls": 15,
+        "tool_calls": 15
+      },
+      "ordinal": 33,
+      "program_change_family": "notices",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-24"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-24-ALVA_CLOSURE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.compute"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.process",
+              "id": "7533a92af791e7ad",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "service.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "core.compute",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c52d02e311d3801a7eac4d92a798d729b8f20e3d4e90ab1a579f3d96fe79a6c3"
+        },
+        {
+          "change_root": [
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "d9be5ab7d6b0a1a9",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "api.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "service.process",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7e166370db5fb2a8141d76304abc1b5caa0c3b534a576aa6a1e6e2d4dc93992b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10577,
+        "actual_input": 17858,
+        "actual_output": 1064,
+        "actual_total": 18922,
+        "failed_edits": 0,
+        "first_relevant_edit": 9,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "ordinal": 34,
+      "program_change_family": "notices",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-24"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8ef777eaaf200520a3bc0a9c723e44a988ab0d09b63e0b4a48c797f6cffc34cf",
+      "id": "CLOSE-25-ALVA_CLOSURE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.parse"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.normalize",
+              "id": "31f8730cff8705f8",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "service.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "core.parse",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "78f4987b20fefd718ec8394b36ded4e832b1e0f010e2ecf1095761d25406651a"
+        },
+        {
+          "change_root": [
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "4f065ed7b056a113",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "api.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "service.normalize",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "00086c5bbc9d13d4d7eb44e48f736e0fc9fb6254e63bc410dd57e6ce6ef0bcff"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8ef777eaaf200520a3bc0a9c723e44a988ab0d09b63e0b4a48c797f6cffc34cf"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 18101,
+        "actual_input": 25919,
+        "actual_output": 2116,
+        "actual_total": 28035,
+        "failed_edits": 0,
+        "first_relevant_edit": 10,
+        "generation_requests": 15,
+        "input_token_calls": 15,
+        "tool_calls": 15
+      },
+      "ordinal": 35,
+      "program_change_family": "records",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-25"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "a471aa4b02ea37ceeb0eb2da1600d64580f17a3462fef5495c33424cf135efee",
+      "id": "CLOSE-25-BASELINE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 11378,
+        "actual_input": 16656,
+        "actual_output": 1484,
+        "actual_total": 18140,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 36,
+      "program_change_family": "records",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-25"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "6abaa55e4e645ed8db3d4a0c95540199f44275732d0abfab37117150094f90c1",
+      "id": "CLOSE-26-BASELINE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9853,
+        "actual_input": 15414,
+        "actual_output": 999,
+        "actual_total": 16413,
+        "failed_edits": 0,
+        "first_relevant_edit": 7,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 37,
+      "program_change_family": "images",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-26"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "6abaa55e4e645ed8db3d4a0c95540199f44275732d0abfab37117150094f90c1",
+      "id": "CLOSE-26-ALVA_CLOSURE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "aa3405e6d0ff95735ec3caced0e2b4fd30df3cf8f6f8568800f0ebb7b420cdba"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "3ec12b5a0d10319f793e9c9885d5ae4ac0e11b014e5ae2cc5cb0f6718fa1be30"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "6abaa55e4e645ed8db3d4a0c95540199f44275732d0abfab37117150094f90c1"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9288,
+        "actual_input": 15102,
+        "actual_output": 927,
+        "actual_total": 16029,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 38,
+      "program_change_family": "images",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-26"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "edf1f3d4981dc999a04cc00d625bd1d57a6c754da971fbfb186f1ceac0280836",
+      "id": "CLOSE-27-ALVA_CLOSURE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "517f455e59d8bf0fa39b0c340873b7c0cf4b695f8c580aa8a9ed20734f73fee9"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "251b86369cadc704403489e254a1237115e3409a13a523b29a4c6981397c6892"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "edf1f3d4981dc999a04cc00d625bd1d57a6c754da971fbfb186f1ceac0280836"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10953,
+        "actual_input": 16657,
+        "actual_output": 974,
+        "actual_total": 17631,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 39,
+      "program_change_family": "leases",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-27"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "edf1f3d4981dc999a04cc00d625bd1d57a6c754da971fbfb186f1ceac0280836",
+      "id": "CLOSE-27-BASELINE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9296,
+        "actual_input": 14640,
+        "actual_output": 932,
+        "actual_total": 15572,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 40,
+      "program_change_family": "leases",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-27"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-28-BASELINE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 7917,
+        "actual_input": 14846,
+        "actual_output": 1024,
+        "actual_total": 15870,
+        "failed_edits": 0,
+        "first_relevant_edit": 8,
+        "generation_requests": 13,
+        "input_token_calls": 13,
+        "tool_calls": 13
+      },
+      "ordinal": 41,
+      "program_change_family": "nodes",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-28"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c",
+      "id": "CLOSE-28-ALVA_CLOSURE",
+      "initial_revision": "c23386db0894ebd8db9fe3a0fd7f88bdebef9d0c18e85e55251670f73796bde4",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.compute"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.process",
+              "id": "7533a92af791e7ad",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "service.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "core.compute",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c52d02e311d3801a7eac4d92a798d729b8f20e3d4e90ab1a579f3d96fe79a6c3"
+        },
+        {
+          "change_root": [
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "d9be5ab7d6b0a1a9",
+              "kind": "CALLER_SIGNATURE",
+              "public_evidence": "api.py:4",
+              "relation": "call arity 1 must satisfy 2..2",
+              "source_entity": "service.process",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "7e166370db5fb2a8141d76304abc1b5caa0c3b534a576aa6a1e6e2d4dc93992b"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.compute",
+            "service.process"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "8d9d88eb9988f2188ab268c3a9f960e40c99a8c4ba87189b16e860b05155ed8c"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 12795,
+        "actual_input": 20345,
+        "actual_output": 1165,
+        "actual_total": 21510,
+        "failed_edits": 0,
+        "first_relevant_edit": 10,
+        "generation_requests": 15,
+        "input_token_calls": 15,
+        "tool_calls": 15
+      },
+      "ordinal": 42,
+      "program_change_family": "nodes",
+      "stage": 2,
+      "stop": "STALE_CONFLICT",
+      "task": "CLOSE-28"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "49a1cea88de15de93618975e82c9b78c3c66f338e42a9a87815433e957a7307e",
+      "id": "CLOSE-29-ALVA_CLOSURE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.parse"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.normalize",
+              "id": "31f8730cff8705f8",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "service.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "core.parse",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "5d5c50cf1b2ec1e6fc38b5b180ce00465225b4449e79f8f6990d05b3831c1e39"
+        },
+        {
+          "change_root": [
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.run",
+              "id": "4f065ed7b056a113",
+              "kind": "RETURN_TYPE_PROPAGATION",
+              "public_evidence": "api.py:4",
+              "relation": "return annotation changed from int to tuple[int, str]",
+              "source_entity": "service.normalize",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "8e88e66d174c954f2f3b6ad8c03e94fd7ce6bb0c97fd41522ec74d1c0ea3f755"
+        },
+        {
+          "change_root": [
+            "api.run",
+            "core.parse",
+            "service.normalize"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "49a1cea88de15de93618975e82c9b78c3c66f338e42a9a87815433e957a7307e"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 12290,
+        "actual_input": 17965,
+        "actual_output": 1452,
+        "actual_total": 19417,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 43,
+      "program_change_family": "rules",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-29"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": false,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            },
+            {
+              "id": "H2",
+              "status": "FAIL"
+            }
+          ],
+          "status": "FAIL"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "49a1cea88de15de93618975e82c9b78c3c66f338e42a9a87815433e957a7307e",
+      "id": "CLOSE-29-BASELINE",
+      "initial_revision": "57cc5cd0d4676d73b6c4c470e2c0b7026409deba3f69d0be1262b83f34e9f09b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10185,
+        "actual_input": 15152,
+        "actual_output": 1229,
+        "actual_total": 16381,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 44,
+      "program_change_family": "rules",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-29"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "d7f7df17dfa6172a4453b08c76e582bc2ea9255bbbd97694403d0f5735e6e03e",
+      "id": "CLOSE-30-BASELINE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 13454,
+        "actual_input": 18983,
+        "actual_output": 1058,
+        "actual_total": 20041,
+        "failed_edits": 0,
+        "first_relevant_edit": 8,
+        "generation_requests": 14,
+        "input_token_calls": 14,
+        "tool_calls": 14
+      },
+      "ordinal": 45,
+      "program_change_family": "feeds",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-30"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "d7f7df17dfa6172a4453b08c76e582bc2ea9255bbbd97694403d0f5735e6e03e",
+      "id": "CLOSE-30-ALVA_CLOSURE",
+      "initial_revision": "a3bc293233fea47d8ddb3a438e1a4853c7791af94603ada4e4d6c2fb2795e26b",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api.supported",
+              "id": "579382fb371af03c",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "api.py:4",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "518462bd9a7442adcb4b3fcb6a451420db775e0992930b32909ca16f7427bda2"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service.label",
+              "id": "d49aab196b12de5d",
+              "kind": "ENUM_EXHAUSTIVENESS",
+              "public_evidence": "service.py:3",
+              "relation": "consumer references model.Mode but not new member ARCHIVE",
+              "source_entity": "model.Mode.ARCHIVE",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "a523a06251a4628cce20332ee3fb80993c4a42f5bb3174e9b15b9901264e658e"
+        },
+        {
+          "change_root": [
+            "model.Mode.ARCHIVE"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "d7f7df17dfa6172a4453b08c76e582bc2ea9255bbbd97694403d0f5735e6e03e"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9099,
+        "actual_input": 14857,
+        "actual_output": 889,
+        "actual_total": 15746,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 11,
+        "input_token_calls": 11,
+        "tool_calls": 11
+      },
+      "ordinal": 46,
+      "program_change_family": "feeds",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-30"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "054e7a9ded181085935c612d1d9077370984c22713fdea8ba8fbfe6fc188e4b3",
+      "id": "CLOSE-31-ALVA_CLOSURE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "service",
+              "id": "d57124e50e2ca8d8",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "service.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            },
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 2,
+          "revision": "897133e142b7d662b4970281460ca24eb144099795b45847f3c5e1a64da989d4"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [
+            {
+              "affected_entity": "api",
+              "id": "deed203de0e81fcc",
+              "kind": "IMPORT_INTERFACE",
+              "public_evidence": "api.py:1",
+              "relation": "import still names removed public symbol encode",
+              "source_entity": "core.encode",
+              "status": "OPEN"
+            }
+          ],
+          "open_count": 1,
+          "revision": "c757da70fa0fc88944be7609d10e21e54db1f832a40c8824a44cc9adc6bd3419"
+        },
+        {
+          "change_root": [
+            "core.encode"
+          ],
+          "obligations": [],
+          "open_count": 0,
+          "revision": "054e7a9ded181085935c612d1d9077370984c22713fdea8ba8fbfe6fc188e4b3"
+        }
+      ],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 10977,
+        "actual_input": 16704,
+        "actual_output": 923,
+        "actual_total": 17627,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 47,
+      "program_change_family": "mail",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-31"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "final": {
+        "check": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "final_correct": true,
+        "hidden": {
+          "checks": [
+            {
+              "id": "H1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "public": {
+          "checks": [
+            {
+              "id": "P1",
+              "status": "PASS"
+            },
+            {
+              "id": "P2",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        },
+        "regression": {
+          "checks": [
+            {
+              "id": "R1",
+              "status": "PASS"
+            }
+          ],
+          "status": "PASS"
+        }
+      },
+      "final_revision": "054e7a9ded181085935c612d1d9077370984c22713fdea8ba8fbfe6fc188e4b3",
+      "id": "CLOSE-31-BASELINE",
+      "initial_revision": "f12906a57d6482136f0c53a699c21e85c08675991d9f054c74aefae840e45643",
+      "invalid": false,
+      "ledger_events": [],
+      "metrics": {
+        "accepted_edits": 3,
+        "actual_cached": 9414,
+        "actual_input": 14775,
+        "actual_output": 967,
+        "actual_total": 15742,
+        "failed_edits": 0,
+        "first_relevant_edit": 6,
+        "generation_requests": 12,
+        "input_token_calls": 12,
+        "tool_calls": 12
+      },
+      "ordinal": 48,
+      "program_change_family": "mail",
+      "stage": 2,
+      "stop": "MODEL_FINISHED",
+      "task": "CLOSE-31"
+    }
+  ],
+  "status": "DYNAMIC_CHANGE_CLOSURE_NO_DEVELOPMENTAL_SIGNAL"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "alva.p3-03.execution-freeze.v1",
+  "status": "FROZEN_PASS",
+  "created_at_utc": "2026-09-10T14:10:02.4424608Z",
+  "research_start": "ce92007c24be130860af8aed664b5739d527db29",
+  "prospective_runner_commit": "a0a58ad772737ea8012413cb067f23b9e6f998c2",
+  "prospective_runner_commit_parent": "ce92007c24be130860af8aed664b5739d527db29",
+  "branch": "codex/wf-02-common-workflow-repair",
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "core_modified": false,
+  "expected_hashes": {
+    "prototype_sha256": "e545c7a9ced951d233f90c06209ce87eeab4f21d32378361b3934706f53b0153",
+    "tool_schema_sha256": "39179bebdc48c70a32834c0c3beae760894329ef7cde9f324a058599df32b89e",
+    "system_prompt_sha256": "f887cf9be1020cc440e8cf707d6ec0b090100ef02deb300c8a07a4ba4ef971bb",
+    "budget_sha256": "c18e962377949c46b0763142fd799da83dcc20081b050d3a2fcbb2762bc8295f",
+    "private_aggregate_sha256": "aaef3f244b60072c902b2a3ab602fb4b29f8b0dce48aff948e4bce1fe7240596"
+  },
+  "private_aggregate_sha256": "aaef3f244b60072c902b2a3ab602fb4b29f8b0dce48aff948e4bce1fe7240596",
+  "research_bindings": {
+    "studies/p3-03-transparent-transactional-substrate/run_pilot_slot.py": {
+      "sha256": "12800e4202fb7f85a28fa4808d87358f594e743424e07a10ffb5da08da8c719c"
+    },
+    "studies/p3-03-transparent-transactional-substrate/validate_execution.py": {
+      "sha256": "dfa923c6b234d0c1627212d91173d558e2d18b8434243047d58150101fc98a2e"
+    },
+    "studies/p3-03-transparent-transactional-substrate/EXECUTION-CONFIG.json": {
+      "sha256": "8dee0349542dc1dab61f4ba76dcbf3a666db87f02359aa3ddfbeff9c8ac06fbe"
+    },
+    "studies/p3-03-transparent-transactional-substrate/EXECUTION-VALIDATION.json": {
+      "sha256": "c2ecd2f57fde15a32ac0ee12e523d27a48bf92b7bf95451feb30250b723e3a8b"
+    },
+    "studies/p3-03-transparent-transactional-substrate/prototype.py": {
+      "sha256": "e545c7a9ced951d233f90c06209ce87eeab4f21d32378361b3934706f53b0153"
+    },
+    "studies/p3-03-transparent-transactional-substrate/SYSTEM-PROMPT.txt": {
+      "sha256": "f887cf9be1020cc440e8cf707d6ec0b090100ef02deb300c8a07a4ba4ef971bb"
+    },
+    "studies/p3-03-transparent-transactional-substrate/FRESH-TASK-DESIGN.json": {
+      "sha256": "8d9fbbecf38ffe6cfe0039e830ff35bf15c17a7da7dfcba63d13825e8902e933"
+    },
+    "studies/p3-03-transparent-transactional-substrate/MODEL-SURFACE-EQUALITY.json": {
+      "sha256": "408ccf1dcec474f99a2ab9b4804f64e5e906236102d14cb46da0596dd47b40a5"
+    },
+    "studies/p3-03-transparent-transactional-substrate/FEASIBILITY-RESULT.json": {
+      "sha256": "5a106915c70731318a29365ce51643e6a3c9bc5f5d851ec2e95dc35c75a2dc57"
+    },
+    "studies/p3-03-transparent-transactional-substrate/STALE-REBASE-VALIDATION.json": {
+      "sha256": "468d9fa2229f5c64561f5934a73e72ac92fbee45c2d3d1ecb35cd94a6fab8387"
+    },
+    "studies/cl-pilot-01-host-repair-01/host_repair.py": {
+      "sha256": "2bfd863f5ac0d69f5095bed3bbf029bdfa37102df4bec7c14ec386e37297f49b"
+    },
+    "studies/wf-02-common-workflow-repair/budget.py": {
+      "sha256": "69e37d361b1f466d6da41e443ac23812e3073b668b9e0fa97d107d5bd91ab7d8"
+    }
+  },
+  "runtime_binding": {
+    "executable": "C:\\Python314\\python.exe",
+    "executable_sha256": "467014615a5255aca450ae88100dd2caf887da87657f00e3c2171ec44a685aec",
+    "implementation": "CPython",
+    "version": "3.14.0"
+  },
+  "gate_results": {
+    "five_authoritative_hashes": "PASS",
+    "six_frozen_task_reference_mutant_regression_rows": "PASS",
+    "g0_tests": "10/10 PASS",
+    "stale_rebase_validation": "PASS",
+    "s0_s1_model_facing_schema_byte_identity": "PASS",
+    "s1_explicit_transaction_lifecycle_tools_and_calls": 0,
+    "fresh_checkout_session_policy": "PASS",
+    "trajectory_transfer": false,
+    "concurrent_perturbation_trigger": "AFTER_FIRST_ACCEPTED_EDIT_BEFORE_LATER_ACTION_OR_REQUEST",
+    "concurrent_perturbation_exactly_once": "PASS",
+    "origin_equal_head_before_freeze_commit": true,
+    "research_clean_before_freeze_commit": true,
+    "core_clean": true,
+    "model_generation_calls_before_freeze": 0,
+    "input_token_calls_before_freeze": 0
+  },
+  "task_hash_binding": {
+    "source": "EXECUTION-VALIDATION.json task_rows",
+    "task_count": 6,
+    "all_actual_rows_equal_FRESH_TASK_DESIGN": true,
+    "validation_sha256": "c2ecd2f57fde15a32ac0ee12e523d27a48bf92b7bf95451feb30250b723e3a8b"
+  },
+  "schedule_binding": {
+    "source": "EXECUTION-CONFIG.json",
+    "slots": 12,
+    "order_status": "PASS"
+  },
+  "model_execution": "AUTHORIZED_NOT_STARTED",
+  "model_generation_calls": 0,
+  "input_token_calls": 0
+}

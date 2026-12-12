@@ -1,0 +1,25 @@
+{
+  "freeze_id": "language-evidence-01b-determinism-replay",
+  "status": "FROZEN",
+  "frozen_at": "2026-08-20",
+  "compiler": "alva-v0.14.1-rfc0008 (f54155f)",
+  "method": "each compiled binary executed 3 times on the server; run logs compared byte-for-byte",
+  "runs": {
+    "resolver": {
+      "run1": "36FB034E74B7A797DBB9A370B6082801DA9770D0F3E4D8058009BF2DC5880782",
+      "run2": "36FB034E74B7A797DBB9A370B6082801DA9770D0F3E4D8058009BF2DC5880782",
+      "run3": "36FB034E74B7A797DBB9A370B6082801DA9770D0F3E4D8058009BF2DC5880782"
+    },
+    "policy": {
+      "run1": "9E8B2D3649EB2910F692AACD1342B2C943A81784CCEC7603FEB815066E76A1E6",
+      "run2": "9E8B2D3649EB2910F692AACD1342B2C943A81784CCEC7603FEB815066E76A1E6",
+      "run3": "9E8B2D3649EB2910F692AACD1342B2C943A81784CCEC7603FEB815066E76A1E6"
+    },
+    "event": {
+      "run1": "88B87D4A71DC002323C0202FFE2DF0040BA4ACB13B8AE4F27455C023ECB1EAEE",
+      "run2": "88B87D4A71DC002323C0202FFE2DF0040BA4ACB13B8AE4F27455C023ECB1EAEE",
+      "run3": "88B87D4A71DC002323C0202FFE2DF0040BA4ACB13B8AE4F27455C023ECB1EAEE"
+    }
+  },
+  "result": "byte-identical across 3 runs for all workloads; explicit sort of key iterations removes HashMap iteration nondeterminism"
+}

@@ -1,0 +1,20 @@
+## Is your feature request related to a problem? Please describe.
+
+### Temporarily allowing a legacy naming while bringing a project into compliance
+
+Some large projects began without a linter and the old names are too involved to change at once. It is sometimes easier, due to internal dependencies, to just to name things consistently like `XmlApi` for the time being. This quicker, simpler change prevents proliferation of spelling variants in the interim, until a later change grabs all the found instances and renames them to `XMLAPI`. This also makes the PRs less complicated, since each one only makes one kind of repetitive change.
+
+### Special project style requirements
+
+I have a supervisor who disagrees with the Go naming convention and prefers names like `SqlUrl` vs. `SQLURL`. Previously, we could add these to the allowlist, but that also doesn't enforce his naming convention either. Our code is littered with inconsistently-capitalized names as a result.
+
+## Describe the solution you'd like
+
+`initialismsAsWords`: A boolean parameter to treat initialisms as normal words for uppercase and lowercase rules. When `initialismsAsWords` is set to true, the rule forbids names like `readJSON`, `HTTPMethod`, `ID`, etc. and requires names like `readJson`, `HttpMethod`, `httpMethod`, `Id`, `id`, etc.
+
+The built-in list of initialisms is ignored. The allowlist and blocklist continue to function, allowing targeted ignores and enforcement of initialism spelling rules.
+
+**Describe alternatives you've considered**
+
+* Use the allowlist - does not enforce consistent capitalization.
+* Use `skipInitialismNameChecks` - does not enforce consistent capitalization. Also prevents progressive addition of checked initialisms.

@@ -1,0 +1,69 @@
+{
+  "adjudication_note": "Frozen consensus synthesis based only on authoritative title/body; supporting material was not consulted.",
+  "authoritative_body_sha256": "c2db192749a5b47c338bd915ec5483ac422702574d0a2516985e3c592e2229f6",
+  "authoritative_title_sha256": "52133bdd5d945d1da9868d66bdab89101aec0e432f0c368cc985cb1dafa1e695",
+  "bundle_manifest_sha256": "9619a0b01a83ec2064ca3ae60ed7b7baaeb7c60f5f326e0259284e2e1e07fb61",
+  "candidate_id": "C013",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "The current implementation is not thread safe (mostly due to the global schema registry) and should be improved.",
+          "source": "body"
+        }
+      ],
+      "modality": "required improvement",
+      "obligation_id": "W011-O01",
+      "proposition": "Improve the implementation so it is thread-safe.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "C",
+  "class_name": "BOUNDARY_BLOCKED_QUALIFYING",
+  "decision_branch": "C_PRECEDENCE_ANY_DETERMINATE_YES_GATE",
+  "domain": "validation",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W011-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Improve the implementation so it is thread-safe.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text leaves this dimension incomplete for: Improve the implementation so it is thread-safe.",
+        "MISSING_STATE_SPACE": "Thread safety is a concurrency property, but the authoritative text does not require an enumerated application state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Improve the implementation so it is thread-safe."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 80,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "qri-io/jsonschema",
+  "repository_id": 117295809,
+  "resolution": {
+    "disagreement_dimensions": [
+      "class",
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "C",
+    "resolution_basis": "The body requires that the implementation be improved from its stated non-thread-safe condition, so Rule 6 yields a valid obligation. However, “the implementation” does not determine the complete set of operations or concurrency cases covered, making MISSING_DOMAIN_BOUNDARY DETERMINATE_YES. Thread safety does not itself require an enumerated application state machine, so MISSING_STATE_SPACE is NOT_APPLICABLE. C precedence fixes class C.",
+    "resolution_disposition": "THIRD_SYNTHESIS"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W011-O01"
+  ],
+  "workload_id": "W011"
+}

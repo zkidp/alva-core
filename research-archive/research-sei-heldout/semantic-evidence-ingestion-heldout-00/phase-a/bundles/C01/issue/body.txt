@@ -1,0 +1,27 @@
+Example:
+```
+package main
+
+import (
+	"github.com/goccy/go-json"
+	"os"
+)
+
+type Foo struct {
+	Bar []string          `json:"bar,omitempty"`
+	Baz map[string]string `json:"baz,omitempty"`
+}
+
+func main() {
+	var a, b Foo
+	b.Bar = []string{}          // <- empty, not nil
+	b.Baz = map[string]string{} // <- empty, not nil
+
+	e := json.NewEncoder(os.Stdout)
+	_ = e.Encode(a)
+	println("")
+	_ = e.Encode(b)
+}
+```
+
+Result is that both a and b will print `{}` instead of `{}` and `{bar: [], baz: {}}`. This is blatantly wrong behavior because it **discards information**. Just because array/slice/map is empty does not mean it does not exists(which is case of nil).

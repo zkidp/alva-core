@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "anonymous_execution_id": {
+      "const": "SS2-HUMAN-B-001"
+    },
+    "author_a_raw_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "candidate_id": {
+      "pattern": "^SS2-(EFP|SIG|API|CON|RND|MSI|CCC|MIX)-(00[1-9]|01[0-8])$",
+      "type": "string"
+    },
+    "evaluated_model_assistance": {
+      "const": false
+    },
+    "fixture_exercises_real_program_structure": {
+      "const": true
+    },
+    "fixture_tree_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "output_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "reference_tree_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "role": {
+      "const": "AUTHOR_B"
+    },
+    "schema_version": {
+      "const": "ss2-g3-human-author-b-candidate-v1"
+    },
+    "task_correctness_oracle_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "verifier_tree_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "wrong_variant_tree_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "role",
+    "anonymous_execution_id",
+    "candidate_id",
+    "author_a_raw_sha256",
+    "fixture_tree_sha256",
+    "reference_tree_sha256",
+    "task_correctness_oracle_sha256",
+    "verifier_tree_sha256",
+    "wrong_variant_tree_sha256",
+    "fixture_exercises_real_program_structure",
+    "evaluated_model_assistance",
+    "output_sha256"
+  ],
+  "type": "object"
+}

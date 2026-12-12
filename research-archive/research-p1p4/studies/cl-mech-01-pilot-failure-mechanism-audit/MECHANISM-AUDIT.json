@@ -1,0 +1,60 @@
+{
+  "schema": "alva.cl-mech-01.mechanism-audit.v1",
+  "research_start_commit": "d1106eb92c534a3eb6e4dd317e23a7930e8595cc",
+  "model_generation_calls": 0,
+  "input_token_counter_calls": 0,
+  "first_compile_failures": [
+    {
+      "task": "W02-1",
+      "slot": "CLP02-W02-1-ALVA",
+      "generation_ordinal": 19,
+      "actual_cumulative_tokens": 146092,
+      "remaining_request_slots": 5,
+      "remaining_token_headroom": 93908,
+      "diagnostic": {
+        "category": "NAME_RESOLUTION",
+        "code": "E_MODULE_002",
+        "message_digest_sha256": "da5cf9418fb3c06bb707fa635468a12f97c4720e2b9ae7cd8d95a57c1b6d9446",
+        "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_MODULE_002\",\"severity\":\"error\",\"module\":\"build.model\",\"message\":\"export 'missing_dependency' is not defined in module 'build.model'\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"build.model\"],\"repairs\":[]}]"
+      },
+      "diagnostic_returned_to_model": false
+    },
+    {
+      "task": "W02-2",
+      "slot": "CLP02-W02-2-ALVA",
+      "generation_ordinal": 23,
+      "actual_cumulative_tokens": 209733,
+      "remaining_request_slots": 1,
+      "remaining_token_headroom": 30267,
+      "diagnostic": {
+        "category": "PARSER_SYNTAX",
+        "code": "E_PARSE_001",
+        "message_digest_sha256": "41acd3e81cf8afd8a7c13f8d8d0a0897364e4b526c6da56bb46399a09d09ba49",
+        "message_excerpt": "[{\"schema_version\":\"1\",\"code\":\"E_PARSE_001\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":386,\"column\":5},\"end\":{\"line\":386,\"column\":5}},\"message\":\"unclosed '(' opened at line 386 col 5\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repairs\":[]}]"
+      },
+      "diagnostic_returned_to_model": false
+    }
+  ],
+  "alva_task_mechanisms": {
+    "W02-1": [
+      "CODE_CONSTRUCTION_GAP",
+      "LATE_ACTION_REPAIR_WINDOW_GAP"
+    ],
+    "W02-2": [
+      "CODE_CONSTRUCTION_GAP",
+      "LATE_ACTION_REPAIR_WINDOW_GAP"
+    ],
+    "W02-3": [
+      "LATE_ACTION_REPAIR_WINDOW_GAP",
+      "BEHAVIORAL_REQUIREMENT_GAP"
+    ]
+  },
+  "overall": "MIXED_MECHANISMS",
+  "causal_proof_claimed": false,
+  "next_research_node": {
+    "choice": "B",
+    "node": "staged-checked-edit study",
+    "design_only": "Compare the unchanged raw-source host with a host policy that requires an immediate ordinary check result after each accepted edit before another edit. Keep tasks, model, budget, source authority, and acceptance fixed; do not auto-repair or synthesize edits.",
+    "rationale": "Both W02-1 and W02-2 first entered an uncompilable state after accepted edits; W02-2 received no model-visible post-edit check, while W02-1 received a diagnostic only after all three edits. W02-3 is separately behavioral, so it should remain a measured control rather than motivating a semantic hint."
+  }
+}

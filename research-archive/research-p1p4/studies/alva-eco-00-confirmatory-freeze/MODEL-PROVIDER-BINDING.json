@@ -1,0 +1,20 @@
+{
+  "schema": "alva.eco-00.model-provider-binding.v1",
+  "status": "FROZEN",
+  "inherited_eff_01_binding_sha256": "b1d0cd23c1ff7a087b85ff16858460aa13305ea7c2115fca776ff09d163fb9e4",
+  "primary_model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "provider_contract": {
+    "responses_endpoint": "https://api.openai.com/v1/responses",
+    "counter_endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "concurrency": 1,
+    "limits": {"requests": 24, "tools": 80, "tokens": 240000, "output": 8192, "bytes": 131072, "wall": 1800, "timeout": 180},
+    "parallel_tool_calls": false,
+    "retry": false,
+    "replacement": false,
+    "completed_response_action_drain": true,
+    "cached_input_deducted": false,
+    "missing_usage_filled_with_zero": false
+  },
+  "provider_contract_canonical_sha256": "11ce622fdc4f9444298ba151cdccbc3486fd3f306c4a6e2a2faaab54886ceaf4"
+}

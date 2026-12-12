@@ -1,0 +1,188 @@
+{
+  "schema": "alva.cl-mech-02.execution-freeze.v1",
+  "status": "FROZEN_READY_FOR_SIX_RUN_EXECUTION",
+  "freeze_commit": "882516f8e568642ba98edbe7a5506344f43306c1",
+  "research_start_commit": "7eab1420b5a1b0404252e39d5d1018d925316593",
+  "core_commit": "2155aee86bc93b824d9ac6c57c51c2f72e519e25",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "binary_sha256": "9358d6f67d66d7ff145d7dcd25040a48cdf517d048f51016f959e3226e9f4215",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "limits": {
+    "max_generation_requests": 24,
+    "max_tool_calls": 80,
+    "total_token_budget": 240000,
+    "max_output_tokens": 8192,
+    "max_request_bytes": 131072,
+    "wall_seconds": 1800,
+    "request_timeout_seconds": 180,
+    "concurrency": 1,
+    "max_post_edit_check_delivery_utf8_bytes": 16384
+  },
+  "tool_surface": [
+    "revision",
+    "read",
+    "search",
+    "edit",
+    "check",
+    "test",
+    "finish"
+  ],
+  "execution_order": [
+    {
+      "ordinal": 1,
+      "id": "CLM02-W02-1-C0",
+      "task": "W02-1",
+      "language": "ALVA",
+      "condition": "C0"
+    },
+    {
+      "ordinal": 2,
+      "id": "CLM02-W02-1-C1",
+      "task": "W02-1",
+      "language": "ALVA",
+      "condition": "C1"
+    },
+    {
+      "ordinal": 3,
+      "id": "CLM02-W02-2-C1",
+      "task": "W02-2",
+      "language": "ALVA",
+      "condition": "C1"
+    },
+    {
+      "ordinal": 4,
+      "id": "CLM02-W02-2-C0",
+      "task": "W02-2",
+      "language": "ALVA",
+      "condition": "C0"
+    },
+    {
+      "ordinal": 5,
+      "id": "CLM02-W02-3-C0",
+      "task": "W02-3",
+      "language": "ALVA",
+      "condition": "C0"
+    },
+    {
+      "ordinal": 6,
+      "id": "CLM02-W02-3-C1",
+      "task": "W02-3",
+      "language": "ALVA",
+      "condition": "C1"
+    }
+  ],
+  "conditions": {
+    "C0": "RAW_EDIT",
+    "C1": "EDIT_PLUS_IMMEDIATE_CHECK"
+  },
+  "bindings": {
+    "studies/cl-pilot-01-raw-source/CONFIG.json": {
+      "sha256": "08c3a5b4a9ce0392a11851c93447fe18c413c348944d64c26f812b93ae205c3f",
+      "bytes": 3490
+    },
+    "studies/cl-pilot-01-raw-source/PREPARATION-FREEZE.json": {
+      "sha256": "ae1c8e409c49b0f921107f79b4c231a7b57e093ce7dbce1e14c702708f2588fb",
+      "bytes": 1864
+    },
+    "studies/cl-pilot-01-raw-source/QUALIFICATION.json": {
+      "sha256": "adf64f917a818b6eaf70d1a81b1b91eb75e914a6cfe44b9d9a971fc64a234349",
+      "bytes": 1054
+    },
+    "studies/cl-pilot-01-raw-source/CROSS-LAYER-VALIDATION.json": {
+      "sha256": "d66f5cca2d0c76bef1867eb7648f61e5831b511ecf905d30d7b276a0770054f9",
+      "bytes": 1076
+    },
+    "studies/cl-pilot-01-raw-source/SLICE-AUDIT.json": {
+      "sha256": "2e8d800af8cd5fd832b965cc6b954290bfd6dc6a12f4a09f0ed084caf9b97266",
+      "bytes": 29395
+    },
+    "studies/cl-pilot-01-raw-source/SYSTEM-PROMPT.txt": {
+      "sha256": "cdf04c83dd7dc7c4a2a88810bc72eb14e02e06c6ed66f6b428558674c829af30",
+      "bytes": 893
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-1.md": {
+      "sha256": "ff5a5b2b9354c22d206c8e5e26d436106892954d4f52ab41d064b8ce1d7dce74",
+      "bytes": 673
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-2.md": {
+      "sha256": "9caa7215b6ee01d89d2f79d6664203849228467d47bb73d4b3fd86ce95a27ae7",
+      "bytes": 721
+    },
+    "studies/cl-pilot-01-raw-source/TASK-W02-3.md": {
+      "sha256": "ec15a4df6855ee62bd4cbd17ac5a4a711f1eb177effb4902a920389483d1d3bb",
+      "bytes": 798
+    },
+    "studies/cl-pilot-01-raw-source/prepare.py": {
+      "sha256": "b22079640df21458c3213ee493525f0fcd0bbb26201e28b6dede06ec00a19784",
+      "bytes": 12650
+    },
+    "studies/cl-pilot-01-raw-source/unified_workbench.py": {
+      "sha256": "91727cb1f174904c3311b97c4e40b8ad4d703418e8c07a82af7a68980eead16a",
+      "bytes": 11023
+    },
+    "studies/cl-pilot-01-host-repair-01/host_repair.py": {
+      "sha256": "2bfd863f5ac0d69f5095bed3bbf029bdfa37102df4bec7c14ec386e37297f49b",
+      "bytes": 3261
+    },
+    "studies/cl-pilot-01-host-repair-01/VALIDATION.json": {
+      "sha256": "23c9ce58492717f3d6b7db4ee8ecd70a50bcfc3d134377fc6bd764e16b02113d",
+      "bytes": 1103
+    },
+    "studies/cl-pilot-02-raw-source/CONFIG.json": {
+      "sha256": "2933cfd260b6f6da437f2dc7269669ba3df1ce4e1457c323481e0ce4c0952825",
+      "bytes": 4087
+    },
+    "studies/wf-02-common-workflow-repair/budget.py": {
+      "sha256": "69e37d361b1f466d6da41e443ac23812e3073b668b9e0fa97d107d5bd91ab7d8",
+      "bytes": 4789
+    },
+    "studies/wf-02-tool-result-delivery-repair/workflow.py": {
+      "sha256": "ff3eae72cb9e6c94314cfd5d6d735f016b3dba9a243090d9a2e6dd38e8ff8ed4",
+      "bytes": 2244
+    },
+    "studies/cl-mech-01-pilot-failure-mechanism-audit/EDIT-REPLAY.json": {
+      "sha256": "67b82370ad94a1ffe5c86b82a6eb368cba225384696514fff82b791a0d073cb4",
+      "bytes": 11266
+    },
+    "studies/cl-mech-01-pilot-failure-mechanism-audit/MECHANISM-AUDIT.json": {
+      "sha256": "8af65bc50b2d2e4b5087cd8151e2bf04311bff6a7f8eb3723b3fb4928c8d1142",
+      "bytes": 2873
+    },
+    "studies/cl-mech-01-pilot-failure-mechanism-audit/VALIDATION.json": {
+      "sha256": "2776281a95d3d47b5c0e60178a4cbfb34917fd14308d7d917209e6f95843d822",
+      "bytes": 998
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/CONFIG.json": {
+      "sha256": "7d18e44fae5dd3c12c60f599bd1f0807b4322debf50fe823e7fe27b3688693f9",
+      "bytes": 2047
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/ZERO-MODEL-VALIDATION.json": {
+      "sha256": "c4fec710f8ec9521d45627f205a931fc965867af221cee9e0ccd9a036fb969f5",
+      "bytes": 2891
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/post_edit_check.py": {
+      "sha256": "f0a2872027959163fcf3b54ae8a3e94877ff5cab9fa8c3e4ab5dac9600aacbcb",
+      "bytes": 3353
+    },
+    "studies/cl-mech-02-immediate-post-edit-check/run_slot.py": {
+      "sha256": "3846c5ac93a2598d70b9629d3d7d6e9124aad076be047a2ccb6de70821d6320a",
+      "bytes": 18702
+    }
+  },
+  "classification_rule": {
+    "CHECK_DELIVERY_IMPROVES_CONSTRUCTION_CLOSURE": "At least one of W02-1/W02-2 changes from final check non-PASS in C0 to PASS in C1, neither changes from PASS to non-PASS, and delivered automatic diagnostics are evidenced.",
+    "CHECK_DELIVERY_INSUFFICIENT_LATE_ACTION_DOMINATES": "No W02-1/W02-2 final-check gain, delivered automatic diagnostics are evidenced, and both C1 construction tasks first accept an edit at request ordinal >=19 or with <=5 request slots remaining.",
+    "CHECK_DELIVERY_NO_CONSTRUCTION_SIGNAL": "Neither C1 construction task has both an accepted edit and an automatic diagnostic evidenced in the next model request.",
+    "MIXED_CHECK_DELIVERY_EFFECT": "All other complete, interpretable six-slot outcomes, including mixed gain/regression patterns."
+  },
+  "interpretation_boundaries": {
+    "developmental_only": true,
+    "significance_test": false,
+    "python_comparison": false,
+    "language_change": false,
+    "w02_3_behavioral_control": true
+  },
+  "model_generation_calls_before_freeze": 0,
+  "input_token_counter_calls_before_freeze": 0
+}

@@ -1,0 +1,63 @@
+{
+  "I1": [
+    {
+      "function": "demo.app.run",
+      "kind": "effect",
+      "new": "io",
+      "old": "pure"
+    },
+    {
+      "function": "demo.logic.compute",
+      "kind": "effect",
+      "new": "io",
+      "old": "pure"
+    }
+  ],
+  "I2": [
+    {
+      "function": "demo.logic.compute",
+      "kind": "precondition",
+      "new": 2,
+      "old": 0
+    }
+  ],
+  "Tstar_read_during_intention_derivation": false,
+  "classification": "CONFLICTS",
+  "conflict_truth_read_during_derivation": false,
+  "construction_builder_imported": false,
+  "logical_aliases": {},
+  "reference_read": false,
+  "schema_version": "ss3-v2-r1-independent-intention-oracle-v1",
+  "state_evaluations": {
+    "P0": {
+      "I1": false,
+      "I2": false,
+      "canonical_sha256": "e88272467f50fd5235893d7f5189e5318b89267b0a51e74a9a598c5918f00423"
+    },
+    "T1": {
+      "I1": true,
+      "I2": false,
+      "canonical_sha256": "e2533d1faa5f69ccffbad589aadecb8300d8f2203db67f09ccdbf6b5ade917c7"
+    },
+    "T1_T2": {
+      "I1": false,
+      "I2": true,
+      "canonical_sha256": "1a85458437da7691a1c1ab78f4deac8e59c17daad9210e1d29f1d5224f2a5ed9"
+    },
+    "T2": {
+      "I1": false,
+      "I2": true,
+      "canonical_sha256": "1a85458437da7691a1c1ab78f4deac8e59c17daad9210e1d29f1d5224f2a5ed9"
+    },
+    "T2_T1": {
+      "I1": true,
+      "I2": false,
+      "canonical_sha256": "e2533d1faa5f69ccffbad589aadecb8300d8f2203db67f09ccdbf6b5ade917c7"
+    },
+    "Tstar": {
+      "I1": true,
+      "I2": true,
+      "canonical_sha256": "35b75d63fef45e856df2e43a61dc758361196fc4c1148e784368058171600a57"
+    }
+  }
+}

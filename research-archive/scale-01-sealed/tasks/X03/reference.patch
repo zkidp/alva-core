@@ -1,0 +1,13 @@
+--- a/core/build_system/src/engine.alva
++++ b/core/build_system/src/engine.alva
+@@ -16,3 +16,8 @@
+ fn build_all(root: string, pkgs: vec<build.model.Package>, order: vec<string>) -> result<vec<build.model.Package>, string> eff io { ok(for i in range(0, len(order)) with out: vec<build.model.Package> = pkgs { let name = get(order, i); let found = build.model.find_package(out, name); let b = build_one(root, unwrap(found), out)?; let with_deps = record_dep_outputs(b, out); build.store.save_package(root, with_deps)?; for j in range(0, len(out)) with rebuilt: vec<build.model.Package> = vec<build.model.Package>[] { let p = get(out, j); if p.name == name { append(rebuilt, with_deps) } else { append(rebuilt, p) } } }) }
+-fn build_report(order: vec<string>, built: vec<build.model.Package>) -> string pure { for i in range(0, len(order)) with report: string = "" { let name = get(order, i); let f = build.model.find_package(built, name); concat(report, concat(build.model.report_line(unwrap(f)), "\n")) } }
+-fn run_build(root: string) -> result<string, string> eff io { build.store.ensure_dirs(root)?; let pkgs0 = load_manifests(root)?; let pkgs = merge_state(root, pkgs0)?; if build.model.has_cycle(pkgs) { err("cycle detected in build graph") } else { let order = build.model.topo_order(pkgs)?; let built = build_all(root, pkgs, order)?; ok(build_report(order, built)) } }
++fn build_report(order: vec<string>, built: vec<build.model.Package>, show_hash: bool) -> string pure { for i in range(0, len(order)) with report: string = "" { let name = get(order, i); let f = build.model.find_package(built, name); 
++    let p = unwrap(f);
++    let line = build.model.report_line(p);
++    let displayed = if show_hash { concat(line, concat(" ", p.output_hash)) } else { line };
++    concat(report, concat(displayed, "\n")) } }
++fn run_build(root: string) -> result<string, string> eff io { build.store.ensure_dirs(root)?; let pkgs0 = load_manifests(root)?; let pkgs = merge_state(root, pkgs0)?; if build.model.has_cycle(pkgs) { err("cycle detected in build graph") } else { let order = build.model.topo_order(pkgs)?; let built = build_all(root, pkgs, order)?; let mode = build.fs.env_string("ALVA_BUILD_REPORT", "");
++    ok(build_report(order, built, mode == "hash")) } }

@@ -1,0 +1,139 @@
+module commerce.billing version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Invoice, Line, Credit, Quote, make_line, line_total, quote, settle, receipt, summary, smoke;
+type Line = record { sku: string, quantity: i64, unit_price: i64, discount_bps: i64, taxable: bool };
+type Credit = record { reference: string, amount: i64, used: bool };
+type Invoice = record { number: string, customer: string, currency: string, lines: vec<Line>, credits: vec<Credit>, paid: i64, cancelled: bool };
+type Quote = record { subtotal: i64, discount: i64, tax: i64, credits: i64, total: i64, balance: i64 };
+fn make_line(sku: string, quantity: i64, price: i64) -> result<Line, string> pure {
+  if sku == "" { err("sku required") } else {
+    if quantity <= 0 { err("quantity must be positive") } else {
+      if price < 0 { err("negative unit price") } else {
+        ok(Line { sku: sku, quantity: quantity, unit_price: price, discount_bps: 0, taxable: true })
+      }
+    }
+  }
+}
+fn gross(line: Line) -> i64 pure { line.quantity * line.unit_price }
+fn discount(line: Line) -> i64 pure { gross(line) * line.discount_bps / 10000 }
+fn line_total(line: Line) -> i64 pure { gross(line) - discount(line) }
+fn validate_line(line: Line) -> result<nil, string> pure {
+  if line.sku == "" { err("sku required") } else {
+    if line.quantity <= 0 || line.unit_price < 0 { err("invalid amount") } else {
+      if line.quantity > 1000000 || line.unit_price > 100000000 { err("amount limit") } else {
+        if line.discount_bps < 0 || line.discount_bps > 10000 { err("invalid discount") } else { ok(nil) }
+      }
+    }
+  }
+}
+fn validate_invoice(invoice: Invoice) -> result<nil, string> pure {
+  if invoice.number == "" || invoice.customer == "" { err("identity required") } else {
+    if invoice.currency != "AUD" && invoice.currency != "USD" && invoice.currency != "EUR" { err("unsupported currency") } else {
+      if invoice.paid < 0 { err("negative payment") } else {
+        for i in range(0, len(invoice.lines)) with checked: result<nil, string> = ok(nil) {
+          checked?;
+          validate_line(get(invoice.lines, i))
+        }
+      }
+    }
+  }
+}
+fn subtotal(lines: vec<Line>) -> i64 pure {
+  for i in range(0, len(lines)) with amount: i64 = 0 { amount + gross(get(lines, i)) }
+}
+fn discount_total(lines: vec<Line>) -> i64 pure {
+  for i in range(0, len(lines)) with amount: i64 = 0 { amount + discount(get(lines, i)) }
+}
+fn tax_total(lines: vec<Line>, rate: i64) -> i64 pure {
+  for i in range(0, len(lines)) with amount: i64 = 0 {
+    let line = get(lines, i);
+    amount + if line.taxable { (line_total(line) * rate + 5000) / 10000 } else { 0 }
+  }
+}
+fn credit_total(credits: vec<Credit>) -> result<i64, string> pure {
+  for i in range(0, len(credits)) with amount: result<i64, string> = ok(0) {
+    let previous = amount?;
+    let credit = get(credits, i);
+    if credit.amount < 0 || credit.reference == "" { err("invalid credit") } else {
+      ok(previous + if credit.used { 0 } else { credit.amount })
+    }
+  }
+}
+fn quote(invoice: Invoice, rate: i64) -> result<Quote, string> pure {
+  validate_invoice(invoice)?;
+  if rate < 0 || rate > 10000 { err("invalid tax rate") } else {
+    if invoice.cancelled { err("invoice cancelled") } else {
+      let sub = subtotal(invoice.lines);
+      let discounts = discount_total(invoice.lines);
+      let tax = tax_total(invoice.lines, rate);
+      let credits = credit_total(invoice.credits)?;
+      let net = sub - discounts + tax;
+      let applied = if credits > net { net } else { credits };
+      let total = net - applied;
+      let balance = if invoice.paid > total { 0 } else { total - invoice.paid };
+      ok(Quote { subtotal: sub, discount: discounts, tax: tax, credits: applied, total: total, balance: balance })
+    }
+  }
+}
+fn settle(invoice: Invoice, payment: i64, rate: i64) -> result<Invoice, string> pure {
+  let totals = quote(invoice, rate)?;
+  if payment <= 0 { err("payment must be positive") } else {
+    if payment > totals.balance { err("overpayment") } else {
+      ok(Invoice { ..invoice, paid: invoice.paid + payment })
+    }
+  }
+}
+fn add_credit(invoice: Invoice, reference: string, amount: i64) -> result<Invoice, string> pure {
+  if amount <= 0 || reference == "" { err("invalid credit") } else {
+    let exists = any credit in invoice.credits { credit.reference == reference };
+    if exists { err("duplicate credit") } else {
+      ok(Invoice { ..invoice, credits: append(invoice.credits, Credit { reference: reference, amount: amount, used: false }) })
+    }
+  }
+}
+fn add_line(invoice: Invoice, line: Line) -> result<Invoice, string> pure {
+  validate_line(line)?;
+  if invoice.cancelled || invoice.paid > 0 { err("invoice locked") } else {
+    ok(Invoice { ..invoice, lines: append(invoice.lines, line) })
+  }
+}
+fn cancel(invoice: Invoice) -> result<Invoice, string> pure {
+  if invoice.paid > 0 { err("refund required") } else { ok(Invoice { ..invoice, cancelled: true }) }
+}
+fn status(invoice: Invoice, rate: i64) -> string pure {
+  if invoice.cancelled { "cancelled" } else {
+    let totals = quote(invoice, rate);
+    if !is_ok(totals) { "invalid" } else {
+      if unwrap(totals).balance == 0 { "paid" } else { if invoice.paid > 0 { "partial" } else { "open" } }
+    }
+  }
+}
+fn receipt(invoice: Invoice, rate: i64) -> store.model.RouteResult pure {
+  let totals = quote(invoice, rate);
+  if is_ok(totals) {
+    store.model.text_response(200, to_bytes(concat(invoice.number, concat(":", to_string(unwrap(totals).total)))))
+  } else { store.model.text_response(422, to_bytes(@err_value(totals))) }
+}
+fn summary(package: build.model.Package, invoice: Invoice) -> string pure {
+  concat(package.name, concat(":", concat(build.model.state_label(package.state), concat(":", invoice.number))))
+}
+fn fixture() -> Invoice pure {
+  Invoice { number: "INV-1", customer: "customer-a", currency: "AUD",
+    lines: vec<Line>[Line { sku: "part", quantity: 2, unit_price: 1250, discount_bps: 1000, taxable: true }],
+    credits: vec<Credit>[], paid: 0, cancelled: false }
+}
+fn smoke() -> bool pure {
+  let totals = quote(fixture(), 1000);
+  is_ok(totals) && unwrap(totals).total == 2475 && status(fixture(), 1000) == "open"
+}
+test rounding { smoke() }
+test partial_payment { unwrap(settle(fixture(), 1000, 1000)).paid == 1000 }
+test overpayment { !is_ok(settle(fixture(), 3000, 1000)) }
+test credit_cap { unwrap(quote(unwrap(add_credit(fixture(), "voucher", 5000)), 1000)).total == 0 }
+test no_duplicate_credit { !is_ok(add_credit(unwrap(add_credit(fixture(), "voucher", 1)), "voucher", 2)) }
+test invalid_discount { !is_ok(validate_line(Line { sku: "x", quantity: 1, unit_price: 1, discount_bps: 10001, taxable: false })) }
+test paid_locked { !is_ok(add_line(unwrap(settle(fixture(), 1, 1000)), unwrap(make_line("new", 1, 10)))) }
+test cancellation { status(unwrap(cancel(fixture())), 1000) == "cancelled" }
+test negative_tax { !is_ok(quote(fixture(), 0 - 1)) }
+test response { receipt(fixture(), 1000).status == 200 }

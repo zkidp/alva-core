@@ -1,0 +1,105 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0073",
+ "diagnostics": {
+  "E_AEP_": 32,
+  "E_AEP_001": 5,
+  "E_AEP_002": 55,
+  "E_AEP_003": 1,
+  "E_AEP_004": 9,
+  "E_AEP_005": 1,
+  "E_AEP_006": 1,
+  "E_AEP_007": 2,
+  "E_AEP_BAD_JSON": 3,
+  "E_AEP_BAD_REQUEST": 5,
+  "E_AEP_CONFLICT": 5,
+  "E_AEP_CYCLE": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 20,
+  "E_AEP_LOCK_TIMEOUT": 5,
+  "E_AEP_NO_TRANSACTION": 9,
+  "E_AEP_OP": 37,
+  "E_AEP_SCHEMA": 2,
+  "E_AEP_STALE_REVISION": 3,
+  "E_AEP_U": 1,
+  "E_AEP_UNKNOWN_TOOL": 232,
+  "E_AIR_CYCLE": 8,
+  "E_AIR_DANGLING_CHILD": 5,
+  "E_AIR_INPUT": 5,
+  "E_AIR_INVARIANT": 2,
+  "E_CALL_001": 2,
+  "E_CALL_001E_CALL_002E_CALL_003": 6,
+  "E_CALL_002": 4,
+  "E_CALL_003": 3,
+  "E_DIAG": 10,
+  "E_EFFECT_002": 1,
+  "E_EXPERIMENTAL_A1": 14,
+  "E_EXPERIMENTAL_A1E_AEP_UNKNOWN_TOOL": 5,
+  "E_EXTERNI": 3,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H08_CHECKSUM": 2,
+  "E_H08_MALFORMED": 8,
+  "E_H08_UNKNOWN_SCENARIO": 4,
+  "E_MODULE_004": 2,
+  "E_NAME_001": 1,
+  "E_NAME_003E_RECORD_UPDATE_EMPTYE_RECORD_UPDATE_DUPLICATE_FIELDE_RECORD_UPDATE_UNKNOWN_FIELDE_RECORD_UPDATE_TYPE_MISMATCH": 1,
+  "E_PARSE_002E_PARSE_003E_PARSE_004E_PARSE_005E_PARSE_006E_PARSE_001": 2,
+  "E_PARSE_002E_PARSE_003E_PARSE_005E_PARSE_006E_PARSE_001": 5,
+  "E_PARSE_004": 3,
+  "E_QUERY_TARGET_MISSING": 3,
+  "E_RECO": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_RECORD_UPDATE_EMPTY": 5,
+  "E_RECORD_UPDATE_TYPE_MISSING": 3,
+  "E_STORAGE_002": 18,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_TYPE_001": 2,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 35389 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data 2>&1 | head -1'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 35389 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data 2>&1 | head -1'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":798,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"46306fe7949cf886830b94c8c7a7c11559d4f0598da1b27f02d55d27a96e3839\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 35389 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data 2>&1 | head -1'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 35389 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data 2>&1 | head -1'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":859,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"revision\":\"46306fe7949cf886830b94c8c7a7c11559d4f0598da1b27f02d55d27a96e3839\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 35389 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data 2>&1 | head -1 && python3 /opt/alva/aep.py --port 35389 inspect_entity entity=module:TASKID.snapshot | python3 -c 'import json,sys; d=json.load(sys.stdin)[\\\"result\\\"]; print(\\\"e",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc \"python3 /opt/alva/aep.py --port 35389 add_function module=TASKID.snapshot name=fs.sha256 returns=string params=data 2>&1 | head -1 && python3 /opt/alva/aep.py --port 35389 inspect_entity entity=module:TASKID.snapshot | python3 -c 'import json,sys; d=json.load(sys.stdin)[\\\"result\\\"]; print(\\\"e",
+    "out": "externs: 6\nfunctions: 10\n"
+   }
+  ]
+ },
+ "n_items": 1641,
+ "task_text": "# Task: TASKID \u2014 Snapshot store: persistence protocol evolution with derived integrity metadata\n\n> Held-out RFC suite \u00b7 Shape: Persistence/schema (2/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic snapshot store (single\nmodule `TASKID.snapshot`). It persists a key/value file under\n`<root>/snapshot.txt`:\n\n```text\npayload=<text>\n```\n\n`save(root, payload)` writes the file; `load(root)` reads it back and returns\nthe payload. The program is driven by `H08_SCENARIO` / `H08_ROOT` /\n`H08_PAYLOAD` environment variables and prints deterministic lines.\n\n## Required change\n\nEvolve the **persistence protocol** by adding derived integrity metadata \u2014 a\n`checksum` line computed from the payload \u2014 while keeping the business state\n**unchanged** (the checksum is not a business field):\n\n```text\npayload=<text>\nchecksum=<sha256(payload)>\n```\n\nRequirements:\n\n- `save` writes the payload line **and** a derived `checksum` line\n  (`sha256` of the payload);\n- `load` validates the checksum: a mismatch must fail with an explicit error\n  whose text starts with `E_H08_CHECKSUM:`;\n- v1 files (payload line only, no checksum) must still load correctly\n  (backward compatibility);\n- loading a v1 file and then saving it must **upgrade on write** (the saved\n  file gains the checksum line);\n- malformed persistence (duplicate payload line, duplicate checksum line,\n  missing payload) must fail with an explicit error whose text starts with\n  `E_H08_MALFORMED:`;\n- the application-visible state must not expose the checksum, and the\n  observable projection (`PAYLOAD=...`) must be unchanged.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios with seeded\nfiles: normal save/load, v1-format compatibility, upgrade-on-write,\nchecksum-mismatch rejection, malformed-file rejection, and projection\nstability.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": true,
+ "trajectory_counts": {
+  "ABORT": 20,
+  "CHECK": 4,
+  "CONSTRUCT": 136,
+  "INSPECT": 206,
+  "MUTATE": 166,
+  "OTHER": 432
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "OTHER"
+ ],
+ "verifier_outcome": false
+}

@@ -1,0 +1,82 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0029",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CONSTRUCTION_INCOMPLETE": 1,
+  "E_AEP_CONSTRUCTION_NO_SOURCE": 1,
+  "E_AEP_CONSTRUCTION_TYPE_MISMATCH": 2,
+  "E_AEP_CONSTRUCTION_UNKNOWN_KIND": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_AMBIGUOUS": 1,
+  "E_AEP_ENTITY_KIND_MISMATCH": 2,
+  "E_AEP_ENTITY_NOT_FOUND": 4,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 2,
+  "E_AEP_OPERAND_AMBIGUOUS": 2,
+  "E_AEP_OPERAND_NOT_FOUND": 2,
+  "E_AEP_OPERAND_STALE": 2,
+  "E_AEP_OPERAND_TYPE_MISMATCH": 2,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 1,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_STORAGE_002": 14,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_T15_BAD_AMOUNT": 6,
+  "E_T15_BAD_ID": 6,
+  "E_T15_EMPTY_BODY": 6,
+  "E_T15_OVER_LIMIT": 6,
+  "E_T15_REJECT": 9,
+  "E_T15_UNKNOWN_SCENARIO": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44923 replace_expression parent=665b38c7 child=3b3d23407036bfda252099a329f45c716c364979c9e536cfe79796b83c9e2255 position=then'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44923 replace_expression parent=665b38c7 child=3b3d23407036bfda252099a329f45c716c364979c9e536cfe79796b83c9e2255 position=then'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":25,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"665b38c7299e67f1c31562fa7a828276fe462fe0da9f8ee854875acfddb0f1d3\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44923 replace_expression parent=d24430ff child=2127403f4aff8168db43097588f636d14cd35cdac68a0d44c98dcf7bea605f7a position=then'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44923 replace_expression parent=d24430ff child=2127403f4aff8168db43097588f636d14cd35cdac68a0d44c98dcf7bea605f7a position=then'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":26,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"d24430ffe36920737ebe7de80c97c6f7ef7b90aed317e0e2ab174dbe227357e5\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44923 replace_expression parent=600ea959 child=a8b93cb0ab53c5b11b9aa5d04a06ebf5de9c0fbd9c3516c7184a2c513009d53f position=then'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 44923 replace_expression parent=600ea959 child=a8b93cb0ab53c5b11b9aa5d04a06ebf5de9c0fbd9c3516c7184a2c513009d53f position=then'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":27,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"600ea959257e9a91076ce15497f351e004493d7588308fc21bb97d49851adac4\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 127,
+ "task_text": "# Task: TASKID \u2014 Claim validation: split one rejection into a distinct error taxonomy\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: error taxonomy evolution.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic insurance-claim module\n(`TASKID.claim`). Claims have an `id`, a `body`, and an `amount`. The current\n`check` rejects any invalid claim with a single generic error\n`E_T15_REJECT`; valid claims pass. `process` runs a list of claims and\nprints `OK <id>` or `REJECT <id> <error>` per claim. It is driven by\n`T15_SCENARIO`.\n\nInvalid means: empty id, empty body, `amount < 1`, or `amount > 1000`.\n\n## Required change\n\nReplace the single generic error with a **distinct error taxonomy** that\npreserves the failure class through propagation:\n\n```text\nempty id       -> E_T15_BAD_ID\nempty body     -> E_T15_EMPTY_BODY\namount < 1     -> E_T15_BAD_AMOUNT\namount > 1000  -> E_T15_OVER_LIMIT\n```\n\nEach rejected claim must print its specific class (no collapsing), valid\nclaims must still print `OK <id>`, and the `OK` / `REJECT <id> <error>`\nformats must not change.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T15_SCENARIO` and checks exact output lines: preserved valid-claim\nbehavior and the four distinct rejection classes propagating through the\ncaller.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 16,
+  "INSPECT": 26,
+  "MUTATE": 8,
+  "OTHER": 2
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

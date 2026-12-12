@@ -1,0 +1,25 @@
+{
+  "schema_version": "alva-substrate-v2-qualification-harness-portability-erratum-v1",
+  "status": "PROSPECTIVE_BEFORE_RUN_02",
+  "run_01_result_raw_sha256": "8690c6a5f9e51d4dcd498a61962027d3f19a3a68b67f10043206dfb6bf7731a4",
+  "run_01_disposition": "HOLD_COMMON_SUBSTRATE_QUALIFICATION",
+  "run_01_findings": {
+    "identity_gate": "PASS",
+    "SS2": "HARNESS_PORTABILITY_FAILURE: historical validator requires Windows WSL and .git metadata; Git archive also normalized a CRLF-bound frozen JSON",
+    "SS3": "SUBSTANTIVE_REPLAY_HOLD: M4/M5 crash failpoint process did not exit within 10 seconds; M1-M3 and M6-M12 passed",
+    "SS1_V2": "HARNESS_SCOPE_FAILURE: whole MCP suite entered unrelated native-build fixture; isolated production text_patch_fixture passed independently"
+  },
+  "authorized_narrow_changes": [
+    "transfer SS2 frozen working-tree bytes rather than Git-normalized archive bytes",
+    "replace host-specific SS2 finalizer probes with frozen component tests plus independent 40-case check validation",
+    "invoke only the production transactional-text fixture for SS1-V2"
+  ],
+  "not_changed": [
+    "candidate binary bytes or hash",
+    "core source archive",
+    "SS3 M1-M12 runner or gate criteria",
+    "SS1/SS2/SS3 scientific design",
+    "historical frozen evidence"
+  ],
+  "model_calls": 0
+}

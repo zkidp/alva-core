@@ -1,0 +1,132 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "ea66af0e56d35d59fdadd004ed4a48217540d4e5a319abce491ee664bdd5c5ab",
+  "authoritative_title_sha256": "6b542da8556d36929df857f7f5d2b4ddf93ae6c987412b563f0f183726b8e632",
+  "bundle_manifest_sha256": "beeec921f3ee57c1c61fee9107994168e85fde9b8668b8a498ef799766e0fb98",
+  "candidate_id": "C092",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Provide a simple switch to enable throttling.",
+          "source": "body"
+        }
+      ],
+      "modality": "proposal goal",
+      "obligation_id": "W078-O01",
+      "proposition": "Provide a deterministic optional switch for retry throttling.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Ensure **fail-fast behavior** when throttled (skip retries, return the error immediately).",
+          "source": "body"
+        }
+      ],
+      "modality": "required proposed behavior",
+      "obligation_id": "W078-O02",
+      "proposition": "When throttled, skip retries and immediately return the error.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 3,
+      "evidence_spans": [
+        {
+          "exact_text": "Automatically **refill retry capacity on success**, enabling retries again as health improves.",
+          "source": "body"
+        }
+      ],
+      "modality": "required proposed behavior",
+      "obligation_id": "W078-O03",
+      "proposition": "Refill retry capacity on success so retries recover as health improves.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_OBLIGATIONS_ALL_GATES_DETERMINATE_NO_OR_NOT_APPLICABLE",
+  "domain": "API/error semantics",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "DETERMINATE_NO",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W078-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Provide a deterministic optional switch for retry throttling.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Provide a deterministic optional switch for retry throttling.",
+        "MISSING_STATE_SPACE": "The authoritative text determines enough of this dimension for the stated obligation: Provide a deterministic optional switch for retry throttling.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Provide a deterministic optional switch for retry throttling."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W078-O02",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: When throttled, skip retries and immediately return the error.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: When throttled, skip retries and immediately return the error.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: When throttled, skip retries and immediately return the error."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "DETERMINATE_NO",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W078-O03",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Refill retry capacity on success so retries recover as health improves.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Refill retry capacity on success so retries recover as health improves.",
+        "MISSING_STATE_SPACE": "The authoritative text determines enough of this dimension for the stated obligation: Refill retry capacity on success so retries recover as health improves.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Refill retry capacity on success so retries recover as health improves."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 153,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "avast/retry-go",
+  "repository_id": 98185104,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Provide a deterministic optional switch for retry throttling.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W078-O01",
+    "W078-O02",
+    "W078-O03"
+  ],
+  "workload_id": "W078"
+}

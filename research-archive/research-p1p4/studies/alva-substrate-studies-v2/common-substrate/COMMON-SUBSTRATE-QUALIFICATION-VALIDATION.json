@@ -1,0 +1,23 @@
+{
+  "schema_version": "alva-substrate-v2-common-qualification-validation-v1",
+  "status": "VALIDATED_HOLD",
+  "checks": {
+    "result_raw_sha256": true,
+    "identity_gate_pass": true,
+    "one_exact_binary": true,
+    "ss2_pass_40_cases": true,
+    "ss1_v2_pass_8_cases": true,
+    "ss3_exactly_m4_m5_hold": true,
+    "ss3_other_ten_pass": true,
+    "overall_hold": true,
+    "no_historical_overwrite": true,
+    "no_candidate_content": true,
+    "zero_model_calls": true,
+    "pilot_not_started": true,
+    "formal_not_authorized": true
+  },
+  "failure_count": 0,
+  "operative_hold": "HOLD_SS3_M5_CRASH_FAILPOINT_UNAVAILABLE_IN_CANONICAL_BINARY",
+  "claim_boundary": "SS1-V2 and SS2 common paths qualify on the canonical binary. The frozen SS3 runner records M4 and M5 as failed because both consume one combined focused-test return code; an isolated strict-stale replay passes, while crash failpoint exit fails. Cross-study qualification remains open on M5.",
+  "model_calls": 0
+}

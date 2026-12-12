@@ -1,0 +1,74 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0011",
+ "diagnostics": {
+  "E_AEP_": 26,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 3,
+  "E_AEP_NO_TRANSACTION": 10,
+  "E_AEP_OP": 3,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 43,
+  "E_AIR_DANGLING_CHILD": 1,
+  "E_AIR_INPUT": 3,
+  "E_CALL_002": 2,
+  "E_EXPERIMENTAL_A1": 1,
+  "E_FLAG_BACKUP_SEMANTICS": 3,
+  "E_H05_STATE": 4,
+  "E_H05_UNKNOWN_SCENARIO": 3,
+  "E_PARSE_004": 1,
+  "E_RECORD_SCHEMA_INCOMPLETE": 1,
+  "E_STORAGE_002": 8,
+  "E_STORAGE_003": 4,
+  "E_STORAGE_004": 1,
+  "E_VALUE": 2
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41811 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=c0752f3a515f3a7e99d5984be6798b97d7a9aa68168bb3c513c8979021ea8f57 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41811 replace_expression parent=098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973 child=c0752f3a515f3a7e99d5984be6798b97d7a9aa68168bb3c513c8979021ea8f57 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":159,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"098df3ea240bf7e4932ad1c1c3338f56cef1c6e5be5ee37d2aa2556f33f4d973\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41811 replace_expression parent=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 child=41e263ac40eafc8d070368758f54a76eb821bcef58da04145cef9145007924a4 position=body'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41811 replace_expression parent=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 child=41e263ac40eafc8d070368758f54a76eb821bcef58da04145cef9145007924a4 position=body'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":163,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41811 replace_expression parent=4a9e414fe28568e19677dd5648c952c4515eb23fc589bae3f2fd9e6b6b580948 child=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 position=step'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 41811 replace_expression parent=4a9e414fe28568e19677dd5648c952c4515eb23fc589bae3f2fd9e6b6b580948 child=9467d52e47e3693c5fc781e4f93167fffb05fb872788af8ff45c1a778de88053 position=step'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":164,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"4a9e414fe28568e19677dd5648c952c4515eb23fc589bae3f2fd9e6b6b580948\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 275,
+ "task_text": "# Task: TASKID \u2014 Staged job: tighten the transition graph\n\n> Held-out RFC suite \u00b7 Shape: State-machine invariant (1/2).\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic staged-job program (single\nmodule). A job has a status from `Planned / Prepared / Executed / Cancelled`\nand three operations: `prepare`, `execute`, `cancel`. The current rules are\n**looser** than the required contract (e.g., a planned job can be executed\ndirectly, a cancelled job can be prepared again, and a terminal job can be\ncancelled). There is no persistence, no wall-clock dependency, and no restart\nlogic.\n\nThe program is driven by the environment variable `H05_SCENARIO` and prints\ndeterministic lines.\n\n## Required change\n\nTighten the transition graph to exactly:\n\n```text\nprepare:  Planned  -> Prepared\nexecute:  Prepared -> Executed\ncancel:   Planned  -> Cancelled\n          Prepared -> Cancelled\n```\n\nwith the invariants:\n\n- `Executed` and `Cancelled` are **terminal** \u2014 no operation may move out of\n  them (no prepare, no execute, no cancel);\n- a `Planned` job may not be executed directly;\n- a `Cancelled` job may not be prepared;\n- an `Executed` job may not be cancelled;\n- any illegal transition must fail with an explicit error whose text starts\n  with `E_H05_STATE:` and names the operation and the source state.\n\nDo not add fields, do not add states, do not touch persistence or restart.\nExisting legal behavior must be preserved exactly (same outputs for the same\ninputs).\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios and checks\nexact output lines: the legal paths, the full illegal-transition matrix\n(including terminal states), and the explicit error format.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "ABORT": 2,
+  "CHECK": 6,
+  "CONSTRUCT": 24,
+  "INSPECT": 86,
+  "MUTATE": 22,
+  "OTHER": 10
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

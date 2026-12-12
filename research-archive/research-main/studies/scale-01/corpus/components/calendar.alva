@@ -1,0 +1,141 @@
+module operations.calendar version "1";
+dep build.model "0.8.0-dev";
+dep store.model "0.1.0";
+export Interval, Booking, Calendar, overlap, validate, book, cancel, next_slot, utilization, smoke;
+type Interval = record { start: i64, end: i64 };
+type Booking = record { id: string, resource: string, owner: string, interval: Interval, units: i64, cancelled: bool };
+type Calendar = record { resources: map<string, i64>, bookings: vec<Booking>, revision: i64 };
+type Recurrence = record { id: string, resource: string, owner: string, first: i64, duration: i64, every: i64, count: i64, units: i64 };
+fn overlap(left: Interval, right: Interval) -> bool pure { left.start < right.end && right.start < left.end }
+fn intersection(left: Interval, right: Interval) -> i64 pure {
+  let start = if left.start > right.start { left.start } else { right.start };
+  let end = if left.end < right.end { left.end } else { right.end };
+  if end > start { end - start } else { 0 }
+}
+fn validate(interval: Interval) -> result<nil, string> pure {
+  if interval.start < 0 || interval.end <= interval.start { err("invalid interval") } else { ok(nil) }
+}
+fn exists(calendar: Calendar, id: string) -> bool pure { any booking in calendar.bookings { booking.id == id } }
+fn resource_capacity(calendar: Calendar, resource: string) -> result<i64, string> pure {
+  if contains(calendar.resources, resource) { ok(unwrap(lookup(calendar.resources, resource))) } else { err("unknown resource") }
+}
+fn used_at(calendar: Calendar, resource: string, at: i64) -> i64 pure {
+  for i in range(0, len(calendar.bookings)) with units: i64 = 0 {
+    let booking = get(calendar.bookings, i);
+    units + if !booking.cancelled && booking.resource == resource && booking.interval.start <= at && booking.interval.end > at { booking.units } else { 0 }
+  }
+}
+fn available(calendar: Calendar, resource: string, interval: Interval, units: i64) -> result<bool, string> pure {
+  validate(interval)?;
+  let capacity = resource_capacity(calendar, resource)?;
+  if units <= 0 { err("invalid unit request") } else {
+    let at_start = used_at(calendar, resource, interval.start) + units <= capacity;
+    let at_boundaries = all booking in calendar.bookings {
+      if !booking.cancelled && booking.resource == resource && booking.interval.start > interval.start && booking.interval.start < interval.end {
+        used_at(calendar, resource, booking.interval.start) + units <= capacity
+      } else { true }
+    };
+    ok(at_start && at_boundaries)
+  }
+}
+fn book(calendar: Calendar, booking: Booking, expected: i64) -> result<Calendar, string> pure {
+  if expected != calendar.revision { err("stale calendar") } else {
+    if booking.id == "" || booking.owner == "" || booking.cancelled { err("invalid booking") } else {
+      if exists(calendar, booking.id) { err("duplicate booking") } else {
+        let free = available(calendar, booking.resource, booking.interval, booking.units)?;
+        if !free { err("resource busy") } else { ok(Calendar { ..calendar, bookings: append(calendar.bookings, booking), revision: calendar.revision + 1 }) }
+      }
+    }
+  }
+}
+fn cancel(calendar: Calendar, id: string, owner: string, expected: i64) -> result<Calendar, string> pure {
+  if expected != calendar.revision { err("stale calendar") } else {
+    if !exists(calendar, id) { err("unknown booking") } else {
+      let allowed = all booking in calendar.bookings { booking.id != id || booking.owner == owner };
+      if !allowed { err("owner mismatch") } else {
+        let bookings = for i in range(0, len(calendar.bookings)) with items: vec<Booking> = vec<Booking>[] {
+          let booking = get(calendar.bookings, i);
+          append(items, if booking.id == id { Booking { ..booking, cancelled: true } } else { booking })
+        };
+        ok(Calendar { ..calendar, bookings: bookings, revision: calendar.revision + 1 })
+      }
+    }
+  }
+}
+fn reschedule(calendar: Calendar, id: string, owner: string, interval: Interval, expected: i64) -> result<Calendar, string> pure {
+  let cancelled = cancel(calendar, id, owner, expected)?;
+  let originals = for i in range(0, len(calendar.bookings)) with found: vec<Booking> = vec<Booking>[] {
+    let booking = get(calendar.bookings, i);
+    if booking.id == id { append(found, booking) } else { found }
+  };
+  let original = get(originals, 0);
+  let free = available(cancelled, original.resource, interval, original.units)?;
+  if !free { err("resource busy") } else {
+    let bookings = for i in range(0, len(calendar.bookings)) with items: vec<Booking> = vec<Booking>[] {
+      let booking = get(calendar.bookings, i);
+      append(items, if booking.id == id { Booking { ..booking, interval: interval, cancelled: false } } else { booking })
+    };
+    ok(Calendar { ..calendar, bookings: bookings, revision: calendar.revision + 1 })
+  }
+}
+fn next_slot(calendar: Calendar, resource: string, earliest: i64, duration: i64, latest: i64, units: i64) -> result<Interval, string> pure {
+  if duration <= 0 || earliest < 0 || latest < earliest + duration { err("invalid search interval") } else {
+    let possible = for i in range(0, len(calendar.bookings)) with starts: vec<i64> = vec<i64>[earliest] {
+      let booking = get(calendar.bookings, i);
+      if !booking.cancelled && booking.resource == resource && booking.interval.end >= earliest && booking.interval.end + duration <= latest {
+        append(starts, booking.interval.end)
+      } else { starts }
+    };
+    let found = for i in range(0, len(possible)) with selected: i64 = 0 - 1 {
+      let start = get(possible, i);
+      let free = available(calendar, resource, Interval { start: start, end: start + duration }, units)?;
+      if free && (selected < 0 || start < selected) { start } else { selected }
+    };
+    if found < 0 { err("no slot") } else { ok(Interval { start: found, end: found + duration }) }
+  }
+}
+fn book_recurrence(calendar: Calendar, recurrence: Recurrence) -> result<Calendar, string> pure {
+  if recurrence.id == "" || recurrence.duration <= 0 || recurrence.every < recurrence.duration || recurrence.count <= 0 || recurrence.count > 1000 { err("invalid recurrence") } else {
+    for i in range(0, recurrence.count) with current: result<Calendar, string> = ok(calendar) {
+      let previous = current?;
+      let start = recurrence.first + i * recurrence.every;
+      book(previous, Booking { id: concat(recurrence.id, concat(":", to_string(i))), resource: recurrence.resource, owner: recurrence.owner,
+        interval: Interval { start: start, end: start + recurrence.duration }, units: recurrence.units, cancelled: false }, previous.revision)
+    }
+  }
+}
+fn utilization(calendar: Calendar, resource: string, interval: Interval) -> result<i64, string> pure {
+  validate(interval)?;
+  let capacity = resource_capacity(calendar, resource)?;
+  if capacity <= 0 { err("resource has no capacity") } else {
+    let used = for i in range(0, len(calendar.bookings)) with total: i64 = 0 {
+      let booking = get(calendar.bookings, i);
+      total + if !booking.cancelled && booking.resource == resource { intersection(booking.interval, interval) * booking.units } else { 0 }
+    };
+    ok(used * 10000 / ((interval.end - interval.start) * capacity))
+  }
+}
+fn agenda(calendar: Calendar, resource: string, interval: Interval) -> vec<Booking> pure {
+  for i in range(0, len(calendar.bookings)) with selected: vec<Booking> = vec<Booking>[] {
+    let booking = get(calendar.bookings, i);
+    if !booking.cancelled && booking.resource == resource && overlap(booking.interval, interval) { append(selected, booking) } else { selected }
+  }
+}
+fn package_booking(package: build.model.Package, interval: Interval) -> Booking pure {
+  Booking { id: package.source_hash, resource: "builder", owner: package.name, interval: interval, units: 1, cancelled: false }
+}
+fn response(calendar: Calendar, resource: string, interval: Interval) -> store.model.RouteResult pure {
+  store.model.text_response(200, to_bytes(to_string(len(agenda(calendar, resource, interval)))))
+}
+fn fixture() -> Calendar pure { Calendar { resources: map<string, i64>{ "room": 1, "builder": 2 }, bookings: vec<Booking>[], revision: 0 } }
+fn booking() -> Booking pure { Booking { id: "B1", resource: "room", owner: "alice", interval: Interval { start: 10, end: 20 }, units: 1, cancelled: false } }
+fn smoke() -> bool pure { is_ok(book(fixture(), booking(), 0)) }
+test booking_ok { smoke() }
+test touching_allowed { unwrap(available(unwrap(book(fixture(), booking(), 0)), "room", Interval { start: 20, end: 30 }, 1)) }
+test overlap_rejected { !unwrap(available(unwrap(book(fixture(), booking(), 0)), "room", Interval { start: 19, end: 21 }, 1)) }
+test cancellation_releases { unwrap(available(unwrap(cancel(unwrap(book(fixture(), booking(), 0)), "B1", "alice", 1)), "room", Interval { start: 10, end: 20 }, 1)) }
+test wrong_owner { !is_ok(cancel(unwrap(book(fixture(), booking(), 0)), "B1", "bob", 1)) }
+test next_boundary { unwrap(next_slot(unwrap(book(fixture(), booking(), 0)), "room", 10, 5, 30, 1)).start == 20 }
+test utilization_half { unwrap(utilization(unwrap(book(fixture(), booking(), 0)), "room", Interval { start: 0, end: 20 })) == 5000 }
+test recurrence { len(unwrap(book_recurrence(fixture(), Recurrence { id: "weekly", resource: "room", owner: "alice", first: 0, duration: 10, every: 100, count: 3, units: 1 })).bookings) == 3 }
+test reschedule { get(unwrap(reschedule(unwrap(book(fixture(), booking(), 0)), "B1", "alice", Interval { start: 30, end: 40 }, 1)).bookings, 0).interval.start == 30 }

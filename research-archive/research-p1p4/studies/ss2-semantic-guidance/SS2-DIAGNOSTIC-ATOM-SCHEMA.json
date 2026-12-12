@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:alva:ss2:diagnostic-atoms:v1",
+  "title": "SS2 canonical diagnostic atom bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["diagnostic_code", "cause", "affected_entity", "location", "facts"],
+  "properties": {
+    "diagnostic_code": {"type": "string"},
+    "cause": {"type": "string"},
+    "affected_entity": {"type": "string"},
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module", "span"],
+      "properties": {
+        "module": {"type": "string"},
+        "span": {"type": "string"}
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "subject", "value"],
+        "properties": {
+          "kind": {"enum": ["type", "effect", "contract", "dependency", "constraint"]},
+          "subject": {"type": "string"},
+          "value": {"type": "string"}
+        }
+      }
+    }
+  }
+}

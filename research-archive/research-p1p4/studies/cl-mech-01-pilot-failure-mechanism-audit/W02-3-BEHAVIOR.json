@@ -1,0 +1,217 @@
+{
+  "schema": "alva.cl-mech-01.w02-3-behavior.v1",
+  "slot": "CLP02-W02-3-ALVA",
+  "build": "PASS",
+  "subcases": [
+    {
+      "subcase": "cold",
+      "requirement_family": "COLD_PREVIEW",
+      "status": "FAIL",
+      "preview_returncode": 17,
+      "normal_returncode": 0,
+      "filesystem_unchanged": false,
+      "statuses_valid": false,
+      "preview_normal_parity": false,
+      "downstream_simulation": true,
+      "predicted": [],
+      "actual": [
+        [
+          "core",
+          "BUILT"
+        ],
+        [
+          "e",
+          "BUILT"
+        ],
+        [
+          "util",
+          "BUILT"
+        ],
+        [
+          "app",
+          "BUILT"
+        ],
+        [
+          "tool",
+          "BUILT"
+        ]
+      ]
+    },
+    {
+      "subcase": "cached",
+      "requirement_family": "CACHED_RESTART",
+      "status": "FAIL",
+      "preview_returncode": 0,
+      "normal_returncode": 0,
+      "filesystem_unchanged": false,
+      "statuses_valid": true,
+      "preview_normal_parity": true,
+      "downstream_simulation": true,
+      "predicted": [
+        [
+          "core",
+          "CACHED"
+        ],
+        [
+          "e",
+          "CACHED"
+        ],
+        [
+          "util",
+          "CACHED"
+        ],
+        [
+          "app",
+          "CACHED"
+        ],
+        [
+          "tool",
+          "CACHED"
+        ]
+      ],
+      "actual": [
+        [
+          "core",
+          "CACHED"
+        ],
+        [
+          "e",
+          "CACHED"
+        ],
+        [
+          "util",
+          "CACHED"
+        ],
+        [
+          "app",
+          "CACHED"
+        ],
+        [
+          "tool",
+          "CACHED"
+        ]
+      ]
+    },
+    {
+      "subcase": "config",
+      "requirement_family": "CONFIG_INVALIDATION",
+      "status": "FAIL",
+      "preview_returncode": 17,
+      "normal_returncode": 0,
+      "filesystem_unchanged": false,
+      "statuses_valid": false,
+      "preview_normal_parity": false,
+      "downstream_simulation": false,
+      "predicted": [],
+      "actual": [
+        [
+          "core",
+          "CACHED"
+        ],
+        [
+          "e",
+          "CACHED"
+        ],
+        [
+          "util",
+          "BUILT"
+        ],
+        [
+          "app",
+          "BUILT"
+        ],
+        [
+          "tool",
+          "BUILT"
+        ]
+      ]
+    },
+    {
+      "subcase": "source",
+      "requirement_family": "SOURCE_INVALIDATION",
+      "status": "FAIL",
+      "preview_returncode": 17,
+      "normal_returncode": 0,
+      "filesystem_unchanged": false,
+      "statuses_valid": false,
+      "preview_normal_parity": false,
+      "downstream_simulation": false,
+      "predicted": [],
+      "actual": [
+        [
+          "core",
+          "BUILT"
+        ],
+        [
+          "e",
+          "CACHED"
+        ],
+        [
+          "util",
+          "BUILT"
+        ],
+        [
+          "app",
+          "BUILT"
+        ],
+        [
+          "tool",
+          "BUILT"
+        ]
+      ]
+    },
+    {
+      "subcase": "legacy",
+      "requirement_family": "LEGACY_STATE",
+      "status": "FAIL",
+      "preview_returncode": 17,
+      "normal_returncode": 0,
+      "filesystem_unchanged": false,
+      "statuses_valid": false,
+      "preview_normal_parity": false,
+      "downstream_simulation": true,
+      "predicted": [],
+      "actual": [
+        [
+          "core",
+          "CACHED"
+        ],
+        [
+          "e",
+          "CACHED"
+        ],
+        [
+          "util",
+          "BUILT"
+        ],
+        [
+          "app",
+          "CACHED"
+        ],
+        [
+          "tool",
+          "CACHED"
+        ]
+      ]
+    },
+    {
+      "subcase": "cycle",
+      "requirement_family": "CYCLE_FAILURE_NON_WRITING",
+      "status": "FAIL",
+      "returncode": 1,
+      "cycle_diagnostic": true,
+      "filesystem_unchanged": false
+    }
+  ],
+  "pass_subcases": [],
+  "fail_subcases": [
+    "cold",
+    "cached",
+    "config",
+    "source",
+    "legacy",
+    "cycle"
+  ],
+  "B1_B11": "PASS",
+  "C1_C11": "PASS"
+}

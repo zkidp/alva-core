@@ -1,0 +1,13 @@
+{
+  "record_type": "execution_operational_record",
+  "status": "recorded before first formal model outcome",
+  "formal_concurrency": 2,
+  "parallelization_rule": "first scheduled slot (slot 1) runs serially to atomically establish the DeepSeek provider fingerprint baseline (out_dir/FINGERPRINT.json); frozen execution-schedule slots 2..95 run in contiguous pairs (2+3, 4+5, ..., 94+95), launched in schedule order; the next pair starts only after both prior slots terminate (barrier); slot 96 (the final odd remainder) runs serially last",
+  "infra_rerun_rule": "slots whose provenance termination is API_UNREACHABLE or INFRA_FAILURE are retried once in place with rerun_of=<slot-attempt>, except HOLD_MODEL_VERSION_DRIFT / HOLD_MODEL_FINGERPRINT_DRIFT which HOLD; RUNNER_CRASH holds; valid outcomes (OK/BAD_SOLUTION/NO_COMMIT) are never rerun; no task substitution and no schedule reordering",
+  "monitoring_rule": "allowed until completion of all 96 prespecified slots: process liveness, CPU/RAM, API 429/network errors, artifact file presence, termination taxonomy; forbidden: HIGH vs LOW comparisons, churn scores, verifier pass rate, correctness, matched vs neutral outcomes",
+  "schedule_source": "alva-core/tests/e3/runner/execution-schedule.json @ 4812115e667e1473d46402f741a48f89a4090d02",
+  "schedule_seed": 20260827,
+  "execution_schedule_hash": "76866f38c93f96fef58d83ade61f29c538e7e3b3f6f7f54c409a8dab6c2192bb",
+  "task_manifest_set_hash": "a91d40bcdfa4afd2401bfd4ef931c4d87c6ed1af2e4ac45717a46d9b65016bdd",
+  "prereg_impact": "none: this operational record and the launcher do not alter tasks, arms, endpoints, analysis methods, or schedule content; the 7-file prereg hash 4aead71adf931f3ae0f21bf21e99f8decde8092ae74dbe994de608a19235b37c is unchanged"
+}

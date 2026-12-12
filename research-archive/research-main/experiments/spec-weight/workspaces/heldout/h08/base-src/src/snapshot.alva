@@ -1,0 +1,195 @@
+(module
+  (name "h08.snapshot")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export save load main)
+
+  ;; H08 v1 base: persisted key/value snapshot with a bare payload line.
+  ;; Correct system; the task evolves the persistence protocol with a
+  ;; derived checksum while keeping the business state unchanged.
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (extern fs.mkdir_p
+    (params
+      (param path (prim string)))
+    (returns (result (prim i64) (prim string)))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_mkdir_p({path})"))
+
+  (extern fs.write_bytes
+    (params
+      (param path (prim string))
+      (param data (prim bytes)))
+    (returns (result (prim i64) (prim string)))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_write_bytes({path}, {data})"))
+
+  (extern fs.read_string
+    (params
+      (param path (prim string)))
+    (returns (result (prim string) (prim string)))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_read_string({path})"))
+
+  (extern fs.create_temp
+    (params
+      (param dir (prim string))
+      (param prefix (prim string)))
+    (returns (result (prim string) (prim string)))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_create_temp({dir}, {prefix})"))
+
+  (extern fs.rename
+    (params
+      (param src (prim string))
+      (param dst (prim string)))
+    (returns (result (prim i64) (prim string)))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_rename({src}, {dst})"))
+
+  (fn snapshot_path
+    (params (param root (prim string)))
+    (returns (prim string))
+    (pure)
+    (body
+      (call concat (ref root) (string "/snapshot.txt"))))
+
+  (fn line_field
+    (params (param line (prim string)) (param key (prim string)))
+    (returns (result (prim string) (prim string)))
+    (pure)
+    (body
+      (let parts (call split (ref line) (string "="))
+        (if (and (> (call len (ref parts)) (int 1))
+              (== (call get (ref parts) (int 0)) (ref key)))
+          (ok (call join (call slice (ref parts) (int 1)
+                (call len (ref parts))) (string "=")))
+          (err (string ""))))))
+
+  (fn nonempty_lines
+    (params (param text (prim string)))
+    (returns (vec (prim string)))
+    (pure)
+    (body
+      (let parts (call split (ref text) (string "\n"))
+        (fold i (range (int 0) (call len (ref parts)))
+          (acc out (vec (prim string)) (vec (prim string)))
+          (let ln (call get (ref parts) (ref i))
+            (if (== (ref ln) (string ""))
+              (ref out)
+              (call append (ref out) (ref ln))))))))
+
+  ;; v1 save: bare payload line
+  (fn save
+    (params (param root (prim string)) (param payload (prim string)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let text (call concat (string "payload=")
+                  (call concat (ref payload) (string "\n")))
+        (block
+          (try (call fs.mkdir_p (ref root)) (catch e (raise (ref e))))
+          (let tmp (try (call fs.create_temp (ref root) (string "snap-"))
+                    (catch e (raise (ref e))))
+            (block
+              (try (call fs.write_bytes (ref tmp) (call to-bytes (ref text)))
+                (catch e (raise (ref e))))
+              (try (call fs.rename (ref tmp) (call snapshot_path (ref root)))
+                (catch e (raise (ref e))))
+              (ok (nil))))))))
+
+  ;; v1 load: find the payload line (last match wins); ignore other lines
+  (fn load
+    (params (param root (prim string)))
+    (returns (result (prim string) (prim string)))
+    (eff io)
+    (body
+      (let text (try (call fs.read_string (call snapshot_path (ref root)))
+                  (catch e (raise (ref e))))
+        (let lines (call nonempty_lines (ref text))
+          (let found
+            (fold i (range (int 0) (call len (ref lines)))
+              (acc out (result (prim string) (prim string))
+                (err (string "E_H08_MALFORMED: no payload")))
+              (let r (call line_field (call get (ref lines) (ref i))
+                        (string "payload"))
+                (if (call is-ok (ref r))
+                  (ok (call unwrap (ref r)))
+                  (ref out))))
+            (if (call is-ok (ref found))
+              (ok (call unwrap (ref found)))
+              (err (err-value (ref found)))))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn sc_save
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let root (call fs.env_string (string "H08_ROOT") (string "."))
+        (let payload (call fs.env_string (string "H08_PAYLOAD") (string ""))
+          (block
+            (try (call save (ref root) (ref payload))
+              (catch e (raise (ref e))))
+            (call io.print
+              (call concat (string "SAVED=") (ref payload)))
+            (ok (nil)))))))
+
+  (fn sc_load
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let root (call fs.env_string (string "H08_ROOT") (string "."))
+        (let r (call load (ref root))
+          (if (call is-ok (ref r))
+            (block
+              (call io.print
+                (call concat (string "PAYLOAD=") (call unwrap (ref r))))
+              (ok (nil)))
+            (block
+              (call io.print (err-value (ref r)))
+              (ok (nil))))))))
+
+  (fn sc_upgrade
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let root (call fs.env_string (string "H08_ROOT") (string "."))
+        (let p (try (call load (ref root)) (catch e (raise (ref e))))
+          (block
+            (try (call save (ref root) (ref p))
+              (catch e (raise (ref e))))
+            (call io.print (string "UPGRADED=1"))
+            (ok (nil)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "H08_SCENARIO") (string "save"))
+        (if (== (ref scenario) (string "save"))
+          (call sc_save)
+          (if (== (ref scenario) (string "load"))
+            (call sc_load)
+            (if (== (ref scenario) (string "upgrade"))
+              (call sc_upgrade)
+              (err (call concat (string "E_H08_UNKNOWN_SCENARIO: ") (ref scenario))))))))))

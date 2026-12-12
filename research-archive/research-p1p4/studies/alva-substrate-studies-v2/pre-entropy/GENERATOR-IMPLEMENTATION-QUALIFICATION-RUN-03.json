@@ -1,0 +1,289 @@
+{
+  "schema_version": "alva-v2-pre-entropy-implementation-qualification-v1",
+  "status": "PASS",
+  "checks": {
+    "all_setup_commands_expected": true,
+    "construction_oracle_dependency_separation": true,
+    "verifier_no_reference_tree_argument": true,
+    "reference_passes": true,
+    "wv_obl002_targeted": true,
+    "wv_obl003_targeted": true,
+    "malformed_fails_closed": true,
+    "unrelated_valid_edit_passes": true,
+    "construction_fault_detected": true,
+    "structural_fingerprint_exclusion": true,
+    "toy_fixture_permanently_excluded": true,
+    "model_calls_zero": true
+  },
+  "failure_count": 0,
+  "reference": {
+    "schema_version": "alva-v2-reference-blind-verifier-v1",
+    "status": "PASS",
+    "obligations": {
+      "OBL-001": true,
+      "OBL-002": true,
+      "OBL-003": true
+    },
+    "compiler_returncode": 0,
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "build_stdout_tail": "project built: /tmp/v2-verifier-build-b9_xshxz/demo\n",
+    "build_stderr_tail": "    Updating crates.io index\n     Locking 10 packages to latest compatible versions\n      Adding generic-array v0.14.7 (available: v0.14.9)\n      Adding sha2 v0.10.9 (available: v0.11.0)\n   Compiling version_check v0.9.5\n   Compiling typenum v1.20.1\n   Compiling cfg-if v1.0.4\n   Compiling cpufeatures v0.2.17\n   Compiling generic-array v0.14.7\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling demo v0.1.0 (/tmp/v2-verifier-build-b9_xshxz/demo)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.54s\n",
+    "test_stderr_tail": "",
+    "reference_tree_accessed": false,
+    "expected_source_compared": false
+  },
+  "variants": {
+    "WV-OBL-002": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": true,
+        "OBL-002": false,
+        "OBL-003": true
+      },
+      "compiler_returncode": 0,
+      "build_returncode": 0,
+      "test_returncode": 0,
+      "build_stdout_tail": "project built: /tmp/v2-verifier-build-u6xt2egy/demo\n",
+      "build_stderr_tail": "    Updating crates.io index\n     Locking 10 packages to latest compatible versions\n      Adding generic-array v0.14.7 (available: v0.14.9)\n      Adding sha2 v0.10.9 (available: v0.11.0)\n   Compiling version_check v0.9.5\n   Compiling typenum v1.20.1\n   Compiling cfg-if v1.0.4\n   Compiling cpufeatures v0.2.17\n   Compiling generic-array v0.14.7\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling demo v0.1.0 (/tmp/v2-verifier-build-u6xt2egy/demo)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.47s\n",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    },
+    "WV-OBL-003": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": true,
+        "OBL-002": true,
+        "OBL-003": false
+      },
+      "compiler_returncode": 0,
+      "build_returncode": 0,
+      "test_returncode": 101,
+      "build_stdout_tail": "project built: /tmp/v2-verifier-build-6gjxubyc/demo\n",
+      "build_stderr_tail": "    Updating crates.io index\n     Locking 10 packages to latest compatible versions\n      Adding generic-array v0.14.7 (available: v0.14.9)\n      Adding sha2 v0.10.9 (available: v0.11.0)\n   Compiling version_check v0.9.5\n   Compiling typenum v1.20.1\n   Compiling cfg-if v1.0.4\n   Compiling cpufeatures v0.2.17\n   Compiling generic-array v0.14.7\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling demo v0.1.0 (/tmp/v2-verifier-build-6gjxubyc/demo)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.45s\n",
+      "test_stderr_tail": "error: test failed, to rerun pass `--lib`\n",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    },
+    "MALFORMED-01": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": false,
+        "OBL-002": false,
+        "OBL-003": false
+      },
+      "compiler_returncode": 1,
+      "build_returncode": 1,
+      "test_returncode": null,
+      "build_stdout_tail": "",
+      "build_stderr_tail": "1:1: error: E_PARSE_001: unclosed '(' opened at line 1 col 1\n",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    },
+    "UNRELATED-01": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "PASS",
+      "obligations": {
+        "OBL-001": true,
+        "OBL-002": true,
+        "OBL-003": true
+      },
+      "compiler_returncode": 0,
+      "build_returncode": 0,
+      "test_returncode": 0,
+      "build_stdout_tail": "project built: /tmp/v2-verifier-build-ep8xhm1v/demo\n",
+      "build_stderr_tail": "    Updating crates.io index\n     Locking 10 packages to latest compatible versions\n      Adding generic-array v0.14.7 (available: v0.14.9)\n      Adding sha2 v0.10.9 (available: v0.11.0)\n   Compiling version_check v0.9.5\n   Compiling typenum v1.20.1\n   Compiling cfg-if v1.0.4\n   Compiling cpufeatures v0.2.17\n   Compiling generic-array v0.14.7\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling digest v0.10.7\n   Compiling sha2 v0.10.9\n   Compiling demo v0.1.0 (/tmp/v2-verifier-build-ep8xhm1v/demo)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.45s\n",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    }
+  },
+  "executions": [
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/construction_builder.py",
+        "--mode",
+        "toy",
+        "--seed",
+        "PERMANENTLY-EXCLUDED-TOY-QUALIFICATION-01",
+        "--templates",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/PROGRAM-FAMILY-TEMPLATES.json",
+        "--study",
+        "SS2-V2",
+        "--stratum",
+        "1",
+        "--index",
+        "0",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle"
+      ],
+      "returncode": 0,
+      "stdout_tail": "{\"status\": \"BUILT\", \"toy\": true}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "project",
+        "check",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/P0/alva.toml",
+        "--json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/independent_oracle_builder.py",
+        "--transform",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/TRANSFORMATION.json",
+        "--p0-evidence",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/p0-evidence.json",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/oracle.json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/reference",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/reference.json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/mutation_generator.py",
+        "--reference",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/reference",
+        "--transform",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/TRANSFORMATION.json",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/variants"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/variants/WV-OBL-002",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/WV-OBL-002.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/variants/WV-OBL-003",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/WV-OBL-003.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/variants/MALFORMED-01",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/MALFORMED-01.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/variants/UNRELATED-01",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/UNRELATED-01.json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/structural_fingerprint.py",
+        "--project",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/reference",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/fp.json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/structural_fingerprint.py",
+        "--project",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/bundle/reference",
+        "--excluded",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/excluded.json",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-hnbkjeoh/fp-excluded.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "toy_fixture_persisted": false,
+  "real_candidate_content": 0,
+  "model_calls": 0
+}

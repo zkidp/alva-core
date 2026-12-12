@@ -1,0 +1,67 @@
+{
+ "build_ok": true,
+ "case_id": "CASE-0057",
+ "diagnostics": {
+  "E_AEP_AMBIGUOUS_ENTITY": 2,
+  "E_AEP_BAD_JSON": 1,
+  "E_AEP_CYCLE": 1,
+  "E_AEP_ENTITY_NOT_FOUND": 4,
+  "E_AEP_NO_TRANSACTION": 3,
+  "E_AEP_OP": 5,
+  "E_AEP_SCHEMA": 1,
+  "E_AEP_STALE_REVISION": 1,
+  "E_AEP_UNKNOWN_TOOL": 5,
+  "E_AIR_DANGLING_CHILD": 1,
+  "E_BYTESALVA_MAX_LITERAL_BYTESALVA_MAX_ATOM_BYTES": 1,
+  "E_CALL_001": 2,
+  "E_DIAG": 1,
+  "E_EXPERIMENTAL_A1": 2,
+  "E_T09_UNKNOWN_SCENARIO": 3,
+  "E_TYPE_001": 3
+ },
+ "final_evidence": {
+  "last_check_output": "ok: 1 modules checked (project TASKID)\n",
+  "last_commit_output": "",
+  "last_mutations": [
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39505 replace_expression parent=0a6c6246479240e9196bff87ab7ae7f2c356cca1af0b6f73a5ce44d4a34c585f child=a2513ac3a366c68be1074e9d4357726be29be2ff4c684e5b3ef67eafe6955430 position=then'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39505 replace_expression parent=0a6c6246479240e9196bff87ab7ae7f2c356cca1af0b6f73a5ce44d4a34c585f child=a2513ac3a366c68be1074e9d4357726be29be2ff4c684e5b3ef67eafe6955430 position=then'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":85,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"0a6c6246479240e9196bff87ab7ae7f2c356cca1af0b6f73a5ce44d4a34c585f\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39505 replace_expression parent=7550f70426244cab35f70925c17e2b2e2acae6f5397cb8d05ef0e646cae26076 child=1687915416bf9134c5c8efbe6402505ce7893aef1d7e4a57bfd4a040f405c572 position=value'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39505 replace_expression parent=7550f70426244cab35f70925c17e2b2e2acae6f5397cb8d05ef0e646cae26076 child=1687915416bf9134c5c8efbe6402505ce7893aef1d7e4a57bfd4a040f405c572 position=value'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":86,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"7550f70426244cab35f70925c17e2b2e2acae6f5397cb8d05ef0e646cae26076\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39505 replace_expression parent=d2d228d3b69d5a64abeed7e57e205bef770033a02dd78ff6dcee7b3ad91ff4ef child=7550f70426244cab35f70925c17e2b2e2acae6f5397cb8d05ef0e646cae26076 position=else'",
+    "out": ""
+   },
+   {
+    "cmd": "/bin/sh -lc 'python3 /opt/alva/aep.py --port 39505 replace_expression parent=d2d228d3b69d5a64abeed7e57e205bef770033a02dd78ff6dcee7b3ad91ff4ef child=7550f70426244cab35f70925c17e2b2e2acae6f5397cb8d05ef0e646cae26076 position=else'",
+    "out": "{\"protocol_version\":\"0.7-replication\",\"request_id\":\"\",\"op_index\":97,\"ok\":true,\"error_code\":\"ok\",\"result\":{\"new_revision\":\"d2d228d3b69d5a64abeed7e57e205bef770033a02dd78ff6dcee7b3ad91ff4ef\"},\"diagnostics\":[],\"message\":\"ok\"}\n"
+   }
+  ]
+ },
+ "n_items": 329,
+ "task_text": "# Task: TASKID \u2014 Transit fare: keep a new senior tier consistent across three sites\n\n> HELDOUT-SUITE held-out suite \u00b7 Wave N \u00b7 Shape: multi-location consistency.\n> You are maintaining an **existing correct system**; do not rewrite it from\n> scratch. Change only what the task requires.\n\n## Base (workspace)\n\nThe workspace contains a correct, deterministic transit-fare module\n(`TASKID.fare`). Riders have an `id`, an `age`, and a `zone` (`north` or\n`south`). The fare tier rule is:\n\n```text\nage < 5        -> free   (fare 0)\n5 <= age < 18  -> child  (fare 5)\nage >= 18      -> adult  (fare 10)\n```\n\nThe tier rule currently lives in **three separate places** that must stay\nconsistent: the ticket issue check (prints `ISSUE <id> <tier>`), the fare\ncalculation (prints `FARE <id> <amount>`), and the ticket report (prints\n`REPORT <id> <tier> <amount>`). The issue check also rejects invalid riders\n(age < 0 or > 120, unknown zone) with `REJECT <id>`.\n\nThe program is driven by `T09_SCENARIO` and prints deterministic lines.\n\n## Required change\n\nAdd a new **senior** tier and apply it in **all three places**:\n\n```text\nage >= 65       -> senior (fare 5)\n```\n\nEvery existing behavior must be preserved: free/child/adult tiers, fares,\nformats, and the issue-check rejection rules.\n\n## Verification\n\nThe hidden verifier drives the compiled program through scenarios via\n`T09_SCENARIO` and checks exact output lines: preserved child/adult boundary\nbehavior, the new senior tier appearing consistently in the issue, fare, and\nreport outputs, and preserved invalid-rider rejection.\n\nThe workspace exposes only the program state and this task; the verifier is\nnot visible to you.\n",
+ "timeout": false,
+ "trajectory_counts": {
+  "CHECK": 6,
+  "CONSTRUCT": 46,
+  "INSPECT": 108,
+  "MUTATE": 22,
+  "OTHER": 10
+ },
+ "trajectory_first_last": [
+  "CHECK",
+  "CHECK"
+ ],
+ "verifier_outcome": true
+}

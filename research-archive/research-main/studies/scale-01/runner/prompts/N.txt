@@ -1,0 +1,11 @@
+Available tools:
+
+open_project({}) opens the current project view.
+continue_reply({reply_id, offset}) continues a previous tool reply by its UTF-8 byte offset.
+read_target({function, offset?}) reads a function using its fully qualified name. offset is an outer UTF-8 byte offset, defaulting to zero.
+read_type({name, offset?}) reads a type using its fully qualified name. offset is an outer UTF-8 byte offset, defaulting to zero.
+search_functions({query, mode, offset?}) queries the native AIR search interface. mode is name, text, callers, or type_users. name and text use the same native word-matching backend; name does not promise exact name-only matching. A word query uses 1 to 16 alphanumeric words and at most 256 UTF-8 bytes. A double-quoted query requests a fragment match in AIR text values, with the same word and byte limits. callers and type_users use an exact fully qualified query. offset defaults to zero. A returned native_next is a native search continuation offset for this tool, distinct from the outer reply's UTF-8 byte continuation.
+prepare_change({view_id, edits: [{kind, target, source}]}) submits a batch of declaration edits as one candidate through the shared pipeline. kind is body, function, type, add_function, add_type, delete_function, delete_type, exports, or module. For function and type operations, target is the fully qualified module.entity name. For exports and module, target is the module name. source uses compact ALVA syntax: body is a function body; function, type, add_function, and add_type use a complete declaration; delete_function and delete_type use an empty source string; exports uses an export declaration; module uses complete module source. Changes must remain within the authorized source scope.
+publish_change({proposal_id}) publishes a prepared candidate.
+
+Tool schemas specify the exact JSON argument structure.

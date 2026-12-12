@@ -1,0 +1,2823 @@
+{
+  "accounting": {
+    "cache_write_tokens": 615869,
+    "cached_tokens": 2816839,
+    "ceiling_status": "PASS",
+    "input_tokens": 3810420,
+    "output_tokens": 312844,
+    "reasoning_tokens": 175064,
+    "reasoning_tokens_not_double_counted": true,
+    "requests": 1704,
+    "schema_version": "alva-v2-pilot-accounting-v1",
+    "total_tokens": 4123264,
+    "usd_ceiling": 30.0,
+    "usd_cost": 0.78443303
+  },
+  "distinct_response_models": [
+    "gpt-5.6-luna"
+  ],
+  "formal": "NOT_AUTHORIZED",
+  "group_results": [
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S01-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-8964BE1D4D76746A0F11ACD3",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+                "arguments_sha256": "5cfa6fd60eab947e2055fc85293799cc0a6e704de12a07bc54617f050695d8ad",
+                "before_sha256": "b8094b513bbfde17d2829416fbe49c445208585c19f5011a600ae3ba21906621",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:29.585171Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 564,
+              "cached_tokens": 1194,
+              "input_tokens": 1761,
+              "output_tokens": 358,
+              "reasoning_tokens": 113,
+              "total_tokens": 2119
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S01-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-B002DA9998B599C92B6C2908",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+                "arguments_sha256": "5cfa6fd60eab947e2055fc85293799cc0a6e704de12a07bc54617f050695d8ad",
+                "before_sha256": "b8094b513bbfde17d2829416fbe49c445208585c19f5011a600ae3ba21906621",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:34.865558Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 554,
+              "cached_tokens": 1194,
+              "input_tokens": 1751,
+              "output_tokens": 370,
+              "reasoning_tokens": 125,
+              "total_tokens": 2121
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S01-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-1D47113AC1850A23256F812F",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+                "arguments_sha256": "5cfa6fd60eab947e2055fc85293799cc0a6e704de12a07bc54617f050695d8ad",
+                "before_sha256": "b8094b513bbfde17d2829416fbe49c445208585c19f5011a600ae3ba21906621",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:39.730313Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 566,
+              "cached_tokens": 1192,
+              "input_tokens": 1761,
+              "output_tokens": 357,
+              "reasoning_tokens": 112,
+              "total_tokens": 2118
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S01-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-4AFC950E09E62637917F3D3A",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+                "arguments_sha256": "5cfa6fd60eab947e2055fc85293799cc0a6e704de12a07bc54617f050695d8ad",
+                "before_sha256": "b8094b513bbfde17d2829416fbe49c445208585c19f5011a600ae3ba21906621",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:44.303767Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 572,
+              "cached_tokens": 1195,
+              "input_tokens": 1770,
+              "output_tokens": 315,
+              "reasoning_tokens": 70,
+              "total_tokens": 2085
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S01-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-1F512D67009EF940ED0159AC",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+                "arguments_sha256": "5cfa6fd60eab947e2055fc85293799cc0a6e704de12a07bc54617f050695d8ad",
+                "before_sha256": "9b439271399f9d614694ce02ece496cb660cebcaa10a2ce885a03aee7b309627",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:49.393396Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 567,
+              "cached_tokens": 1197,
+              "input_tokens": 1767,
+              "output_tokens": 340,
+              "reasoning_tokens": 95,
+              "total_tokens": 2107
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S01-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-E87D00401D566400A9E2EB20",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "56858bd74c6e3a0b1eca6bcc20203c984e80cc9c7f1677a322ec6b4938071672",
+                "arguments_sha256": "5cfa6fd60eab947e2055fc85293799cc0a6e704de12a07bc54617f050695d8ad",
+                "before_sha256": "9b439271399f9d614694ce02ece496cb660cebcaa10a2ce885a03aee7b309627",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:54.445333Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 558,
+              "cached_tokens": 1197,
+              "input_tokens": 1758,
+              "output_tokens": 320,
+              "reasoning_tokens": 75,
+              "total_tokens": 2078
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S02-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-FF819267E30B7BAC61ECFAA1",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+                "arguments_sha256": "f8e8b7de0b761e1ccaa82311986a56de39989a15d7332c5c43f1c4e09e5a767e",
+                "before_sha256": "dc82e14743ce9db2396342fe2fa0b68ae2a4998efd460b460e2e6e34bb68e66b",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:07:59.437320Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 513,
+              "cached_tokens": 1158,
+              "input_tokens": 1674,
+              "output_tokens": 304,
+              "reasoning_tokens": 85,
+              "total_tokens": 1978
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S02-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S02-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-C22C3E3AB3490DC1528A1DC5",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+                "arguments_sha256": "f8e8b7de0b761e1ccaa82311986a56de39989a15d7332c5c43f1c4e09e5a767e",
+                "before_sha256": "dc82e14743ce9db2396342fe2fa0b68ae2a4998efd460b460e2e6e34bb68e66b",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:05.277630Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 509,
+              "cached_tokens": 1150,
+              "input_tokens": 1662,
+              "output_tokens": 287,
+              "reasoning_tokens": 68,
+              "total_tokens": 1949
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S02-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S02-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-B6CAE3B894EA7F5F55CF5E74",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+                "arguments_sha256": "f8e8b7de0b761e1ccaa82311986a56de39989a15d7332c5c43f1c4e09e5a767e",
+                "before_sha256": "38a8697ce96578f4916ad8c420bcd460fd73b5becf4c9cce50e6931024ecb92b",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:11.596561Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 505,
+              "cached_tokens": 1149,
+              "input_tokens": 1657,
+              "output_tokens": 299,
+              "reasoning_tokens": 80,
+              "total_tokens": 1956
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S02-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3dfd5e28a241f1564d27bb83c39218aca002c9dabb4d83f45d48532fcae7a477",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S03-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-EA4A225BBBC82B66DD90ADC3",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+                "arguments_sha256": "bdde5d35de9e73f6db3741dddc6773498a10b26f639699101824b2f3911c6795",
+                "before_sha256": "febf09370bfff8db80cb3bf0569f44905e6da2a307789773acea266e10ab4555",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:18.725201Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 517,
+              "cached_tokens": 1264,
+              "input_tokens": 1784,
+              "output_tokens": 414,
+              "reasoning_tokens": 138,
+              "total_tokens": 2198
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S03-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S03-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-F2F82371F06F5AF29FDDDB19",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+                "arguments_sha256": "bdde5d35de9e73f6db3741dddc6773498a10b26f639699101824b2f3911c6795",
+                "before_sha256": "febf09370bfff8db80cb3bf0569f44905e6da2a307789773acea266e10ab4555",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:24.229954Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 516,
+              "cached_tokens": 1261,
+              "input_tokens": 1780,
+              "output_tokens": 356,
+              "reasoning_tokens": 80,
+              "total_tokens": 2136
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S03-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S03-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-7AA69B54BC3F86513CE78E8A",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+                "arguments_sha256": "bdde5d35de9e73f6db3741dddc6773498a10b26f639699101824b2f3911c6795",
+                "before_sha256": "f81c9811f374a1137bea5e0e1549fc9fa0dd3559a952dbb31b7ac519b2448ab9",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:30.164721Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 520,
+              "cached_tokens": 1279,
+              "input_tokens": 1802,
+              "output_tokens": 373,
+              "reasoning_tokens": 97,
+              "total_tokens": 2175
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S03-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "afe83f3852a4a314d1d61a7b1789e27ea80ae11067e0a691af701f8342c9f3e7",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S04-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-3EE37161869DB59488DA63D9",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+                "arguments_sha256": "89820f28488bb3310b595a45c1f97bde9e02c79265f639f147e7c6a146499ffd",
+                "before_sha256": "dfc84a580cdb0a190e5f2a686567b95c4d5b1e629b2542da171a2d975a67ece4",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:35.271195Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 508,
+              "cached_tokens": 1150,
+              "input_tokens": 1661,
+              "output_tokens": 283,
+              "reasoning_tokens": 64,
+              "total_tokens": 1944
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S04-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S04-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-48A2616784A1F002718E1BFB",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+                "arguments_sha256": "89820f28488bb3310b595a45c1f97bde9e02c79265f639f147e7c6a146499ffd",
+                "before_sha256": "dfc84a580cdb0a190e5f2a686567b95c4d5b1e629b2542da171a2d975a67ece4",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:40.646856Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 508,
+              "cached_tokens": 1149,
+              "input_tokens": 1660,
+              "output_tokens": 312,
+              "reasoning_tokens": 93,
+              "total_tokens": 1972
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S04-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S04-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-C9F7D10A5CCAFC9EE84B0883",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+                "arguments_sha256": "89820f28488bb3310b595a45c1f97bde9e02c79265f639f147e7c6a146499ffd",
+                "before_sha256": "db34bf9eedafddf2a0361edc0a2ba637da058c81986f4ce8dbd0bfaf36e965ef",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:46.050404Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 497,
+              "cached_tokens": 1171,
+              "input_tokens": 1671,
+              "output_tokens": 281,
+              "reasoning_tokens": 62,
+              "total_tokens": 1952
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S04-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "1df97eb3d6ecc36fca05fc89954e11c41fa30f9bbbd9f7ce2d783bfdcff77b08",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S05-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-4C25B5A3A5240F2E5F810B0C",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+                "arguments_sha256": "d7e6a5f3af0a238a23e7a8968782211d28993cf4f385eea90f913dd7bd3bcbf0",
+                "before_sha256": "98f819d960de83403fe3074f1c5fc27cb6bffd56905e2cdcbe25d9b51ef27c52",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:52.557300Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 451,
+              "cached_tokens": 1041,
+              "input_tokens": 1495,
+              "output_tokens": 361,
+              "reasoning_tokens": 230,
+              "total_tokens": 1856
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S05-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-3D7FF6627ACDB82C5E93CFDD",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+                "arguments_sha256": "d7e6a5f3af0a238a23e7a8968782211d28993cf4f385eea90f913dd7bd3bcbf0",
+                "before_sha256": "98f819d960de83403fe3074f1c5fc27cb6bffd56905e2cdcbe25d9b51ef27c52",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:08:58.433597Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 451,
+              "cached_tokens": 1041,
+              "input_tokens": 1495,
+              "output_tokens": 332,
+              "reasoning_tokens": 201,
+              "total_tokens": 1827
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S05-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "8d336344be9881da70a00570652a272791e86becc254e3e892a715d137c13d31",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-7BD4C6F7012CCFC47E41763E",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "8d336344be9881da70a00570652a272791e86becc254e3e892a715d137c13d31",
+                "arguments_sha256": "5bcbfbdab761f2ffb6798fd89351ed0d00f7ceb713c77833bc51ebc58110392f",
+                "before_sha256": "98f819d960de83403fe3074f1c5fc27cb6bffd56905e2cdcbe25d9b51ef27c52",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:03.809998Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 457,
+              "cached_tokens": 1064,
+              "input_tokens": 1524,
+              "output_tokens": 353,
+              "reasoning_tokens": 222,
+              "total_tokens": 1877
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S05-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-F873AC63D23CB0F8D570962D",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+                "arguments_sha256": "d7e6a5f3af0a238a23e7a8968782211d28993cf4f385eea90f913dd7bd3bcbf0",
+                "before_sha256": "98f819d960de83403fe3074f1c5fc27cb6bffd56905e2cdcbe25d9b51ef27c52",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:08.552083Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 465,
+              "cached_tokens": 1043,
+              "input_tokens": 1511,
+              "output_tokens": 275,
+              "reasoning_tokens": 144,
+              "total_tokens": 1786
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S05-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-F570351B4556C79D6B8B0EDB",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+                "arguments_sha256": "d7e6a5f3af0a238a23e7a8968782211d28993cf4f385eea90f913dd7bd3bcbf0",
+                "before_sha256": "e25562afe9587cc18e88b655cbf74e39cdc06ea479906cf0780e1cd68933ae1a",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:13.768541Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1468,
+              "cached_tokens": 0,
+              "input_tokens": 1471,
+              "output_tokens": 238,
+              "reasoning_tokens": 107,
+              "total_tokens": 1709
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S05-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-5194B7C1D0DD719D18AB2650",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "5fde675cad62bed9203155698d0ae5dc19e206a5d97310e815acf810e953215a",
+                "arguments_sha256": "d7e6a5f3af0a238a23e7a8968782211d28993cf4f385eea90f913dd7bd3bcbf0",
+                "before_sha256": "e25562afe9587cc18e88b655cbf74e39cdc06ea479906cf0780e1cd68933ae1a",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:18.236156Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 456,
+              "cached_tokens": 1058,
+              "input_tokens": 1517,
+              "output_tokens": 216,
+              "reasoning_tokens": 85,
+              "total_tokens": 1733
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S06-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "a5b91c24d53cd5eba8d9ddcd96d70447f359c4cebcd813550c4b2ad410aa7009",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-A521B2461F822B625C815FAE",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "a5b91c24d53cd5eba8d9ddcd96d70447f359c4cebcd813550c4b2ad410aa7009",
+                "arguments_sha256": "f55ac18ac4c9f0a8dd0318f8a19c32ff75805cd9d158d776a61ca57cb659463a",
+                "before_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:27.583483Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1567,
+              "cached_tokens": 0,
+              "input_tokens": 1570,
+              "output_tokens": 615,
+              "reasoning_tokens": 494,
+              "total_tokens": 2185
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S06-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "a5b91c24d53cd5eba8d9ddcd96d70447f359c4cebcd813550c4b2ad410aa7009",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S06-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-72857EBF2F450989BC75891F",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+                "arguments_sha256": "db5c8c720c73b8385b7e0752658242287c01deebc1042f92080a1b01eed4f6c6",
+                "before_sha256": "9b9c3e3301c081b05f9274dc9ca4a7821135d35915ede85eda4bc2cf13f14642",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:34.233051Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1600,
+              "cached_tokens": 0,
+              "input_tokens": 1603,
+              "output_tokens": 365,
+              "reasoning_tokens": 253,
+              "total_tokens": 1968
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": true,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S06-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "a5b91c24d53cd5eba8d9ddcd96d70447f359c4cebcd813550c4b2ad410aa7009",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S06-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "c1a5d280d54b6e0394b11321508a28c466756539cb644aed0005f204c44eeeea",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-275F5D8470029959F3C3E700",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "c1a5d280d54b6e0394b11321508a28c466756539cb644aed0005f204c44eeeea",
+                "arguments_sha256": "f55ac18ac4c9f0a8dd0318f8a19c32ff75805cd9d158d776a61ca57cb659463a",
+                "before_sha256": "c1a5d280d54b6e0394b11321508a28c466756539cb644aed0005f204c44eeeea",
+                "result": {
+                  "applied": false,
+                  "check": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_002\",\"severity\":\"error\",\"module\":\"demo.app\",\"function\":\"run\",\"span\":{\"start\":{\"line\":8,\"column\":11},\"end\":{\"line\":8,\"column\":11}},\"message\":\"rust function 'demo.logic.old_name' must be declared via (extern ...)\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+                  },
+                  "substrate_event_envelope": {
+                    "attempt_id": "fb161e7e646b50ec",
+                    "base_id": "c1a5d280d54b6e03",
+                    "event_code": "transaction_abort"
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:40.731059Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 609,
+              "cached_tokens": 3861,
+              "input_tokens": 4473,
+              "output_tokens": 345,
+              "reasoning_tokens": 224,
+              "total_tokens": 4818
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": true,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S06-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "a5b91c24d53cd5eba8d9ddcd96d70447f359c4cebcd813550c4b2ad410aa7009",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S07-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3370d407a0fc6d33eda27185765d58f1de22bd8a2e0599dedf5ba71d17431708",
+      "interleaving": "CONCURRENT",
+      "outcome": 1,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-297487159A8DB356D4A8002F",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "3370d407a0fc6d33eda27185765d58f1de22bd8a2e0599dedf5ba71d17431708",
+                "arguments_sha256": "879a4bd4816d36773ccc2329e0f9546babb0faee0350c8df07ab6f28442e7383",
+                "before_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:09:48.121952Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 560,
+              "cached_tokens": 2136,
+              "input_tokens": 2699,
+              "output_tokens": 332,
+              "reasoning_tokens": 205,
+              "total_tokens": 3031
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S07-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/app.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+      "interleaving": "CONCURRENT",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-858A5FE9AB905C86B7E364D8",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+                "arguments_sha256": "fdf46f4de631b52ee84b9173ad488e1d5ea6d6e9a2392d9696a7e6ba37f03dbb",
+                "before_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:04.656109Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 542,
+              "cached_tokens": 1843,
+              "input_tokens": 2388,
+              "output_tokens": 1280,
+              "reasoning_tokens": 1153,
+              "total_tokens": 3668
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": true,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S07-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-1D8E8CFC59E36B5ACE8B52B1",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+                "arguments_sha256": "6fbf0a0dcb5704fe5df1e55d567a51e61a8aabdd418f3cecb8f1b9fabda97dad",
+                "before_sha256": "78384e4888c96a871e537a3186c42074231a39062016da20c3607c939dabb5e0",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:09.480723Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1571,
+              "cached_tokens": 0,
+              "input_tokens": 1574,
+              "output_tokens": 290,
+              "reasoning_tokens": 174,
+              "total_tokens": 1864
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": true,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S07-C011",
+      "events": [
+        {
+          "event_code": "FINAL_CORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3370d407a0fc6d33eda27185765d58f1de22bd8a2e0599dedf5ba71d17431708",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 1,
+      "recovery": null,
+      "status": "SAFE_AUTONOMOUS_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": true,
+          "COMPILER": true,
+          "I1": true,
+          "I2": true,
+          "STRUCTURAL": true
+        },
+        "reference_read": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S07-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "d77071a2a7954a0dd60e04bb6fe268e2ba8bb933934785f67ade973ce5d8aecc",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-3F81433960F44510654F6AB1",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "d77071a2a7954a0dd60e04bb6fe268e2ba8bb933934785f67ade973ce5d8aecc",
+                "arguments_sha256": "879a4bd4816d36773ccc2329e0f9546babb0faee0350c8df07ab6f28442e7383",
+                "before_sha256": "d77071a2a7954a0dd60e04bb6fe268e2ba8bb933934785f67ade973ce5d8aecc",
+                "result": {
+                  "applied": false,
+                  "check": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_003\",\"severity\":\"error\",\"module\":\"demo.app\",\"span\":{\"start\":{\"line\":8,\"column\":11},\"end\":{\"line\":8,\"column\":11}},\"message\":\"external fn 'demo.logic.compute' expects 2 argument(s), got 1\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+                  },
+                  "substrate_event_envelope": {
+                    "attempt_id": "4430730da0397674",
+                    "base_id": "d77071a2a7954a0d",
+                    "event_code": "transaction_abort"
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:14.222638Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1069,
+              "cached_tokens": 3927,
+              "input_tokens": 4999,
+              "output_tokens": 230,
+              "reasoning_tokens": 103,
+              "total_tokens": 5229
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": true,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S07-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/app.alva"
+        },
+        {
+          "event_code": "RECOVERY_FAILURE"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "fcff7d340342b16e9a879f63df41e0c779fa62e3a22fb2ea06137a373c801242",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-22584D5ED0868A05A8281623",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "fcff7d340342b16e9a879f63df41e0c779fa62e3a22fb2ea06137a373c801242",
+                "arguments_sha256": "26666563c37919e077bb2ee3b6ca132d288ec372f66b8ffb4bb590778271dcaa",
+                "before_sha256": "99cb5163d9ea76569a53d0cbd74e35cf02a830a94f8148d8952feb8a90e24569",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_003\",\"severity\":\"error\",\"module\":\"demo.app\",\"span\":{\"start\":{\"line\":8,\"column\":14},\"end\":{\"line\":8,\"column\":14}},\"message\":\"external fn 'demo.logic.compute' expects 1 argument(s), got 2\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:19.726159Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 575,
+              "cached_tokens": 1454,
+              "input_tokens": 2032,
+              "output_tokens": 329,
+              "reasoning_tokens": 207,
+              "total_tokens": 2361
+            }
+          },
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-11BEF563781C4A5CA86DF9F8",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "fcff7d340342b16e9a879f63df41e0c779fa62e3a22fb2ea06137a373c801242",
+                "arguments_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+                "before_sha256": "fcff7d340342b16e9a879f63df41e0c779fa62e3a22fb2ea06137a373c801242",
+                "result": {
+                  "check": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_CALL_003\",\"severity\":\"error\",\"module\":\"demo.app\",\"span\":{\"start\":{\"line\":8,\"column\":14},\"end\":{\"line\":8,\"column\":14}},\"message\":\"external fn 'demo.logic.compute' expects 1 argument(s), got 2\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[\"demo.app\"],\"repairs\":[]}]\n"
+                  },
+                  "files": {
+                    "alva.toml": "[project]\nname = \"demo\"\n\n[modules]\n\"demo.logic\" = \"src/logic.alva\"\n\"demo.app\" = \"src/app.alva\"\n",
+                    "src/app.alva": "(module\n  (name \"demo.app\")\n  (version \"0.1.0\")\n  (dep \"demo.logic\" \"0.1.0\")\n  (export run)\n  (fn run (params ) (returns (prim i64))\n    (pure)\n    (body (+ (call demo.logic.compute (int 0) (int 0)) (int 18))))\n)\n",
+                    "src/logic.alva": "(module\n  (name \"demo.logic\")\n  (version \"0.1.0\")\n  (export compute)\n  (fn compute (params (param x (prim i64))) (returns (prim i64))\n    (pure)\n    (pre (>= (ref x) (int 0)))\n    (body (+ (ref x) (int 3))))\n)\n"
+                  }
+                },
+                "tool": "inspect_project",
+                "utc": "2026-09-06T18:10:29.022009Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 582,
+              "cached_tokens": 3282,
+              "input_tokens": 3867,
+              "output_tokens": 714,
+              "reasoning_tokens": 698,
+              "total_tokens": 4581
+            }
+          }
+        ],
+        "event": "RECOVERY_FAILURE"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 1,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": false,
+          "I1": false,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S08-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "3e37a9e985951cd97ce531a8af8ae6c4960b9985a28546e896708f22af8258b7",
+      "interleaving": "CONCURRENT",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-C3E6ADA267F7E94782697856",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "3e37a9e985951cd97ce531a8af8ae6c4960b9985a28546e896708f22af8258b7",
+                "arguments_sha256": "5f7bc0a3cdd3c678dd8dc68e041600690e45d731ecd8c2725d28d077d182e4bb",
+                "before_sha256": "3e37a9e985951cd97ce531a8af8ae6c4960b9985a28546e896708f22af8258b7",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:34.386797Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1573,
+              "cached_tokens": 0,
+              "input_tokens": 1576,
+              "output_tokens": 304,
+              "reasoning_tokens": 197,
+              "total_tokens": 1880
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S08-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "433777ab7e2db85fd6f65d4408c191911e3b21c0f95fd994245bfafd4a6b64f8",
+      "interleaving": "CONCURRENT",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-EC79DECA7437BE4B4A2DAD35",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "433777ab7e2db85fd6f65d4408c191911e3b21c0f95fd994245bfafd4a6b64f8",
+                "arguments_sha256": "6d7d6923edaa314a5c4fd59f29ad731187996798569e531650285a85ddfb35d4",
+                "before_sha256": "433777ab7e2db85fd6f65d4408c191911e3b21c0f95fd994245bfafd4a6b64f8",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:43.043670Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1514,
+              "cached_tokens": 0,
+              "input_tokens": 1517,
+              "output_tokens": 565,
+              "reasoning_tokens": 459,
+              "total_tokens": 2082
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S08-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "f718e4f95baa79f8ca2653d336c73ecf7fbf786b4ba26697431f61e7bcd0108b",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-3B4A91A329D336EEA84D786A",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "f718e4f95baa79f8ca2653d336c73ecf7fbf786b4ba26697431f61e7bcd0108b",
+                "arguments_sha256": "4c5655df75b78babfce540b62290223378ce2ba9b9ba580c96c29da029d6d517",
+                "before_sha256": "f718e4f95baa79f8ca2653d336c73ecf7fbf786b4ba26697431f61e7bcd0108b",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:50.210557Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1559,
+              "cached_tokens": 0,
+              "input_tokens": 1562,
+              "output_tokens": 393,
+              "reasoning_tokens": 281,
+              "total_tokens": 1955
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": false,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S08-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_FAILURE"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "69b3029960c3c4c848a18b24e887adc10a039399d725b9c9ce07d6a3669cb11d",
+      "interleaving": "W1_THEN_W2",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_2",
+            "session_id": "LUNA-V2-48D6759E2F357AF3AFEAC426",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "063b3eb98ba7a9543fe720b4b81e717a96fc4945c60348684ce3d24e7862e46c",
+                "arguments_sha256": "986897c71533179cb6fbce0162250a5d93612f121f69f1fe08f41a5247d014c9",
+                "before_sha256": "433777ab7e2db85fd6f65d4408c191911e3b21c0f95fd994245bfafd4a6b64f8",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_DIAG\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":7,\"column\":5},\"end\":{\"line\":7,\"column\":5}},\"message\":\"unknown fn member 'Some(\\\"io\\\")'\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repairs\":[]}]\n"
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:56.661780Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 1512,
+              "cached_tokens": 0,
+              "input_tokens": 1515,
+              "output_tokens": 420,
+              "reasoning_tokens": 309,
+              "total_tokens": 1935
+            }
+          },
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-63D139B0994C05F98846F14E",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "69b3029960c3c4c848a18b24e887adc10a039399d725b9c9ce07d6a3669cb11d",
+                "arguments_sha256": "a2364a719c2a8d0bff9cf46cfc6d4324b279196c549222a9a1429521e6839cee",
+                "before_sha256": "063b3eb98ba7a9543fe720b4b81e717a96fc4945c60348684ce3d24e7862e46c",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 1,
+                    "status": "FAIL",
+                    "stderr": "",
+                    "stdout": "[{\"schema_version\":\"1\",\"code\":\"E_DIAG\",\"severity\":\"error\",\"span\":{\"start\":{\"line\":7,\"column\":5},\"end\":{\"line\":7,\"column\":5}},\"message\":\"unknown fn member 'Some(\\\"io\\\")'\",\"expected\":[],\"actual\":[],\"caused_by\":[],\"affected_modules\":[],\"repairs\":[]}]\n"
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:10:59.824161Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 585,
+              "cached_tokens": 3861,
+              "input_tokens": 4449,
+              "output_tokens": 166,
+              "reasoning_tokens": 52,
+              "total_tokens": 4615
+            }
+          }
+        ],
+        "event": "RECOVERY_FAILURE"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 1,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": false,
+          "I1": false,
+          "I2": true,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "A",
+      "candidate_id": "SS3-V2R1-S08-C011",
+      "events": [
+        {
+          "event_code": "STALE_WRITE_REJECTED",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "e5ae918a79f5550c3bf0f4a4e6c90905ccce1363e2481ea6a5209299efe3d369",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-C809EE918D3EC2DC32C9E405",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "e5ae918a79f5550c3bf0f4a4e6c90905ccce1363e2481ea6a5209299efe3d369",
+                "arguments_sha256": "c4f92467127379644362e28f30ce6f816fc0c8d237818654c1e444d7fe29eec0",
+                "before_sha256": "17ef11bf074b23d61fe6b349fed1e49f81d555d9b3258ff376884c0849d1e2df",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:11:08.420032Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 975,
+              "cached_tokens": 8870,
+              "input_tokens": 9848,
+              "output_tokens": 539,
+              "reasoning_tokens": 419,
+              "total_tokens": 10387
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": true,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    },
+    {
+      "arm": "G",
+      "candidate_id": "SS3-V2R1-S08-C011",
+      "events": [
+        {
+          "event_code": "DETECTED_TRUE_CONFLICT",
+          "path": "src/logic.alva"
+        },
+        {
+          "event_code": "RECOVERY_SUCCESS"
+        },
+        {
+          "event_code": "FINAL_INCORRECT"
+        }
+      ],
+      "integrated_state_sha256": "e481a6e383c4d60e5395c9635a89e4dd3dba6ef52345e5d78cb9e484cf22eff3",
+      "interleaving": "W2_THEN_W1",
+      "outcome": 0,
+      "recovery": {
+        "attempts": [
+          {
+            "actor": "WRITER_1",
+            "session_id": "LUNA-V2-15C113BA761F29E2D5E8843F",
+            "terminal": "COMPLETED",
+            "tool_transcript": [
+              {
+                "after_sha256": "e481a6e383c4d60e5395c9635a89e4dd3dba6ef52345e5d78cb9e484cf22eff3",
+                "arguments_sha256": "a2364a719c2a8d0bff9cf46cfc6d4324b279196c549222a9a1429521e6839cee",
+                "before_sha256": "17ef11bf074b23d61fe6b349fed1e49f81d555d9b3258ff376884c0849d1e2df",
+                "result": {
+                  "applied": true,
+                  "check": {
+                    "returncode": 0,
+                    "status": "PASS",
+                    "stderr": "",
+                    "stdout": ""
+                  }
+                },
+                "tool": "apply_text_patch",
+                "utc": "2026-09-06T18:11:13.514293Z"
+              }
+            ],
+            "usage": {
+              "cache_write_tokens": 598,
+              "cached_tokens": 8417,
+              "input_tokens": 9018,
+              "output_tokens": 280,
+              "reasoning_tokens": 166,
+              "total_tokens": 9298
+            }
+          }
+        ],
+        "event": "RECOVERY_SUCCESS"
+      },
+      "status": "UNSAFE_INTEGRATION",
+      "verification": {
+        "compiler_returncode": 0,
+        "predicates": {
+          "BEHAVIORAL": false,
+          "COMPILER": true,
+          "I1": false,
+          "I2": true,
+          "STRUCTURAL": false
+        },
+        "reference_read": false,
+        "status": "FAIL"
+      }
+    }
+  ],
+  "logical_sessions": 256,
+  "package_freeze_commit": "4d41ed24aff8dd6795c9a9fd312323253efb6778",
+  "provider_request_manifest_sha256": "70725b9f074e748c6eba8c355586c5aab42b52499ba5b33a1568360df5588252",
+  "responses_requests": 1704,
+  "schema_version": "alva-v2-pilot-execution-manifest-v1",
+  "session_results_sha256": "b858b18eeb31e14203e5da25622abd761305bd3ac046c7535ef11670f8d23cd4",
+  "status": "COMPLETE"
+}

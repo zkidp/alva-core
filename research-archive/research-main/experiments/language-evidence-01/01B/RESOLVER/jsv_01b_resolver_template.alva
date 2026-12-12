@@ -1,0 +1,260 @@
+(module
+  (name "jsv.resolver")
+  (version "0.1.0")
+  (cap io)
+  (export main)
+
+  (type Json
+    (record
+      (field kind (prim string))
+      (field b (prim bool))
+      (field n (prim f64))
+      (field s (prim string))
+      (field arr (vec Json))
+      (field obj (map (prim string) Json))))
+
+  (type Case
+    (record
+      (field id (prim string))
+      (field input Json)
+      (field expected Json)))
+
+  ;; DOMAIN_ADT probe: status + parallel variant fields (payload-enum candidate)
+  (type ResolveResult
+    (record
+      (field status (prim string))
+      (field plan (vec (prim string)))
+      (field package (prim string))
+      (field constraints (vec (prim string)))
+      (field packages (vec (prim string)))
+      (field message (prim string))))
+
+  (type WState
+    (record
+      (field cmap (map (prim string) (vec (prim string))))
+      (field order (vec (prim string)))
+      (field selected (map (prim string) (prim string)))
+      (field depmap (map (prim string) Json))))
+  (fn json_kind (params (param j Json)) (returns (prim string)) (pure)
+    (body (field (ref j) "kind")))
+
+  (fn json_str (params (param j Json)) (returns (prim string)) (pure)
+    (body (field (ref j) "s")))
+
+  (fn json_arr (params (param j Json)) (returns (vec Json)) (pure)
+    (body (field (ref j) "arr")))
+
+  (fn json_obj (params (param j Json)) (returns (map (prim string) Json)) (pure)
+    (body (field (ref j) "obj")))
+
+  (fn json_eq (params (param a Json) (param b Json)) (returns (prim bool)) (pure)
+    (body
+      (if (== (call json_kind (ref a)) (call json_kind (ref b))) (if (== (call json_kind (ref a)) (string "null")) (bool true) (if (== (call json_kind (ref a)) (string "bool")) (== (field (ref a) "b") (field (ref b) "b")) (if (== (call json_kind (ref a)) (string "number")) (== (field (ref a) "n") (field (ref b) "n")) (if (== (call json_kind (ref a)) (string "str")) (== (field (ref a) "s") (field (ref b) "s")) (if (== (call json_kind (ref a)) (string "arr")) (let la (call len (field (ref a) "arr")) (if (== (ref la) (call len (field (ref b) "arr"))) (fold i (range (int 0) (ref la)) (acc acc (prim bool) (bool true)) (and (ref acc) (call json_eq (get (field (ref a) "arr") (ref i)) (get (field (ref b) "arr") (ref i))))) (bool false))) (let ka (call keys (field (ref a) "obj")) (if (== (call len (ref ka)) (call len (call keys (field (ref b) "obj")))) (all k (ref ka) (and (call contains (field (ref b) "obj") (ref k)) (call json_eq (call unwrap (call lookup (field (ref a) "obj") (ref k))) (call unwrap (call lookup (field (ref b) "obj") (ref k)))))) (bool false)))))))) (bool false))))
+
+  (fn comp (params (param parts (vec (prim string))) (param i (prim i64)))
+    (returns (prim i64)) (pure)
+    (body
+      (let pi (parse-int (get (ref parts) (ref i))) (if (call is-ok (ref pi)) (call unwrap (ref pi)) (int 0)))))
+
+  (fn ver_cmp (params (param a (prim string)) (param b (prim string)))
+    (returns (prim i64)) (pure)
+    (body
+      (let pa (call split (ref a) (string ".")) (let pb (call split (ref b) (string ".")) (let na (call len (ref pa)) (let nb (call len (ref pb)) (let n (if (> (ref na) (ref nb)) (ref na) (ref nb)) (fold i (range (int 0) (ref n)) (acc r (prim i64) (int 0)) (if (!= (ref r) (int 0)) (ref r) (let ca (if (< (ref i) (ref na)) (call comp (ref pa) (ref i)) (int 0)) (let cb (if (< (ref i) (ref nb)) (call comp (ref pb) (ref i)) (int 0)) (if (> (ref ca) (ref cb)) (int 1) (if (< (ref ca) (ref cb)) (int -1) (int 0))))))))))))))
+
+  (fn starts (params (param s (prim string)) (param p (prim string)))
+    (returns (prim bool)) (pure)
+    (body (!= (call strip-prefix (ref s) (ref p)) (ref s))))
+
+  (fn cons1_ok (params (param cons (prim string)) (param ver (prim string)))
+    (returns (prim bool)) (pure)
+    (body
+      (if (== (ref cons) (string "any")) (bool true) (if (call starts (ref cons) (string ">=")) (>= (call ver_cmp (ref ver) (call strip-prefix (ref cons) (string ">="))) (int 0)) (if (call starts (ref cons) (string "<")) (< (call ver_cmp (ref ver) (call strip-prefix (ref cons) (string "<"))) (int 0)) (== (call ver_cmp (ref ver) (ref cons)) (int 0)))))))
+
+  (fn cons_ok (params (param cons (prim string)) (param ver (prim string)))
+    (returns (prim bool)) (pure)
+    (body
+      (let parts (call split (ref cons) (string ",")) (all c (ref parts) (call cons1_ok (ref c) (ref ver))))))
+
+  (fn cons_all (params (param conses (vec (prim string))) (param ver (prim string)))
+    (returns (prim bool)) (pure)
+    (body (all c (ref conses) (call cons_ok (ref c) (ref ver)))))
+
+  (fn sel_rec (params (param versions (vec Json)) (param conses (vec (prim string)))
+    (param n (prim i64)) (param i (prim i64)))
+    (returns (result (prim i64) (prim string))) (pure)
+    (body
+      (if (>= (ref i) (ref n)) (err (string "no satisfying version")) (let v (call json_str (call unwrap (call lookup (call json_obj (get (ref versions) (ref i))) (string "version")))) (if (call cons_all (ref conses) (ref v)) (let rest (call sel_rec (ref versions) (ref conses) (ref n) (+ (ref i) (int 1))) (if (call is-ok (ref rest)) (let ri (call unwrap (ref rest)) (let rv (call json_str (call unwrap (call lookup (call json_obj (get (ref versions) (ref ri))) (string "version")))) (if (> (call ver_cmp (ref v) (ref rv)) (int 0)) (ok (ref i)) (ok (ref ri))))) (ok (ref i)))) (call sel_rec (ref versions) (ref conses) (ref n) (+ (ref i) (int 1))))))))
+
+  (fn select_ver (params (param versions (vec Json)) (param conses (vec (prim string)))
+    (param n (prim i64)) (param i (prim i64)))
+    (returns (result (prim i64) (prim string))) (pure)
+    (body (call sel_rec (ref versions) (ref conses) (ref n) (ref i))))
+
+  (fn r_resolved (params (param plan (vec (prim string)))) (returns ResolveResult) (pure)
+    (body (record ResolveResult (status (string "resolved")) (plan (ref plan))
+            (package (string "")) (constraints (vec (prim string)))
+            (packages (vec (prim string))) (message (string "")))))
+
+  (fn r_conflict (params (param package (prim string))
+                          (param constraints (vec (prim string)))) (returns ResolveResult) (pure)
+    (body (record ResolveResult (status (string "conflict")) (plan (vec (prim string)))
+            (package (ref package)) (constraints (ref constraints))
+            (packages (vec (prim string))) (message (string "")))))
+
+  (fn r_missing (params (param package (prim string))) (returns ResolveResult) (pure)
+    (body (record ResolveResult (status (string "missing")) (plan (vec (prim string)))
+            (package (ref package)) (constraints (vec (prim string)))
+            (packages (vec (prim string))) (message (string "")))))
+
+  (fn r_cycle (params (param packages (vec (prim string)))) (returns ResolveResult) (pure)
+    (body (record ResolveResult (status (string "cycle")) (plan (vec (prim string)))
+            (package (string "")) (constraints (vec (prim string)))
+            (packages (ref packages)) (message (string "")))))
+
+  (fn r_error (params (param message (prim string))) (returns ResolveResult) (pure)
+    (body (record ResolveResult (status (string "error")) (plan (vec (prim string)))
+            (package (string "")) (constraints (vec (prim string)))
+            (packages (vec (prim string))) (message (ref message)))))
+
+  (fn merge_cons (params (param st WState) (param name (prim string))
+                             (param cons (prim string))) (returns WState) (pure)
+    (body
+      (if (call contains (field (ref st) "cmap") (ref name)) (record-update WState (ref st) (cmap (call set (field (ref st) "cmap") (ref name) (call append (call unwrap (call lookup (field (ref st) "cmap") (ref name))) (ref cons))))) (record-update WState (ref st) (cmap (call set (field (ref st) "cmap") (ref name) (vec (prim string) (ref cons))))))))
+
+  (fn chain_suffix (params (param chain (vec (prim string))) (param name (prim string)))
+    (returns (vec (prim string))) (pure)
+    (body
+      (let n (call len (ref chain)) (fold i (range (int 0) (ref n)) (acc r (vec (prim string)) (vec (prim string))) (let c (get (ref chain) (ref i)) (if (== (ref c) (ref name)) (call append (ref r) (ref c)) (if (== (call len (ref r)) (int 0)) (ref r) (call append (ref r) (ref c)))))))))
+
+  (fn merge_deps (params (param acc (map (prim string) Json)) (param deps (map (prim string) Json)))
+    (returns (map (prim string) Json)) (pure)
+    (body
+      (let ks (call sort (call keys (ref deps))) (fold i (range (int 0) (call len (ref ks))) (acc m (map (prim string) Json) (ref acc)) (call set (ref m) (get (ref ks) (ref i)) (call unwrap (call lookup (ref deps) (get (ref ks) (ref i)))))))))
+
+  (fn union_deps (params (param versions (vec Json)) (param conses (vec (prim string)))
+    (param n (prim i64)) (param i (prim i64)) (param acc (map (prim string) Json)))
+    (returns (map (prim string) Json)) (pure)
+    (body
+      (if (>= (ref i) (ref n)) (ref acc) (let entry (call json_obj (get (ref versions) (ref i))) (let v (call json_str (call unwrap (call lookup (ref entry) (string "version")))) (if (call cons_all (ref conses) (ref v)) (let acc2 (if (call contains (ref entry) (string "dependencies")) (call merge_deps (ref acc) (call json_obj (call unwrap (call lookup (ref entry) (string "dependencies"))))) (ref acc)) (call union_deps (ref versions) (ref conses) (ref n) (+ (ref i) (int 1)) (ref acc2))) (call union_deps (ref versions) (ref conses) (ref n) (+ (ref i) (int 1)) (ref acc))))))))
+
+  (fn walk_deps (params (param reg Json) (param deps (map (prim string) Json))
+                         (param chain (vec (prim string)))
+                         (param st (result WState ResolveResult)))
+    (returns (result WState ResolveResult)) (pure)
+    (body
+      (let ks (call sort (call keys (ref deps))) (fold i (range (int 0) (call len (ref ks))) (acc a (result WState ResolveResult) (ref st)) (if (call is-ok (ref a)) (let k (get (ref ks) (ref i)) (let stx (call unwrap (ref a)) (call walk (ref k) (call json_str (call unwrap (call lookup (ref deps) (ref k)))) (ref reg) (ref chain) (ref stx)))) (ref a))))))
+
+  (fn walk (params (param name (prim string)) (param cons (prim string))
+                    (param reg Json) (param chain (vec (prim string)))
+                    (param st WState))
+    (returns (result WState ResolveResult)) (pure)
+    (body
+      (if (contains (ref chain) (ref name)) (err (call r_cycle (call chain_suffix (ref chain) (ref name)))) (if (call contains (call json_obj (ref reg)) (ref name)) (let st1 (call merge_cons (ref st) (ref name) (ref cons)) (let was (contains (field (ref st1) "order") (ref name)) (let st2 (if (ref was) (ref st1) (record-update WState (ref st1) (order (call append (field (ref st1) "order") (ref name))))) (let vers (call json_arr (call unwrap (call lookup (call json_obj (ref reg)) (ref name)))) (let conses (call unwrap (call lookup (field (ref st2) "cmap") (ref name))) (let sel (call select_ver (ref vers) (ref conses) (call len (ref vers)) (int 0)) (if (call is-ok (ref sel)) (let idx (call unwrap (ref sel)) (let ver (call json_str (call unwrap (call lookup (call json_obj (get (ref vers) (ref idx))) (string "version")))) (let deps (call union_deps (ref vers) (ref conses) (call len (ref vers)) (int 0) (map (prim string) Json)) (let st3 (record-update WState (ref st2) (selected (call set (field (ref st2) "selected") (ref name) (ref ver)))) (if (ref was) (ok (ref st3)) (let st4 (record-update WState (ref st3) (depmap (call set (field (ref st3) "depmap") (ref name) (call jobj (ref deps))))) (call walk_deps (ref reg) (ref deps) (call append (ref chain) (ref name)) (ok (ref st4))))))))) (err (call r_conflict (ref name) (ref conses)))))))))) (err (call r_missing (ref name)))))))
+
+  (fn fin_sel (params (param reg (map (prim string) Json)) (param st WState))
+    (returns (result (prim nil) ResolveResult)) (pure)
+    (body
+      (let ord (field (ref st) "order") (fold i (range (int 0) (call len (ref ord))) (acc r (result (prim nil) ResolveResult) (ok (nil))) (if (call is-ok (ref r)) (let name (get (ref ord) (ref i)) (let vers (call json_arr (call unwrap (call lookup (ref reg) (ref name)))) (let conses (call unwrap (call lookup (field (ref st) "cmap") (ref name))) (let sel (call select_ver (ref vers) (ref conses) (call len (ref vers)) (int 0)) (if (call is-ok (ref sel)) (ok (nil)) (err (call r_conflict (ref name) (ref conses)))))))) (ref r))))))
+
+  (fn emit_plan (params (param name (prim string)) (param st WState)
+                         (param visited (map (prim string) Json)))
+    (returns (vec (prim string))) (pure)
+    (body
+      (if (call contains (ref visited) (ref name)) (vec (prim string)) (let entry (call json_obj (call unwrap (call lookup (field (ref st) "depmap") (ref name)))) (let dks (call sort (call keys (ref entry))) (let visited2 (call set (ref visited) (ref name) (record Json (kind (string "bool")) (b (bool true)) (n (float 0.0)) (s (string "")) (arr (vec Json)) (obj (map (prim string) Json)))) (let pre (fold i (range (int 0) (call len (ref dks))) (acc p (vec (prim string)) (vec (prim string))) (call union_plan (ref p) (call emit_plan (get (ref dks) (ref i)) (ref st) (ref visited2)))) (call append (ref pre) (call concat (ref name) (call concat (string "@") (call unwrap (call lookup (field (ref st) "selected") (ref name)))))))))))))
+
+  (fn union_plan (params (param a (vec (prim string))) (param b (vec (prim string))))
+    (returns (vec (prim string))) (pure)
+    (body (fold i (range (int 0) (call len (ref b))) (acc u (vec (prim string)) (ref a))
+      (call append (ref u) (get (ref b) (ref i))))))
+
+  (fn resolve (params (param input Json)) (returns ResolveResult) (pure)
+    (body
+      (let root (call json_obj (call unwrap (call lookup (call json_obj (ref input)) (string "root")))) (let reg (call json_obj (call unwrap (call lookup (call json_obj (ref input)) (string "registry")))) (let deps (call json_obj (call unwrap (call lookup (ref root) (string "dependencies")))) (let st0 (record WState (cmap (map (prim string) (vec (prim string)))) (order (vec (prim string))) (selected (map (prim string) (prim string))) (depmap (map (prim string) Json))) (let dks (call sort (call keys (ref deps))) (let wr (fold i (range (int 0) (call len (ref dks))) (acc a (result WState ResolveResult) (ok (ref st0))) (if (call is-ok (ref a)) (let k (get (ref dks) (ref i)) (let stx (call unwrap (ref a)) (call walk (ref k) (call json_str (call unwrap (call lookup (ref deps) (ref k)))) (call jobj (ref reg)) (vec (prim string)) (ref stx)))) (ref a))) (if (call is-ok (ref wr)) (let stf (call unwrap (ref wr)) (let fr (call fin_sel (ref reg) (ref stf)) (if (call is-ok (ref fr)) (let ord (field (ref stf) "order") (let plan (if (== (call len (ref ord)) (int 0)) (vec (prim string)) (call emit_all (ref ord) (ref stf) (int 0) (map (prim string) Json))) (call r_resolved (ref plan)))) (err-value (ref fr))))) (err-value (ref wr)))))))))))
+
+  (fn mark_visited (params (param visited (map (prim string) Json))
+                             (param plan (vec (prim string))))
+    (returns (map (prim string) Json)) (pure)
+    (body
+      (fold i (range (int 0) (call len (ref plan)))
+        (acc v (map (prim string) Json) (ref visited))
+        (let e (get (ref plan) (ref i))
+          (let r (call split (ref e) (string "@"))
+            (call set (ref v) (call get (ref r) (int 0))
+              (record Json (kind (string "bool")) (b (bool true)) (n (float 0.0))
+                (s (string "")) (arr (vec Json)) (obj (map (prim string) Json)))))))))
+
+  (fn emit_all (params (param ord (vec (prim string))) (param st WState)
+                        (param i (prim i64)) (param visited (map (prim string) Json)))
+    (returns (vec (prim string))) (pure)
+    (body
+      (if (>= (ref i) (call len (ref ord)))
+        (vec (prim string))
+        (let sub (call emit_plan (get (ref ord) (ref i)) (ref st) (ref visited))
+          (let v2 (call mark_visited (ref visited) (ref sub))
+            (call union_plan (ref sub)
+              (call emit_all (ref ord) (ref st) (+ (ref i) (int 1)) (ref v2))))))))
+
+  (fn jstr (params (param s (prim string))) (returns Json) (pure)
+    (body (record Json (kind (string "str")) (b (bool false)) (n (float 0.0))
+            (s (ref s)) (arr (vec Json)) (obj (map (prim string) Json)))))
+
+  (fn jarr (params (param a (vec Json))) (returns Json) (pure)
+    (body (record Json (kind (string "arr")) (b (bool false)) (n (float 0.0))
+            (s (string "")) (arr (ref a)) (obj (map (prim string) Json)))))
+
+  (fn jobj (params (param m (map (prim string) Json))) (returns Json) (pure)
+    (body (record Json (kind (string "obj")) (b (bool false)) (n (float 0.0))
+            (s (string "")) (arr (vec Json)) (obj (ref m)))))
+
+  (fn plan_json (params (param plan (vec (prim string))))
+    (returns (vec Json)) (pure)
+    (body
+      (fold i (range (int 0) (call len (ref plan)))
+        (acc a (vec Json) (vec Json))
+        (let e (get (ref plan) (ref i))
+          (let r (call split (ref e) (string "@"))
+            (call append (ref a)
+              (call jobj (map (prim string) Json
+                ((string "name") (call jstr (call get (ref r) (int 0))))
+                ((string "version") (call jstr (call get (ref r) (int 1))))))))))))
+
+  (fn strs_json (params (param xs (vec (prim string)))) (returns (vec Json)) (pure)
+    (body
+      (fold i (range (int 0) (call len (ref xs))) (acc a (vec Json) (vec Json))
+        (call append (ref a) (call jstr (get (ref xs) (ref i)))))))
+
+  (fn result_to_json (params (param r ResolveResult)) (returns Json) (pure)
+    (body
+      (if (== (field (ref r) "status") (string "resolved"))
+        (call jobj (map (prim string) Json
+          ((string "status") (call jstr (string "resolved")))
+          ((string "plan") (call jarr (call plan_json (field (ref r) "plan"))))))
+        (if (== (field (ref r) "status") (string "conflict"))
+          (call jobj (map (prim string) Json
+            ((string "status") (call jstr (string "conflict")))
+            ((string "package") (call jstr (field (ref r) "package")))
+            ((string "constraints") (call jarr (call strs_json
+              (field (ref r) "constraints"))))))
+          (if (== (field (ref r) "status") (string "missing"))
+            (call jobj (map (prim string) Json
+              ((string "status") (call jstr (string "missing")))
+              ((string "package") (call jstr (field (ref r) "package")))))
+            (if (== (field (ref r) "status") (string "cycle"))
+              (call jobj (map (prim string) Json
+                ((string "status") (call jstr (string "cycle")))
+                ((string "packages") (call jarr (call strs_json
+                  (field (ref r) "packages"))))))
+              (call jobj (map (prim string) Json
+                ((string "status") (call jstr (string "error")))
+                ((string "message") (call jstr (field (ref r) "message")))))))))))
+
+  (fn run_case (params (param c Case)) (returns (prim string)) (pure)
+    (body
+      (let r (call resolve (field (ref c) "input")) (let out (call result_to_json (ref r)) (call concat (string "CASE ") (call concat (field (ref c) "id") (call concat (string " ") (call to-string (call json_eq (ref out) (field (ref c) "expected"))))))))))
+
+  (fn jsv_cases (params) (returns (vec Case)) (pure) (body __JSV_CASES_BODY__))
+
+  (fn main (params) (returns (result (prim nil) (prim string))) (eff io)
+    (body
+      (block (call io.print (string "01B-RESOLVER-RUN v1")) (fold i (range (int 0) (call len (call jsv_cases))) (acc acc (prim bool) (bool true)) (block (call io.print (call run_case (get (call jsv_cases) (ref i)))) (ref acc))) (ok (nil)))))
+)

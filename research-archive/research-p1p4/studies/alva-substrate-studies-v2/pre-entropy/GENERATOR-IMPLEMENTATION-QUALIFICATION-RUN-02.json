@@ -1,0 +1,289 @@
+{
+  "schema_version": "alva-v2-pre-entropy-implementation-qualification-v1",
+  "status": "HOLD",
+  "checks": {
+    "all_setup_commands_expected": false,
+    "construction_oracle_dependency_separation": true,
+    "verifier_no_reference_tree_argument": true,
+    "reference_passes": false,
+    "wv_obl002_targeted": false,
+    "wv_obl003_targeted": true,
+    "malformed_fails_closed": true,
+    "unrelated_valid_edit_passes": false,
+    "construction_fault_detected": true,
+    "structural_fingerprint_exclusion": true,
+    "toy_fixture_permanently_excluded": true,
+    "model_calls_zero": true
+  },
+  "failure_count": 4,
+  "reference": {
+    "schema_version": "alva-v2-reference-blind-verifier-v1",
+    "status": "FAIL",
+    "obligations": {
+      "OBL-001": true,
+      "OBL-002": true,
+      "OBL-003": false
+    },
+    "compiler_returncode": 0,
+    "build_returncode": 1,
+    "test_returncode": null,
+    "build_stdout_tail": "",
+    "build_stderr_tail": "",
+    "test_stderr_tail": "",
+    "reference_tree_accessed": false,
+    "expected_source_compared": false
+  },
+  "variants": {
+    "WV-OBL-002": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": true,
+        "OBL-002": false,
+        "OBL-003": false
+      },
+      "compiler_returncode": 0,
+      "build_returncode": 1,
+      "test_returncode": null,
+      "build_stdout_tail": "",
+      "build_stderr_tail": "",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    },
+    "WV-OBL-003": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": true,
+        "OBL-002": true,
+        "OBL-003": false
+      },
+      "compiler_returncode": 0,
+      "build_returncode": 1,
+      "test_returncode": null,
+      "build_stdout_tail": "",
+      "build_stderr_tail": "",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    },
+    "MALFORMED-01": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": false,
+        "OBL-002": false,
+        "OBL-003": false
+      },
+      "compiler_returncode": 1,
+      "build_returncode": 1,
+      "test_returncode": null,
+      "build_stdout_tail": "",
+      "build_stderr_tail": "1:1: error: E_PARSE_001: unclosed '(' opened at line 1 col 1\n",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    },
+    "UNRELATED-01": {
+      "schema_version": "alva-v2-reference-blind-verifier-v1",
+      "status": "FAIL",
+      "obligations": {
+        "OBL-001": true,
+        "OBL-002": true,
+        "OBL-003": false
+      },
+      "compiler_returncode": 0,
+      "build_returncode": 1,
+      "test_returncode": null,
+      "build_stdout_tail": "",
+      "build_stderr_tail": "",
+      "test_stderr_tail": "",
+      "reference_tree_accessed": false,
+      "expected_source_compared": false
+    }
+  },
+  "executions": [
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/construction_builder.py",
+        "--mode",
+        "toy",
+        "--seed",
+        "PERMANENTLY-EXCLUDED-TOY-QUALIFICATION-01",
+        "--templates",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/PROGRAM-FAMILY-TEMPLATES.json",
+        "--study",
+        "SS2-V2",
+        "--stratum",
+        "1",
+        "--index",
+        "0",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle"
+      ],
+      "returncode": 0,
+      "stdout_tail": "{\"status\": \"BUILT\", \"toy\": true}\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "project",
+        "check",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/P0/alva.toml",
+        "--json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/independent_oracle_builder.py",
+        "--transform",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/TRANSFORMATION.json",
+        "--p0-evidence",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/p0-evidence.json",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/oracle.json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/reference",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/reference.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/mutation_generator.py",
+        "--reference",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/reference",
+        "--transform",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/TRANSFORMATION.json",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/variants"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/variants/WV-OBL-002",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/WV-OBL-002.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/variants/WV-OBL-003",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/WV-OBL-003.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/variants/MALFORMED-01",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/MALFORMED-01.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/candidate_verifier.py",
+        "--candidate",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/variants/UNRELATED-01",
+        "--oracle",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/oracle.json",
+        "--binary",
+        "/srv/alva/evidence/ss2-execution-prep/g1/bin/alva",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/UNRELATED-01.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/structural_fingerprint.py",
+        "--project",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/reference",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/fp.json"
+      ],
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "python3",
+        "/srv/alva/execution/v2-pre-entropy-02/src/studies/alva-substrate-studies-v2/pre-entropy/generator/structural_fingerprint.py",
+        "--project",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/bundle/reference",
+        "--excluded",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/excluded.json",
+        "--output",
+        "/tmp/v2-pre-entropy-toy-gwwh0y6f/fp-excluded.json"
+      ],
+      "returncode": 2,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  ],
+  "toy_fixture_persisted": false,
+  "real_candidate_content": 0,
+  "model_calls": 0
+}

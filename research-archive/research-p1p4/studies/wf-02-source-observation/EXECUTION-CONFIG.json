@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "core_commit": "368d6477222cc11f0870295f7e2175241b9d9a01",
+  "application_commit": "49baab047cc749b3650404fcebc24f2724e3278e",
+  "binary_sha256": "4d0420313f7018e7b1784e4b0de47b6053bf1694045ea34d78f49183e7295c56",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "max_requests": 40,
+  "max_tool_calls": 120,
+  "wall_seconds": 2700,
+  "request_timeout": 180,
+  "max_output_tokens": 8192,
+  "max_request_bytes": 131072,
+  "total_token_admission": 240000,
+  "input_reserve_overhead": 1024,
+  "budget_semantics": "Before request: prior actual total + JSON UTF8 request bytes + 1024 + 8192 <= 240000. Byte reserve is conservative proxy, not measured provider input tokens or a proven strict realized cap. Preserve any actual overrun; no next request. Already returned completed actions are drained subject to tool/wall/safety gates.",
+  "automatic_retries": false,
+  "concurrency": 1,
+  "independent_runs": 12,
+  "schedule": [
+    {
+      "id": "WF02-01",
+      "task": "W02-1",
+      "arm": "T",
+      "replicate": 1,
+      "pair": "W02-1-R1"
+    },
+    {
+      "id": "WF02-02",
+      "task": "W02-1",
+      "arm": "T+V",
+      "replicate": 1,
+      "pair": "W02-1-R1"
+    },
+    {
+      "id": "WF02-03",
+      "task": "W02-2",
+      "arm": "T+V",
+      "replicate": 1,
+      "pair": "W02-2-R1"
+    },
+    {
+      "id": "WF02-04",
+      "task": "W02-2",
+      "arm": "T",
+      "replicate": 1,
+      "pair": "W02-2-R1"
+    },
+    {
+      "id": "WF02-05",
+      "task": "W02-3",
+      "arm": "T",
+      "replicate": 1,
+      "pair": "W02-3-R1"
+    },
+    {
+      "id": "WF02-06",
+      "task": "W02-3",
+      "arm": "T+V",
+      "replicate": 1,
+      "pair": "W02-3-R1"
+    },
+    {
+      "id": "WF02-07",
+      "task": "W02-1",
+      "arm": "T+V",
+      "replicate": 2,
+      "pair": "W02-1-R2"
+    },
+    {
+      "id": "WF02-08",
+      "task": "W02-1",
+      "arm": "T",
+      "replicate": 2,
+      "pair": "W02-1-R2"
+    },
+    {
+      "id": "WF02-09",
+      "task": "W02-2",
+      "arm": "T",
+      "replicate": 2,
+      "pair": "W02-2-R2"
+    },
+    {
+      "id": "WF02-10",
+      "task": "W02-2",
+      "arm": "T+V",
+      "replicate": 2,
+      "pair": "W02-2-R2"
+    },
+    {
+      "id": "WF02-11",
+      "task": "W02-3",
+      "arm": "T+V",
+      "replicate": 2,
+      "pair": "W02-3-R2"
+    },
+    {
+      "id": "WF02-12",
+      "task": "W02-3",
+      "arm": "T",
+      "replicate": 2,
+      "pair": "W02-3-R2"
+    }
+  ],
+  "bindings": {
+    "TASKS.md": "8c6abc5a49aad61c1cb236ad39ba6d0df1302ba06d276708881bf7638c66abf8",
+    "acceptance.py": "56e1fd1aa6caf77a471cdcc34b9e01e314f4821d455e65f8d3b6305a03a3d0c4",
+    "evaluation.py": "aab4b86e450c700d874ad688824b806ee7406d4fb136caf0bf06a5ad9bfff1e6",
+    "sandbox.py": "02d4ebdfaeebc4375a45ff403b63fcb39e5a9873d429e117b6fe929ccdcb37fa",
+    "run_comparison.py": "fe95cc0f9e4347c3ae9fb314a6b48a1a14f4b3364ec9955a8567dd1b7c42b3ab",
+    "SYSTEM-PROMPT.txt": "6fd12293760a7070ed4d332a8445b8edbf63130b115c7c88b15aacdadad87e19",
+    "core:scripts/source_workbench.py": "3430264fd846ddcbf30c12c932610fd7b9a9eb8faf12894b1eec04eccbb25d77"
+  }
+}

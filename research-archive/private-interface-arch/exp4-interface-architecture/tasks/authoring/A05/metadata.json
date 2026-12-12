@@ -1,0 +1,21 @@
+{
+  "task_id": "A05",
+  "module": "a05",
+  "title": "add parameter, two callers, one module",
+  "affordance": "APPLICABLE (migrate_signature)",
+  "coordination": {
+    "fan_out": 2,
+    "affected_modules": 1,
+    "dependent_sites": 3,
+    "level": "mid"
+  },
+  "functions": [
+    "a05.save",
+    "a05.run1",
+    "a05.run2"
+  ],
+  "wrong_variants": {
+    "w1": "missed a caller (run2 not migrated)",
+    "w2": "caller argument value wrong (run1 new arg = 2)"
+  }
+}

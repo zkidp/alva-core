@@ -1,0 +1,76 @@
+{
+  "adjudication_note": "Independent initial judgment using title/body only; supporting material was not consulted.",
+  "authoritative_body_sha256": "0c4549fbf2559cfca620cb88d3713419e7e998070988e1408c694dd99cc652a0",
+  "authoritative_title_sha256": "1e3e55eff1041aabea7e8ef72726311bee28826553b1dc040e5ab95e1f3c115b",
+  "bundle_manifest_sha256": "ccdf137c85c0b4a8f0c90489e233588b7c6b7d77e65bf8cac17669615297bf64",
+  "candidate_id": "C069",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "NONE",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Xor is ignored with positional arguments",
+          "source": "title"
+        },
+        {
+          "exact_text": "but prevent:",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "W059-O1",
+      "proposition": "The xor constraint must reject combining --defaults with positional arguments.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "Rule 6: authoritative title/body state a correctness-relevant target-state proposition without inventing an outcome."
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_AND_ALL_GATES_NO_OR_NOT_APPLICABLE",
+  "domain": "build/tooling",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "The relevant externally observable operation and required outcome are sufficiently determined; missing implementation detail alone is not an API-contract gap under rule 5.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "The obligation is scoped to the named operation/case rather than an unspecified conceptual case universe.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "The obligation does not depend on an incompletely enumerated application state machine.",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "The authoritative evidence identifies the relevant operation, input, event, or an unconditional target behavior.",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "W059-O1"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 255,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "alecthomas/kong",
+  "repository_id": 128887107,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “The xor constraint must reject combining --defaults with positional arguments.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W059-O1"
+  ],
+  "workload_id": "W059"
+}

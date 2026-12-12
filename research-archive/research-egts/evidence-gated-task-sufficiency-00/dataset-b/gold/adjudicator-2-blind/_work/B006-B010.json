@@ -1,0 +1,803 @@
+{
+  "B006": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B006-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Since `juju/errors` was first concieved a lot of changes have happened in the Go errors space that are starting to be in conflict with the design of this library."
+          }
+        ],
+        "proposition": "Changes in the Go errors space conflict with the current design of juju/errors.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive background statement does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The first opionated change being proposed is the removal of the const error types defined in v1 of this library such as `NotFound` & `Timeout`."
+          }
+        ],
+        "proposition": "The v2 library should remove the const error types (e.g., NotFound, Timeout) defined in v1.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality is preserved",
+          "rule6: body asserts a proposed target-state semantic proposition for the v2 design"
+        ],
+        "alternative_solution_note": "The proposal is explicitly soliciting feedback and is contingent on consensus; that contingency is preserved as provisional modality."
+      },
+      {
+        "obligation_id": "B006-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "What I would like to see is the error types such as `NotFound` and `Timeout` moved into a new package in `Juju` as `core/errors` and have their respective usages decline over time."
+          }
+        ],
+        "proposition": "Error types such as NotFound and Timeout should be moved into a new Juju package core/errors with their usages declining over time.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: 'would like to see' modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O4",
+        "evidence_order": 4,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The new design of this library explicitly takes away the high level `Trace()` function from the user until an operation is performed that first enriches the error with more context."
+          }
+        ],
+        "proposition": "The high-level Trace() function should be removed from user-accessible API; tracing should only be available after an error-enriching operation.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: design-decision proposal preserved as provisional",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O5",
+        "evidence_order": 5,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The following type `Error` is proposed."
+          },
+          {
+            "source": "body",
+            "exact_text": "type Error interface {\r\n  // error represents the Go error encapsulated by this type and makes clear that\r\n  // Error conforms to the error interface as well.\r\n  error\r\n  \r\n  // Add adds the error to this error returning an error chain that satisfies the\r\n  // added error. The newly constructed chain will be origError -> addedError. The\r\n  // new Error returned by add does not change the original error.Error() message.\r\n  // This is useful in cases where the producer of the error would like the error to\r\n  // satisfy some existing error type but not have the added errors Error() string\r\n  // pollute the message of the original error.\r\n  // In v1 of this library this functionality was similar to errors.Hide()\r\n  //\r\n  // Example:\r\n  // const ErrorInvalid = ConstError(\"invalid operation\")\r\n  //\r\n  // e := errors.Errorf(\"user id %q is not understood\", userId).Add(ErrorInvalid)\r\n  //\r\n  // fmt.Println(e.Error())\r\n  // // user id \"bluey\" is not understood\r\n  //\r\n  // fmt.Println(errors.Is(e, ErrorInvalid))\r\n  // // True\r\n  Add(error) Error\r\n  \r\n  // Trace returns a new error indicating the source code file and line number where\r\n  // the Error.Trace() function was called from.\r\n  // See ErrorStack for usage.\r\n  Trace() Error\r\n  \r\n  // Unwrap implements stderrors.Unwrap().\r\n  Unwrap() error"
+          }
+        ],
+        "proposition": "A new Error interface type should be introduced with Add, Trace, and Unwrap methods, immutable, and only obtainable via the library's global functions.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposed design preserved",
+          "rule6: proposed target-state proposition asserted with a concrete interface sketch"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O6",
+        "evidence_order": 6,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The following new functions will be added to the library to maintain comptability with std `errors`."
+          },
+          {
+            "source": "body",
+            "exact_text": "func Join(errs ...error) Error"
+          }
+        ],
+        "proposition": "Std errors compatibility functions should be added/kept: Join (returning Error), As/Is/Unwrap as 1:1 implementations, and New returning Error that is no longer cause-based or traced.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state propositions with specified signatures"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O7",
+        "evidence_order": 7,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "In v1 of this library we introduced the following std errors helpers to extend the functionality. This library will retain their functionality."
+          }
+        ],
+        "proposition": "The std errors helpers AsType and HasType should be retained in the new library.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O8",
+        "evidence_order": 8,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Errorf is a 1:1 implementation of fmt.Errorf with the difference being that\r\n// Error is returned as the resulting type so that the error can further be\r\n// enriched."
+          },
+          {
+            "source": "body",
+            "exact_text": "Changes from v1: Errorf will no longer return either a caused based error\r\n// or a error that has been traced."
+          }
+        ],
+        "proposition": "Errorf should return the Error type and no longer return cause-based or traced errors.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O9",
+        "evidence_order": 9,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "To maintain tracing support in the library we will maintain the following functions."
+          }
+        ],
+        "proposition": "The ErrorStack function should be maintained for tracing support.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O10",
+        "evidence_order": 10,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "The following annotation functions should be removed with justification."
+          }
+        ],
+        "proposition": "Annotation functions Wrap, Wrapf, WithType, Maskf, and Hide should be removed from the library.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with enumerated functions"
+        ],
+        "alternative_solution_note": "Replacement mechanisms (Errorf with %w, Join, Error.Add) are described as remedies, not separate obligations."
+      },
+      {
+        "obligation_id": "B006-O11",
+        "evidence_order": 11,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "All of the `Is*()` error of this type functions. They have been deprecated for a while now and we have now moved off using them in the latest versions of Juju. All of these calls should now be aligned on to the go std errors pkg `error.Is()` idiom."
+          }
+        ],
+        "proposition": "All Is*() error-type functions should be removed and callers should align on the std errors.Is idiom.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with enumerated functions"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O12",
+        "evidence_order": 12,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "What I would like to propose is the following:"
+          },
+          {
+            "source": "body",
+            "exact_text": "This would see the following types and functions deprecated in v1 of this library."
+          }
+        ],
+        "proposition": "The common error types (Timeout, NotFound, etc.) and their constructor/format functions should be deprecated in v1.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted with a complete enumeration"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O13",
+        "evidence_order": 13,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "With the types above being deprecated we would move them into the Juju code based under `core/errors`. To aid in the transition these types can be set to their deprecated counter parts from the `juju/errors` package."
+          }
+        ],
+        "proposition": "The deprecated types should be reimplemented in Juju's core/errors package, aliased to their juju/errors counterparts to aid transition.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B006-O14",
+        "evidence_order": 14,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "With breaking changes being introduced we need a way to transition to the v2 errors module should this proposal be adopted."
+          },
+          {
+            "source": "body",
+            "exact_text": "All new code written should be written against `v2` and when modifying the errors of an existing file the author should take the time to move that file over to the new package where it makes sense."
+          },
+          {
+            "source": "body",
+            "exact_text": "We would need to transition all of our libraries that rely on `juju/errors` over to `v2`."
+          }
+        ],
+        "proposition": "On adoption, the transition should introduce errors/v2 in juju main only, write all new code against v2, migrate existing files where it makes sense, and transition all libraries that rely on juju/errors to v2.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: conditional on adoption; proposal modality preserved",
+          "rule6: proposed target-state transition proposition asserted"
+        ],
+        "alternative_solution_note": "The two library-transition approaches (satisfy both error values vs wholesale cut over) are alternative remedies, not independent obligations."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B006-O2",
+      "B006-O3",
+      "B006-O4",
+      "B006-O5",
+      "B006-O6",
+      "B006-O7",
+      "B006-O8",
+      "B006-O9",
+      "B006-O10",
+      "B006-O11",
+      "B006-O12",
+      "B006-O13",
+      "B006-O14"
+    ],
+    "valid_obligation_count": 13,
+    "gate_traces": [
+      {
+        "obligation_id": "B006-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the removal applies to the v2 library API surface on release of v2."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "Although 'such as' is illustrative, the complete set of utility error types to remove is later enumerated in the deprecation section of the same body."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The API-level change (removal of the enumerated const error types from the public package) is sufficiently determined."
+        }
+      },
+      {
+        "obligation_id": "B006-O3",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: on v2 adoption, these error types move to Juju's core/errors package."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The rule states that usages should 'decline over time', but title/body do not determine which usages are to decline, when, or the boundary of the migration."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The target location (new Juju package core/errors) is specified; the migration pacing is not part of the API contract."
+        }
+      },
+      {
+        "obligation_id": "B006-O4",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is stated: tracing becomes available after an operation enriches the error."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of operations that count as 'enriching' the error before tracing is permitted is not enumerated or bounded."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No required state model is described."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The removal of the package-level Trace function and the Trace() method signature are specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O5",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the Error type is obtained via the library's global functions."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The interface and its methods are fully enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required beyond the stated immutability property."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The interface (error, Add, Trace, Unwrap), immutability, and construction restriction are all specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O6",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The functions apply as the library's public API; usage conditions are inherent to the enumerated functions."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The set of functions (Join, As, Is, New, Unwrap) is enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "Signatures and behavioral changes (e.g., New returning Error without cause/trace) are specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O7",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The functions are part of the retained public API with stated semantics."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The retained helpers (AsType, HasType) are enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "Signatures and semantics of both helpers are given."
+        }
+      },
+      {
+        "obligation_id": "B006-O8",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The behavior applies to calls to the library's Errorf function."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is the Errorf function itself."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The signature and the behavioral change (returns Error, no cause/trace) are specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O9",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The function is retained as part of the public API."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is the ErrorStack function itself."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The signature and purpose (stack string with trace info) are specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O10",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: these functions are removed from the v2 public API."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The set of functions to remove (Wrap, Wrapf, WithType, Maskf, Hide) is enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The API-level removals are enumerated with justifications and replacement mechanisms."
+        }
+      },
+      {
+        "obligation_id": "B006-O11",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the Is* functions are removed and callers align on std errors.Is."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The full set of Is* functions is enumerated in the body."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The removal list and the replacement idiom (errors.Is) are specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O12",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: deprecation applies to v1 of the library."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The complete set of types and functions to deprecate is enumerated."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The deprecation list fully specifies the API surface affected."
+        }
+      },
+      {
+        "obligation_id": "B006-O13",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: reimplementation occurs as part of the v2 transition."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The target package (Juju core/errors) and aliasing approach are specified."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The aliasing contract to deprecated juju/errors counterparts is specified."
+        }
+      },
+      {
+        "obligation_id": "B006-O14",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: the transition applies should the v2 proposal be adopted."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The complete set of code, files, and libraries to migrate is not determined ('all new code', 'all of our libraries', and 'where it makes sense' are unbounded and undefined)."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The module/import arrangement (errors/v2 in juju main, v1 for older branches) is specified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Design proposal with multiple valid proposed obligations; several proposed changes have undetermined domain boundaries, yielding DETERMINATE_YES."
+  },
+  "B007": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B007-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "What happens? `errorx.Decorate` returns an error with the following properties:"
+          }
+        ],
+        "proposition": "errorx.Decorate(nil, \"\") currently returns an error whose IsOfType is false and Type is synthetic.foreign.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current behavior does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B007-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "I suggest that `errorx.Decorate(nil, \"\")` should either return nil or panic."
+          }
+        ],
+        "proposition": "errorx.Decorate(nil, \"\") should return nil or panic rather than returning a misleading synthetic error.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule3: the nil-return and panic branches are one disjunctive remedy, not two independent obligations",
+          "rule4: suggestion modality preserved",
+          "rule6: proposed target-state proposition asserted"
+        ],
+        "alternative_solution_note": "The two branches (return nil vs panic) are alternative acceptable outcomes within a single proposed obligation."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B007-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B007-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is determined: when Decorate is called with a nil error and an empty string."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The domain is the err==nil input case for Decorate."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "No state-dependent behavior is required."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The observable outcome is not sufficiently determined: two distinct contracts (returning nil vs panicking) are offered with no basis in title/body to select one."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Valid proposed obligation whose API contract is underdetermined by the disjunctive acceptable outcomes."
+  },
+  "B008": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B008-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "title",
+            "exact_text": "Use of golang.org/x/net/trace prevents dead code elimination"
+          }
+        ],
+        "proposition": "Use of golang.org/x/net/trace prevents dead code elimination in the project.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive observation does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B008-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Would it be possible to include a build tag that disables traces, similar to what was done in https://github.com/grpc/grpc-go/pull/6954?"
+          }
+        ],
+        "proposition": "The project should include a build tag that disables traces.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Issue is a single tentative question; no required or proposed target-state obligation asserted."
+  },
+  "B009": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B009-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "`Context` requires a `RoutableAPI` object to find an appropriate handler for each request."
+          },
+          {
+            "source": "body",
+            "exact_text": "With this implementation there is currently no easy way to bypass `OperationHandlers`, i.e. consumers of the library are forced to use `untyped.API` to specify handlers for each path and method."
+          }
+        ],
+        "proposition": "The library currently forces consumers to use untyped.API to specify handlers, with no easy way to bypass OperationHandlers.",
+        "modality": "DESCRIPTIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule1: descriptive statement of current state does not create a required obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B009-O2",
+        "evidence_order": 2,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "As mentioned in #44 I would like to submit a PR to make it easy to create a simple validation middleware for HTTP requests, which can be used with any mux library."
+          }
+        ],
+        "proposition": "The library should make it easy to create a simple validation middleware for HTTP requests that can be used with any mux library.",
+        "modality": "PROPOSED",
+        "validity": "YES",
+        "validity_rule_trace": [
+          "rule4: proposal modality preserved",
+          "rule6: proposed target-state feature proposition asserted"
+        ],
+        "alternative_solution_note": "Implementation sketch (NewRoutableProxyContext, newRoutableProxyAPI calling a proxy handler after validation) is a suggested design, not itself a separate obligation."
+      },
+      {
+        "obligation_id": "B009-O3",
+        "evidence_order": 3,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "question, why can't consumers and producers be read from swagger spec?"
+          }
+        ],
+        "proposition": "Consumers and producers should be readable from the swagger spec.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      },
+      {
+        "obligation_id": "B009-O4",
+        "evidence_order": 4,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "As an alternative I could add a completely new implementation of `RoutableAPI` without any references to `untyped.API`."
+          }
+        ],
+        "proposition": "A completely new implementation of RoutableAPI without references to untyped.API should be added.",
+        "modality": "ALTERNATIVE",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule3: alternative remedy is not an independent required obligation unless separately required"
+        ],
+        "alternative_solution_note": "Stated as an alternative to the main proposal."
+      }
+    ],
+    "valid_obligation_ids": [
+      "B009-O2"
+    ],
+    "valid_obligation_count": 1,
+    "gate_traces": [
+      {
+        "obligation_id": "B009-O2",
+        "MISSING_TRIGGER": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The condition is stated: incoming HTTP requests are validated before being handled by the middleware chain."
+        },
+        "MISSING_DOMAIN_BOUNDARY": {
+          "label": "DETERMINATE_NO",
+          "rationale": "The usage boundary is stated: any mux library, applied as HTTP middleware."
+        },
+        "MISSING_STATE_SPACE": {
+          "label": "NOT_APPLICABLE",
+          "rationale": "Body-copy/reset caveats are implementation concerns, not a required state model."
+        },
+        "MISSING_API_CONTRACT": {
+          "label": "DETERMINATE_YES",
+          "rationale": "The required public API is not sufficiently determined: the proposed NewRoutableProxyContext signature, the proxy-handler contract, and how validation is configured are unspecified."
+        }
+      }
+    ],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "C",
+    "class_name": "C_DETERMINATE_YES_GATE",
+    "decision_branch": "branch-4-at-least-one-DETERMINATE_YES",
+    "adjudication_note": "Feature proposal whose required API contract is underdetermined; questions and alternatives excluded per rules 2-3."
+  },
+  "B010": {
+    "candidate_obligations": [
+      {
+        "obligation_id": "B010-O1",
+        "evidence_order": 1,
+        "evidence_spans": [
+          {
+            "source": "body",
+            "exact_text": "Is there an example for upgrading a current connection to a HTTP/2 connection ?"
+          }
+        ],
+        "proposition": "An example for upgrading a current connection to HTTP/2 should be provided.",
+        "modality": "INQUIRY",
+        "validity": "NO",
+        "validity_rule_trace": [
+          "rule2: a question/help request does not by itself create a correctness-relevant semantic obligation"
+        ],
+        "alternative_solution_note": ""
+      }
+    ],
+    "valid_obligation_ids": [],
+    "valid_obligation_count": 0,
+    "gate_traces": [],
+    "unresolved_outcome_changing_judgments": [],
+    "class": "A",
+    "class_name": "A_NO_VALID_OBLIGATIONS",
+    "decision_branch": "branch-2-zero-valid-no-unresolved-candidate",
+    "adjudication_note": "Single question requesting an example; no obligation asserted."
+  }
+}

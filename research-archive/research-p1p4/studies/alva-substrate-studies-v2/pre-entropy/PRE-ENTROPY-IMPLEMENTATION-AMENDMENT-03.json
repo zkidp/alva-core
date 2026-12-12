@@ -1,0 +1,35 @@
+{
+  "schema_version": "alva-v2-pre-entropy-implementation-amendment-v3",
+  "status": "PROSPECTIVE_AUTHORIZATION",
+  "reason": "Close the independent-review finding that the frozen labels did not yet dispatch to distinct semantic task families and that candidate generation accepted researcher-selected seed material.",
+  "authorized_changes": [
+    "replace marker-only dispatch with 24 actual operation/motif implementations",
+    "emit SS3 P0, T1, T2, both naive compositions, invariants I1/I2, conflict truth, and intended integration Tstar",
+    "emit an SS2 dependency graph motif suitable for independently derived Mechanical Impact Oracles",
+    "remove family-marker dependence from structural fingerprint qualification",
+    "derive candidate seeds internally from the validated NIST receipt, frozen R2 manifest hash, and study id",
+    "run a fresh 24-of-24 permanently excluded toy qualification"
+  ],
+  "unchanged": [
+    "study hypotheses",
+    "SESOI and endpoints",
+    "sample sizes and population capacities",
+    "NIST event and pulse-selection rule",
+    "common substrate binding",
+    "statistical requalification"
+  ],
+  "candidate_seed_derivation": {
+    "study_seed_material_utf8": "lowercase(R2_design_package_manifest_raw_sha256) + LF + uppercase(pulse.outputValue) + LF + study_id",
+    "study_seed": "SHA256(study_seed_material_utf8)",
+    "candidate_seed_material_utf8": "lowercase(study_seed) + LF + decimal(stratum) + LF + zero-padded six-digit candidate index",
+    "candidate_seed": "SHA256(candidate_seed_material_utf8)",
+    "researcher_selected_seed": "PROHIBITED"
+  },
+  "execution_boundaries": {
+    "real_candidate_generation": "NOT_AUTHORIZED",
+    "model_calls": 0,
+    "pilot": "NOT_AUTHORIZED",
+    "formal": "NOT_AUTHORIZED",
+    "permitted_rehearsal": "PERMANENTLY_EXCLUDED_TOY_FIXTURES_ONLY"
+  }
+}

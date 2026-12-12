@@ -1,0 +1,100 @@
+{
+  "adjudication_note": "Independent initial adjudication based only on normative-authoritative title/body; no supporting material consulted.",
+  "authoritative_body_sha256": "29a9b7058535d02aab064568cb4948d3c5aef9f7c2f2c66fae3789bbc904d2fd",
+  "authoritative_title_sha256": "20d5066771bd385b3f3449dd312b83bb3699d0f6cee17bfb4db9edff0aecb350",
+  "bundle_manifest_sha256": "777f6ddcfd15d28b3b8a3c7831dcccec7b375e043aa9e5edb291b25ff2969771",
+  "candidate_id": "C029",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Streams must remain scoped to one invocation so concurrent commands can use different destinations without replacing process-global file handles.",
+          "source": "body"
+        }
+      ],
+      "modality": "required API behavior",
+      "obligation_id": "W024-O01",
+      "proposition": "Allow command-layer callers to provide UI streams scoped to one invocation, including concurrent invocations.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    },
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 2,
+      "evidence_spans": [
+        {
+          "exact_text": "Supplying streams must not change verification behavior or return values.",
+          "source": "body"
+        }
+      ],
+      "modality": "required invariant",
+      "obligation_id": "W024-O02",
+      "proposition": "Supplying UI streams must not change verification behavior or return values.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "RULE_4_MODALITY_PRESERVED",
+        "RULE_6_SUFFICIENT_TARGET_STATE_PROPOSITION"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_OBLIGATIONS_ALL_GATES_DETERMINATE_NO_OR_NOT_APPLICABLE",
+  "domain": "security/privacy",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W024-O01",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Allow command-layer callers to provide UI streams scoped to one invocation, including concurrent invocations.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Allow command-layer callers to provide UI streams scoped to one invocation, including concurrent invocations.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Allow command-layer callers to provide UI streams scoped to one invocation, including concurrent invocations."
+      }
+    },
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "W024-O02",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The authoritative text determines enough of this dimension for the stated obligation: Supplying UI streams must not change verification behavior or return values.",
+        "MISSING_DOMAIN_BOUNDARY": "The authoritative text determines enough of this dimension for the stated obligation: Supplying UI streams must not change verification behavior or return values.",
+        "MISSING_STATE_SPACE": "The obligation does not require adjudicating an enumerated state machine.",
+        "MISSING_TRIGGER": "The authoritative text determines enough of this dimension for the stated obligation: Supplying UI streams must not change verification behavior or return values."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 5039,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "sigstore/cosign",
+  "repository_id": 335952417,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations",
+      "gate_states"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Allow command-layer callers to provide UI streams scoped to one invocation, including concurrent invocations.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W024-O01",
+    "W024-O02"
+  ],
+  "workload_id": "W024"
+}

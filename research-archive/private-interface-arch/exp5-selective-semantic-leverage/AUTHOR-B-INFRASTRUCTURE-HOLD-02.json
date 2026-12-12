@@ -1,0 +1,38 @@
+{
+  "record": "E5_AUTHOR_B_INFRASTRUCTURE_HOLD_02",
+  "version": 1,
+  "status": "HOLD_PRODUCT_LEVEL_WSL_EXECUTION_UNAVAILABLE",
+  "timestamp": "2026-08-31T08:14:14Z",
+  "identity_supersession_commit": "101c3e11c81adb731469f92cd55ba5ae38711b3d",
+  "execution_identity": "codex-thread:01a056de-0329-7183-ad12-c7d5a1a91398",
+  "infrastructure_check_turn_id": "01a056e1-73ee-7111-93ae-d77be1396e9d",
+  "input_boundary": {
+    "role_scoped_files": 14,
+    "outputs_before_check": 0,
+    "abandoned_author_b_partial_accessed": false,
+    "frozen_c001_author_a_statement_sha256": "27e363c3748eca4ca264d419e8374f0df3889d7a0480fee11901c82861b34f57"
+  },
+  "binary_check": {
+    "expected_sha256": "eeb8d437c262fbfe1502141d26150fbfdecf15699eb521a4469b90ec7b8cca23",
+    "sha256_match": true,
+    "version_invocation": "FAIL_WSL_SERVICE_CREATEINSTANCE_E_ACCESSDENIED",
+    "version_exit_code": -1,
+    "capabilities_invocation": "NOT_RUN_FAIL_CLOSED_AFTER_VERSION_FAILURE"
+  },
+  "construction_result": {
+    "candidate_id": "C001",
+    "author_b_artifacts_authored": false,
+    "author_b_artifacts_committed": false,
+    "author_b_stage_freeze_created": false,
+    "reviewer_c_started": false
+  },
+  "interpretation": "A fresh superseding projectless AUTHOR_B identity reproduced the same WSL service denial before candidate authoring. The blocker is execution plumbing for isolated role tasks, not binary identity, old partial contamination, or candidate semantics.",
+  "authorization_boundary": {
+    "c001_author_b": "HOLD_INFRASTRUCTURE",
+    "c002_c216": "PAUSED",
+    "formal_qualification": "NOT_AUTHORIZED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  }
+}

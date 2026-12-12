@@ -1,0 +1,25 @@
+--- a/core/store_split/src/storage_model.alva
++++ b/core/store_split/src/storage_model.alva
+@@ -22,3 +22,21 @@
+ fn meta_bucket(meta: string) -> string pure { extract_str_field(meta, "bucket") }
+-fn meta_key(meta: string) -> string pure { extract_str_field(meta, "key") }
++fn meta_key(meta: string) -> string pure {
++  let marker = "\"key\":\"";
++  let tail = split(meta, marker);
++  if len(tail) < 2 { "" } else {
++    let chars = split(join(slice(tail, 1, len(tail)), marker), "");
++    let state = for i in range(0, len(chars)) with out: vec<string> = vec<string>["", "normal"] {
++      let mode = get(out, 1);
++      let value = get(out, 0);
++      let ch = get(chars, i);
++      if mode == "done" { out } else if mode == "escaped" {
++        let decoded = if ch == "\"" || ch == "\\" { ch } else { concat("\\", ch) };
++        vec<string>[concat(value, decoded), "normal"]
++      } else if ch == "\"" { vec<string>[value, "done"] } else if ch == "\\" {
++        vec<string>[value, "escaped"]
++      } else { vec<string>[concat(value, ch), "normal"] }
++    };
++    get(state, 0)
++  }
++}
+ fn meta_sha(meta: string) -> string pure { extract_str_field(meta, "blob_sha256") }

@@ -1,0 +1,121 @@
+{
+  "capabilities": [
+    {
+      "capability": "stable_entity_identity",
+      "source": "alva/src/air.rs:68-92,137-184",
+      "status": "EXISTS",
+      "tests": "tests/air/handle_canonical_test.py"
+    },
+    {
+      "capability": "caller_dependency_graph",
+      "source": "alva/src/air.rs:2672-2710",
+      "status": "EXISTS",
+      "tests": "tests/air/query_aep_test.py"
+    },
+    {
+      "capability": "semantic_impact_queries",
+      "source": "alva/src/main.rs:2240-2255,4700-4880 (experimental/default-off)",
+      "status": "PARTIAL",
+      "tests": "tests/air/rfc0005_aep_test.py"
+    },
+    {
+      "capability": "structured_replace_operations",
+      "source": "alva/src/air.rs:3955-4035",
+      "status": "EXISTS",
+      "tests": "tests/air/air_test.py"
+    },
+    {
+      "capability": "typed_node_replacement",
+      "source": "alva/src/air.rs:3955-3983",
+      "status": "EXISTS",
+      "tests": "tests/air/air_test.py"
+    },
+    {
+      "capability": "typed_holes",
+      "source": "alva/src/air.rs:3934-3954,4230-4420",
+      "status": "EXISTS",
+      "tests": "tests/air/air_test.py"
+    },
+    {
+      "capability": "bind_symbol",
+      "source": "alva/src/air.rs:4084-4101",
+      "status": "EXISTS",
+      "tests": "tests/air/air_test.py"
+    },
+    {
+      "capability": "rename_symbol",
+      "source": "alva/src/air.rs:4102-4146",
+      "status": "EXISTS",
+      "tests": "tests/air/air_test.py"
+    },
+    {
+      "capability": "transaction_staging",
+      "source": "alva/src/main.rs:1813-1825",
+      "status": "EXISTS",
+      "tests": "tests/mcp/mcp_protocol_test.py"
+    },
+    {
+      "capability": "structural_verification",
+      "source": "alva/src/construction.rs:24-218",
+      "status": "EXISTS",
+      "tests": "tests/air/rfc0006_construction_test.py"
+    },
+    {
+      "capability": "semantic_check_validation",
+      "source": "alva/src/project.rs:143-188",
+      "status": "EXISTS",
+      "tests": "tests/air/air_check_soundness_test.py"
+    },
+    {
+      "capability": "stale_revision_rejection",
+      "source": "alva/src/main.rs:3686-3745",
+      "status": "EXISTS",
+      "tests": "tests/air/rfc0007_operand_test.py"
+    },
+    {
+      "capability": "atomic_commit",
+      "source": "alva/src/main.rs:2670-2692",
+      "status": "EXISTS",
+      "tests": "tests/mcp/mcp_protocol_test.py"
+    },
+    {
+      "capability": "semantic_diff",
+      "source": "alva/src/main.rs:2661-2669",
+      "status": "EXISTS",
+      "tests": "tests/air/rfc0006_construction_test.py"
+    },
+    {
+      "capability": "change_signature_operator",
+      "source": "no high-level operator; compose existing identity/caller/hole/replace primitives",
+      "status": "RESEARCH_ADAPTER_POSSIBLE",
+      "tests": "none"
+    },
+    {
+      "capability": "enum_variant_evolve_operator",
+      "source": "no high-level operator; compose construction/match/hole primitives",
+      "status": "RESEARCH_ADAPTER_POSSIBLE",
+      "tests": "none"
+    },
+    {
+      "capability": "return_type_evolve_operator",
+      "source": "no high-level operator; compose impact/hole/replace primitives",
+      "status": "RESEARCH_ADAPTER_POSSIBLE",
+      "tests": "none"
+    },
+    {
+      "capability": "effect_capability_evolve_operator",
+      "source": "effect checker exists, but no public propagation contract/operator",
+      "status": "CORE_CHANGE_REQUIRED",
+      "tests": "none"
+    },
+    {
+      "capability": "module_interface_evolve_operator",
+      "source": "rename and dependency primitives exist; no high-level operation",
+      "status": "RESEARCH_ADAPTER_POSSIBLE",
+      "tests": "none"
+    }
+  ],
+  "core_commit": "cd73ae8c653953289ee758ce24e4821f1b4c5108",
+  "schema": "alva.next-01.core-capability-matrix.v1",
+  "verified_from_source": true
+}

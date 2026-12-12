@@ -1,0 +1,17 @@
+(module
+  (name "svc")
+  (version "0.1.0")
+(dep "core" "0.1.0")
+  (export consume1 consume2)
+
+  (fn consume1
+    (params (param req core.Request))
+    (returns (prim i64))
+    (pure)
+    (body (field (ref req) "timeout")))
+
+  (fn consume2
+    (params (param req core.Request))
+    (returns (prim i64))
+    (pure)
+    (body (field (ref req) "timeout"))))

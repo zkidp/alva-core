@@ -1,0 +1,67 @@
+{
+  "adjudication_note": "Canonical resolution: A GitHub Action named prepare should be created, runnable from the GitHub UI, that updates version numbers in a commit and raises a PR for manual review.; class B; disposition ADOPT_ADJUDICATOR_2_BLIND. Re-adjudicated from authoritative title/body with rules 1-6, four-state gates, and the A/B/C/D total function; follows adjudicator-2-blind on all substantive disagreement dimensions.",
+  "authoritative_body_sha256": "2101e5b6e5977449dd5f9fb918d26a0a928c0d17b58ab33d90e8570b4d3b5eef",
+  "authoritative_title_sha256": "9c1b788b05df7521c6357ee5e54914fca9d4c5636f225fae04bae8c06e26c45b",
+  "bundle_manifest_sha256": "c5fcc84f3426ed6e1412e5529a3e6fb1d2682f6f7cf23cb461aed75d165805d2",
+  "candidate_id": "B107",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Create a new GitHub Action runnable from the GitHub UI to prepare releases.\n\n* The action should be named `prepare`.\n* It should create a commit that updates the version numbers in the repository\n* It should be based on the contents of commit 7102eec7 does\n* The action should raise a PR with the changes it makes, for a human to check and merge manually.",
+          "source": "body"
+        }
+      ],
+      "modality": "REQUIRED",
+      "obligation_id": "O1",
+      "proposition": "A GitHub Action named prepare should be created, runnable from the GitHub UI, that updates version numbers in a commit and raises a PR for manual review.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "rule6: 'should' statements assert required target-state propositions with a concrete action contract"
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "branch-5-all-gates-DETERMINATE_NO-or-NOT_APPLICABLE",
+  "domain": "date-time",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": "DETERMINATE_NO",
+      "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO",
+      "MISSING_STATE_SPACE": "NOT_APPLICABLE",
+      "MISSING_TRIGGER": "DETERMINATE_NO",
+      "obligation_id": "O1",
+      "rationale": {
+        "MISSING_API_CONTRACT": "The action contract is specified: named prepare, updates version numbers, based on commit 7102eec7's contents, raises a PR for manual merge.",
+        "MISSING_DOMAIN_BOUNDARY": "The domain is bounded: a single GitHub Action named prepare.",
+        "MISSING_STATE_SPACE": "No state-dependent behavior is required.",
+        "MISSING_TRIGGER": "The condition is determined: the action runs from the GitHub UI to prepare a release."
+      }
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 211,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "ThreeTen/threetenbp",
+  "repository_id": 7631422,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_blind_class": "B",
+    "resolution_basis": "Final substantive extraction/validity/valid_obligation_count/gate states/class follow adjudicator-2-blind on every disagreement dimension (candidate_obligations), so disposition is ADOPT_ADJUDICATOR_2_BLIND per the locked disposition semantics; only obligation-ID and format normalization applied.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_2_BLIND"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_count": 1,
+  "valid_obligation_ids": [
+    "O1"
+  ],
+  "workload_id": "B091"
+}

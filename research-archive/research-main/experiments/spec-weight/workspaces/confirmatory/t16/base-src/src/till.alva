@@ -1,0 +1,192 @@
+(module
+  (name "t16.till")
+  (version "0.1.0")
+  (cap io unsafe-ffi)
+  (export Account transfer run_scenario main)
+
+  ;; T16 base v1: till transfer with precondition chain (amount, existence,
+  ;; sufficient balance). Failure -> no balance change. The task adds a
+  ;; minimum-remaining floor (from.balance - amount >= 100).
+
+  (type Account
+    (record
+      (field id (prim string))
+      (field balance (prim i64))))
+
+  (extern fs.env_string
+    (params
+      (param name (prim string))
+      (param def (prim string)))
+    (returns (prim string))
+    (eff io)
+    (unsafe)
+    (rust "glue::fs_env_string({name}, {def})"))
+
+  (fn find_bal
+    (params (param accounts (vec Account)) (param id (prim string)))
+    (returns (result (prim i64) (prim string)))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref accounts)))
+        (acc out (result (prim i64) (prim string)) (err (string "not_found")))
+        (if (call is-ok (ref out))
+          (ref out)
+          (let a (call get (ref accounts) (ref i))
+            (if (== (field (ref a) "id") (ref id))
+              (ok (field (ref a) "balance"))
+              (ref out)))))))
+
+  (fn apply_transfer
+    (params (param accounts (vec Account)) (param from_id (prim string))
+            (param to_id (prim string)) (param amount (prim i64)))
+    (returns (vec Account))
+    (pure)
+    (body
+      (fold i (range (int 0) (call len (ref accounts)))
+        (acc out (vec Account) (vec Account))
+        (let a (call get (ref accounts) (ref i))
+          (if (== (field (ref a) "id") (ref from_id))
+            (call append (ref out)
+              (record Account
+                (id (field (ref a) "id"))
+                (balance (- (field (ref a) "balance") (ref amount)))))
+            (if (== (field (ref a) "id") (ref to_id))
+              (call append (ref out)
+                (record Account
+                  (id (field (ref a) "id"))
+                  (balance (+ (field (ref a) "balance") (ref amount)))))
+              (call append (ref out) (ref a))))))))
+
+  ;; v1 precondition chain (no floor rule)
+  (fn transfer
+    (params (param accounts (vec Account)) (param from_id (prim string))
+            (param to_id (prim string)) (param amount (prim i64)))
+    (returns (result (vec Account) (prim string)))
+    (pure)
+    (body
+      (if (< (ref amount) (int 1))
+        (err (string "E_T16_BAD_AMOUNT"))
+        (let fb (call find_bal (ref accounts) (ref from_id))
+          (if (call is-ok (ref fb))
+            (let tb (call find_bal (ref accounts) (ref to_id))
+              (if (call is-ok (ref tb))
+                (if (< (call unwrap (ref fb)) (ref amount))
+                  (err (string "E_T16_INSUFFICIENT"))
+                  (ok (call apply_transfer (ref accounts) (ref from_id)
+                        (ref to_id) (ref amount))))
+                (err (string "E_T16_NO_ACCOUNT"))))
+            (err (string "E_T16_NO_ACCOUNT")))))))
+
+  ;; ------------------------------------------------------------------
+  ;; driver
+  ;; ------------------------------------------------------------------
+
+  (fn mk_account
+    (params (param id (prim string)) (param balance (prim i64)))
+    (returns Account)
+    (pure)
+    (body
+      (record Account
+        (id (ref id))
+        (balance (ref balance)))))
+
+  (fn scenario_success
+    (params)
+    (returns (vec Account))
+    (pure)
+    (body
+      (vec Account
+        (call mk_account (string "a1") (int 500))
+        (call mk_account (string "a2") (int 200)))))
+
+  (fn scenario_floor
+    (params)
+    (returns (vec Account))
+    (pure)
+    (body
+      (vec Account
+        (call mk_account (string "a1") (int 500))
+        (call mk_account (string "a2") (int 200))
+        (call mk_account (string "a3") (int 50)))))
+
+  (fn scenario_insufficient
+    (params)
+    (returns (vec Account))
+    (pure)
+    (body
+      (vec Account
+        (call mk_account (string "a1") (int 500))
+        (call mk_account (string "a2") (int 200))
+        (call mk_account (string "a3") (int 50)))))
+
+  (fn scenario_bad_amount
+    (params)
+    (returns (vec Account))
+    (pure)
+    (body
+      (vec Account
+        (call mk_account (string "a1") (int 500))
+        (call mk_account (string "a2") (int 200)))))
+
+  (fn scenario_unknown
+    (params)
+    (returns (vec Account))
+    (pure)
+    (body
+      (vec Account
+        (call mk_account (string "a1") (int 500))
+        (call mk_account (string "a2") (int 200)))))
+
+  (fn print_state
+    (params (param label (prim string)) (param accounts (vec Account)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (fold i (range (int 0) (call len (ref accounts)))
+        (acc out (result (prim nil) (prim string)) (ok (nil)))
+        (let a (call get (ref accounts) (ref i))
+          (block
+            (call io.print
+              (call concat (ref label)
+                (call concat (string " ")
+                  (call concat (field (ref a) "id")
+                    (call concat (string " ")
+                      (call to-string (field (ref a) "balance")))))))
+            (ref out))))))
+
+  (fn run_scenario
+    (params (param accounts (vec Account)) (param from_id (prim string))
+            (param to_id (prim string)) (param amount (prim i64)))
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let r (call transfer (ref accounts) (ref from_id) (ref to_id) (ref amount))
+        (if (call is-ok (ref r))
+          (block
+            (call print_state (string "BEFORE") (ref accounts))
+            (call print_state (string "AFTER") (call unwrap (ref r)))
+            (call io.print (string "STATUS OK"))
+            (ok (nil)))
+          (block
+            (call print_state (string "BEFORE") (ref accounts))
+            (call print_state (string "AFTER") (ref accounts))
+            (call io.print (string "STATUS ERR"))
+            (ok (nil)))))))
+
+  (fn main
+    (params)
+    (returns (result (prim nil) (prim string)))
+    (eff io)
+    (body
+      (let scenario (call fs.env_string (string "T16_SCENARIO") (string "success"))
+        (if (== (ref scenario) (string "success"))
+          (call run_scenario (call scenario_success) (string "a1") (string "a2") (int 100))
+          (if (== (ref scenario) (string "floor"))
+            (call run_scenario (call scenario_floor) (string "a3") (string "a2") (int 40))
+            (if (== (ref scenario) (string "insufficient"))
+              (call run_scenario (call scenario_insufficient) (string "a3") (string "a2") (int 60))
+              (if (== (ref scenario) (string "bad_amount"))
+                (call run_scenario (call scenario_bad_amount) (string "a1") (string "a2") (int 0))
+                (if (== (ref scenario) (string "unknown"))
+                  (call run_scenario (call scenario_unknown) (string "a9") (string "a2") (int 10))
+                  (err (call concat (string "E_T16_UNKNOWN_SCENARIO: ") (ref scenario))))))))))))

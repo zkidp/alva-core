@@ -1,0 +1,1405 @@
+== B094 | xhit/go-str2duration#1 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Proposal: Support parsing month
+BODY: When I have a duration "1M", I need to parse it as "1 month". I hope to add this feature.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "When I have a duration \"1M\", I need to parse it as \"1 month\". I hope to add this feature.", "prop": "duration parser should support parsing '1M' as 1 month", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B094-O1", "span": "Proposal: Support parsing month", "prop": "The library should support parsing 'M' duration strings as months.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B094-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B095 | moment/moment-timezone#1128 | dims=['candidate_obligations']
+TITLE: Unexpected date when using moment.tz() with an object with time fields
+BODY: ### Environment
+
+<!--
+	When creating a bug report, please fill in this section.
+	It's much easier to diagnose the problem when the correct information is provided.
+
+	NOTE: Many issues are resolved if you just upgrade to the latest version first.
+-->
+
+For bug reports, please run the following code in your environment and include the output:
+
+```js
+console.log({
+  moment: moment.version,
+  momentTz: moment.tz.version,
+  date: (new Date()).toString(),
+  intlZone: new Intl.DateTimeFormat().resolvedOptions().timeZone,
+});
+```
+Output:
+```js
+{
+  moment: '2.30.1',
+  momentTz: '0.5.47',
+  date: 'Mon Mar 10 2025 23:18:43 GMT+0000 (Coordinated Universal Time)',
+  intlZone: 'UTC'
+}
+```
+
+
+<!--
+	Also include any extra information that might be relevant. For example:
+	- Are you running Moment Timezone combined with any framework like React or Meteor?
+	- How are you loading Moment Timezone? (Script tags, Node.js require(), ES Module imports, etc.)
+-->
+
+>How are you loading Moment Timezone? (Script tags, Node.js require(), ES Module imports, etc.)
+
+```js
+const moment = require('moment-timezone');
+```
+
+### Issue description
+
+Moment returns an unexpected date when using `moment.tz()` with an object with time fields.
+
+Current local timezone: `UTC`  
+Current local datetime: `2025-01-02T01:00:00Z`
+
+```js
+const timeObject = { hour: 1, minutes: 23, seconds: 56 };
+moment.tz(timeObject, 'America/New_York').format();
+```
+
+Expected result: `2025-01-01T01:23:56-05:00`  
+Actual result: `2025-01-02T01:23:56-05:00`
+
+The object passed to the constructor only has time fields, not date fields.
+
+The [documentation](https://momentjs.com/docs/#/parsing/object/) for Moment parsing with an object says:
+
+>Omitted units default to 0 or the current date, month, and year.
+
+As a result, I would expect the output to use the current date in the specified timezone (`America/New_York`), which is `2025-01-01`, resulting in an output of: `2025-01-01T01:23:56-05:00`.
+
+However, it appears that the constructor is using the current local date (`2025-01-02` in `UTC`), not the date in the specified timezone, which results in an output of: `2025-01-02T01:23:56-05:00`.
+
+Is this the expected behavior?
+
+I can accomplish what I want by doing the following:
+
+```js
+const timeObject = { hour: 1, minutes: 23, seconds: 56 };
+moment.tz('America/New_York').set(timeObject).format();
+```
+
+However, I would assume they would work the same way.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Expected result: `2025-01-01T01:23:56-05:00`", "prop": "moment.tz(object, zone) with time-only fields should use the current date in the specified timezone", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B095-O1", "span": "Expected result: `2025-01-01T01:23:56-05:00`  \nActual result: `2025-01-02T01:23:56-05:00`", "prop": "moment.tz with a time-only object currently uses the local date instead of the date in the specified timezone.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B095-O2", "span": "As a result, I would expect the output to use the current date in the specified timezone (`America/New_York`), which is `2025-01-01`, resulting in an output of: `2025-01-01T01:23:56-05:00`.", "prop": "moment.tz with an object containing only time fields should use the current date in the specified timezone for omitted date units.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected result asserts a required target-state semantic proposition"]}, {"id": "B095-O3", "span": "Is this the expected behavior?", "prop": "The maintainers should confirm whether the current behavior is expected.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {"B095-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B096 | spencermountain/spacetime#376 | dims=['candidate_obligations']
+TITLE: ISO offset vs IANA code ambiguities
+BODY: We've run into an issue with DST while converting a datetime to a timezone that is already set to that timezone.
+
+Example:
+```javascript
+spacetime('2023-03-12T01:39:00-08:00').goto('America/Los_Angeles').time()
+```
+
+Produces `3:39am` instead of the expected `1:39am`.
+
+This is the result from running it in the browser:
+<img width="512" alt="image" src="https://user-images.githubusercontent.com/964615/224449171-341c6bf1-ca4a-4906-8c4c-fee30a5a29f3.png">
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Produces `3:39am` instead of the expected `1:39am`.", "prop": "spacetime conversion of an ISO-offset datetime to an IANA zone should respect DST and preserve the instant", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B096-O1", "span": "spacetime('2023-03-12T01:39:00-08:00').goto('America/Los_Angeles').time()\r\n```\r\n\r\nProduces `3:39am` instead of the expected `1:39am`.", "prop": "Converting an ISO-offset datetime to a matching IANA timezone currently shifts the time across the DST transition.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B096-O2", "span": "Produces `3:39am` instead of the expected `1:39am`.", "prop": "Converting a datetime with an ISO offset to its matching IANA timezone should preserve the wall-clock time (1:39am in the example).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the explicitly stated expected output asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B096-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B097 | chronotope/chrono#1802 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Some fallible-looking or infallible conversion paths can still panic on extreme inputs
+BODY: ## Summary
+
+I found a few `chrono` panic paths that look worth either hardening or documenting more directly.
+
+I am not including the many deprecated constructors and operator-overflow cases as main findings, because most of those already have `# Panics` docs or `*_opt` / `checked_*` alternatives. The main points below are the ones that surprised me more:
+
+1. `DateTime::<Utc>::from(SystemTime)` can panic for extreme but representable `SystemTime` values.
+2. `TimeDelta::checked_sub` can panic instead of returning `None` on some extreme inputs.
+3. Malformed TZif data can panic during local timezone parsing through unchecked count arithmetic.
+
+Tested on:
+
+- `chrono 0.4.44`
+
+## Findings
+
+| Area | API / function | Panic site | Trigger |
+|---|---|---|---|
+| Infallible conversion | `DateTime::<Utc>::from(SystemTime)` | `src/datetime/mod.rs:1928`, `src/datetime/mod.rs:1931` | extreme pre/post epoch `SystemTime` |
+| Checked duration arithmetic | `TimeDelta::checked_sub` | `src/time_delta.rs:398` | `TimeDelta::MIN.checked_sub(&TimeDelta::MAX)` |
+| TZif parser | local timezone loading via `Local` | `src/offset/local/tz_info/parser.rs:136` | malformed TZif header with huge `type_count` |
+
+## Example 1: `DateTime::<Utc>::from(SystemTime)` can panic
+
+The `From<SystemTime>` impl is infallible at the type level, but it unwraps the result of `Utc.timestamp_opt`:
+
+```rust
+// src/datetime/mod.rs:1920-1931
+impl From<SystemTime> for DateTime<Utc> {
+    fn from(t: SystemTime) -> DateTime<Utc> {
+        let (sec, nsec) = match t.duration_since(UNIX_EPOCH) {
+            Ok(dur) => (dur.as_secs() as i64, dur.subsec_nanos()),
+            Err(e) => {
+                let dur = e.duration();
+                let (sec, nsec) = (dur.as_secs() as i64, dur.subsec_nanos());
+                if nsec == 0 { (-sec, 0) } else { (-sec - 1, 1_000_000_000 - nsec) }
+            }
+        };
+        Utc.timestamp_opt(sec, nsec).unwrap()
+    }
+}
+```
+
+For extreme `SystemTime` values, the conversion can panic instead of being documented as fallible or saturating.
+
+### Reproducer
+
+```rust
+use chrono::{DateTime, Utc};
+use std::time::{Duration, UNIX_EPOCH};
+
+#[test]
+#[should_panic]
+fn systemtime_to_datetime_utc_can_panic() {
+    let t = UNIX_EPOCH
+        .checked_add(Duration::from_secs(i64::MAX as u64 + 1))
+        .unwrap();
+
+    let _: DateTime<Utc> = DateTime::<Utc>::from(t);
+}
+```
+
+A pre-epoch variant can also panic:
+
+```rust
+use chrono::{DateTime, Utc};
+use std::time::{Duration, UNIX_EPOCH};
+
+#[test]
+#[should_panic]
+fn pre_epoch_systemtime_to_datetime_utc_can_panic() {
+    let t = UNIX_EPOCH - Duration::new(1u64 << 63, 1);
+    let _: DateTime<Utc> = DateTime::<Utc>::from(t);
+}
+```
+
+Expected:
+
+Either document the panic on out-of-range `SystemTime`, or expose/point users to a fallible conversion path so callers can handle values outside Chrono's representable range without unwinding.
+
+## Example 2: `TimeDelta::checked_sub` can panic instead of returning `None`
+
+`checked_sub` is documented as returning `None` if overflow occurs, but it first performs unchecked `i64` subtraction:
+
+```rust
+// src/time_delta.rs:393-404
+/// Subtract two `TimeDelta`s, returning `None` if overflow occurred.
+#[must_use]
+pub const fn checked_sub(&self, rhs: &TimeDelta) -> Option<TimeDelta> {
+    // No overflow checks here because we stay comfortably within the range of an `i64`.
+    // Range checks happen in `TimeDelta::new`.
+    let mut secs = self.secs - rhs.secs;
+    let mut nanos = self.nanos - rhs.nanos;
+    if nanos < 0 {
+        nanos += NANOS_PER_SEC;
+        secs -= 1;
+    }
+    TimeDelta::new(secs, nanos as u32)
+}
+```
+
+That means the "checked" method itself can panic before it reaches `TimeDelta::new`.
+
+### Reproducer
+
+```rust
+use chrono::TimeDelta;
+
+#[test]
+#[should_panic]
+fn checked_sub_can_panic_on_extreme_values() {
+    let _ = TimeDelta::MIN.checked_sub(&TimeDelta::MAX);
+}
+```
+
+Expected:
+
+`checked_sub` should return `None` for this overflow case, or its docs should say it can panic on internal `i64` arithmetic overflow.
+
+The same area may be worth reviewing for `checked_add`, since it also performs unchecked `self.secs + rhs.secs` before range-checking through `TimeDelta::new`:
+
+```rust
+// src/time_delta.rs:381-390
+pub const fn checked_add(&self, rhs: &TimeDelta) -> Option<TimeDelta> {
+    let mut secs = self.secs + rhs.secs;
+    let mut nanos = self.nanos + rhs.nanos;
+    ...
+    TimeDelta::new(secs, nanos as u32)
+}
+```
+
+## Example 3: malformed TZif data can panic during local timezone parsing
+
+The TZif parser multiplies counts from the file header before reading sections:
+
+```rust
+// src/offset/local/tz_info/parser.rs:132-140
+Ok(Self {
+    time_size,
+    transition_times: cursor.read_exact(header.transition_count * time_size)?,
+    transition_types: cursor.read_exact(header.transition_count)?,
+    local_time_types: cursor.read_exact(header.type_count * 6)?,
+    names: cursor.read_exact(header.char_count)?,
+    leap_seconds: cursor.read_exact(header.leap_count * (time_size + 4))?,
+    std_walls: cursor.read_exact(header.std_wall_count)?,
+    ut_locals: cursor.read_exact(header.ut_local_count)?,
+    header,
+})
+```
+
+With a malformed TZif header, `header.type_count * 6` can overflow before the parser returns an error.
+
+### Reproducer
+
+```rust
+use chrono::Local;
+use std::fs;
+use std::path::PathBuf;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn crafted_tzif_overflow_header() -> Vec<u8> {
+    let mut bytes = Vec::with_capacity(44);
+    bytes.extend_from_slice(b"TZif");
+    bytes.push(0x00); // V1
+    bytes.extend_from_slice(&[0u8; 15]);
+
+    // ut_local_count, std_wall_count, leap_count, transition_count
+    bytes.extend_from_slice(&0u32.to_be_bytes());
+    bytes.extend_from_slice(&0u32.to_be_bytes());
+    bytes.extend_from_slice(&0u32.to_be_bytes());
+    bytes.extend_from_slice(&0u32.to_be_bytes());
+
+    // type_count chosen to overflow `type_count * 6`
+    bytes.extend_from_slice(&u32::MAX.to_be_bytes());
+
+    // char_count must be non-zero to pass header validation
+    bytes.extend_from_slice(&1u32.to_be_bytes());
+    bytes
+}
+
+#[test]
+#[should_panic]
+fn malformed_tzif_header_can_panic() {
+    let mut path: PathBuf = std::env::temp_dir();
+    let nanos = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    path.push(format!("chrono_tzif_overflow_{nanos}.tzif"));
+
+    fs::write(&path, crafted_tzif_overflow_header()).unwrap();
+    std::env::set_var("TZ", &path);
+
+    let _ = Local::now();
+}
+```
+
+Expected:
+
+Malformed TZif data should be rejected with an error/fallback path instead of panicking during section-size arithmetic. Using checked multiplication before `read_exact` would make this path easier to contain.
+
+<details>
+<summary>Additional parser / formatting edge cases from the audit</summary>
+
+These are similar robustness edges, but I would keep them secondary unless you want one larger tracking issue.
+
+### `Parsed::to_naive_date` week-date overflow
+
+`Parsed` has public fields, and `to_naive_date` returns a parse result. A manually constructed extreme week value can overflow while resolving a week date:
+
+```rust
+// src/format/parsed.rs:1187
+let ordinal = first_week_start + (week as i32 - 1) * 7 + weekday;
+```
+
+Reproducer:
+
+```rust
+use chrono::format::Parsed;
+use chrono::Weekday;
+
+#[test]
+#[should_panic]
+fn parsed_week_date_can_overflow() {
+    let parsed = Parsed {
+        year: Some(2024),
+        week_from_sun: Some(i32::MAX as u32),
+        weekday: Some(Weekday::Sun),
+        ..Parsed::new()
+    };
+
+    let _ = parsed.to_naive_date();
+}
+```
+
+Expected: return a parse error such as `OUT_OF_RANGE` / `IMPOSSIBLE`, or document that manually inconsistent `Parsed` values can panic.
+
+### Rounding near timestamp limits
+
+`duration_trunc` / `duration_round_up` return `Result`, but they call `original +/- TimeDelta::nanoseconds(...)` after calculating a delta. Near timestamp boundaries, that addition/subtraction can panic through the underlying `Add` / `Sub` implementation instead of returning `RoundingError`.
+
+Examples from the audit:
+
+```rust
+use chrono::{DurationRound, NaiveDate, TimeDelta};
+
+#[test]
+#[should_panic]
+fn duration_trunc_can_panic_near_min_timestamp() {
+    let dt = NaiveDate::from_ymd_opt(1677, 9, 21)
+        .unwrap()
+        .and_hms_nano_opt(0, 12, 43, 145_224_192)
+        .unwrap();
+
+    let _ = dt.duration_trunc(TimeDelta::nanoseconds(i64::MAX));
+}
+```
+
+```rust
+use chrono::{DateTime, DurationRound, TimeDelta};
+
+#[test]
+#[should_panic]
+fn duration_round_up_can_panic_near_max_timestamp() {
+    let dt = DateTime::from_timestamp_nanos(i64::MAX);
+    let _ = dt.duration_round_up(TimeDelta::nanoseconds(2));
+}
+```
+
+Expected: return `RoundingError` for out-of-range rounded results, or document the remaining panic path.
+
+</details>
+
+<details>
+<summary>Mostly documented or deprecated panic paths I would not put in the main report</summary>
+
+The audit also found many panics that are real, but mostly already match existing docs or deprecated API behavior:
+
+- `DateTime<Tz> + TimeDelta`, `DateTime<Tz> - TimeDelta`, and assign variants: docs say the operation panics if the resulting date is out of range and point to `checked_add_signed` / `checked_sub_signed`.
+- `Date<Tz>::and_hms*`, `succ`, `pred`, `FixedOffset::east/west`, `TimeZone::ymd/yo/isoywd/timestamp/timestamp_millis`: deprecated APIs with documented `Panics` sections and `_opt` replacements.
+- `NaiveDate` / `NaiveDateTime` operator overflow paths: same basic overflow behavior as the date/datetime operator impls.
+- `TimeDelta` operator impls like `+`, `-`, `*`, `/`, unary `-`: many of these are operator contract panics; the stronger point is the `checked_*` behavior above.
+- `Datelike` / `Timelike` default methods such as `quarter`, `num_days_in_month`, `num_days_from_ce`, and `num_seconds_from_midnight`: generated cases use custom trait implementations that return invalid month/year/hour values. Those are better framed as trait-invariant docs, not primary bugs.
+- Formatting / local-time conversion panics that depend on manually inconsistent datetime/timezone states should be reviewed case-by-case, but I would keep them out of the first issue unless maintainers ask for the full audit list.
+
+</details>
+
+ADJ1 class=B count=3
+ADJ1 obligations: [{"id": "O1", "span": "Expected:\n\nEither document the panic on out-of-range `SystemTime`, or expose/point users to a fallible conversion path so callers can handle values outside Chrono's representable range without unwinding.", "prop": "DateTime::<Utc>::from(SystemTime) should not panic on extreme values (document or provide fallible path)", "modality": "required", "validity": "YES", "rules": ["6"]}, {"id": "O2", "span": "Expected:\n\n`checked_sub` should return `None` for this overflow case, or its docs should say it can panic on internal `i64` arithmetic overflow.", "prop": "TimeDelta::checked_sub should return None on overflow (or document the panic)", "modality": "required", "validity": "YES", "rules": ["6"]}, {"id": "O3", "span": "Expected:\n\nMalformed TZif data should be rejected with an error/fallback path instead of panicking during section-size arithmetic.", "prop": "malformed TZif data should be rejected with an error instead of panicking", "modality": "required", "validity": "YES", "rules": ["6"]}, {"id": "O4", "span": "These are similar robustness edges, but I would keep them secondary unless you want one larger tracking issue.", "prop": "fix secondary parser/formatting robustness edges (Parsed week-date overflow, duration rounding)", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=5
+ADJ2BLIND obligations: [{"id": "B097-O1", "span": "I found a few `chrono` panic paths that look worth either hardening or documenting more directly.", "prop": "Several chrono conversion/arithmetic paths can panic on extreme inputs.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B097-O2", "span": "Either document the panic on out-of-range `SystemTime`, or expose/point users to a fallible conversion path so callers can handle values outside Chrono's representable range without unwinding.", "prop": "DateTime<Utc>::from(SystemTime) should either document the panic on out-of-range SystemTime or expose a fallible conversion path.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: the document-vs-fallible-path alternatives form one disjunctive obligation", "rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B097-O3", "span": "`checked_sub` should return `None` for this overflow case, or its docs should say it can panic on internal `i64` arithmetic overflow.", "prop": "TimeDelta::checked_sub should return None on overflow, or its docs should state it can panic on internal i64 overflow.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the two outcomes form a single disjunctive obligation", "rule6: required target-state proposition asserted"]}, {"id": "B097-O4", "span": "Malformed TZif data should be rejected with an error/fallback path instead of panicking during section-size arithmetic.", "prop": "Malformed TZif data should be rejected with an error or fallback path instead of panicking during section-size arithmetic.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}, {"id": "B097-O5", "span": "Expected: return a parse error such as `OUT_OF_RANGE` / `IMPOSSIBLE`, or document that manually inconsistent `Parsed` values can panic.", "prop": "Parsed::to_naive_date should return a parse error on week-date overflow, or document that manually inconsistent Parsed values can panic.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: the two outcomes form one disjunctive obligation", "rule4: secondary-item proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B097-O6", "span": "Expected: return `RoundingError` for out-of-range rounded results, or document the remaining panic path.", "prop": "duration_trunc/duration_round_up should return RoundingError for out-of-range rounded results, or document the remaining panic path.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule3: the two outcomes form one disjunctive obligation", "rule4: secondary-item proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B097-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B097-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B097-O4": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B097-O5": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B097-O6": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B098 | time-rs/time#804 | dims=['candidate_obligations']
+TITLE: Potential faster day-of-week algorithm
+BODY: Hi there,
+
+I thought you might be interested in this faster algorithm for computing the day-of-week, which I have outlined here:
+https://www.benjoffe.com/fast-day-of-week
+
+I raised this as there seemed to be interest in micro-optimisations given the previous discussion in issue #758 
+
+Of course, feel free to close this if you are uninterested.
+
+Btw, I've updated the leap-year article on the site with your previous observation about using `abs(year)` with the Falk Hüffner's algorithm.
+
+Cheers,
+
+Ben
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I thought you might be interested in this faster algorithm for computing the day-of-week", "prop": "adopt a faster day-of-week algorithm", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B098-O1", "span": "I thought you might be interested in this faster algorithm for computing the day-of-week, which I have outlined here:\nhttps://www.benjoffe.com/fast-day-of-week", "prop": "The library should consider adopting a faster day-of-week algorithm.", "modality": "INFORMATIONAL", "validity": "NO", "rules": ["rule4: non-committal informational suggestion preserved; the author explicitly defers to maintainers", "rule6: no required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B099 | chronotope/chrono-tz#232 | dims=['candidate_obligations']
+TITLE: 2026a
+BODY: A new time zone database was released. I'd appreciate if we could get a new release with the latest version. 
+Thank you so much! 
+
+If the soft deprecation means that we will not be getting any tz updates, that would be very unfortunate. 
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "A new time zone database was released. I'd appreciate if we could get a new release with the latest version.", "prop": "chrono-tz should publish a new release with the latest tzdata (2026a)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B099-O1", "span": "2026a", "prop": "chrono-tz should release a new version containing the latest time zone database release (2026a).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: polite request preserved as a proposal", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B099-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B100 | briannesbitt/Carbon#2835 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Carbon support for time-zone-aware doctrine types
+BODY: <!--
+    🛑 DON'T REMOVE ME.
+    This issue template applies to all
+      - bug reports,
+      - feature proposals,
+      - and documentation requests
+
+    Having all those informations will allow us to know exactly
+    what you expect and answer you faster and precisely (answer
+    that matches your Carbon version, PHP version and usage).
+    
+    Note: Comments between <!- - and - -> won't appear in the final
+    issue (See [Preview] tab).
+-->
+Hello,
+
+Doctrine has two types, which handle time-zones: `DateTimeTzImmutableType` and `DateTimeTzType`.
+For carbon specifically, community has already written couple of types, which implement this:
+
+https://github.com/beberlei/DoctrineExtensions/blob/master/src/Types/CarbonImmutableDateTimeTzType.php
+https://github.com/beberlei/DoctrineExtensions/blob/master/src/Types/CarbonDateTimeTzType.php
+
+I would like to propose introduction of two doctrine types to handle time zones:
+- carbontz
+- carbontz_immutable
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I would like to propose introduction of two doctrine types to handle time zones:\r\n- carbontz\r\n- carbontz_immutable", "prop": "Carbon should add two timezone-aware Doctrine types: carbontz and carbontz_immutable", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B100-O1", "span": "Doctrine has two types, which handle time-zones: `DateTimeTzImmutableType` and `DateTimeTzType`.", "prop": "Doctrine provides timezone-aware types DateTimeTzImmutableType and DateTimeTzType.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive context does not create a required obligation"]}, {"id": "B100-O2", "span": "Carbon support for time-zone-aware doctrine types", "prop": "Two timezone-aware Doctrine types, carbontz and carbontz_immutable, should be introduced.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B100-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B101 | mojombo/chronic#380 | dims=['candidate_obligations']
+TITLE: Bug/Exception: NoMethodError: undefined method `begin' for nil:NilClass
+BODY: This works
+
+```
+Chronic.parse("five years after today")
+=> 2023-07-02 17:30:00 +0200
+```
+
+However this does not!
+
+```
+Chronic.parse("five years after 11 May 2017")
+NoMethodError: undefined method `begin' for nil:NilClass
+from /.../chronic-0.10.2/lib/chronic/repeaters/repeater_year.rb:48:in `offset'
+```
+
+I am fine if it returns `nil`, but not an exception
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I am fine if it returns `nil`, but not an exception", "prop": "Chronic.parse should return nil (not raise NoMethodError) for 'five years after 11 May 2017'", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B101-O1", "span": "Chronic.parse(\"five years after 11 May 2017\")\r\nNoMethodError: undefined method `begin' for nil:NilClass", "prop": "Chronic.parse currently raises NoMethodError for 'five years after 11 May 2017'.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B101-O2", "span": "I am fine if it returns `nil`, but not an exception", "prop": "Chronic.parse('five years after 11 May 2017') should not raise an exception (returning nil is acceptable).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the user asserts a required target-state proposition (no exception)"]}]
+ADJ2BLIND gates: {"B101-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B102 | gofrs/uuid#216 | dims=['candidate_obligations']
+TITLE: Potential race condition in clock sequence generation
+BODY: ### Welcome
+
+- [x] Yes, I'm using the latest release.
+- [x] Yes, I've searched similar issues on GitHub and didn't find any.
+
+### What did you expect to see?
+
+Expected all V1 UUIDs to be unique when generated concurrently, even with a fixed timestamp. The clock sequence mechanism should ensure uniqueness by incrementing when the timestamp doesn't advance.
+According to RFC-9562, v1 UUIDs should be unique even when generated in rapid succession using clock sequence increments.
+
+### What did you see instead?
+
+Massive UUID duplication in v1 generation under concurrent load with fixed timestamp:
+
+- **V1 UUIDs**: 83,616 duplicates out of 100,000 total UUIDs (83.6% duplication rate!)
+- **V7 UUIDs**: 100,000 unique UUIDs (0% duplication rate)
+
+The duplicate v1 UUIDs only differ in the clock sequence bytes (positions 8-9), but many have identical values, indicating the clock sequence mechanism is failing to provide uniqueness.
+
+Example duplicate UUIDs:
+```
+70d9b500-fa26-11dd-876f-322495cdf0f6
+70d9b500-fa26-11dd-8770-322495cdf0f6
+70d9b500-fa26-11dd-8771-322495cdf0f6
+```
+
+The problem appears to be specific to v1 UUID generation logic, not a general race condition, since v7 UUIDs work correctly using the same `getClockSequence()` function.
+
+### Reproduction steps
+
+```console
+package main
+
+import (
+    "sync"
+    "testing"
+    "time"
+    "github.com/gofrs/uuid/v5"
+)
+
+func TestV1DuplicationBug(t *testing.T) {
+    const numGoroutines = 100
+    const numUUIDs = 1000
+    
+    // Test with fixed time to force clock sequence usage
+    fixedTime := time.Unix(1234567890, 0)
+    gen := uuid.NewGenWithOptions(
+        uuid.WithEpochFunc(func() time.Time {
+            return fixedTime // Always return same time to force clock sequence increment
+        }),
+    )
+    
+    var wg sync.WaitGroup
+    uuidChan := make(chan uuid.UUID, numGoroutines*numUUIDs)
+    
+    // Launch multiple goroutines generating V1 UUIDs simultaneously
+    for i := 0; i < numGoroutines; i++ {
+        wg.Add(1)
+        go func() {
+            defer wg.Done()
+            for j := 0; j < numUUIDs; j++ {
+                u, err := gen.NewV1()
+                if err != nil {
+                    t.Errorf("Failed to generate UUID: %v", err)
+                    return
+                }
+                uuidChan <- u
+            }
+        }()
+    }
+    
+    wg.Wait()
+    close(uuidChan)
+    
+    // Check for duplicates
+    seen := make(map[uuid.UUID]bool)
+    duplicates := 0
+    
+    for u := range uuidChan {
+        if seen[u] {
+            duplicates++
+        }
+        seen[u] = true
+    }
+    
+    if duplicates > 0 {
+        t.Errorf("Found %d duplicate UUIDs out of %d total", duplicates, numGoroutines*numUUIDs)
+    }
+}
+```
+
+### Version of flock
+
+latest master branch (commit id: 78d414218c02472920cfed5cf147c30171d199f9)
+
+### Logs
+
+```console
+<details>
+
+
+$ go test -race -run TestRaceCondition -v
+=== RUN   TestRaceConditionUUIDGeneration
+    race_test.go:56: Found 83616 duplicate UUIDs out of 100000 total
+    race_test.go:59: Generated 16384 unique UUIDs across 100 goroutines
+--- FAIL: TestRaceConditionUUIDGeneration (1.25s)
+=== RUN   TestRaceConditionV7UUIDGeneration
+    race_test.go:112: Generated 100000 unique V7 UUIDs across 100 goroutines
+--- PASS: TestRaceConditionV7UUIDGeneration (0.16s)
+FAIL
+
+
+</details>
+```
+
+### Go environment
+
+<details>
+
+```console
+$ go version && go env
+go version go1.24.4 darwin/arm64
+GOARCH="arm64"
+GOOS="darwin"
+GOVERSION="go1.24.4"
+```
+
+</details>
+
+### Validation
+
+- [x] Yes, I've included all information above (version, config, etc.).
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Expected all V1 UUIDs to be unique when generated concurrently, even with a fixed timestamp.", "prop": "v1 UUID generation should produce unique UUIDs under concurrency even with a fixed timestamp", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B102-O1", "span": "Massive UUID duplication in v1 generation under concurrent load with fixed timestamp:\n\n- **V1 UUIDs**: 83,616 duplicates out of 100,000 total UUIDs (83.6% duplication rate!)", "prop": "V1 UUID generation currently duplicates UUIDs under concurrent load with a fixed timestamp.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B102-O2", "span": "Expected all V1 UUIDs to be unique when generated concurrently, even with a fixed timestamp. The clock sequence mechanism should ensure uniqueness by incrementing when the timestamp doesn't advance.", "prop": "V1 UUIDs must be unique when generated concurrently, even with a fixed timestamp; the clock sequence must increment to ensure uniqueness.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition (RFC-9562 uniqueness)"]}]
+ADJ2BLIND gates: {"B102-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B103 | bwmarrin/snowflake#64 | dims=['candidate_obligations']
+TITLE: If it is the same timestamp, the generated IDs will be the same
+BODY: If it is the same timestamp, the generated IDs will be the same
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "If it is the same timestamp, the generated IDs will be the same", "prop": "generated IDs should differ even with the same timestamp", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B103-O1", "span": "If it is the same timestamp, the generated IDs will be the same", "prop": "Generated IDs are currently identical when the timestamp is the same.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B104 | patrickmn/go-cache#48 | dims=['candidate_obligations']
+TITLE: The OnEvicted function is not called if a value is re-set after expiration but before deletion
+BODY: Hello, in my testing, my simple function which prints integer counts for a key to be evicted (set via .OnEvicted) is not happening some of the time, despite eviction happening as expected. I am using GO 1.7
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "my simple function which prints integer counts for a key to be evicted (set via .OnEvicted) is not happening some of the time, despite eviction happening as expected.", "prop": "OnEvicted should be called even when a value is re-set after expiration but before deletion", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B104-O1", "span": "The OnEvicted function is not called if a value is re-set after expiration but before deletion", "prop": "OnEvicted is currently not called when a value is re-set after expiration but before deletion.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B105 | coocood/freecache#140 | dims=['candidate_obligations']
+TITLE: new feature: admission policy
+BODY: Hello @coocood! 
+
+Do you have a plan to add admission policy? 
+
+If not, is acceptable to add admission policy when i send PR?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "If not, is acceptable to add admission policy when i send PR?", "prop": "freecache should add an admission policy feature", "modality": "question", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B105-O1", "span": "Do you have a plan to add admission policy?", "prop": "The maintainers should state whether there is a plan to add an admission policy.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}, {"id": "B105-O2", "span": "If not, is acceptable to add admission policy when i send PR?", "prop": "An admission policy feature should be added via a PR from the user.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/offer does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B106 | lib/pq#1316 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Fetch oids on first use
+BODY: The current oid package is a static list of type oids, last updated for PostgreSQL 9.6. The oids may be different per PostgreSQL database or PostgreSQL-compatible database, and may (and do) conflict. We can't even update it to PostgreSQL 18 because some oids got re-used (#1292).
+
+We should deprecate the oid package and fetch this from pg_settings. We can retain a list of common oids (text, int, etc.) that are unlikely to ever change.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "We should deprecate the oid package and fetch this from pg_settings. We can retain a list of common oids (text, int, etc.) that are unlikely to ever change.", "prop": "lib/pq should deprecate the static oid package and fetch oids from pg_settings (retaining a common list)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B106-O1", "span": "The current oid package is a static list of type oids, last updated for PostgreSQL 9.6. The oids may be different per PostgreSQL database or PostgreSQL-compatible database, and may (and do) conflict.", "prop": "The oid package is a static list that can conflict across PostgreSQL-compatible databases.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B106-O2", "span": "Fetch oids on first use", "prop": "The oid package should be deprecated and type oids fetched from pg_settings on first use, retaining only a list of common, stable oids.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'We should' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B106-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B107 | apache/cassandra-gocql-driver#1448 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Batch size in bytes
+BODY: Is there any way to calculate the byte size of the batch while building it?
+
+### What did you do?
+
+Trying to batch same-partition updates to speed up data ingestion the way sstableloader does (and claim 5x improvement).
+
+### What did you expect to see?
+
+Not that I've expected it, but a function to calculate the size of the batch to avoid hitting `batch_size_fail_threshold_in_kb` would be very helpful.
+
+### What did you see instead?
+
+Only Java versions of it :)
+[BatchStatement:: requestSizeInBytes](https://github.com/dbraley/datastax/blob/eace672d4532e5533ca516fc7dc9a051489c76d4/driver-core/src/main/java/com/datastax/driver/core/BatchStatement.java#L205)
+[RegularStatement:: requestSizeInBytes](https://github.com/dbraley/datastax/blob/eace672d4532e5533ca516fc7dc9a051489c76d4/driver-core/src/main/java/com/datastax/driver/core/RegularStatement.java#L196)
+
+### What version of Cassandra are you using?
+
+3.11.4
+
+### What version of Gocql are you using?
+
+v0.0.0-20190523124812-0680bfb96414
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Is there any way to calculate the byte size of the batch while building it?", "prop": "gocql should provide a batch-size-in-bytes calculation function", "modality": "question", "validity": "NO", "rules": ["2", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B107-O1", "span": "Is there any way to calculate the byte size of the batch while building it?", "prop": "The library should provide a way to calculate the byte size of a batch while building it.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}, {"id": "B107-O2", "span": "Not that I've expected it, but a function to calculate the size of the batch to avoid hitting `batch_size_fail_threshold_in_kb` would be very helpful.", "prop": "A function should be added to calculate the byte size of a batch, helping avoid the batch_size_fail_threshold_in_kb limit.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'would be very helpful' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B107-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B108 | grafana/loki#16375 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: add label_values to logcli
+BODY: <!-- Please keep the structure below, or your issue may be closed. -->
+
+**Is your feature request related to a problem? Please describe.**
+In order to build an interactive cli user experience that suggests existing label values, I need logcli to support listing label values similar to the grafana client side `label_values` function
+
+**Describe the solution you'd like**
+
+`logcli label_values '<query>' '<label>'` would return the label values for `<label>` in the results from `<query>`
+
+**Describe alternatives you've considered**
+
+```bash
+./logcli query 'label_values(director)'
+#> 2025/02/19 16:49:38 Error response from server: parse error at line 1, col 1: syntax error: unexpected IDENTIFIER (<nil>) attempts remaining: 0
+#> 2025/02/19 16:49:38 Query failed: run out of attempts while querying the server
+
+./logcli labels --help
+#> usage: logcli labels [<flags>] [<label>]   
+```
+
+**Additional context**
+Add any other context or screenshots about the feature request here.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "`logcli label_values '<query>' '<label>'` would return the label values for `<label>` in the results from `<query>`", "prop": "logcli should add a label_values command returning label values for a query", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B108-O1", "span": "In order to build an interactive cli user experience that suggests existing label values, I need logcli to support listing label values similar to the grafana client side `label_values` function", "prop": "The user needs logcli to support listing label values for interactive CLI experiences.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of a need does not create a required obligation"]}, {"id": "B108-O2", "span": "add label_values to logcli", "prop": "logcli should support a label_values command that returns the label values for a label in the results of a query.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with a command sketch"]}]
+ADJ2BLIND gates: {"B108-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B109 | open-telemetry/opentelemetry-go#8830 | dims=['candidate_obligations']
+TITLE: otlptracehttp: Accept quoted finite double values in OTLP JSON
+BODY: ### Description
+
+The OTLP/JSON trace decoder rejects quoted finite double values such as `"1.2"`. The `Float64.UnmarshalJSON` implementation added in #8775 accepts finite values only as JSON numbers and recognizes strings only for `"NaN"`, `"Infinity"`, and `"-Infinity"`.
+
+ProtoJSON permits double values to be represented as either JSON numbers or strings: https://protobuf.dev/programming-guides/json/#representation-of-each-type. OTLP/HTTP JSON follows the ProtoJSON mapping.
+
+### Steps To Reproduce
+
+Unmarshal an OTLP/JSON `AnyValue` containing:
+
+```json
+{"doubleValue":"1.2"}
+```
+
+The decoder returns `invalid float value "1.2"`.
+
+### Expected behavior
+
+Quoted finite double values are accepted and decoded to their numeric value, while invalid strings continue to return an error. Add regression coverage for quoted finite values.
+
+### References
+
+- Follow-up to #8775
+- Review discussion: https://github.com/open-telemetry/opentelemetry-go/pull/8775#discussion_r3826226331
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Quoted finite double values are accepted and decoded to their numeric value, while invalid strings continue to return an error. Add regression coverage for quoted finite values.", "prop": "OTLP/JSON decoder should accept quoted finite double values (and reject invalid strings)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B109-O1", "span": "The OTLP/JSON trace decoder rejects quoted finite double values such as `\"1.2\"`.", "prop": "The OTLP/JSON decoder currently rejects quoted finite double values.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B109-O2", "span": "Quoted finite double values are accepted and decoded to their numeric value, while invalid strings continue to return an error. Add regression coverage for quoted finite values.", "prop": "The OTLP/JSON decoder should accept quoted finite double values and decode them numerically, while invalid strings must continue to error.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B109-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B110 | apex/log#74 | dims=['candidate_obligations']
+TITLE: fatal error: concurrent map iteration and map write
+BODY: We experienced a crash today that I'm having trouble diagnosing. The error occurred when calling `logger.Info` inside a goroutine. There were several parallel tasks, all which log when they complete. This code has been running, unchanged for months and I don't believe we've had any issues before.
+
+Are `logger.WithField` and `logger.WithError` intended to be threadsafe?
+
+Thanks in advance.
+
+----
+
+The error occurs at line 155 in `(e *Entry) mergedFields`
+
+```go
+151	func (e *Entry) mergedFields() Fields {
+152		f := Fields{}
+153	
+154		for _, fields := range e.fields {
+155			for k, v := range fields {
+156				f[k] = v
+157			}
+158		}
+159
+160		return f
+161	}
+```
+
+```
+/usr/lib/golang/src/runtime/panic.go:617 +0x72 fp=0xc001167d48 sp=0xc001167d18 pc=0x43a112
+runtime.mapiternext(0xc001167e28)
+/usr/lib/golang/src/runtime/map.go:860 +0x597 fp=0xc001167dd0 sp=0xc001167d48 pc=0x41ccd7
+vendor/github.com/apex/log.(*Entry).mergedFields(0xc00017d260, 0x14)
+/go/src/vendor/github.com/apex/log/entry.go:155 +0x6c fp=0xc001167e98 sp=0xc001167dd0 pc=0x77aeac
+vendor/github.com/apex/log.(*Entry).finalize(0xc00017d260, 0x1, 0x1779ed3, 0x1c, 0x0)
+/go/src/vendor/github.com/apex/log/entry.go:167 +0x2f fp=0xc001167ee0 sp=0xc001167e98 pc=0x77afef
+vendor/github.com/apex/log.(*Logger).log(0x2978830, 0x1, 0xc00017d260, 0x1779ed3, 0x1c)
+/go/src/vendor/github.com/apex/log/logger.go:146 +0x5c fp=0xc001167f28 sp=0xc001167ee0 pc=0x77c31c
+vendor/github.com/apex/log.(*Entry).Info(...)
+```
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Are `logger.WithField` and `logger.WithError` intended to be threadsafe?", "prop": "logger.WithField/WithError should be threadsafe", "modality": "question", "validity": "NO", "rules": ["2", "1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B110-O1", "span": "fatal error: concurrent map iteration and map write", "prop": "Concurrent logging from parallel goroutines currently triggers a fatal concurrent map iteration and map write.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B110-O2", "span": "Are `logger.WithField` and `logger.WithError` intended to be threadsafe?", "prop": "logger.WithField and logger.WithError should be thread-safe.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B111 | uber-go/atomic#158 | dims=['candidate_obligations']
+TITLE: Your generated code uses your own deprecated functions (very minor)
+BODY: Very minor thing: but here an example Float64 (same thing for Float32):
+
+`CAS ` deprecated https://github.com/uber-go/atomic/blob/master/float64_ext.go#L49
+
+Use of `CAS` (same file) https://github.com/uber-go/atomic/blob/master/float64_ext.go#L35
+
+Extra note: CAS is implemented by using the suggested replacement `CompareAndSwap`
+
+(same file) https://github.com/uber-go/atomic/blob/master/float64_ext.go#L50
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Very minor thing: but here an example Float64 (same thing for Float32):", "prop": "generated code should not use its own deprecated functions", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B111-O1", "span": "Your generated code uses your own deprecated functions (very minor)", "prop": "The generated code currently uses the deprecated CAS function instead of the suggested CompareAndSwap replacement.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B112 | uber-go/fx#1257 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Run lifecycle hook parallelly
+BODY: **Is your feature request related to a problem? Please describe.**
+lifecycle hook is running one by one.
+if someone run too long,
+the hooks after it may be failed by timeout
+because all hooks share same start/stop timeout.
+
+**Describe the solution you'd like**
+hooks are not depend on each other usually.
+can we add a option to make hook run in specific parallelism n.
+like `fx.New(fx.ParallelHooks(n), ...)`
+
+**Describe alternatives you've considered**
+I can start a goroutine in hooks to make it run fastly.
+but error can't be catched by `fx`
+
+
+**Is this a breaking change?**
+No, default is 1
+It means no behaviour change with existing code.
+
+**Additional context**
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "can we add a option to make hook run in specific parallelism n.\r\nlike `fx.New(fx.ParallelHooks(n), ...)`", "prop": "fx should add an option to run lifecycle hooks with configurable parallelism (default 1, no behavior change)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B112-O1", "span": "lifecycle hook is running one by one.\r\nif someone run too long,\r\nthe hooks after it may be failed by timeout\r\nbecause all hooks share same start/stop timeout.", "prop": "Lifecycle hooks currently run one by one, so a slow hook can cause later hooks to fail by timeout.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B112-O2", "span": "Run lifecycle hook parallelly", "prop": "An option (e.g., fx.ParallelHooks(n)) should be added to run lifecycle hooks with configurable parallelism, defaulting to 1.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with an option sketch"]}]
+ADJ2BLIND gates: {"B112-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B113 | shirou/gopsutil#1319 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Regression: Temperature changes miss data on linux
+BODY: **Describe the bug**
+With #905 the temperature interface was changed. Before, each entry in `"/class/hwmon/hwmon*/temp*_*"` became an own sensor, resulting in all available information to be reported. However, with the above PR, the interface changed and all `_alarm` and `_min` information is missing.
+Furthermore, missing entries (e.g. for `_max` or `_crit`) are now reported as zero, making it impossible to decide whether the information is missing or the value is zero (which is unlikely but not impossible).
+
+**Expected behavior**
+Report all available sensor values on Linux. Additionally, allow to detect/query which sensor values are actually present, e.g. with an additional flag or function call.
+
+**Additional context**
+For reference, the background of this report can be found in https://github.com/influxdata/telegraf/issues/11294.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Report all available sensor values on Linux. Additionally, allow to detect/query which sensor values are actually present, e.g. with an additional flag or function call.", "prop": "gopsutil temperature should report all available sensor values on Linux and allow detecting which are present", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B113-O1", "span": "With #905 the temperature interface was changed. Before, each entry in `\"/class/hwmon/hwmon*/temp*_*\"` became an own sensor, resulting in all available information to be reported. However, with the above PR, the interface changed and all `_alarm` and `_min` information is missing.", "prop": "The Linux temperature interface currently omits sensor values such as _alarm and _min and reports missing entries as zero.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B113-O2", "span": "Report all available sensor values on Linux.", "prop": "The Linux temperature interface should report all available sensor values.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}, {"id": "B113-O3", "span": "allow to detect/query which sensor values are actually present, e.g. with an additional flag or function call.", "prop": "The library should allow detecting/querying which sensor values are actually present, e.g., via an additional flag or function call.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B113-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B113-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B114 | dustin/go-humanize#153 | dims=['candidate_obligations']
+TITLE: SI() silently drops the prefix outside 10^-30..10^30, returning a value off by up to 10^300
+BODY: `ComputeSI` looks the exponent up in `siPrefixTable`, which spans 10^-30 to 10^30. Outside that range the lookup misses and returns the zero value, the empty string, but `value` has already been scaled for the exponent that has no prefix. Nothing errors. The caller gets a number wrong by the missing orders of magnitude.
+
+## Reproduce
+
+```go
+fmt.Println(humanize.SI(9.1093837015e-31, "g"))  // "910.938 g"       electron mass
+fmt.Println(humanize.SI(6.62607015e-34, "J s"))  // "662.607015 J s"  Planck constant
+fmt.Println(humanize.SI(1e34, "B"))              // "10 B"
+fmt.Println(humanize.SI(math.MaxFloat64, "F"))   // "179.769313 F"
+```
+
+Expected `0.910938 qg`, `0.000663 qJ s`, `10000 QB`.
+
+This is not a formatting problem. `ComputeSI` returns the wrong pair directly:
+
+```
+ComputeSI(9.1093837015e-31) -> (910.93837015, "")   want (0.91093837015, "q")
+ComputeSI(1e34)             -> (10, "")             want (10000, "Q")
+```
+
+## Cause
+
+In `si.go`:
+
+```go
+exponent = math.Floor(exponent/3) * 3
+value := mag / math.Pow(10, exponent)
+...
+prefix := siPrefixTable[exponent]   // miss -> ""
+```
+
+For 9.109e-31 the exponent floors to -33, `value` becomes 910.9 (scaled for 10^-33), and `siPrefixTable[-33]` is absent, so the prefix is dropped while the value keeps the scaling.
+
+The boundary is exact: 10^-30 through 10^33 are correct, 10^-31 and below and 10^34 and above are silently wrong. The low side is the one that matters in practice. A library whose own doc example is `SI(2.2345e-12, "F") -> 2.2345 pF` is aimed at physical quantities, and quite ordinary ones live below 10^-30.
+
+It also breaks the `SI` to `ParseSI` round trip, since the emitted string no longer carries the magnitude.
+
+## Suggested fix
+
+Clamp the exponent to the range the table can actually name and let the returned value carry the rest, so `SI(9.109e-31, "g")` gives `0.9109 qg`. Deriving the bounds from `siPrefixTable` rather than writing them down keeps it correct the next time a prefix is added, as ronto/quecto/ronna/quetta were in #107.
+
+Happy to open a PR, I have one with tests ready.
+
+Found with AI assistance and verified before filing: reproduced on a clean checkout of 4d1d908, root-caused by reading `ComputeSI` rather than by trial and error, and the proposed fix checked across every decade from 10^-320 to 10^308, where value times prefix reconstructs the input in all of them. Before the change, everything outside 10^-30..10^33 fails that check.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Clamp the exponent to the range the table can actually name and let the returned value carry the rest, so `SI(9.109e-31, \"g\")` gives `0.9109 qg`.", "prop": "humanize.SI/ComputeSI should not silently drop the prefix outside the table range (clamp and carry magnitude)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B114-O1", "span": "`ComputeSI` looks the exponent up in `siPrefixTable`, which spans 10^-30 to 10^30. Outside that range the lookup misses and returns the zero value, the empty string, but `value` has already been scaled for the exponent that has no prefix.", "prop": "SI/ComputeSI currently drops the prefix outside 10^-30..10^30, returning values off by orders of magnitude.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B114-O2", "span": "Expected `0.910938 qg`, `0.000663 qJ s`, `10000 QB`.", "prop": "SI/ComputeSI must produce correct prefix and value for magnitudes outside the table range (clamping the exponent so the value carries the remainder, preserving the SI/ParseSI round trip).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition with concrete expected outputs"]}]
+ADJ2BLIND gates: {"B114-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B115 | bradfitz/gomemcache#179 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Ping reports successful on empty hosts
+BODY: I noticed the following code works fine:
+```go
+c := *memcache.New()
+err := c.Ping()
+if err != nil {
+    panic(err)
+}
+fmt.Println("No problem")
+```
+At first glance it looks okay - no hosts to ping means no errors, but there are a couple of problems:
+1. An actual client is constructed which is essentially non functional. Furthermore `New()` doesn't return an error and the only way to verify if the client is in fact functional is to run another operation.
+2. If we add further statements such as `err = c.Add(&memcache.Item{Key: "k", Value: []byte("v")})` those will fail which leads to inconsistent behaviour in the API.
+
+I suppose there are 2 ways to fix that - either change `Ping()` to check the hosts size, or change `New()` to do that and return an error
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I suppose there are 2 ways to fix that - either change `Ping()` to check the hosts size, or change `New()` to do that and return an error", "prop": "gomemcache should not report success on empty hosts (Ping should check host count or New should error)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B115-O1", "span": "Ping reports successful on empty hosts", "prop": "Ping currently reports success even when the client has no hosts.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B115-O2", "span": "I suppose there are 2 ways to fix that - either change `Ping()` to check the hosts size, or change `New()` to do that and return an error", "prop": "Ping must not report success on an empty-hosts client: either Ping should check the host count and fail, or New should fail on empty hosts.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the two fixes form a single disjunctive obligation", "rule6: required target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B115-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B116 | etcd-io/etcd#22326 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: etcd hangs indefinitely when its stdout/stderr log sink stops being drained
+BODY: ### Bug report criteria
+
+- [x] This bug report is not security related, security issues should be disclosed privately via <email>.
+- [x] This is not a support request or question, support requests or questions should be raised in the etcd [discussion forums](https://github.com/etcd-io/etcd/discussions).
+- [x] You have read the etcd [bug reporting guidelines](https://github.com/etcd-io/etcd/blob/main/Documentation/contributor-guide/reporting_bugs.md).
+- [x] Existing open issues along with etcd [frequently asked questions](https://etcd.io/docs/latest/faq) have been checked and this is not a duplicate.
+
+### What happened?
+
+Linked to RKE2 issue: https://github.com/rancher/rke2/issues/11056
+
+cc @brandond @piugoyal 
+
+When etcd's zap logger writes to `stdout`/`stderr` in a container and the reader on the other end of that pipe stops (the container runtime is killed), etcd doesn't crash or time out - it deadlocks indefinitely. It stays alive but never elects/rejoins a raft leader and all client RPCs eventually time out. It never recovers on its own, even once the network/runtime condition that triggered this is fully restored.
+
+### What did you expect to happen?
+
+Either etcd keeps working (a file-based `log-outputs` sink is still writable and functioning fine the whole time) or it fails visibly (crash/exit), not silently deadlock forever with no crash.
+
+### How can we reproduce it (as minimally and precisely as possible)?
+
+1. Run a 3-node etcd cluster with default `log-outputs` (`stdout`/`stderr`, captured by a container runtime as usual).
+2. On the node currently holding etcd leadership, cut network connectivity to its peers for 1-2 minutes, then restore it.
+3. Independently of etcd, have whatever supervises it exit and its container runtime get killed as a side effect (in our case: a Kubernetes Lease-holder self-fataling on lease loss, which kills `containerd` as part of its own restart). This stops anything draining the pipe backing etcd's `stdout`/`stderr`. etcd itself is never killed and keeps running as an orphaned process.
+4. If the outage is long enough, etcd's goroutines block inside a logging call and the process becomes fully unresponsive, even once the network is fully healthy again and raw TCP to peers on 2380 works.
+
+### Anything else we need to know?
+
+Full writeup with many reproductions across RKE2 versions/clusters: https://github.com/rancher/rke2/issues/11056
+
+In that thread, @brandond independently reproduced this with RKE2 in Docker containers and [diagnosed](https://github.com/rancher/rke2/issues/11056#issuecomment-5379493199) the same mechanism: "This suggests that there is a bug in etcd, in that the etcd logging library (zap) writers are blocking. This will cause the process to deadlock when log writes hang due to the container's stdout/stderr pipes filling. It doesn't crash, the goroutines all just block in calls that would write to the log."
+
+Logs can be available on request.
+
+
+### Etcd version (please run commands below)
+
+```console
+vlado-mgmt-cp-3525a81a39-ndqxl:~ # curl -s http://127.0.0.1:2381/metrics | grep etcd_server_version
+# HELP etcd_server_version Which version is running. 1 for 'server_version' label with current version.
+# TYPE etcd_server_version gauge
+etcd_server_version{server_version="3.5.26"} 1
+```
+
+
+### Etcd configuration (command line flags or environment variables)
+
+Bug reproduces with:
+```shell
+vlado-mgmt-cp-3525a81a39-ndqxl:~ # cat /var/lib/rancher/rke2/server/db/etcd/config
+advertise-client-urls: https://10.16.21.112:2379
+auto-compaction-mode: periodic
+auto-compaction-retention: 12h0m0s
+client-transport-security:
+  cert-file: /var/lib/rancher/rke2/server/tls/etcd/server-client.crt
+  client-cert-auth: true
+  key-file: /var/lib/rancher/rke2/server/tls/etcd/server-client.key
+  trusted-ca-file: /var/lib/rancher/rke2/server/tls/etcd/server-ca.crt
+data-dir: /var/lib/rancher/rke2/server/db/etcd
+election-timeout: 5000
+experimental-initial-corrupt-check: true
+experimental-watch-progress-notify-interval: 5000000000
+heartbeat-interval: 500
+initial-advertise-peer-urls: https://10.16.21.112:2380
+initial-cluster: vlado-mgmt-cp-3525a81a39-jz2kt-9c7bf5df=https://10.16.21.123:2380,vlado-mgmt-cp-3525a81a39-ndqxl-84cd0312=https://10.16.21.112:2380
+initial-cluster-state: existing
+listen-client-http-urls: https://127.0.0.1:2382
+listen-client-urls: https://127.0.0.1:2379,https://10.16.21.112:2379
+listen-metrics-urls: http://127.0.0.1:2381,http://10.16.21.112:2381
+listen-peer-urls: https://127.0.0.1:2380,https://10.16.21.112:2380
+log-outputs:
+- stderr
+logger: zap
+name: vlado-mgmt-cp-3525a81a39-ndqxl-84cd0312
+peer-transport-security:
+  cert-file: /var/lib/rancher/rke2/server/tls/etcd/peer-server-client.crt
+  client-cert-auth: true
+  key-file: /var/lib/rancher/rke2/server/tls/etcd/peer-server-client.key
+  trusted-ca-file: /var/lib/rancher/rke2/server/tls/etcd/peer-ca.crt
+quota-backend-bytes: 4294967296
+snapshot-count: 10000
+socket-options:
+  reuse-address: true
+  reuse-port: true
+```
+OR
+```
+vlado-mgmt-cp-3525a81a39-ndqxl:~ # cat /var/lib/rancher/rke2/server/db/etcd/config
+advertise-client-urls: https://10.16.21.112:2379
+auto-compaction-mode: periodic
+auto-compaction-retention: 12h0m0s
+client-transport-security:
+  cert-file: /var/lib/rancher/rke2/server/tls/etcd/server-client.crt
+  client-cert-auth: true
+  key-file: /var/lib/rancher/rke2/server/tls/etcd/server-client.key
+  trusted-ca-file: /var/lib/rancher/rke2/server/tls/etcd/server-ca.crt
+data-dir: /var/lib/rancher/rke2/server/db/etcd
+election-timeout: 5000
+experimental-initial-corrupt-check: true
+experimental-watch-progress-notify-interval: 5000000000
+heartbeat-interval: 500
+initial-advertise-peer-urls: https://10.16.21.112:2380
+initial-cluster: vlado-mgmt-cp-3525a81a39-jz2kt-9c7bf5df=https://10.16.21.123:2380,vlado-mgmt-cp-3525a81a39-ndqxl-84cd0312=https://10.16.21.112:2380
+initial-cluster-state: existing
+listen-client-http-urls: https://127.0.0.1:2382
+listen-client-urls: https://127.0.0.1:2379,https://10.16.21.112:2379
+listen-metrics-urls: http://127.0.0.1:2381,http://10.16.21.112:2381
+listen-peer-urls: https://127.0.0.1:2380,https://10.16.21.112:2380
+log-outputs:
+- stderr
+- /var/lib/rancher/rke2/server/db/etcd/etcd-internal.log
+logger: zap
+name: vlado-mgmt-cp-3525a81a39-ndqxl-84cd0312
+peer-transport-security:
+  cert-file: /var/lib/rancher/rke2/server/tls/etcd/peer-server-client.crt
+  client-cert-auth: true
+  key-file: /var/lib/rancher/rke2/server/tls/etcd/peer-server-client.key
+  trusted-ca-file: /var/lib/rancher/rke2/server/tls/etcd/peer-ca.crt
+quota-backend-bytes: 4294967296
+snapshot-count: 10000
+socket-options:
+  reuse-address: true
+  reuse-port: true
+```
+
+
+Bug is no longer reproducing with config:
+```shell
+$ cat /var/lib/rancher/rke2/server/db/etcd/config
+advertise-client-urls: https://10.16.21.112:2379
+auto-compaction-mode: periodic
+auto-compaction-retention: 12h0m0s
+client-transport-security:
+  cert-file: /var/lib/rancher/rke2/server/tls/etcd/server-client.crt
+  client-cert-auth: true
+  key-file: /var/lib/rancher/rke2/server/tls/etcd/server-client.key
+  trusted-ca-file: /var/lib/rancher/rke2/server/tls/etcd/server-ca.crt
+data-dir: /var/lib/rancher/rke2/server/db/etcd
+election-timeout: 5000
+experimental-initial-corrupt-check: true
+experimental-watch-progress-notify-interval: 5000000000
+heartbeat-interval: 500
+initial-advertise-peer-urls: https://10.16.21.112:2380
+initial-cluster: vlado-mgmt-cp-3525a81a39-jz2kt-9c7bf5df=https://10.16.21.123:2380,vlado-mgmt-cp-3525a81a39-ndqxl-84cd0312=https://10.16.21.112:2380
+initial-cluster-state: existing
+listen-client-http-urls: https://127.0.0.1:2382
+listen-client-urls: https://127.0.0.1:2379,https://10.16.21.112:2379
+listen-metrics-urls: http://127.0.0.1:2381,http://10.16.21.112:2381
+listen-peer-urls: https://127.0.0.1:2380,https://10.16.21.112:2380
+log-outputs:
+- /var/lib/rancher/rke2/server/db/etcd/etcd-internal.log
+logger: zap
+name: vlado-mgmt-cp-3525a81a39-ndqxl-84cd0312
+peer-transport-security:
+  cert-file: /var/lib/rancher/rke2/server/tls/etcd/peer-server-client.crt
+  client-cert-auth: true
+  key-file: /var/lib/rancher/rke2/server/tls/etcd/peer-server-client.key
+  trusted-ca-file: /var/lib/rancher/rke2/server/tls/etcd/peer-ca.crt
+quota-backend-bytes: 4294967296
+snapshot-count: 10000
+socket-options:
+  reuse-address: true
+  reuse-port: true
+```
+
+### Etcd debug information (please run commands below, feel free to obfuscate the IP address or FQDN in the output)
+
+_No response_
+
+### Relevant log output
+
+```Shell
+
+```
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Either etcd keeps working (a file-based `log-outputs` sink is still writable and functioning fine the whole time) or it fails visibly (crash/exit), not silently deadlock forever with no crash.", "prop": "etcd should not deadlock indefinitely when a stdout/stderr log sink stops being drained", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B116-O1", "span": "etcd hangs indefinitely when its stdout/stderr log sink stops being drained", "prop": "etcd currently deadlocks indefinitely when a stdout/stderr log sink stops being drained.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B116-O2", "span": "Either etcd keeps working (a file-based `log-outputs` sink is still writable and functioning fine the whole time) or it fails visibly (crash/exit), not silently deadlock forever with no crash.", "prop": "etcd must not silently deadlock when a log sink stops being drained: it should either keep working or fail visibly.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule3: the two acceptable outcomes form a single disjunctive obligation", "rule6: expected behavior asserts a required target-state proposition"]}]
+ADJ2BLIND gates: {"B116-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B117 | hashicorp/consul#23820 | dims=['candidate_obligations']
+TITLE: Consul validate misses typo in path to TLS certificates in configuration file that prevents start
+BODY: #### Overview of the Issue
+
+`consul validate` returns valid if typo in path to TLS cert file location but consul will fail to start when it can't find the cert file
+
+---
+
+#### Reproduction Steps
+
+Steps to reproduce this issue, eg:
+
+- Create a config file with the TLS stanza and the standard TLS cert paths to the .pem files.
+- Insert a typo into one of the file paths
+- Run `consul validate` -> It will return valid (assuming no other problems in the config file!)
+- Attempt to start consul -> It will fail and with no useful error message at that!
+
+### Operating system and Environment details
+
+consul 2.0.3+ent on RHEL 9.7 x86_64 VM on nutanix hypervisor
+
+
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "`consul validate` returns valid if typo in path to TLS cert file location but consul will fail to start when it can't find the cert file", "prop": "consul validate should detect typos in TLS cert paths", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B117-O1", "span": "Consul validate misses typo in path to TLS certificates in configuration file that prevents start", "prop": "consul validate currently reports config as valid even when a TLS cert path typo will prevent consul from starting.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B118 | coredns/coredns#8473 | dims=['candidate_obligations']
+TITLE: Support DNS-over-QUIC upstreams in forward
+BODY: <!-- Please only use this template for submitting enhancement requests -->
+
+**What would you like to be added**:
+
+Add DNS-over-QUIC (DoQ, RFC 9250) as an upstream transport for the `forward` plugin, using `quic://` destinations. For example:
+
+```corefile
+. {
+    forward . quic://9.9.9.9 {
+        tls_servername dns.quad9.net
+    }
+}
+```
+
+The implementation should:
+
+- use the `doq` ALPN and RFC 9250 two-octet DNS message framing;
+- verify upstream certificates by default, with no implicit insecure mode;
+- reuse QUIC connections while opening one bidirectional stream per query;
+- make dial, stream open, write, and read operations context-aware and bounded by the existing forward request budget;
+- discard and safely retry stale or closed connections within the existing forward retry semantics;
+- perform in-band health checks over DoQ;
+- preserve forward metrics, dnstap behavior, policy selection, failover, and shutdown semantics;
+- cover certificate/SNI validation, malformed framing, cancellation, connection reuse, concurrent streams, stale-connection retry, health checks, and an in-process DoQ integration path.
+
+This is specifically outbound DoQ support. The inbound DoQ server requested in #5583 was completed by #6182.
+
+PR #6245 contains the original outbound DoQ proxy implementation and remains useful prior work. It cannot be rebased as-is because current master now uses the `quic` directive for inbound server configuration (#7296), while the `forward` and shared proxy implementations have evolved. This issue tracks a current-master implementation and should preserve credit to @jaehnri for that original work.
+
+**Why is this needed**:
+
+CoreDNS can serve DNS over QUIC, but it cannot currently forward queries to a DoQ resolver. `forward` recognizes the `quic://` transport prefix through the shared parser but rejects it as an unsupported destination protocol, and the shared proxy has no DoQ connection path. Supporting DoQ upstreams completes the resolver-to-upstream side of RFC 9250 without introducing another top-level `quic` directive.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Add DNS-over-QUIC (DoQ, RFC 9250) as an upstream transport for the `forward` plugin, using `quic://` destinations.", "prop": "CoreDNS forward plugin should support DNS-over-QUIC upstreams via quic:// with the specified implementation semantics", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B118-O1", "span": "CoreDNS can serve DNS over QUIC, but it cannot currently forward queries to a DoQ resolver. `forward` recognizes the `quic://` transport prefix through the shared parser but rejects it as an unsupported destination protocol, and the shared proxy has no DoQ connection path.", "prop": "CoreDNS currently cannot forward queries to a DoQ resolver.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B118-O2", "span": "Support DNS-over-QUIC upstreams in forward", "prop": "The forward plugin should support DNS-over-QUIC upstreams via quic:// destinations, with the enumerated transport, security, health-check, and semantics requirements.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: enhancement-request modality preserved", "rule6: proposed target-state proposition asserted with a detailed requirement list"]}]
+ADJ2BLIND gates: {"B118-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B119 | Masterminds/sprig#416 | dims=['class', 'candidate_obligations', 'gate_states']
+TITLE: Allow specifying bcrypt version for htpasswd
+BODY: Currently, htpasswd only produces version 2a for hashing which is not accepted in more modern systems. There is a minor security concern with using 2a, so 2y is generally favored. While it might be a bit heavy-handed to force htpasswd to use 2y, it should at least be configurable using additional arguments passed in to the htpasswd function.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "it should at least be configurable using additional arguments passed in to the htpasswd function.", "prop": "sprig htpasswd should allow configuring the bcrypt version via additional arguments", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B119-O1", "span": "Currently, htpasswd only produces version 2a for hashing which is not accepted in more modern systems.", "prop": "The htpasswd function currently only produces bcrypt version 2a hashes.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B119-O2", "span": "Allow specifying bcrypt version for htpasswd", "prop": "The htpasswd function should allow specifying the bcrypt version via additional arguments.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B119-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B120 | census-instrumentation/opencensus-go#1295 | dims=['candidate_obligations']
+TITLE: Memory statistics never collected unless UseDerivedCumulative is used
+BODY: Please answer these questions before submitting a bug report.
+
+### What version of OpenCensus are you using?
+go.opencensus.io v0.23.0
+
+
+### What version of Go are you using?
+1.18
+
+### What did you do?
+Callled 
+```
+runmetrics.Enable(runmetrics.RunMetricOptions{
+		EnableCPU:            true,
+		EnableMemory:         true,
+	})
+```
+
+
+### What did you expect to see?
+That memory metrics were being updated
+
+
+### What did you see instead?
+Memory metrics are NOT updated.
+
+### Additional context
+I think the bug was created with the commit: https://github.com/census-instrumentation/opencensus-go/commit/49838f207d61097fc0ebb8aeef306913388376ca
+
+Metrics are created here:
+https://github.com/census-instrumentation/opencensus-go/blob/06ffb6a91ef660d6a1a085dd8489758232c19bca/plugin/runmetrics/producer.go#L125-L138
+
+The problem is that `p.deprecatedMemStats.read()` is never called in `func (p *producer) Read()`: https://github.com/census-instrumentation/opencensus-go/blob/06ffb6a91ef660d6a1a085dd8489758232c19bca/plugin/runmetrics/producer.go#L167-L177
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "That memory metrics were being updated", "prop": "runmetrics.Enable with EnableMemory should update memory metrics", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B120-O1", "span": "What did you see instead?\r\nMemory metrics are NOT updated.", "prop": "Memory metrics are currently not updated when EnableMemory is set.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B120-O2", "span": "What did you expect to see?\r\nThat memory metrics were being updated", "prop": "With EnableMemory enabled, memory metrics should be updated.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the expected-behavior section asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B120-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B121 | gopherjs/gopherjs#1316 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Support registering to globalThis
+BODY: I am using a gopherjs binary with [QuickJS](https://github.com/bellard/quickjs), which uses `globalThis` for its global. I wonder if it's possible to support `globalThis` in the prelude to work out of the box with QuickJS.
+
+https://github.com/gopherjs/gopherjs/blob/cfa0783a7b031caf2220882339fa14d879ece43e/compiler/prelude/prelude.js#L17
+
+```js
+if (typeof window !== "undefined") { /* web page */
+    $global = window;
+} else if (typeof self !== "undefined") { /* web worker */
+    $global = self;
+} else if (typeof global !== "undefined") { /* Node.js */
+    $global = global;
+    $global.require = require;
+} else if (typeof globalThis !== "undefined") { /* QuickJS */
+  $global = globalThis;
+} else { /* others (e.g. Nashorn) */
+    $global = this;
+}
+```
+
+It's not difficult to shim though so not a big deal either way.
+
+https://github.com/wasilibs/go-prettier/blob/main/buildtools/wasm/global.ts#L1
+`(globalThis as any).self = globalThis;`
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I wonder if it's possible to support `globalThis` in the prelude to work out of the box with QuickJS.", "prop": "gopherjs prelude should register to globalThis for QuickJS", "modality": "question", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B121-O1", "span": "I am using a gopherjs binary with [QuickJS](https://github.com/bellard/quickjs), which uses `globalThis` for its global.", "prop": "QuickJS uses globalThis as its global object, which the current gopherjs prelude does not handle.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B121-O2", "span": "Support registering to globalThis", "prop": "The gopherjs prelude should support registering to globalThis (e.g., by setting $global = globalThis in the environment-detection chain).", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tentative proposal modality preserved", "rule6: the imperative title and concrete snippet assert a proposed target-state proposition"]}]
+ADJ2BLIND gates: {"B121-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B122 | schollz/progressbar#222 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Format numbers with separators
+BODY: Would you accept a PR that added an `Option` that formatted numbers with a separator, e.g. `OptionSeparator("_")` would format numbers as `1_048_576`?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Would you accept a PR that added an `Option` that formatted numbers with a separator, e.g. `OptionSeparator(\"_\")` would format numbers as `1_048_576`?", "prop": "progressbar should add an option to format numbers with separators", "modality": "question", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B122-O1", "span": "Format numbers with separators", "prop": "An Option (e.g., OptionSeparator(\"_\")) should be added to format numbers with separators.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: the imperative title and concrete example assert a proposed target-state proposition"]}]
+ADJ2BLIND gates: {"B122-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B123 | cheggaaa/pb#223 | dims=['candidate_obligations']
+TITLE: `CleanOnFinish` doesn't work as intended in pool
+BODY: ```go
+package main
+
+import (
+	"sync"
+	"time"
+
+	"github.com/cheggaaa/pb/v3"
+)
+
+func main() {
+	count := 5
+	var wg sync.WaitGroup
+	wg.Add(count)
+
+	// pool requires atleast one bar to start
+	root := pb.New(count)
+	pool := pb.NewPool(root)
+	_ = pool.Start()
+	
+	for i := 0; i < count; i++ {
+		go func() {
+			defer func() {
+				root.Increment()
+				defer wg.Done()
+			}()
+
+			bar := pb.StartNew(1000)
+			bar.Set(pb.CleanOnFinish, true)
+			pool.Add(bar)
+
+			for i := 0; i < 1000; i++ {
+				time.Sleep(time.Millisecond)
+				bar.Increment()
+			}
+
+			bar.Finish()
+		}()
+	}
+
+	wg.Wait()
+	pool.Stop()
+}
+```
+Got:
+```
+5 / 5 [-------------------------------------------------------------------->] 100.00% ? p/s
+1000 / 1000 [------------------------------------------------------------] 100.00% 1076 p/s
+1000 / 1000 [------------------------------------------------------------] 100.00% 1076 p/s
+1000 / 1000 [------------------------------------------------------------] 100.00% 1076 p/s
+1000 / 1000 [------------------------------------------------------------] 100.00% 1076 p/s
+1000 / 1000 [------------------------------------------------------------] 100.00% 1076 p/s
+```
+Expected:
+```
+5 / 5 [-------------------------------------------------------------------->] 100.00% ? p/s
+```
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Expected:\r\n```\r\n5 / 5 [-------------------------------------------------------------------->] 100.00% ? p/s\r\n```", "prop": "CleanOnFinish should clean finished bars in a pool", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B123-O1", "span": "`CleanOnFinish` doesn't work as intended in pool", "prop": "CleanOnFinish currently leaves finished bars visible in a pool.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B123-O2", "span": "Expected:\r\n```\r\n5 / 5 [-------------------------------------------------------------------->] 100.00% ? p/s", "prop": "Finished bars with CleanOnFinish should be cleaned in a pool, leaving only the root bar output.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B123-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B124 | ProtonMail/gopenpgp#5 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: DecryptMIMEMessage buffers the whole attachments in memory
+BODY: This causes issues with big (> a few megabytes) attachments. A streaming API would be nicer.
+
+Thoughts?
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "A streaming API would be nicer.", "prop": "DecryptMIMEMessage should offer a streaming API for attachments", "modality": "conditional", "validity": "NO", "rules": ["4", "2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B124-O1", "span": "DecryptMIMEMessage buffers the whole attachments in memory", "prop": "DecryptMIMEMessage currently buffers whole attachments in memory, causing issues with large attachments.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B124-O2", "span": "A streaming API would be nicer.", "prop": "A streaming API for MIME decryption should be provided.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'would be nicer' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B124-O3", "span": "Thoughts?", "prop": "The maintainers should share their thoughts on a streaming API.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {"B124-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}

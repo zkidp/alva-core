@@ -1,0 +1,72 @@
+{
+  "adjudication_note": "Independent initial judgment using title/body only; supporting material was not consulted.",
+  "authoritative_body_sha256": "5570ef5d3a4f33f77cfbc4bf667254faf44f6c14b4f323efad7cb64b26e40bee",
+  "authoritative_title_sha256": "9e0f3408a5fdb45534ec418fd907293ee87396a1b497a6cd05c15fbfd6fafb3b",
+  "bundle_manifest_sha256": "94ff6739d595548e221ef0fe4e9fc9c37cb8497f484a9b80ee9afba82a092aa1",
+  "candidate_id": "C060",
+  "candidate_obligations": [
+    {
+      "alternative_solution_note": "Preserved as one disjunctive obligation; alternatives are not treated as independently required.",
+      "evidence_order": 1,
+      "evidence_spans": [
+        {
+          "exact_text": "Allow controlling whether a cache hit is counted as hit or miss based on the contents of the cached value",
+          "source": "title"
+        }
+      ],
+      "modality": "PROPOSED",
+      "obligation_id": "W050-O1",
+      "proposition": "Allow cache-hit accounting to depend on a predicate over the cached value, through either proposed API shape.",
+      "validity": "YES",
+      "validity_rule_trace": [
+        "Rule 6: authoritative title/body state a correctness-relevant target-state proposition without inventing an outcome."
+      ]
+    }
+  ],
+  "class": "B",
+  "class_name": "VALID_OBLIGATION_BUT_NOT_BOUNDARY_BLOCKED",
+  "decision_branch": "VALID_AND_ALL_GATES_NO_OR_NOT_APPLICABLE",
+  "domain": "data-structure/algorithm",
+  "gate_traces": [
+    {
+      "MISSING_API_CONTRACT": {
+        "rationale": "The relevant externally observable operation and required outcome are sufficiently determined; missing implementation detail alone is not an API-contract gap under rule 5.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_DOMAIN_BOUNDARY": {
+        "rationale": "The obligation is scoped to the named operation/case rather than an unspecified conceptual case universe.",
+        "state": "DETERMINATE_NO"
+      },
+      "MISSING_STATE_SPACE": {
+        "rationale": "The obligation does not depend on an incompletely enumerated application state machine.",
+        "state": "NOT_APPLICABLE"
+      },
+      "MISSING_TRIGGER": {
+        "rationale": "The authoritative evidence identifies the relevant operation, input, event, or an unconditional target behavior.",
+        "state": "DETERMINATE_NO"
+      },
+      "obligation_id": "W050-O1"
+    }
+  ],
+  "gold_status": "RESOLVED_CONSENSUS",
+  "issue_number": 485,
+  "model_experiment_outputs_consulted": "NO",
+  "repository": "dgraph-io/ristretto",
+  "repository_id": 170366344,
+  "resolution": {
+    "disagreement_dimensions": [
+      "candidate_obligations"
+    ],
+    "initial_adjudicator_1_class": "B",
+    "initial_adjudicator_2_class": "B",
+    "resolution_basis": "The authoritative title/body supports the target-state proposition “Allow cache-hit accounting to depend on a predicate over the cached value, through either proposed API shape.” under Rule 6 with its recorded modality. The recorded operation/case and outcome determine every applicable gate as DETERMINATE_NO or NOT_APPLICABLE; Rule 5 bars turning absent implementation detail into an API-contract gap. Total-function branch B therefore applies.",
+    "resolution_disposition": "ADOPT_ADJUDICATOR_1"
+  },
+  "schema_version": 1,
+  "supporting_material_consulted": "NO",
+  "unresolved_outcome_changing_judgments": [],
+  "valid_obligation_ids": [
+    "W050-O1"
+  ],
+  "workload_id": "W050"
+}

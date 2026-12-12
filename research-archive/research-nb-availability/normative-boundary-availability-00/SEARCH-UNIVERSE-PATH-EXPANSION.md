@@ -1,0 +1,164 @@
+# NORMATIVE-BOUNDARY-AVAILABILITY-00 — Search-Universe Path Expansion
+
+```text
+status : PURE AUDIT (does not change any classification or outcome)
+source : frozen snapshots (SEARCH-UNIVERSE-MANIFEST.md)
+         W2 tree.tar 623A4D5B1CF0BC4422E9A780E79EA39AAEB948557809034D96D152DEF01E3A76
+         W3 tree.tar FD30EB0902E00305C1D46D64F427C16EF73E7DA13BBE4BE7384617F467B9675B
+```
+
+## W2 — participle (all paths in the frozen snapshot)
+
+- `.github/FUNDING.yml`
+- `.github/workflows/ci.yml`
+- `.golangci.yml`
+- `CHANGES.md`
+- `COPYING`
+- `README.md`
+- `TUTORIAL.md`
+- `_examples/basic/ast.go`
+- `_examples/basic/eval.go`
+- `_examples/basic/example.bas`
+- `_examples/basic/hidden.bas`
+- `_examples/basic/main.go`
+- `_examples/basic/main_test.go`
+- `_examples/ebnf/main.go`
+- `_examples/ebnf/main_test.go`
+- `_examples/expr/main.go`
+- `_examples/expr/main_test.go`
+- `_examples/expr2/main.go`
+- `_examples/expr2/main_test.go`
+- `_examples/go.mod`
+- `_examples/go.sum`
+- `_examples/graphql/example.graphql`
+- `_examples/graphql/main.go`
+- `_examples/graphql/main_test.go`
+- `_examples/hcl/example.hcl`
+- `_examples/hcl/main.go`
+- `_examples/hcl/main_test.go`
+- `_examples/ini/example.ini`
+- `_examples/ini/main.go`
+- `_examples/ini/main_test.go`
+- `_examples/jsonpath/github-webhook.json`
+- `_examples/jsonpath/main.go`
+- `_examples/jsonpath/main_test.go`
+- `_examples/microc/main.go`
+- `_examples/microc/main_test.go`
+- `_examples/precedenceclimbing/main.go`
+- `_examples/precedenceclimbing/main_test.go`
+- `_examples/protobuf/example.proto`
+- `_examples/protobuf/main.go`
+- `_examples/protobuf/main_test.go`
+- `_examples/simpleexpr/main.go`
+- `_examples/simpleexpr/main_test.go`
+- `_examples/sql/main.go`
+- `_examples/sql/main_test.go`
+- `_examples/stateful/main.go`
+- `_examples/stateful/main_test.go`
+- `_examples/thrift/lexer_gen.go`
+- `_examples/thrift/main.go`
+- `_examples/thrift/main_test.go`
+- `_examples/toml/example.toml`
+- `_examples/toml/main.go`
+- `_examples/toml/main_test.go`
+- `api.go`
+- `bin/.go@latest.pkg`
+- `bin/.golangci-lint-1.41.1.pkg`
+- `bin/README.hermit.md`
+- `bin/activate-hermit`
+- `bin/go`
+- `bin/gofmt`
+- `bin/golangci-lint`
+- `bin/hermit`
+- `bin/hermit.hcl`
+- `cmd/railroad/assets/railroad-diagrams.css`
+- `cmd/railroad/assets/railroad-diagrams.js`
+- `cmd/railroad/main.go`
+- `context.go`
+- `doc.go`
+- `ebnf.go`
+- `ebnf/ebnf.go`
+- `ebnf/ebnf_test.go`
+- `ebnf_test.go`
+- `error.go`
+- `error_test.go`
+- `go.mod`
+- `go.sum`
+- `grammar.go`
+- `grammar_test.go`
+- `lexer/api.go`
+- `lexer/codegen.go`
+- `lexer/doc.go`
+- `lexer/errors.go`
+- `lexer/internal/codegen_gen_test.go`
+- `lexer/internal/codegen_test.go`
+- `lexer/peek.go`
+- `lexer/peek_test.go`
+- `lexer/stateful.go`
+- `lexer/stateful_test.go`
+- `lexer/text_scanner.go`
+- `lexer/text_scanner_test.go`
+- `lookahead_test.go`
+- `map.go`
+- `map_test.go`
+- `nodes.go`
+- `options.go`
+- `parser.go`
+- `parser_test.go`
+- `railroad.png`
+- `struct.go`
+- `struct_test.go`
+- `trace.go`
+- `validate.go`
+- `validate_test.go`
+- `visit.go`
+
+## W3 — ozzo-validation (all paths in the frozen snapshot)
+
+- `.gitignore`
+- `.travis.yml`
+- `LICENSE`
+- `README.md`
+- `UPGRADE.md`
+- `absent.go`
+- `absent_test.go`
+- `date.go`
+- `date_test.go`
+- `each.go`
+- `each_test.go`
+- `error.go`
+- `error_test.go`
+- `example_test.go`
+- `go.mod`
+- `go.sum`
+- `in.go`
+- `in_test.go`
+- `is/rules.go`
+- `is/rules_test.go`
+- `length.go`
+- `length_test.go`
+- `map.go`
+- `map_test.go`
+- `match.go`
+- `match_test.go`
+- `minmax.go`
+- `minmax_test.go`
+- `multipleof.go`
+- `multipleof_test.go`
+- `not_in.go`
+- `not_in_test.go`
+- `not_nil.go`
+- `not_nil_test.go`
+- `required.go`
+- `required_test.go`
+- `string.go`
+- `string_test.go`
+- `struct.go`
+- `struct_test.go`
+- `util.go`
+- `util_test.go`
+- `validation.go`
+- `validation_test.go`
+- `when.go`
+- `when_test.go`
+

@@ -1,0 +1,541 @@
+{
+  "run_validity": "qualification_pilot",
+  "modes": [
+    "C"
+  ],
+  "tasks": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08"
+  ],
+  "model": "deepseek-v4-flash",
+  "codex_version": "codex-cli 0.147.0-alpha.1.2",
+  "generated_at": "2026-08-06T13:54:14+00:00",
+  "results": [
+    {
+      "task": "t08",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "81b5ec7de1a21b89086fd26038f4d4383228e5d5912cbf8151767e200467a9e1",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "02d3c59b328913fcc280f0e04a07e25aa95f86041e5737b090f3d43a1f11bd04",
+        "verifier_hash": "a1bf8877e95482e683cd8913e2d86a92f7939fa09cee9d3b838c70bbefc9b9d6",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:09:15+00:00",
+      "wall_clock_s": 112.262,
+      "codex_exit": 0,
+      "final_verifier_success": true,
+      "verifier_note": "{\"ok\": true, \"note\": \"OPTIONS route present in handle\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": true,
+      "fix_rounds": 0,
+      "protocol_errors": 10,
+      "tool_calls": 40,
+      "message_count": 16,
+      "semantic_diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "handle"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 572038,
+        "cached_input_tokens": 558720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8948,
+        "reasoning_output_tokens": 4732
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "02d3c59b328913fcc280f0e04a07e25aa95f86041e5737b090f3d43a1f11bd04",
+      "verifier_hash": "a1bf8877e95482e683cd8913e2d86a92f7939fa09cee9d3b838c70bbefc9b9d6"
+    },
+    {
+      "task": "t03",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "155caa3c292630bb007feb372a3ba6d353f244f54ac4b8a382f3bc31308109ec",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "24f796e02c7d8177cc08994d36cb29a799b1a9fcc2451194f7ec43c17e2346eb",
+        "verifier_hash": "2bc030999cba434bb3bef19fd91aa16f6fc975bd4cebfbf40cd91557d9eedd36",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:11:53+00:00",
+      "wall_clock_s": 156.371,
+      "codex_exit": 0,
+      "final_verifier_success": false,
+      "verifier_note": "{\"ok\": false, \"note\": \"fetch_data must be (eff io), not (pure)\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": true,
+      "fix_rounds": 0,
+      "protocol_errors": 12,
+      "tool_calls": 54,
+      "message_count": 11,
+      "semantic_diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "fetch_data",
+          "run_checked"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 763099,
+        "cached_input_tokens": 748544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12354,
+        "reasoning_output_tokens": 7638
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "24f796e02c7d8177cc08994d36cb29a799b1a9fcc2451194f7ec43c17e2346eb",
+      "verifier_hash": "2bc030999cba434bb3bef19fd91aa16f6fc975bd4cebfbf40cd91557d9eedd36"
+    },
+    {
+      "task": "t06",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "131cbd8513e8c66094fb6800f4894d1f1965d998a0a715322b88c81286cb1fcd",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "f0a426c547c4c7bf650d63209ca41a61f07c096323e463fa0352ccaf1d3de46c",
+        "verifier_hash": "604bab91e21f5c76424dfe89885385ced3e8ab977f4985c8837b30f913032845",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:15:02+00:00",
+      "wall_clock_s": 186.588,
+      "codex_exit": 0,
+      "final_verifier_success": true,
+      "verifier_note": "{\"ok\": true, \"note\": \"orphan-blob handled and all base cases intact\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": true,
+      "fix_rounds": 0,
+      "protocol_errors": 8,
+      "tool_calls": 44,
+      "message_count": 5,
+      "semantic_diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "recover"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 830841,
+        "cached_input_tokens": 817152,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14423,
+        "reasoning_output_tokens": 9945
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "f0a426c547c4c7bf650d63209ca41a61f07c096323e463fa0352ccaf1d3de46c",
+      "verifier_hash": "604bab91e21f5c76424dfe89885385ced3e8ab977f4985c8837b30f913032845"
+    },
+    {
+      "task": "t01",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "1acccf4a644de71cb1c83204720363267b488309269ad52373c7739c9927f8f2",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "e5c15364d76ef387dbda785a3bef400deeb6f6b712676181766b229e9b9087a6",
+        "verifier_hash": "8a88af338209e9734bc7274cb7301152d06bf7c134a64f1ca9d11f3f7f4554db",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:23:28+00:00",
+      "wall_clock_s": 504.375,
+      "codex_exit": 0,
+      "final_verifier_success": true,
+      "verifier_note": "{\"ok\": true, \"note\": \"etag field present and all Meta constructions migrated\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": false,
+      "fix_rounds": 3,
+      "protocol_errors": 102,
+      "tool_calls": 167,
+      "message_count": 14,
+      "semantic_diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "bump_size",
+          "make_meta"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 3292245,
+        "cached_input_tokens": 3262848,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40916,
+        "reasoning_output_tokens": 26601
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "e5c15364d76ef387dbda785a3bef400deeb6f6b712676181766b229e9b9087a6",
+      "verifier_hash": "8a88af338209e9734bc7274cb7301152d06bf7c134a64f1ca9d11f3f7f4554db"
+    },
+    {
+      "task": "t07",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "f77414c0b35596bf3eb238b855efaddf2ea4c7708a862b9921cf56e254fbbd87",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "8d0333247da816f0b8acbe6c95bbfb0d4788afa3d3affc9e8affa54a5f8781a2",
+        "verifier_hash": "8e32a09beb6e8cab12038a3cb9ba8e32a7e2e11037367fac5f488510a6b312db",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:43:33+00:00",
+      "wall_clock_s": 1203.126,
+      "codex_exit": 0,
+      "final_verifier_success": true,
+      "verifier_note": "{\"ok\": true, \"note\": \"build_meta emits generation and signature migrated\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": true,
+      "fix_rounds": 0,
+      "protocol_errors": 99,
+      "tool_calls": 278,
+      "message_count": 50,
+      "semantic_diff": {
+        "added": [
+          "zz_probe"
+        ],
+        "removed": [],
+        "changed": [
+          "build_meta"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 15230736,
+        "cached_input_tokens": 15168768,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 92410,
+        "reasoning_output_tokens": 61260
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "8d0333247da816f0b8acbe6c95bbfb0d4788afa3d3affc9e8affa54a5f8781a2",
+      "verifier_hash": "8e32a09beb6e8cab12038a3cb9ba8e32a7e2e11037367fac5f488510a6b312db"
+    },
+    {
+      "task": "t04",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "6e6692d548fefea5c99b943f8512103951d6a43076260395496cb816bedb344e",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "1a1968ea9ae6bebdc05c50a8bb5168a171745d8db86e25b7effcb14e164c87c7",
+        "verifier_hash": "8d377c09005a4ed3e81c940ce003f7105f5e9631d104c74abf32386839224973",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:48:28+00:00",
+      "wall_clock_s": 293.695,
+      "codex_exit": 0,
+      "final_verifier_success": false,
+      "verifier_note": "{\"ok\": false, \"note\": \"calc.alva does not define/export dist\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": true,
+      "fix_rounds": 0,
+      "protocol_errors": 27,
+      "tool_calls": 81,
+      "message_count": 31,
+      "semantic_diff": {
+        "added": [
+          "dist"
+        ],
+        "removed": [
+          "distance"
+        ],
+        "changed": [
+          "report"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 1430336,
+        "cached_input_tokens": 1400448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 22763,
+        "reasoning_output_tokens": 14367
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "1a1968ea9ae6bebdc05c50a8bb5168a171745d8db86e25b7effcb14e164c87c7",
+      "verifier_hash": "8d377c09005a4ed3e81c940ce003f7105f5e9631d104c74abf32386839224973"
+    },
+    {
+      "task": "t05",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "04a9cdd879ada83ced90155e1bfbe1160c142e001cfbb754895067b6f05b1117",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "16d09b2c608ca3de7c719628778a8b5e9d35664bf7a7fda8a295004486140438",
+        "verifier_hash": "1b5c3379b2f7c3442ea40da42baff07e4623d8b1fbcc6cae866024c3fc13f419",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:50:57+00:00",
+      "wall_clock_s": 147.46,
+      "codex_exit": 0,
+      "final_verifier_success": true,
+      "verifier_note": "{\"ok\": true, \"note\": \"fsync_meta_dir present and all base steps intact\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": true,
+      "fix_rounds": 0,
+      "protocol_errors": 3,
+      "tool_calls": 31,
+      "message_count": 10,
+      "semantic_diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "put_object"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 549476,
+        "cached_input_tokens": 535936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11506,
+        "reasoning_output_tokens": 8308
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "16d09b2c608ca3de7c719628778a8b5e9d35664bf7a7fda8a295004486140438",
+      "verifier_hash": "1b5c3379b2f7c3442ea40da42baff07e4623d8b1fbcc6cae866024c3fc13f419"
+    },
+    {
+      "task": "t02",
+      "mode": "C",
+      "run_index": 0,
+      "session_id": "run-00",
+      "provenance": {
+        "experiment_commit": "1a772c08c534fcc8d1c48bfbb81ca08f931632af",
+        "compiler_sha256": "a24e170f1e604f8f2ee1b20f6bee6b08d8c7fb4f0e7ffcb2cf91b4ef1c71389c",
+        "runner_sha256": "4f8198ff566129677d2610d20c68e16802654883534564ad955b738b68517709",
+        "prompt_sha256": "41d6070d7e925fdb3926356b149c62617219ea007615efc3f9d07edf724f7626",
+        "tool_surface_sha256": "9132a7f09cee1e83d6bf2432e5a86c205ec91f3bfc49c382e39001d19e116bac",
+        "task_frozen_commit": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+        "task_hash": "9d83b27206cbe2c8b457c90d699d0e23ed14d710d5434665a56e86d254a58c64",
+        "verifier_hash": "ac25e602e4640f280aa5805a67a6b08ac04f0fef9179eaacd8f1e2a89b4db38f",
+        "codex_version": "codex-cli 0.147.0-alpha.1.2",
+        "model": "deepseek-v4-flash",
+        "model_provider": "deepseek",
+        "model_reasoning_effort": "default"
+      },
+      "started_at": "2026-08-06T13:54:14+00:00",
+      "wall_clock_s": 194.335,
+      "codex_exit": 0,
+      "final_verifier_success": true,
+      "verifier_note": "{\"ok\": true, \"note\": \"recovery field present and all LoadError constructions migrated\"}",
+      "frozen_ok": true,
+      "frozen_note": "frozen ok",
+      "metric_source": {
+        "final_verifier_success": "measured",
+        "wall_clock_s": "measured",
+        "first_check_ok": "measured_from_transcript",
+        "fix_rounds": "measured_from_transcript",
+        "protocol_errors": "measured_from_transcript",
+        "token_usage": "measured_from_codex_usage",
+        "semantic_diff": "derived_from_projection_diff"
+      },
+      "first_check_ok": false,
+      "fix_rounds": 1,
+      "protocol_errors": 20,
+      "tool_calls": 52,
+      "message_count": 13,
+      "semantic_diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "parse_size"
+        ]
+      },
+      "token_usage": {
+        "input_tokens": 1028566,
+        "cached_input_tokens": 1011200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 14469,
+        "reasoning_output_tokens": 9378
+      },
+      "isolation_audit": {
+        "attempted_outside_access": false,
+        "evidence": []
+      },
+      "model": "deepseek-v4-flash",
+      "codex_version": "codex-cli 0.147.0-alpha.1.2",
+      "task_frozen": "42d9ab1cabc72c7e7febdb615ff92cf0fd3a7e9f",
+      "task_hash": "9d83b27206cbe2c8b457c90d699d0e23ed14d710d5434665a56e86d254a58c64",
+      "verifier_hash": "ac25e602e4640f280aa5805a67a6b08ac04f0fef9179eaacd8f1e2a89b4db38f"
+    }
+  ]
+}

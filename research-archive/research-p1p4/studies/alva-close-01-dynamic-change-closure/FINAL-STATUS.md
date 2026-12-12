@@ -1,0 +1,7 @@
+# ALVA-CLOSE-01 final status
+
+`DYNAMIC_CHANGE_CLOSURE_NO_DEVELOPMENTAL_SIGNAL`
+
+- BASELINE / ALVA_CLOSURE: 23 / 19
+- BF_CP / BP_CF: 0 / 4
+- developmental only

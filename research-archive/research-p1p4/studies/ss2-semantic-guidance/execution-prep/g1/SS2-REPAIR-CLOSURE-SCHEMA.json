@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "forbidden_content": [
+    "completed patch",
+    "literal replacement text",
+    "hidden reference",
+    "verifier result",
+    "arm-specific task hint",
+    "automatic mutation"
+  ],
+  "properties": {
+    "affected_sites": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "location": {
+            "type": "string"
+          },
+          "obligation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entity",
+          "location",
+          "obligation",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "dependency_order": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "estimated_propagation_scope": {
+      "additionalProperties": false,
+      "properties": {
+        "module_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "site_count": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "site_count",
+        "module_count"
+      ],
+      "type": "object"
+    },
+    "root_cause": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "affected_sites",
+    "dependency_order",
+    "estimated_propagation_scope",
+    "root_cause"
+  ],
+  "title": "SS2 repair closure v1",
+  "type": "object"
+}

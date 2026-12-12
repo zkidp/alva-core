@@ -1,0 +1,59 @@
+{
+  "record": "E5_QUALIFICATION_ROLE_PROVENANCE_INTEGRITY_AMENDMENT_04_FREEZE",
+  "version": 1,
+  "status": "FROZEN_PROSPECTIVE_OVERLAY",
+  "freeze_timestamp": "2026-08-31T19:09:13Z",
+  "implementation_commit": "458ec92407f1b0a0ae0dbbf9b72b2ccef303d042",
+  "parent_commit": "327a86ad6789fd390428feeffd097589cf572d29",
+  "amendment_document": "QUALIFICATION-ROLE-PROVENANCE-INTEGRITY-AMENDMENT-04.md",
+  "amendment_document_status": "DRAFT (closed by this freeze record; document bytes unchanged)",
+  "scope_audit": {
+    "commits": 1,
+    "files": 3,
+    "additions": 526,
+    "deletions": 36,
+    "candidate_content_changed": false,
+    "frozen_role_outputs_changed": false,
+    "seed_selection_model_changed": false
+  },
+  "role_a": {
+    "predecessor_identity": "EXACT_HEAD_GIT_BLOB_BYTES",
+    "checkout_crlf_irrelevant": true,
+    "normalize_and_accept": false,
+    "status": "PASS_REVIEWED"
+  },
+  "role_b": {
+    "binding": "candidate_artifact_manifest",
+    "required_path": "CANDIDATE-ARTIFACT-MANIFEST.json",
+    "raw_content_sha256_required": true,
+    "artifact_commit_blob_required": true,
+    "head_blob_required": true,
+    "produced_artifact_hashes_fallback": "FORBIDDEN",
+    "status": "PASS_REVIEWED"
+  },
+  "validation": {
+    "regression_160_of_160": "PRE_FREEZE_LOCAL_VALIDATION",
+    "c001_role_a_preflight": "PRE_FREEZE_LOCAL_VALIDATION_PASS",
+    "c001_role_b_preflight": "PRE_FREEZE_LOCAL_VALIDATION_PASS"
+  },
+  "run01": {
+    "sha256": "aed8e94c43814f3de8bac9197832463eb5eb723b97668cab7ddecf6e52397133",
+    "disposition": "NON_BINDING_DIAGNOSTIC",
+    "qualification_effect": "NONE"
+  },
+  "scientific_semantics": "UNCHANGED",
+  "mechanical_i1_i8": {
+    "implementation": "UNCHANGED",
+    "existing_post_freeze_packet": "8_OF_8_PASS_FINAL",
+    "additional_mechanical_only_rerun": "NOT_REQUIRED"
+  },
+  "authorization_boundary": {
+    "amendment_04": "CLOSED_AFTER_THIS_FREEZE",
+    "c001_normative_qualification": "NOT_AUTHORIZED_UNTIL_FREEZE_REVIEW",
+    "c002_c216": "PAUSED",
+    "seed_reveal": "NOT_AUTHORIZED",
+    "formal_selection": "NOT_AUTHORIZED",
+    "e5_model_calls": "NOT_AUTHORIZED"
+  },
+  "note": "Freeze record closes Amendment 04 as a prospective overlay. Normative qualification stays NOT_AUTHORIZED until this freeze SHA is reviewed; after review, run the fresh normative qualify_candidate.py rerun (program-produced verdict). No mechanical-only rerun is required."
+}

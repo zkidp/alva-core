@@ -1,0 +1,70 @@
+{
+  "build_test": false,
+  "allowed_touched": [
+    "core.save",
+    "app1.run1",
+    "app1.run2",
+    "app2.run3",
+    "app2.run4"
+  ],
+  "structural": [
+    {
+      "kind": "has_param",
+      "function": "core.save",
+      "param": "retries",
+      "type": "(prim i64)"
+    },
+    {
+      "kind": "call_arg_count",
+      "function": "app1.run1",
+      "call_name": "core.save",
+      "args": 2
+    },
+    {
+      "kind": "call_arg_literal",
+      "function": "app1.run1",
+      "call_name": "core.save",
+      "arg_index": 1,
+      "value": 1
+    },
+    {
+      "kind": "call_arg_count",
+      "function": "app1.run2",
+      "call_name": "core.save",
+      "args": 2
+    },
+    {
+      "kind": "call_arg_literal",
+      "function": "app1.run2",
+      "call_name": "core.save",
+      "arg_index": 1,
+      "value": 1
+    },
+    {
+      "kind": "call_arg_count",
+      "function": "app2.run3",
+      "call_name": "core.save",
+      "args": 2
+    },
+    {
+      "kind": "call_arg_literal",
+      "function": "app2.run3",
+      "call_name": "core.save",
+      "arg_index": 1,
+      "value": 1
+    },
+    {
+      "kind": "call_arg_count",
+      "function": "app2.run4",
+      "call_name": "core.save",
+      "args": 2
+    },
+    {
+      "kind": "call_arg_literal",
+      "function": "app2.run4",
+      "call_name": "core.save",
+      "arg_index": 1,
+      "value": 1
+    }
+  ]
+}

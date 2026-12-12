@@ -1,0 +1,245 @@
+{
+  "level": "JSV-L4a",
+  "denominator": 717,
+  "status_counts": {
+    "PASS": 716,
+    "FAIL_SEMANTICS": 1
+  },
+  "per_file": {
+    "additionalProperties.json": {
+      "PASS": 8
+    },
+    "allOf.json": {
+      "PASS": 30
+    },
+    "anchor.json": {
+      "PASS": 8
+    },
+    "anyOf.json": {
+      "PASS": 18
+    },
+    "const.json": {
+      "PASS": 54
+    },
+    "contains.json": {
+      "PASS": 21
+    },
+    "default.json": {
+      "PASS": 7
+    },
+    "enum.json": {
+      "PASS": 51
+    },
+    "exclusiveMaximum.json": {
+      "PASS": 4
+    },
+    "exclusiveMinimum.json": {
+      "PASS": 4
+    },
+    "if-then-else.json": {
+      "PASS": 30
+    },
+    "infinite-loop-detection.json": {
+      "PASS": 2
+    },
+    "items.json": {
+      "PASS": 29
+    },
+    "maxItems.json": {
+      "PASS": 6
+    },
+    "maxLength.json": {
+      "PASS": 7
+    },
+    "maxProperties.json": {
+      "PASS": 10
+    },
+    "maximum.json": {
+      "PASS": 8
+    },
+    "minItems.json": {
+      "PASS": 6
+    },
+    "minLength.json": {
+      "PASS": 7
+    },
+    "minProperties.json": {
+      "PASS": 10
+    },
+    "minimum.json": {
+      "PASS": 11
+    },
+    "multipleOf.json": {
+      "PASS": 11
+    },
+    "not.json": {
+      "PASS": 38
+    },
+    "oneOf.json": {
+      "PASS": 27
+    },
+    "prefixItems.json": {
+      "PASS": 11
+    },
+    "properties.json": {
+      "PASS": 20
+    },
+    "ref.json": {
+      "PASS": 76
+    },
+    "refRemote.json": {
+      "PASS": 31
+    },
+    "required.json": {
+      "PASS": 18
+    },
+    "type.json": {
+      "PASS": 80
+    },
+    "uniqueItems.json": {
+      "PASS": 69
+    },
+    "vocabulary.json": {
+      "FAIL_SEMANTICS": 1,
+      "PASS": 4
+    }
+  },
+  "failures": [
+    {
+      "case_id": "vocabulary__g00__t02",
+      "status": "FAIL_SEMANTICS",
+      "actual": false,
+      "expected": true,
+      "file": "vocabulary.json",
+      "group": "schema that uses custom metaschema with with no validation vocabulary",
+      "test": "no validation: invalid number, but it still validates"
+    }
+  ],
+  "representation_burden": {
+    "json_values_instantiated": 5896,
+    "values_by_kind": {
+      "obj": 2067,
+      "str": 1987,
+      "number": 760,
+      "bool": 359,
+      "arr": 646,
+      "null": 77
+    },
+    "irrelevant_field_initializations": 22901,
+    "irrelevant_per_value": 3.884
+  },
+  "language_pressure": {
+    "validator_functions": [
+      "json_kind",
+      "json_bool",
+      "json_num",
+      "json_str",
+      "json_arr",
+      "json_obj",
+      "json_eq",
+      "json_arr_eq",
+      "json_obj_eq",
+      "num_is_int",
+      "str_len_cp",
+      "has_scheme",
+      "uri_dir",
+      "uri_authority",
+      "resolve_uri",
+      "pointer_decode",
+      "deref_step",
+      "deref",
+      "resource_of",
+      "collect_map",
+      "collect_arr",
+      "collect_key",
+      "collect",
+      "enter",
+      "apply_uri",
+      "apply_frag",
+      "apply_pointer",
+      "apply_anchor",
+      "apply_ref",
+      "type_matches",
+      "kw_type",
+      "kw_enum",
+      "kw_const",
+      "is_num",
+      "kw_min",
+      "kw_max",
+      "kw_excl_min",
+      "kw_excl_max",
+      "kw_multiple_of",
+      "kw_min_length",
+      "kw_max_length",
+      "kw_min_items",
+      "kw_max_items",
+      "kw_required",
+      "kw_properties",
+      "extra_check",
+      "kw_additional_properties",
+      "items_check",
+      "kw_items",
+      "kw_prefix_items",
+      "kw_contains",
+      "unique_check",
+      "kw_unique_items",
+      "kw_min_properties",
+      "kw_max_properties",
+      "kw_all_of",
+      "kw_any_of",
+      "count_valid",
+      "kw_one_of",
+      "kw_not",
+      "kw_if",
+      "valid",
+      "validate",
+      "run_case",
+      "jsv_registry"
+    ],
+    "reference_resolution_burden": {
+      "ref_helper_definitions": 13,
+      "ref_helper_call_sites": 16,
+      "registry_lookup_sites": 5,
+      "pointer_traversal_recursion": 1,
+      "anchor_lookup_sites": 1,
+      "uri_base_helpers": 4
+    },
+    "context_propagation_width": {
+      "validate_parameter_count": 3,
+      "context_fields_carried": 4,
+      "valid_forward_sites": 7,
+      "enter_sites": 13,
+      "record_update_ctx_sites": 7,
+      "full_record_ctx_construction": 1
+    },
+    "scope_transitions": {
+      "id_base_changes": 51,
+      "anchor_registrations": 8,
+      "anchor_lookups": 1,
+      "resource_boundary_transitions": 3
+    },
+    "uri_string_workaround": {
+      "manual_split": 7,
+      "manual_join": 4,
+      "manual_slice": 2,
+      "manual_prefix": 5,
+      "manual_ends_with": 1,
+      "percent_decode_url_decode": 1,
+      "pointer_tilde_decode_joins": 1,
+      "parse_int_for_index": 0
+    },
+    "adt_domain_count": 1,
+    "recursive_fns": [
+      "validate (via valid)",
+      "deref_step",
+      "collect"
+    ],
+    "cycle_guard": "data-bounded recursion; no explicit cycle guard needed (infinite-loop-detection group passes via data descent)",
+    "manual_any_all_find_contains": 0
+  },
+  "reference_chain": {
+    "max_static_ref_chain_depth": 3,
+    "self_ref_case_groups": 126,
+    "cross_resource_refs": 56
+  }
+}

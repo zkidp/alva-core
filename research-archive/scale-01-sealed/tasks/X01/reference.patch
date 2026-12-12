@@ -1,0 +1,30 @@
+--- a/core/build_system/src/engine.alva
++++ b/core/build_system/src/engine.alva
+@@ -9,5 +9,10 @@
+ fn merge_state(root: string, pkgs: vec<build.model.Package>) -> result<vec<build.model.Package>, string> eff io { let saved = build.store.list_package_names(root)?; ok(for i in range(0, len(saved)) with out: vec<build.model.Package> = pkgs { let name = get(saved, i); let loaded = build.store.load_package(root, name)?; let found = build.model.find_package(out, name); if is_ok(found) { for j in range(0, len(out)) with rebuilt: vec<build.model.Package> = vec<build.model.Package>[] { let p = get(out, j); if p.name == name { append(rebuilt, loaded) } else { append(rebuilt, p) } } } else { append(out, loaded) } }) }
+-fn read_source_hash(root: string, name: string) -> result<string, string> eff io { let text = build.fs.read_string(concat(concat(root, "/src"), concat("/", name)))?; ok(build.fs.sha256_hex(to_bytes(text))) }
++fn read_source_hash(root: string, name: string) -> result<string, string> eff io { let text = build.fs.read_bytes(concat(concat(root, "/src"), concat("/", name)))?; ok(build.fs.sha256_hex(text)) }
+ fn dep_output_of(all: vec<build.model.Package>, name: string) -> string pure { let found = build.model.find_package(all, name); if is_ok(found) { unwrap(found).output_hash } else { "" } }
+-fn compute_output(root: string, p: build.model.Package, all: vec<build.model.Package>) -> result<string, string> eff io { let src = build.fs.read_string(concat(concat(root, "/src"), concat("/", p.name)))?; let deps = sort(p.deps); let joined = for i in range(0, len(deps)) with s: string = "" { let d = get(deps, i); concat(s, concat(d, concat(":", concat(dep_output_of(all, d), ";")))) }; ok(build.fs.sha256_hex(to_bytes(concat(src, concat("|", joined))))) }
++fn compute_output(root: string, p: build.model.Package, all: vec<build.model.Package>) -> result<string, string> eff io { 
++  let src = build.fs.read_bytes(concat(concat(root, "/src"), concat("/", p.name)))?;
++  let deps = sort(p.deps);
++  let joined = for i in range(0, len(deps)) with s: string = "" { let d = get(deps, i); concat(s, concat(d, concat(":", concat(dep_output_of(all, d), ";")))) };
++  ok(build.fs.sha256_hex(build.fs.concat_bytes(src, to_bytes(concat("|", joined)))))
++}
+ fn stage_output(root: string, p: build.model.Package, output_hash: string) -> result<nil, string> eff io { let tmp = build.fs.create_temp(build.store.tmp_dir(root), "out-")?; build.fs.write_bytes(tmp, to_bytes(output_hash))?; build.fs.fsync_file(tmp)?; build.fs.failpoint("wf-build-before-promote"); build.fs.rename(tmp, concat(build.store.out_dir(root), concat("/", p.name)))?; build.fs.fsync_dir(build.store.out_dir(root))?; ok(nil) }
+--- a/core/build_system/src/fs.alva
++++ b/core/build_system/src/fs.alva
+@@ -6,2 +6,12 @@
+ fn read_string(path: string) -> result<string, string> eff io { fs.read_string(path) }
++export read_bytes;
++fn read_bytes(path: string) -> result<bytes, string> eff io {
++  fs.read_bytes(path)
++}
++extern fn fs.read_bytes(path: string) -> result<bytes, string> eff io unsafe = "glue::fs_read_bytes({path})";
++export concat_bytes;
++fn concat_bytes(left: bytes, right: bytes) -> bytes pure {
++  fs.concat_bytes(left, right)
++}
++extern fn fs.concat_bytes(left: bytes, right: bytes) -> bytes pure unsafe = "[{left}, {right}].concat()";
+ fn sha256_hex(data: bytes) -> string pure { fs.sha256_hex(data) }

@@ -1,0 +1,1084 @@
+== B063 | gobwas/glob#3 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Use extending glob syntax
+BODY: http://www.linuxjournal.com/content/bash-extended-globbing
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Use extending glob syntax", "prop": "glob should support bash extended globbing syntax", "modality": "conditional", "validity": "NO", "rules": ["6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B063-O1", "span": "Use extending glob syntax", "prop": "The glob library should support bash extended globbing syntax.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted by the title (supported by the referenced syntax)"]}]
+ADJ2BLIND gates: {"B063-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B064 | mattn/go-zglob#49 | dims=['candidate_obligations']
+TITLE: fatal error: checkptr: converted pointer straddles multiple allocations
+BODY: I have encountered a fatal error "checkptr: converted pointer straddles multiple allocations" when I upgraded my go version to go1.23.6 in macos M1(arm64 arch). The `DEBUG [integration-test]` is my own log format so you could ignore it.
+
+```
+DEBUG [integration-test] fatal error: checkptr: converted pointer straddles multiple allocations
+DEBUG [integration-test] goroutine 13 gp=0xc0000a3340 m=8 mp=0xc00055a008 [running]:
+DEBUG [integration-test] runtime.throw({0x10328bd19?, 0x102bf48ec
+DEBUG [integration-test] ?})
+DEBUG [integration-test] 	/usr/local/go/src/runtime/panic.go:1067
+DEBUG [integration-test] +0x38 fp=0xc0005f5cb0 sp=0xc0005f5c80 pc=
+DEBUG [integration-test] 0x102758c68
+DEBUG [integration-test] runtime.checkptrAlignment(0xc0005f5cf0?, 0xc000110380?, 0x0?)
+DEBUG [integration-test] /usr/local/go/src/runtime/checkptr.go:26 +0x70 fp=0xc0005f5cd0 sp=0xc0005f5cb0 pc=0x1026f12d0
+DEBUG [integration-test] github.com/mattn/go-zglob/fastwalk.parseDirEnt({0xc0005f7bf8, 0x80, 0xc00000ff0e?})
+DEBUG [integration-test] 	/Users/yuchen.xie/go/pkg/mod/github.com/mattn/go-zglob@v0.0.6/fastwalk/fastwalk_unix.go:72 +0x4c fp=0xc0005f5d70 sp=
+DEBUG [integration-test] 0xc0005f5cd0 pc=0x102bf490c
+DEBUG [integration-test] github.com/mattn/go-zglob/fastwalk.readDir({0xc00060a0c0, 0x32}, 0xc0005f7ec0)
+DEBUG [integration-test] 	/Users/yuchen.xie/go/pkg/mod/github.com/mattn/go-zglob@v0.0.6/fastwalk/fastwalk_unix.go:45 +0x1e8 fp=0xc0005f7e80 sp=0xc0005f5d70 pc=0x102bf4588
+DEBUG [integration-test] github.com/mattn/go-zglob/fastwalk.(*walker).walk(0xc000604f60, {0xc00060a0c0, 0x32}, 0x1)
+DEBUG [integration-test] 	/Users/yuchen.xie/go/pkg/mod/github.com/mattn/go-zglob@v0.0.6/fastwalk/fastwalk.go:208 +0xf0 fp=0xc0005f7ee0 sp=0xc0005f7e80 pc=0x102bf4320
+DEBUG [integration-test] github.com/mattn/go-zglob/fastwalk.(*walker).doWork(0xc000604f60,
+DEBUG [integration-test] 0xc000693ad0)
+DEBUG [integration-test] 	/Users/yuchen.xie/go/pkg/mod/github.com/mattn/go-zglob@v0.0.6/fastwalk/fastwalk.go:149 +0x50 fp=0xc0005f7fa0 sp=0xc0005f7ee0 pc=0x102bf3e30
+DEBUG [integration-test] github.com/mattn/go-zglob/fastwalk.FastWalk.gowrap1()
+DEBUG [integration-test] 	/Users/yuchen.xie/go/pkg/mod/github.com/mattn/go-zglob@v0.0.6/fastwalk/fastwalk.go:76 +0x44
+DEBUG [integration-test] fp=0xc0005f7fd0 sp=0xc0005f7fa0 pc=0x102bf3da4
+DEBUG [integration-test] runtime.goexit(
+DEBUG [integration-test] {})
+DEBUG [integration-test] /usr/local/go/src/runtime/asm_arm64.s:
+DEBUG [integration-test] 1223 +0x4
+DEBUG [integration-test] fp=0xc0005f7fd0 sp=0xc0005f7fd0
+DEBUG [integration-test] pc=0x102761124
+DEBUG [integration-test] created by github.com/mattn/go-zglob/fastwalk.FastWalk
+DEBUG [integration-test] in goroutine 1
+DEBUG [integration-test] /Users/yuchen.xie/go/pkg/mod/github.com/mattn/go-zglob@v0.0.6/fastwalk/fastwalk.go:76 +0x2b8
+```
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I have encountered a fatal error \"checkptr: converted pointer straddles multiple allocations\" when I upgraded my go version to go1.23.6", "prop": "go-zglob should not trigger the checkptr fatal error on go1.23.6 arm64", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B064-O1", "span": "fatal error: checkptr: converted pointer straddles multiple allocations", "prop": "go-zglob currently triggers a checkptr fatal error on Go 1.23.6 (macOS arm64).", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B065 | hashicorp/go-envparse#13 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Feature request: Permissive parse mode
+BODY: This library handles strict env files wonderfully. It's nice to be able to work with such a limited scope, so I understand if this request is not within the project scope. I'm happy to maintain my fork for my own purposes, but perhaps others would benefit from a permissive parse mode as well.
+
+I also recognize that this project bills itself as an "environment variable parser". So what I'm proposing is also not within that scope. So, again, I understand if this request is not within scope.
+
+With that said, I think the project's description undersells what this library does. I use it as a general-purpose key-value file parser. I give it files to parse, and it gives me key-value pairs in return. Typically, these files are standard env files of the form 
+
+```
+FOO=bar
+BAZ=biz
+```
+
+Sometims they're a little more complex, because I think it's important to document environment variables.
+
+```
+# FOO configures the jabberwocky. See https://jabberwockydocs.com/foo for details.
+FOO=bar
+BAZ=biz
+```
+
+I love it when `.env` files have comments, because it's not always clear where their values come from, or what values are valid. Comments clear that up. 
+
+But what about files that contain a bunch of key-value pairs, comments, and _other stuff_. A good example of these are `.envrc` files:
+
+```bash
+#!/bin/bash
+
+export FOO=bar
+export BAZ=biz
+
+# Say hello when users enter this directory
+function hello {
+  echo "Hello world"
+}
+
+hello
+```
+
+Here we have a bash script containing variables and other functionality. I'd love to be able to extract the key-value pairs from this file, while ignoring the rest of it. 
+
+A permissive parse mode allows `FOO` and `BAR` to be extracted, while paying no attention to all the bash-specific lines in the file.
+
+I have a proof-of-concept forked at https://github.com/acaloiaro/go-envparse.
+
+Supporting a permissive mode changes very little about how files are parsed: https://github.com/acaloiaro/go-envparse/commit/f2ef76301b481973a6fbe927b9259d5a22cca251
+
+If this is of any interest, I'm happy to open a PR. If not, please feel free to close this issue without dicussion. Cheers!
+
+ 
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "If this is of any interest, I'm happy to open a PR. If not, please feel free to close this issue without dicussion.", "prop": "go-envparse should add a permissive parse mode that extracts key-value pairs while ignoring other lines", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B065-O1", "span": "I'd love to be able to extract the key-value pairs from this file, while ignoring the rest of it.", "prop": "The library should support a permissive parse mode that extracts key-value pairs while ignoring other (e.g., bash-specific) lines.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'I'd love to be able to' proposal modality preserved", "rule6: proposed target-state proposition asserted with a proof-of-concept"]}]
+ADJ2BLIND gates: {"B065-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B066 | golobby/config#46 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Consider moving feeders to separate packages
+BODY: Having each feeder it their own package means that using one feeder does not add all the other dependencies to a project.
+
+Currently, using **any** feeder will cause the `env`, `dotenv`, `yaml`, and `toml` modules to be included as dependencies.  
+As the number of feeders increases this will also add more and more dependencies.
+
+If they are in separate packages, while all the dependencies will show up in this module's `go.mod`, a dependent package will only get the dependencies for the feeder they use.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Consider moving feeders to separate packages", "prop": "golobby/config should move feeders into separate packages", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B066-O1", "span": "Currently, using **any** feeder will cause the `env`, `dotenv`, `yaml`, and `toml` modules to be included as dependencies.", "prop": "Using any feeder currently pulls env, dotenv, yaml, and toml modules as dependencies.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B066-O2", "span": "Consider moving feeders to separate packages", "prop": "Feeders should be moved to separate packages so a dependent package only gets the dependencies of the feeder it uses.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'Consider' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B066-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B067 | deckarep/golang-set#182 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Proposal: Rewrite tests for Unthread Safe Sets using TableDrivenTests
+BODY: Hi @deckarep.
+I will propose tests improve. 
+
+- Rewrite tests using TableDrivenTests for Unthread Safe Sets.
+- Using assertion library ([testify](github.com/stretchr/testify/assert)).
+
+Like This:
+```
+func TestThreadUnsafeSet_Add(t *testing.T) {
+	cases := []struct {
+		name          string
+		i             int
+		expectedAdded bool
+		expectedIs    []int
+	}{
+		{"add 1", 1, false, []int{1}},
+		{"add 2", 2, true, []int{1, 2}},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			set := NewThreadUnsafeSet(1)
+			added := set.Add(tc.i)
+
+			assert.Equal(t, tc.expectedAdded, added)
+			assert.ElementsMatch(t, tc.expectedIs, set.ToSlice())
+		})
+	}
+}
+
+func TestThreadUnsafeSet_Append(t *testing.T) {
+	cases := []struct {
+		name          string
+		is            []int
+		expectedAdded int
+		expectedIs    []int
+	}{
+		{"append []", []int{}, 0, []int{1}},
+		{"append [1]", []int{1}, 0, []int{1}},
+		{"append [1,2]", []int{2, 1}, 1, []int{1, 2}},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			set := NewThreadUnsafeSet(1)
+			added := set.Append(tc.is...)
+
+			assert.Equal(t, tc.expectedAdded, added)
+			assert.ElementsMatch(t, tc.expectedIs, set.ToSlice())
+		})
+	}
+}
+
+func TestThreadUnsafeSet_AppendFrom(t *testing.T) {
+	cases := []struct {
+		name          string
+		other         Set[int]
+		expectedAdded int
+		expectedIs    []int
+	}{
+		{"append Set{}", NewThreadUnsafeSet[int](), 0, []int{1}},
+		{"append Set{1}", NewThreadUnsafeSet(1), 0, []int{1}},
+		{"append Set{1,2}", NewThreadUnsafeSet(2, 1), 1, []int{1, 2}},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			set := NewThreadUnsafeSet(1)
+			added := set.AppendFrom(tc.other)
+
+			assert.Equal(t, tc.expectedAdded, added)
+			assert.ElementsMatch(t, tc.expectedIs, set.ToSlice())
+		})
+	}
+}
+```
+
+I will create PR if you accepts this proposal.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I will create PR if you accepts this proposal.", "prop": "rewrite tests using table-driven tests and testify", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B067-O1", "span": "- Rewrite tests using TableDrivenTests for Unthread Safe Sets.\n- Using assertion library ([testify](github.com/stretchr/testify/assert)).", "prop": "The thread-unsafe set tests should be rewritten as table-driven tests using the testify assertion library.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'I will propose' proposal modality preserved", "rule6: proposed target-state proposition asserted with example tests"]}]
+ADJ2BLIND gates: {"B067-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B068 | ef-ds/deque#10 | dims=['candidate_obligations']
+TITLE: The deque contest!
+BODY: We have included only a few open source deques in our [benchmark tests](https://github.com/ef-ds/deque-bench-tests/blob/master/BENCHMARK_TESTS.md). The deques in the tests were chosen due to their different designs (linked list, dynamic array, circular buffer, etc) and their high quality implementations. We also tested many others that had much inferior performance when compared to the ones in the tests. Make no mistake: the deques in the tests are all world-class implementations.
+
+Having said that, a simple search for ["deque" in godoc.org](https://godoc.org/?q=deque) reveals there's many deques out there! It's easy to miss an interesting one.
+
+We need help probing and finding strong deque candidates to include in the tests. By strong we mean the ones that can perform better than the ones already in the tests in the [Microservice](https://github.com/ef-ds/deque-bench-tests/blob/master/benchmark-microservice_test.go) test.
+
+To probe a deque, just clone this deque repo (if you haven't already) locally and create the tests for the deque you wish to test in the [Microservice test source file](https://github.com/ef-ds/deque-bench-tests/blob/master/benchmark-microservice_test.go). After that, [run the tests](https://github.com/ef-ds/deque-bench-tests/blob/master/BENCHMARK_TESTS.md) and check the results.
+
+Please post the results for the deques you tested as comments in this issue.
+
+The dream goal of this contest is to find a deque that is faster than [deque](https://github.com/ef-ds/deque)!
+
+The winner, meaning, the person who found a deque that is faster in at least 5 test ranges (out of the 8), will win a glorious amount of virtual thumbs up (👍)  and a sincere thanks from us!
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "We need help probing and finding strong deque candidates to include in the tests.", "prop": "none (community benchmark contest)", "modality": "descriptive", "validity": "NO", "rules": ["1", "2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B068-O1", "span": "We need help probing and finding strong deque candidates to include in the tests.", "prop": "Community members should probe deque implementations and post benchmark results in the issue.", "modality": "REQUEST", "validity": "NO", "rules": ["rule2: a community help/participation request does not create a correctness-relevant semantic obligation for the repository"]}]
+ADJ2BLIND gates: {}
+
+== B069 | spaolacci/murmur3#36 | dims=['candidate_obligations']
+TITLE: Python mmh3 compatibility
+BODY: Hello @spaolacci thank you so much for providing this murmur3 implementation and for all the work you do in open source; we've been very happy to use this library in our code bases. 
+
+I was recently investigating some compatibility issues with the output produced by this package and mmh3, a Python library we are using internally. I created an issue in the mmh3 repository: https://github.com/hajimes/mmh3/issues/46. 
+
+The author of that package responded that there is a conflict in the 128-bit byte sequence on little-endian machines that is creating the incompatibility and they provided a Go snippet for the fix:
+
+https://gist.github.com/hajimes/b174e3cd7b0d0c14be97aa39010f2932
+
+They reference the issue in the following snippet: https://github.com/spaolacci/murmur3/blob/master/murmur128.go#L52-L61
+
+There is also a related Stack Overflow question: https://stackoverflow.com/questions/75921577/murmur3-hash-compatibility-between-go-and-python
+
+The author of mmh3 has issued a compatibility notice on their README and package documentation; but I was wondering if you would be interested in my opening a PR into this repository to help resolve the compatibility issue? Let me know the best way I can assist looking into this; I'm sure you're very busy. 
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I was wondering if you would be interested in my opening a PR into this repository to help resolve the compatibility issue?", "prop": "murmur3 should match mmh3 128-bit byte sequence on little-endian machines", "modality": "question", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B069-O1", "span": "The author of that package responded that there is a conflict in the 128-bit byte sequence on little-endian machines that is creating the incompatibility", "prop": "There is currently a 128-bit byte-sequence conflict on little-endian machines between this package and Python mmh3.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B069-O2", "span": "I was wondering if you would be interested in my opening a PR into this repository to help resolve the compatibility issue?", "prop": "A PR should be opened to resolve the mmh3 compatibility issue.", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question/offer does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B070 | cespare/xxhash#78 | dims=['candidate_obligations']
+TITLE: Reconsider the API around seeds
+BODY: In #77 I'm adding support for seeds in a way that's backward compatible with the v2 API. For v3, we should think through whether we want to support seeds a little more deeply. For example:
+
+* Should `New` and `Reset` just take seeds rather than having separate `WithSeed` variants?
+* Should the seed be stored in the `Digest` so that a Reset uses the same seed value? (This somewhat conflicts with the previous item.) If we do this, the seed also needs to be serialized as part of `MarshalBinary`.
+* Should the one-shot hash functions (`Sum64`/`Sum64String`) accept seeds, either by adding seed parameters or `Sum64WithSeed` variants?
+
+These questions also interact with #65.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "For v3, we should think through whether we want to support seeds a little more deeply.", "prop": "reconsider the xxhash v3 API around seeds", "modality": "conditional", "validity": "NO", "rules": ["4", "2"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B070-O1", "span": "In #77 I'm adding support for seeds in a way that's backward compatible with the v2 API.", "prop": "Seed support is being added backward-compatibly with the v2 API.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of ongoing work does not create a required obligation"]}, {"id": "B070-O2", "span": "Reconsider the API around seeds", "prop": "The v3 seed API should be reconsidered (New/Reset signatures, seed persistence, one-shot seed variants).", "modality": "CONSIDERATION", "validity": "NO", "rules": ["rule2: the issue poses design questions rather than asserting required behaviors", "rule4: 'should think through' consideration modality is preserved", "rule6: no concrete required or proposed target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B071 | dgryski/go-farm#20 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Create SECURITY.md
+BODY: Hey there!
+
+I belong to an open source security research community, and a member (@akincibor) has found an issue, but doesn’t know the best way to disclose it.
+
+If not a hassle, might you kindly add a `SECURITY.md` file with an email, or another contact method? GitHub [recommends](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository) this best practice to ensure security issues are responsibly disclosed, and it would serve as a simple instruction for security researchers in the future.
+
+Thank you for your consideration, and I look forward to hearing from you!
+
+(cc @huntr-helper)
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "might you kindly add a `SECURITY.md` file with an email, or another contact method?", "prop": "add a SECURITY.md file with a contact method", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B071-O1", "span": "Create SECURITY.md", "prop": "A SECURITY.md file with an email or other contact method should be added to the repository.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: polite request preserved as a proposal", "rule6: proposed target-state proposition (security policy file) asserted"]}]
+ADJ2BLIND gates: {"B071-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B072 | networkx/networkx#8829 | dims=['candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Feature Request: Address the zero-similarity problem in `simrank_similarity`
+BODY: ## Summary
+
+`networkx.algorithms.similarity.simrank_similarity` implements Jeh and Widom's original SimRank recursion. This formulation has a known structural defect, the **"zero-similarity" problem**, which causes many structurally related node pairs to receive a similarity score of exactly zero. Therefore, I propose to implement a new similarity function based on **SimRank\*** (Yu et al., VLDBJ 2019), which resolves this problem, and suggests that its closed-form counterpart **PJsim** (Nijhara et al., SIGMOD 2026) be considered as the computational backend, since it removes the iteration/tolerance trade-off that all current SimRank variants in NetworkX are subject to.
+
+## Background: the zero-similarity problem
+
+Jeh and Widom's SimRank defines similarity recursively:
+
+```
+s(a, b) = 1                                                  if a = b
+s(a, b) = C / (|I(a)||I(b)|) * sum_{i in I(a), j in I(b)} s(i, j)   if a != b
+```
+
+where `I(x)` is the in-neighbor set of `x`. This recursion only accumulates contributions from **symmetric in-link paths**, i.e. paths where the "source" node sits at equal distance from both `a` and `b`. Any path where the source is off-center, and any path of odd length (which can never have a center at all), is entirely ignored, not down-weighted, but ignored. Yu et al. formalize this: SimRank's score `s(a, b)` is zero **if and only if** there is no symmetric in-link path between `a` and `b` in the graph, regardless of how strongly connected `a` and `b` actually are.
+
+On real citation and social graphs this is not an edge case. Yu et al. report that on a citation network (`cit-HepPh`), roughly 97.9% of node pairs are affected by "zero-similarity," and similar magnitudes show up on DBLP-derived graphs. This means `simrank_similarity` today silently returns 0.0 for the overwhelming majority of pairs on typical directed graphs, because the recursion structurally cannot see the paths connecting them.
+
+## Proposed fix: SimRank\*
+
+Yu et al. propose **SimRank\*** as a replacement, where, instead of summing only over `Qᵅ · (Qᵀ)ᵅ` (symmetric, equal-length terms), SimRank\* sums over **all** `Qᵅ · (Qᵀ)ˡ⁻ᵅ` terms for a given path length `l`, weighted by a binomial coefficient. The resulting series has a simple closed recursive matrix form (their Theorem 6):
+
+```
+S = (C/2) * (Q @ S + S @ Q.T) + (1 - C) * I
+```
+
+This is a **bilinear matrix equation**, structurally very close to the original SimRank recursion, and it is proven to have no "extreme" zero-similarity cases beyond genuine graph disconnection: `s(a, b) = 0` only when `a` and `b` are truly unreachable from a common ancestor via any in-link paths. Complexity for the iterative solver is the same order as today's implementation, `O(K·n·m)` per full pass.
+
+I, therefore, propose adding this as a new public function, e.g. `nx.simrank_star_similarity(G, ...)`, mirroring the existing `simrank_similarity` signature (`source`, `target`, `importance_factor`, `max_iterations`, `tolerance`).
+
+## Iteration count vs. accuracy problem
+
+SimRank\*, like the current SimRank implementation, is still solved iteratively, so it inherits the same accuracy/runtime trade-off that `max_iterations`/`tolerance` expose today. Nijhara et al. (PJsim, SIGMOD 2026) show this trade-off exists in practice: reaching a tolerance (F-norm) of `1e-6` versus `1e-2` on their test graphs took roughly **6x longer on average**.
+
+## Proposed further improvement: PJsim (closed-form solution)
+
+PJsim reformulates the exact same SimRank\* equation above as a **Lyapunov equation** (special case of Sylvester equation). Rearranging:
+
+```
+(I - C*Q) @ S + S @ (I - C*Q).T = 2(1 - C) * I,      Where @ is Kron product operation.
+```
+
+which is `X @ S + S @ X.T = 2(1-C)*I` with `X = I - C*Q`, i.e. a standard Lyapunov/Sylvester system. This has a direct, non-iterative solution via the Bartels–Stewart algorithm (real Schur decomposition of `X`, followed by block back-substitution), giving the **exact** fixed point of the SimRank\* recursion in a single pass, with no `tolerance` parameter and no risk of not converging within `max_iterations`. Their complexity analysis:
+
+- Naive vectorized solve: `O(n^6)` (impractical, mentioned only for completeness)
+- Bartels–Stewart (`PJsim_BS`): `O(n^3)` time, `O(n^2)` space, works for any graph
+- Eigen-decomposition variant (`PJsim_EVD`): also `O(n^3)`, faster in practice when `X` is diagonalizable, but not universally applicable
+
+Their experiments (SIGMOD 2026, Section 4) report `PJsim_BS` at 1.3x–2.2x speedup and `PJsim_EVD` at 2.9x–3.2x speedup over the iterative SimRank\* solver run to convergence, on graphs ranging from a few thousand to ~500K nodes and up to ~3M edges, while producing results that match the converged iterative solution to within `1e-5`–`1e-6` tolerance.
+
+## Suggested scope for this issue
+
+1. Add `simrank_star_similarity` implementing the SimRank\* iterative recursion (Yu et al., Theorem 6) with the same call signature style as `simrank_similarity`.
+2. Optionally expose a `method={"iterative", "closed_form"}` (or similar) argument, where `"closed_form"` solves the Lyapunov formulation via Bartels–Stewart (SciPy's `scipy.linalg.solve_sylvester` can solve this directly, so this could be implemented without a new heavy dependency) for exact, iteration-free results.
+3. Document the zero-similarity problem in the docstring/notes of the existing `simrank_similarity so users understand when scores of exactly `0.0` are a structural artifact rather than a meaningful "not similar" result, and point them to the new function.
+
+## References
+
+- Yu, Weiren, Xuemin Lin, Wenjie Zhang, Jian Pei, and Julie A. McCann. "SimRank\*: effective and
+  scalable pairwise similarity search based on graph topology." *The VLDB Journal* 28, no. 3 (2019):
+  401–426. https://link.springer.com/article/10.1007/s00778-018-0536-3
+- Nijhara, Prajjwal, Jainan Tandel, Rohit Prajapati, and Dip Sankar Banerjee. "PJsim: Towards Precise
+  and Scalable Graph Similarity." *Proceedings of the ACM on Management of Data* 4, no. 3
+  (SIGMOD, 2026): Article 223. https://dl.acm.org/doi/10.1145/3802100
+- Jeh, Glen, and Jennifer Widom. "SimRank: a measure of structural-context similarity." In
+  *Proceedings of the Eighth ACM SIGKDD International Conference on Knowledge Discovery and Data
+  Mining*, pp. 538–543. 2002. (current basis for `nx.simrank_similarity`)
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I, therefore, propose adding this as a new public function, e.g. `nx.simrank_star_similarity(G, ...)`, mirroring the existing `simrank_similarity` signature (`source`, `target`, `importance_factor`, `max_iterations`, `tolerance`).", "prop": "networkx should add simrank_star_similarity implementing SimRank* with signature mirroring simrank_similarity", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=3
+ADJ2BLIND obligations: [{"id": "B072-O1", "span": "`networkx.algorithms.similarity.simrank_similarity` implements Jeh and Widom's original SimRank recursion. This formulation has a known structural defect, the **\"zero-similarity\" problem**, which causes many structurally related node pairs to receive a similarity score of exactly zero.", "prop": "simrank_similarity currently exhibits the zero-similarity problem, returning 0.0 for many structurally related pairs.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B072-O2", "span": "I, therefore, propose adding this as a new public function, e.g. `nx.simrank_star_similarity(G, ...)`, mirroring the existing `simrank_similarity` signature (`source`, `target`, `importance_factor`, `max_iterations`, `tolerance`).", "prop": "A new public function simrank_star_similarity should be added, implementing the SimRank* recursion with a signature mirroring simrank_similarity.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted with a concrete function and signature style"]}, {"id": "B072-O3", "span": "Optionally expose a `method={\"iterative\", \"closed_form\"}` (or similar) argument, where `\"closed_form\"` solves the Lyapunov formulation via Bartels–Stewart", "prop": "The new function should optionally expose a method argument (iterative or closed_form) selecting the solver.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: explicitly optional modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B072-O4", "span": "Document the zero-similarity problem in the docstring/notes of the existing `simrank_similarity so users understand when scores of exactly `0.0` are a structural artifact rather than a meaningful \"not similar\" result, and point them to the new function.", "prop": "The zero-similarity problem should be documented in simrank_similarity's docstring/notes, pointing users to the new function.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B072-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B072-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}, "B072-O4": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B073 | armon/go-radix#27 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: LongestPrefix function is not finding partial matches
+BODY: After storing a prefix like:
+
+"How many people live in the world?"
+
+Using the LongestPrefix function with "How many people live in Europe?" returns false:
+
+`LongestPrefix result","matchedPrefix":"","val":null,"found":false}`
+
+Isn't it supposed to return "How many people live in"?
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Isn't it supposed to return \"How many people live in\"?", "prop": "LongestPrefix should return the longest matching prefix for partial matches", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B073-O1", "span": "LongestPrefix function is not finding partial matches", "prop": "LongestPrefix currently returns no match for a query that shares a stored prefix.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B073-O2", "span": "Isn't it supposed to return \"How many people live in\"?", "prop": "LongestPrefix should return the partial-match prefix \"How many people live in\".", "modality": "INQUIRY", "validity": "NO", "rules": ["rule2: a question does not by itself create a correctness-relevant semantic obligation"]}]
+ADJ2BLIND gates: {}
+
+== B074 | gonum/gonum#2096 | dims=['candidate_obligations']
+TITLE: Proposal: upstream LAPACK support needed by a Go control-systems toolkit
+BODY: ## Motivation
+
+I maintain [controlsys](https://github.com/jamestjsp/controlsys), a Go toolbox for continuous- and discrete-time LTI control systems. It covers state-space, transfer-function, ZPK, FRD, descriptor, generalized, and tunable models; analysis and design workflows; Riccati solvers; model reduction; system identification; and time-domain simulation.
+
+Several of its core numerical paths need LAPACK routines that are not yet available in upstream Gonum. I have implemented and currently use them through a [fork of Gonum](https://github.com/jamestjsp/gonum). This is a real downstream integration cost: Go `replace` directives do not propagate, so every application that imports `controlsys` must also add its own replacement for `gonum.org/v1/gonum`. Upstream availability would let users consume the package normally and would make the routines available to other scientific and engineering packages.
+
+## Why these routines matter
+
+- RZ factorization and incremental condition estimation support controllability/observability staircase decompositions, rank decisions, model reduction, and transmission-zero workflows.
+- Real Schur decomposition, reordering, and Sylvester solves are building blocks for robust eigenvalue partitioning and Riccati/conditioning algorithms.
+- The planned generalized Schur (QZ) stack is important for descriptor systems, generalized eigenvalue problems, and numerically robust pole/zero and reduction workflows.
+- Complex utilities, reflectors, and LU support provide reusable primitives for future complex LAPACK algorithms, not just this one package.
+
+## Staged upstream work
+
+The work is deliberately split into narrow, tested PRs rather than proposed as a monolithic port:
+
+- #2093: `Dlaic1`, `Dtzrzf`, `Dormrz`
+- #2094: `Dgees`, `Dtrsen`, `Dtrsyl`
+- #2095: complex utilities, Householder routines, and `Zgetrf`/`Zgetrs`/`Zgesv`
+
+Each is ready for review with its focused CI passing. The next series, after the real-Schur foundation lands, will add generalized balancing, QZ primitives, generalized Schur reordering/Sylvester solves, and finally `Dgges` and `Dggev`.
+
+## Request
+
+I would value maintainer guidance on the staged direction and review priorities. The aim is not to ask for a blanket acceptance: each routine is being ported against Netlib LAPACK semantics, covered by Gonum-style tests, and presented in independently reviewable units.
+
+If accepted upstream, `controlsys` can remove its fork-only dependency and downstream users can depend directly on released Gonum versions.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I would value maintainer guidance on the staged direction and review priorities.", "prop": "upstream the staged LAPACK PRs into gonum", "modality": "conditional", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B074-O1", "span": "Several of its core numerical paths need LAPACK routines that are not yet available in upstream Gonum.", "prop": "Several LAPACK routines are missing from upstream Gonum, causing integration costs for the controlsys toolkit.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive motivation does not create a required obligation"]}, {"id": "B074-O2", "span": "I would value maintainer guidance on the staged direction and review priorities. The aim is not to ask for a blanket acceptance", "prop": "Maintainers should provide guidance on the staged LAPACK PRs and review priorities.", "modality": "REQUEST", "validity": "NO", "rules": ["rule2: a request for guidance/help does not by itself create a correctness-relevant semantic obligation", "rule6: the issue explicitly declines to request acceptance, so no target-state proposition is asserted"]}]
+ADJ2BLIND gates: {}
+
+== B075 | js-sdsl/js-sdsl#150 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: [RFC] About the version 5.x
+BODY: In previous versions, I relied too much on C++ STL.
+
+In fact, many designs in C++ STL are not suitable for Javascript, especially in the function name specification.
+
+This RFC (Request for Comment) outlines the all updates to js-sdsl which will be done in 2023.
+
+- Modify the names of all apis to conform to the specification in javascript.
+- Organize the code of the red-black tree or perform simple refactoring to make its code structure clearer. https://github.com/js-sdsl/js-sdsl/pull/159
+- If possible further optimize hash table performance, at least as a good polyfill.
+- Improve performance of iterators for sequential containers, especially `Deque`.
+- Add `algorithm` and `awesome` module.
+- ~~Change `oop` to functional programming.~~ **[Refused]**
+- Change ESM building target to ES6. https://github.com/js-sdsl/js-sdsl/issues/158
+
+Although this is a RFC for 5.x, I think some works could be done in version 4.x.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "This RFC (Request for Comment) outlines the all updates to js-sdsl which will be done in 2023.", "prop": "implement the RFC 5.x changes (rename APIs, refactor red-black tree, optimize performance, add modules, ES6 target)", "modality": "conditional", "validity": "NO", "rules": ["4", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=6
+ADJ2BLIND obligations: [{"id": "B075-O1", "span": "In previous versions, I relied too much on C++ STL.", "prop": "Previous versions relied heavily on C++ STL design conventions.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive context does not create a required obligation"]}, {"id": "B075-O2", "span": "Modify the names of all apis to conform to the specification in javascript.", "prop": "All API names should be modified to conform to JavaScript naming conventions.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: RFC proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B075-O3", "span": "Organize the code of the red-black tree or perform simple refactoring to make its code structure clearer.", "prop": "The red-black tree code should be organized/refactored for clearer structure.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: RFC proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B075-O4", "span": "If possible further optimize hash table performance, at least as a good polyfill.", "prop": "Hash table performance should be further optimized, at least as a good polyfill.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'If possible' conditional proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B075-O5", "span": "Improve performance of iterators for sequential containers, especially `Deque`.", "prop": "Iterator performance for sequential containers, especially Deque, should be improved.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: RFC proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B075-O6", "span": "Add `algorithm` and `awesome` module.", "prop": "An algorithm module and an awesome module should be added.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: RFC proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B075-O7", "span": "Change ESM building target to ES6.", "prop": "The ESM build target should be changed to ES6.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: RFC proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B075-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B075-O3": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "NOT_APPLICABLE"}, "B075-O4": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B075-O5": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B075-O6": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B075-O7": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B076 | vigna/fastutil#380 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Support `sort` operation for ArrayMap (by key)
+BODY: I think this is possible to implement, thanks!
+
+(I think this can be also added to LinkedOpenHashMap too, but not so direct like ArrayMap)
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Support `sort` operation for ArrayMap (by key)", "prop": "ArrayMap should support a sort-by-key operation", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=2
+ADJ2BLIND obligations: [{"id": "B076-O1", "span": "Support `sort` operation for ArrayMap (by key)", "prop": "ArrayMap should support a sort operation by key.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tentative proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B076-O2", "span": "I think this can be also added to LinkedOpenHashMap too, but not so direct like ArrayMap", "prop": "LinkedOpenHashMap should also support a sort operation.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tentative proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B076-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}, "B076-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B077 | jgrapht/jgrapht#1010 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Collect underlying edges when computing condensation graph
+BODY: ```
+ * JGraphT version: 1.5.0
+```
+
+In `AbstractStrongConnectivityInspector.getCondensation`, we currently iterate over all of the original edges of the graph when computing the condensation, but discard them.  As an option, we could instead associate them with the synthetic edges created.  This would be useful for optimizing #1008 and probably other cases as well.
+
+Perhaps:
+
+* add new `CondensedEdge` which contains a set of underlying edges
+* add new method `getCondensationWithEdges`, same as current `getCondensation`, except synthesizes `CondensedEdge` instead of DefaultEdge
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "As an option, we could instead associate them with the synthetic edges created.", "prop": "condensation graph should expose underlying edges via CondensedEdge/getCondensationWithEdges", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B077-O1", "span": "In `AbstractStrongConnectivityInspector.getCondensation`, we currently iterate over all of the original edges of the graph when computing the condensation, but discard them.", "prop": "getCondensation currently discards the underlying edges when computing the condensation graph.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B077-O2", "span": "As an option, we could instead associate them with the synthetic edges created.", "prop": "An option should be added to associate underlying edges with the synthetic condensation edges, e.g., via a CondensedEdge class and a getCondensationWithEdges method.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'As an option, we could' proposal modality preserved", "rule6: proposed target-state proposition asserted with a concrete API sketch"]}]
+ADJ2BLIND gates: {"B077-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B078 | google/guava#8617 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: More aggressively avoid circular class initialization
+BODY: I should flesh this out more, but to just give the one example we know of offhand:
+
+In `guava-android`, `ImmutableList` refers to `RegularImmutableList`, which of course refers to `ImmutableList` by being a subclass of it. `ImmutableList` contains an `EMPTY_ITR` field that refers to `RegularImmutableList`. That all works fine when users initialize `ImmutableList` first, as is "guaranteed" since https://github.com/google/guava/issues/1977.
+
+However, it sounds like GraalVM's build-time initialization can reflectively initialize classes in arbitrary order. That can lead to initializing `RegularImmutableList` first, producing problems like https://github.com/GoogleCloudPlatform/cloud-sql-jdbc-socket-factory/issues/2178.
+
+Additionally, we've gotten a couple bug reports over the years that suggest a bug in someone's Android toolchain that can likewise cause `RegularImmutableList` to be initialized first, producing the same kind of problem. \[edit: Here's [one such error](https://crbug.com/40051933#comment6).\]
+
+So we may want to be resilient to that, in the name of making GraalVM build-time initialization of Guava classes more likely to work (still not guaranteed!) and undetermined other optimizers not break things (also still not guaranteed!).
+
+The workaround for `ImmutableList` is probably [simple](https://github.com/google/guava/blob/f1ad7da4942e8658a27ce20e0c1082c063650db8/android/guava/src/com/google/common/collect/ImmutableList.java#L394). (It's also possible that we could ship a `native-image.properties` or similar file in our jar or perhaps have one added to [the community metadata for Guava](https://github.com/oracle/graalvm-reachability-metadata/blob/master/metadata/com.google.guava/guava/33.6.0-jre/reachability-metadata.json). But I'm not sure we'd have any useful levers there other than "Don't allow `ImmutableList` (and thus its users) to be initialized at build time at all.")
+
+But this general problem may exist more widely. It would be nice to detect it in more than just the (still useful!) cases that Error Prone does already. (Googlers can see some prior discussion in issue 35029034.) Maybe we can do that someday, but it would probably involve at least a bit of cleverness to do without significant false positives. (And one possibility is that we discover an unmanageable number of _true_ positives....)
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "So we may want to be resilient to that, in the name of making GraalVM build-time initialization of Guava classes more likely to work", "prop": "guava should avoid circular class initialization under arbitrary-order reflection", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B078-O1", "span": "it sounds like GraalVM's build-time initialization can reflectively initialize classes in arbitrary order. That can lead to initializing `RegularImmutableList` first, producing problems", "prop": "Arbitrary-order reflective initialization (GraalVM, some Android toolchains) can currently break circular class initialization in Guava.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B078-O2", "span": "So we may want to be resilient to that, in the name of making GraalVM build-time initialization of Guava classes more likely to work", "prop": "Guava classes (starting with ImmutableList/RegularImmutableList) should be resilient to arbitrary-order class initialization.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'may want to be resilient' provisional proposal preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B078-O3", "span": "It would be nice to detect it in more than just the (still useful!) cases that Error Prone does already. (Googlers can see some prior discussion in issue 35029034.) Maybe we can do that someday", "prop": "Circular-initialization problems should be detected more broadly than Error Prone currently does.", "modality": "SPECULATIVE", "validity": "NO", "rules": ["rule4: 'Maybe we can do that someday' speculative modality preserved; no asserted target-state proposition", "rule6: no committed proposed behavior"]}]
+ADJ2BLIND gates: {"B078-O2": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B079 | carrotsearch/hppc#26 | dims=['candidate_obligations', 'gate_states']
+TITLE: Add Java 8 Map shortcut methods
+BODY: - `putIfAbsent`
+- `computeIfAbsent`
+- `computeIfPresent`
+- etc.
+ADJ1 class=C count=1
+ADJ1 obligations: [{"id": "O1", "span": "- `putIfAbsent`\r\n- `computeIfAbsent`\r\n- `computeIfPresent`\r\n- etc.", "prop": "hppc maps should add Java 8 Map shortcut methods (putIfAbsent, computeIfAbsent, computeIfPresent, etc.)", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B079-O1", "span": "Add Java 8 Map shortcut methods", "prop": "Java 8 Map shortcut methods (putIfAbsent, computeIfAbsent, computeIfPresent, etc.) should be added.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B079-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B080 | eclipse-collections/eclipse-collections#1516 | dims=['candidate_obligations']
+TITLE: MultiReaderFastList returning incorrect types for select, selectWith, reject, rejectWith  
+BODY: A complicated but hopefully minor issue was discovered during a workshop for Grace Hopper Celebration. A new contributor upgraded the Eclipse Collections Kata to version 12.0.0.M3 and a test began failing in a class called `MultiReaderCollectionsTest`. The methods `select`, `selectWith`, `reject`, `rejectWith` were were pulled up in the following PR.
+
+https://github.com/eclipse/eclipse-collections/pull/1232
+
+These methods are now returning a `MultiReaderFastList` instead of a `FastList`. From an interface perspective, this is fine. Unfortunately, there is a behavior change because MultiReaderList implementations do not allow iterator to be used, so methods like equals will not work without taking an explicit lock.
+
+The simplest solution would be to return the methods to their previous state. An alternative solution would be to make sure there are covariant overrides for `select`, `selectWith`, `reject`, `rejectWith` that return `MultiReaderList`. 
+
+This is the failing test code in the Eclipse Collections Kata using 12.0.0.M3. The test was disabled as a short term resolution
+
+https://github.com/eclipse/eclipse-collections-kata/blob/a92207659db03a72eb3f9727132637a722603073/lost-and-found-kata-solutions/src/test/java/org/eclipse/collections/lostandfoundkata/multireader/MultiReaderCollectionsTest.java#L158
+
+This is the modified version of the code I had to write in order to get the test to pass. Note the explicit casts that were required due to the lack of covariant overrides.
+
+```
+@Test
+@Tag("SOLUTION")
+public void multiReaderListFiltering()
+{
+    MultiReaderList<Integer> list =
+            Lists.multiReader.with(1, 2, 3, 4, 5);
+
+    // equals has a hidden iterator so use read lock
+    list.withReadLockAndDelegate(delegate ->
+            Assertions.assertEquals(Interval.oneTo(5), delegate));
+
+    Predicate<Integer> isEven = each -> each % 2 == 0;
+
+    // TODO: MultiReaderFastList is now returning a MultiReaderFastList for select and reject
+    // but is not providing a covariant override of the method so a cast is required
+    MultiReaderList<Integer> evens = (MultiReaderList<Integer>) list.select(isEven);
+    MultiReaderList<Integer> odds = (MultiReaderList<Integer>) list.reject(isEven);
+
+    PartitionList<Integer> partition = list.partition(isEven);
+
+    // equals has a hidden iterator so use read lock
+    evens.withReadLockAndDelegate(delegate -> Assertions.assertEquals(List.of(2, 4), delegate));
+    odds.withReadLockAndDelegate(delegate -> Assertions.assertEquals(List.of(1, 3, 5), delegate));
+    Assertions.assertEquals(evens, partition.getSelected());
+    Assertions.assertEquals(odds, partition.getRejected());
+}
+```
+I think these four methods should be reverted back in the short-term, because they are now inconsistent with all of the `collect` methods on `MultiReaderFastList` which return the same type as a delegate, which would be `FastList`.
+
+Thoughts?
+  
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "I think these four methods should be reverted back in the short-term, because they are now inconsistent with all of the `collect` methods on `MultiReaderFastList` which return the same type as a delegate, which would be `FastList`.", "prop": "MultiReaderFastList select/selectWith/reject/rejectWith should return FastList (revert the type change) or provide covariant overrides", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B080-O1", "span": "These methods are now returning a `MultiReaderFastList` instead of a `FastList`. From an interface perspective, this is fine. Unfortunately, there is a behavior change because MultiReaderList implementations do not allow iterator to be used, so methods like equals will not work without taking an explicit lock.", "prop": "select, selectWith, reject, rejectWith currently return MultiReaderFastList, causing a behavior change versus the previous FastList return.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B080-O2", "span": "I think these four methods should be reverted back in the short-term, because they are now inconsistent with all of the `collect` methods on `MultiReaderFastList` which return the same type as a delegate, which would be `FastList`.", "prop": "The four methods select, selectWith, reject, rejectWith should be reverted to return FastList, consistent with the collect methods.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'I think ... should be reverted' proposal modality preserved", "rule6: proposed target-state proposition asserted"]}, {"id": "B080-O3", "span": "An alternative solution would be to make sure there are covariant overrides for `select`, `selectWith`, `reject`, `rejectWith` that return `MultiReaderList`.", "prop": "Covariant overrides returning MultiReaderList should be provided for the four methods.", "modality": "ALTERNATIVE", "validity": "NO", "rules": ["rule3: alternative remedy is not an independent obligation unless separately required"]}]
+ADJ2BLIND gates: {"B080-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B081 | hashicorp/go-immutable-radix#50 | dims=['candidate_obligations']
+TITLE: Panic when seek bound after seek prefix
+BODY: ```
+	tree := iradix.New[[]byte]()
+	iter := tree.Root().Iterator()
+	iter.SeekPrefix([]byte("a"))
+	iter.SeekLowerBound([]byte("b"))
+```
+
+if there are no keys match the prefix, then I call `SeekLowerBound`, it will panic.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "if there are no keys match the prefix, then I call `SeekLowerBound`, it will panic.", "prop": "SeekLowerBound after SeekPrefix with no matches should not panic", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B081-O1", "span": "Panic when seek bound after seek prefix", "prop": "SeekLowerBound currently panics when called after SeekPrefix with no matching keys.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B082 | hashicorp/golang-lru#230 | dims=['candidate_obligations']
+TITLE: expirable: onEvict is called while holding the lock, re-entrant callbacks deadlock
+BODY: `expirable.LRU` invokes `onEvict` while holding `c.mu`, so a callback that touches the cache deadlocks. The non-expirable `lru.Cache` in this repository does the opposite: it snapshots the evicted entry under the lock and calls the callback after unlocking.
+
+### Reproduction
+
+```go
+package main
+
+import (
+	"fmt"
+	"time"
+
+	"github.com/hashicorp/golang-lru/v2/expirable"
+)
+
+func main() {
+	var lru *expirable.LRU[string, string]
+	lru = expirable.NewLRU[string, string](10, func(string, string) {
+		lru.Len() // blocks forever, onEvict runs with c.mu held
+	}, time.Minute)
+
+	lru.Add("k", "v")
+	lru.Remove("k")
+	fmt.Println("not reached")
+}
+```
+
+Hangs on `Remove`:
+
+```
+goroutine 1 [sync.Mutex.Lock]:
+sync.(*Mutex).Lock(...)
+github.com/hashicorp/golang-lru/v2/expirable.(*LRU[...]).Len(0x14000182c30)
+	expirable/expirable_lru.go:253 +0x38
+main.main.func1(...)
+	main.go:13 +0x2c
+github.com/hashicorp/golang-lru/v2/expirable.(*LRU[...]).removeElement(...)
+	expirable/expirable_lru.go:301
+github.com/hashicorp/golang-lru/v2/expirable.(*LRU[...]).Remove(...)
+	expirable/expirable_lru.go:195
+```
+
+### Where
+
+In v2.0.7, `removeElement` calls `onEvict` at [expirable_lru.go:301-302](https://github.com/hashicorp/golang-lru/blob/v2.0.7/expirable/expirable_lru.go#L301-L302) and is documented as "Has to be called with lock!". It is reached from `Remove`, `Add` on size eviction, `deleteExpired` and `removeOldest`. The TTL cleanup goroutine hits the same thing at [expirable_lru.go:104-105](https://github.com/hashicorp/golang-lru/blob/v2.0.7/expirable/expirable_lru.go#L104-L105). `main` is unchanged here, `onEvict` is still called at line 291-292 inside `removeElement`.
+
+By contrast, [lru.go:78-92](https://github.com/hashicorp/golang-lru/blob/v2.0.7/lru.go#L78-L92) reads the evicted entry under the lock, releases it, and only then calls `onEvictedCB`.
+
+### Impact
+
+Any callback that reads or writes the same cache deadlocks, which rules out the common pattern of maintaining a derived index or a size counter from the eviction hook. A callback that is merely slow, for instance publishing an invalidation to a message bus, blocks every other operation on the cache for its duration.
+
+### Suggested fix
+
+Collect the evicted key and value under the lock, release it, then invoke `onEvict`, matching what `lru.Cache` already does. `Remove`, `Add`, `Purge`, `DeleteExpired` and the cleanup goroutine would each need the callback moved past their unlock.
+
+Happy to send a PR if the approach looks right.
+
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Collect the evicted key and value under the lock, release it, then invoke `onEvict`, matching what `lru.Cache` already does.", "prop": "expirable.LRU should invoke onEvict after releasing the lock (matching lru.Cache) to avoid deadlocks", "modality": "proposed", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B082-O1", "span": "expirable: onEvict is called while holding the lock, re-entrant callbacks deadlock", "prop": "expirable.LRU currently invokes onEvict while holding the lock, so re-entrant callbacks deadlock.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B082-O2", "span": "Collect the evicted key and value under the lock, release it, then invoke `onEvict`, matching what `lru.Cache` already does. `Remove`, `Add`, `Purge`, `DeleteExpired` and the cleanup goroutine would each need the callback moved past their unlock.", "prop": "onEvict should be invoked after releasing the cache lock (with evicted key/value collected under the lock), matching lru.Cache's behavior.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts a required target-state proposition (callbacks must not deadlock; invocation moves past unlock)"]}]
+ADJ2BLIND gates: {"B082-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B083 | allegro/bigcache#411 | dims=['candidate_obligations']
+TITLE: The callback function OnRemoveWithReason suddenly stops being called, even though there is new data being written
+BODY: 	bigCf := bigcache.DefaultConfig(5 * time.Second)
+	bigCf.OnRemoveWithReason = hdl
+	bigCf.HardMaxCacheSize = size
+
+"I'm certain I configured OnRemoveWithReason and it had been triggering callbacks continuously, but for some reason it suddenly stopped. Monitoring confirms data is still being written and the process hasn't panicked."
+
+
+**Environment:**
+- Version (git sha or release): v3
+- OS (e.g. from `/etc/os-release` or winver.exe): ubuntu 16.04
+- go version:  1.20
+
+
+
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I'm certain I configured OnRemoveWithReason and it had been triggering callbacks continuously, but for some reason it suddenly stopped.", "prop": "OnRemoveWithReason should continue being called while data is written", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B083-O1", "span": "The callback function OnRemoveWithReason suddenly stops being called, even though there is new data being written", "prop": "OnRemoveWithReason currently stops being called even though new data is being written.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B084 | fitnr/convertdate#60 | dims=['candidate_obligations']
+TITLE: Hijri year before year 1 is year -1 not 0.
+BODY: Hijri year before year 1 is year -1, not 0; the same behavior in the Gregorian calendar the year before 1CE is 1BCE.
+
+I converted JD to Hijri Calendar with the following code:
+
+```
+from convertdate import islamic
+# Example Julian day number
+julian_day = 1948434  # Replace with your Julian day number
+# Convert Julian day directly to Islamic (Hijri) date
+hijri_year, hijri_month, hijri_day = islamic.from_jd(julian_day)
+print(f"Hijri Date: {hijri_year}/{hijri_month}/{hijri_day}")
+```
+
+The output was: 
+
+Hijri Date: 0/12/25
+
+While it should have been:
+
+Hijri Date: -1/12/25
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "While it should have been:\r\n\r\nHijri Date: -1/12/25", "prop": "JD-to-Hijri conversion should yield year -1 (not 0) for dates before year 1", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B084-O1", "span": "Hijri year before year 1 is year -1 not 0.", "prop": "islamic.from_jd currently returns year 0 for the Hijri year before year 1.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B084-O2", "span": "While it should have been:\r\n\r\nHijri Date: -1/12/25", "prop": "islamic.from_jd should return -1 for the Hijri year before year 1 (mirroring 1 BCE in the Gregorian calendar).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'it should have been' asserts a required target-state semantic proposition"]}]
+ADJ2BLIND gates: {"B084-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B085 | benbjohnson/clock#57 | dims=['candidate_obligations']
+TITLE: Data Race accessing `m.now` outside of lock
+BODY: Hello,
+
+When running tests in my application with  `-race`, they fail due to a race accessing `m.now` outside of a lock. To my knowledge there are two reads (`runNextTimer(...)` and `Timer(...)`) and the write is within `runNextTimer`. This was hit in my application when calling `mock.After(...)` from multiple goroutines.
+
+Example output from an [example test I wrote](https://github.com/mjte-riot/clock/commit/b675fcb0bb3e3b2ccd209a1d2dfbd9a00079ec37) that demonstrates this:
+
+```
+$ go test ./... -race -count=1
+==================
+WARNING: DATA RACE
+Write at 0x00c0000149c8 by goroutine 62:
+  github.com/benbjohnson/clock.(*Mock).runNextTimer()
+      ~/dev/mjte-riot/clock/clock.go:174 +0x15a
+  github.com/benbjohnson/clock.(*Mock).Timer()
+      ~/dev/mjte-riot/clock/clock.go:262 +0x374
+  github.com/benbjohnson/clock.(*Mock).After()
+      ~/dev/mjte-riot/clock/clock.go:184 +0x3e
+  github.com/benbjohnson/clock.TestMock_AfterRace.func1()
+      ~/dev/mjte-riot/clock/clock_test.go:777 +0x53
+
+Previous read at 0x00c0000149c8 by goroutine 57:
+  github.com/benbjohnson/clock.(*Mock).runNextTimer()
+      ~/dev/mjte-riot/clock/clock.go:178 +0x1aa
+  github.com/benbjohnson/clock.(*Mock).Add()
+      ~/dev/mjte-riot/clock/clock.go:101 +0xa4
+  github.com/benbjohnson/clock.TestMock_AfterRace()
+      ~/dev/mjte-riot/clock/clock_test.go:783 +0x1ec
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:1576 +0x216
+  testing.(*T).Run.func1()
+      /usr/local/go/src/testing/testing.go:1629 +0x47
+
+Goroutine 62 (running) created at:
+  github.com/benbjohnson/clock.TestMock_AfterRace()
+      ~/dev/mjte-riot/clock/clock_test.go:776 +0x10e
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:1576 +0x216
+  testing.(*T).Run.func1()
+      /usr/local/go/src/testing/testing.go:1629 +0x47
+
+Goroutine 57 (running) created at:
+  testing.(*T).Run()
+      /usr/local/go/src/testing/testing.go:1629 +0x805
+  testing.runTests.func1()
+      /usr/local/go/src/testing/testing.go:2036 +0x8d
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:1576 +0x216
+  testing.runTests()
+      /usr/local/go/src/testing/testing.go:2034 +0x87c
+  testing.(*M).Run()
+      /usr/local/go/src/testing/testing.go:1906 +0xb44
+  main.main()
+      _testmain.go:131 +0x2e9
+==================
+--- FAIL: TestMock_AfterRace (0.02s)
+    testing.go:1446: race detected during execution of test
+FAIL
+FAIL	github.com/benbjohnson/clock	0.751s
+FAIL
+
+```
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "When running tests in my application with  `-race`, they fail due to a race accessing `m.now` outside of a lock.", "prop": "clock Mock should not have a data race on m.now", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B085-O1", "span": "Data Race accessing `m.now` outside of lock", "prop": "Mock clock accesses m.now outside the lock, causing a data race under -race.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior alone does not imply a required inverse or replacement behavior"]}]
+ADJ2BLIND gates: {}
+
+== B086 | adamchainz/time-machine#558 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Investigate binary patching approach
+BODY: ### Description
+
+On Python 3.13+, it may be possible to use binary patching to modify `py_get_system_clock()`, the function underneath `PyTime_Time` and now backing most/all clock reads in Python. That would be more elegant, if tricky. It would require permissions for `mprotect`, which is not available on Windows and would need testing.
+
+Maybe we could do a two tier approach: try binary patching, and if that fails, fall back to the current, less-complete system.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Maybe we could do a two tier approach: try binary patching, and if that fails, fall back to the current, less-complete system.", "prop": "investigate/implement binary patching of py_get_system_clock", "modality": "conditional", "validity": "NO", "rules": ["4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B086-O1", "span": "On Python 3.13+, it may be possible to use binary patching to modify `py_get_system_clock()`, the function underneath `PyTime_Time` and now backing most/all clock reads in Python.", "prop": "Binary patching of py_get_system_clock may be possible on Python 3.13+.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of a possibility does not create a required obligation"]}, {"id": "B086-O2", "span": "Investigate binary patching approach", "prop": "A two-tier patching approach should be pursued: try binary patching and fall back to the current system if it fails.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: 'Maybe we could' speculative proposal modality preserved", "rule6: proposed target-state proposition asserted"]}]
+ADJ2BLIND gates: {"B086-O2": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B087 | spulec/freezegun#535 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: Datetime and Time packages do not have the same behavior when being frozen
+BODY: Hello! 
+A few days ago a bug occured and we discover that the time were not frozen correctly in our tests. We reported the issue in pytest-freezer (https://github.com/pytest-dev/pytest-freezer/issues/14) but after deeper investigations it seems that the function `_should_use_real_time` reports that we should use realtime when it should'nt. 
+When using the 2 additional ignore elements `freezegun.configure("_pytest.runner", "_pytest.terminal")` (which are added to mitigate the bug on the pytest `--durations` option) time functions return real time in teardown fixtures while datetime functions return correct mocked time. @wimglenn tracked this here https://github.com/pytest-dev/pytest-freezer/issues/14#issuecomment-1975007416
+More precisely; the guilty ignore option is `_pytest.runner`. I see 3 possibilities (maybe more?):
+* Fix the `_should_use_real_time`; don't know if it is the right solution
+* Or try to deeply identity which element in the `_pytest.runner` package we need to ignore; to work with the current code without breaking the `--durations` option.
+* Use a plain Fake object for the `time` package; just like the `datetime` package
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I see 3 possibilities (maybe more?):", "prop": "time functions should be frozen consistently like datetime functions in teardown", "modality": "descriptive", "validity": "NO", "rules": ["1", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B087-O1", "span": "Datetime and Time packages do not have the same behavior when being frozen", "prop": "With certain ignore elements, time functions currently return real time while datetime functions return mocked time.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B087-O2", "span": "it seems that the function `_should_use_real_time` reports that we should use realtime when it should'nt.", "prop": "The time package should return mocked time in the same situations as the datetime package (e.g., in teardown fixtures under the given configuration).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: the report asserts that real time is used when it should not be, implying a required target-state proposition of consistent freezing"]}, {"id": "B087-O3", "span": "I see 3 possibilities (maybe more?):\r\n* Fix the `_should_use_real_time`; don't know if it is the right solution\r\n* Or try to deeply identity which element in the `_pytest.runner` package we need to ignore; to work with the current code without breaking the `--durations` option.\r\n* Use a plain Fake object for the `time` package; just like the `datetime` package", "prop": "The inconsistency should be fixed via one of the three listed approaches.", "modality": "ALTERNATIVE", "validity": "NO", "rules": ["rule3: alternative remedies are not independent obligations unless separately required"]}]
+ADJ2BLIND gates: {"B087-O2": {"MISSING_TRIGGER": "DETERMINATE_YES", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}
+
+== B088 | bear/parsedatetime#215 | dims=['candidate_obligations']
+TITLE: tests fail in March
+BODY: ```
+======================================================================
+FAIL: testFloat (tests.TestDelta.test)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/brian/tree/debian/python-modules/parsedatetime/tests/TestDelta.py", line 64, in testFloat
+    self.cal.parse('1.4 months ago', self.source), months=-1.4)
+  File "/home/brian/tree/debian/python-modules/parsedatetime/tests/TestDelta.py", line 37, in assertDelta
+    self.assertTrue(diff < 0.05, '%s is not less than 0.05' % diff)
+AssertionError: 0.0666666666667 is not less than 0.05
+
+----------------------------------------------------------------------
+```
+
+I suspect this is because February only has 28 days, not the 30 days assumed by the test.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "I suspect this is because February only has 28 days, not the 30 days assumed by the test.", "prop": "parsedatetime tests should pass in March", "modality": "descriptive", "validity": "NO", "rules": ["1"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B088-O1", "span": "tests fail in March", "prop": "A test currently fails in March because February has 28 days rather than the 30 assumed.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of a test failure and suspicion does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B089 | pallets-eco/croniter#259 | dims=['candidate_obligations']
+TITLE: croniter_range stop test ignores the UTC offset: silently drops results and returns out-of-interval values
+BODY: ### Summary
+
+`croniter_range`'s termination test compares wall-clock readings rather than
+instants. Across a DST transition those two orderings disagree, and the generator
+silently produces the wrong set of results — in **both** directions:
+
+- **Symptom A:** returns 1 fire time where 6 exist in the interval (silent data
+  loss, no exception, no warning).
+- **Symptom B:** returns fire times that fall **outside** the requested interval.
+
+One defective comparison, two observable failure modes. Iterating the same window
+with `get_next` gives the correct answer, so `croniter` again answers the same
+question two different ways depending on which API is asked.
+
+### Root cause
+
+`croniter_range` decides when to stop with (croniter.py:1430–1441):
+
+```python
+if start < stop:                    # forward
+    def cont(v): return v < stop
+else:                               # reverse
+    def cont(v): return v > stop
+```
+
+CPython specifies:
+
+> If both comparands are aware and have the same `tzinfo` attribute, the common
+> `tzinfo` attribute is ignored and the base datetimes are compared.
+
+Inside one timezone every datetime shares the same `tzinfo` object, so across a
+DST transition this comparison uses **wall-clock order** instead of real elapsed
+time. `fold` is part of neither the base datetime nor the ignored `tzinfo`, so it
+is discarded entirely.
+
+---
+
+### Symptom A — silently returns too few results (fall-back)
+
+```python
+import zoneinfo
+from datetime import datetime
+from croniter import croniter_range
+
+tz = zoneinfo.ZoneInfo("Australia/Sydney")
+start = datetime(2019, 4, 7, 2, 22, tzinfo=tz)            # +11:00, before the fold
+stop  = datetime(2019, 4, 7, 2, 26, tzinfo=tz, fold=1)    # +10:00, after the fold
+
+print(len(list(croniter_range(start, stop, "*/13 * * * *"))))   # 1
+```
+
+**Expected:** 6. **Actual:** 1.
+
+The interval spans UTC 15:22 → UTC 16:26 and contains six fire times. Stepping the
+underlying `croniter` over the same window produces all six:
+
+```
+2019-04-07 02:26:00+11:00   UTC 15:26      <- the only one returned
+2019-04-07 02:39:00+11:00   UTC 15:39
+2019-04-07 02:52:00+11:00   UTC 15:52
+2019-04-07 02:00:00+10:00   UTC 16:00
+2019-04-07 02:13:00+10:00   UTC 16:13
+2019-04-07 02:26:00+10:00   UTC 16:26
+```
+
+The comparison that fails:
+
+```python
+v    = datetime(2019, 4, 7, 2, 39, tzinfo=tz)          # UTC 15:39
+stop = datetime(2019, 4, 7, 2, 26, tzinfo=tz, fold=1)  # UTC 16:26
+
+v < stop                                    # False  <- wrong, ignores fold
+v.astimezone(utc) < stop.astimezone(utc)    # True   <- correct
+```
+
+This is silent data loss: the generator simply ends and the caller sees a prefix
+of the correct answer.
+
+---
+
+### Symptom B — returns fire times outside the requested interval (spring-forward)
+
+```python
+import zoneinfo
+from datetime import datetime, timezone
+from croniter import croniter_range
+
+tz = zoneinfo.ZoneInfo("Europe/London")
+a = datetime(2018, 3, 25, 1, 15, tzinfo=tz)   # 01:15 GMT = UTC 01:15
+b = datetime(2018, 3, 25, 5, 0,  tzinfo=tz)   # 05:00 BST = UTC 04:00
+
+for d in croniter_range(b, a, "0 * * * *"):
+    print(d, d.astimezone(timezone.utc))
+```
+
+Actual output:
+
+```
+2018-03-25 05:00:00+01:00   UTC 04:00
+2018-03-25 04:00:00+01:00   UTC 03:00
+2018-03-25 03:00:00+01:00   UTC 02:00
+2018-03-25 02:00:00+01:00   UTC 01:00    <- BEFORE the requested lower bound
+```
+
+The caller asked for fire times between UTC 01:15 and UTC 04:00. The last result
+is at UTC 01:00, fifteen minutes before the interval starts. There is no semantics
+under which `croniter_range(a, b)` should yield a value outside `[a, b]`.
+
+The failing comparison:
+
+```python
+v = datetime(2018, 3, 25, 2, 0, tzinfo=tz)    # UTC 01:00
+a = datetime(2018, 3, 25, 1, 15, tzinfo=tz)   # UTC 01:15
+
+v > a                                   # True   <- wall clock 02:00 > 01:15
+v.astimezone(utc) > a.astimezone(utc)   # False  <- real order
+```
+
+Note both bounds here have *different UTC offsets* (GMT vs BST) and are both
+unambiguous — `fold` is not involved at all. Symptom A is the `fold` case;
+Symptom B shows the same comparison is wrong for **any** offset change within the
+zone, which is the more general statement.
+
+### Suggested fix
+
+Compare instants, not wall-clock readings:
+
+```python
+if start < stop:
+    def cont(v):
+        return v.astimezone(timezone.utc) < stop.astimezone(timezone.utc)
+else:
+    def cont(v):
+        return v.astimezone(timezone.utc) > stop.astimezone(timezone.utc)
+```
+
+or normalise both bounds to UTC once, up front, and compare those.
+
+### Versions
+
+- croniter `v6.2.5.dev0` at commit `3c6ce9bcc5cc7f89116a58f43aaea67e760bff50`
+- CPython 3.13.12, macOS 15.7.7 (arm64)
+- `zoneinfo` (also reproduces with `pytz`)
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Compare instants, not wall-clock readings", "prop": "croniter_range should compare instants (UTC) rather than wall-clock readings so DST transitions do not drop or add fire times", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B089-O1", "span": "croniter_range stop test ignores the UTC offset: silently drops results and returns out-of-interval values", "prop": "croniter_range currently compares wall-clock readings, silently dropping results and returning out-of-interval values across DST transitions.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B089-O2", "span": "**Expected:** 6. **Actual:** 1.", "prop": "croniter_range should compare instants (UTC-normalized) rather than wall-clock readings, so it neither drops valid fire times nor yields values outside the requested interval.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: expected behavior asserts a required target-state semantic proposition (instant-based interval semantics)"]}]
+ADJ2BLIND gates: {"B089-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B090 | vercel/ms#291 | dims=['candidate_obligations']
+TITLE: Security: ReDoS vulnerability in parse regex
+BODY: ## Summary
+
+The regex in `parse()` is vulnerable to catastrophic backtracking (ReDoS) when given long numeric input followed by an invalid unit.
+
+## Proof of Concept
+
+```js
+const ms = require("ms");
+
+const start = performance.now();
+ms("9".repeat(1000) + "z");
+console.log(performance.now() - start); // ~4.2ms per call
+```
+
+In comparison, valid input of the same length:
+```js
+ms("9".repeat(1000)); // ~0.001ms (matches immediately)
+```
+
+## Impact
+
+A server parsing user-supplied time strings (cache headers, rate limit config, timeout values) can be CPU-exhausted by sending many malicious inputs. Each call takes ~4ms, so 250 concurrent requests = 1 second of blocked event loop.
+
+**CVSS:** Low (requires user input reaching the parse function)  
+**CWE:** CWE-1333 (Inefficient Regular Expression Complexity)
+
+## Root Cause
+
+The regex `(-?\d*\.?\d+)` has ambiguity between `\d*` and `\d+` — the engine tries all possible splits when the overall match fails.
+
+## Suggested Fix
+
+Add input length validation before regex execution:
+
+```js
+function parse(str) {
+  str = String(str);
+  if (str.length > 100) return; // no valid time string is >100 chars
+  // ... existing regex logic
+}
+```
+
+This is the approach we implemented in [@flupkejs/ms](https://www.npmjs.com/package/@flupkejs/ms).
+
+## Environment
+
+- ms version: 2.1.3 (latest)
+- Node.js: v22+
+- Tested: 2026-05-25
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Add input length validation before regex execution", "prop": "ms.parse should reject/limit overly long numeric input before regex execution to prevent ReDoS", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B090-O1", "span": "Security: ReDoS vulnerability in parse regex", "prop": "parse() is currently vulnerable to ReDoS via catastrophic backtracking on long numeric input with an invalid unit.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B090-O2", "span": "Add input length validation before regex execution:\n\n```js\nfunction parse(str) {\n  str = String(str);\n  if (str.length > 100) return; // no valid time string is >100 chars\n  // ... existing regex logic\n}\n```", "prop": "parse() should be made robust against catastrophic backtracking (e.g., by validating input length before regex execution).", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: security report asserts a required target-state proposition (the ReDoS must be eliminated)"]}]
+ADJ2BLIND gates: {"B090-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B091 | ThreeTen/threetenbp#211 | dims=['candidate_obligations']
+TITLE: Action to prepare releases
+BODY: Create a new GitHub Action runnable from the GitHub UI to prepare releases.
+
+* The action should be named `prepare`.
+* It should create a commit that updates the version numbers in the repository
+* It should be based on the contents of commit 7102eec7 does
+* The action should raise a PR with the changes it makes, for a human to check and merge manually.
+ADJ1 class=B count=1
+ADJ1 obligations: [{"id": "O1", "span": "Create a new GitHub Action runnable from the GitHub UI to prepare releases.", "prop": "add a GitHub Action named prepare that updates version numbers and raises a PR", "modality": "required", "validity": "YES", "rules": ["6"]}]
+ADJ1 gates: {"O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+ADJ2BLIND class=B count=1
+ADJ2BLIND obligations: [{"id": "B091-O1", "span": "Create a new GitHub Action runnable from the GitHub UI to prepare releases.\n\n* The action should be named `prepare`.\n* It should create a commit that updates the version numbers in the repository\n* It should be based on the contents of commit 7102eec7 does\n* The action should raise a PR with the changes it makes, for a human to check and merge manually.", "prop": "A GitHub Action named prepare should be created, runnable from the GitHub UI, that updates version numbers in a commit and raises a PR for manual review.", "modality": "REQUIRED", "validity": "YES", "rules": ["rule6: 'should' statements assert required target-state propositions with a concrete action contract"]}]
+ADJ2BLIND gates: {"B091-O1": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_NO", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_NO"}}
+
+== B092 | ThreeTen/threeten-extra#384 | dims=['candidate_obligations']
+TITLE: Javadoc links are broken
+BODY: * The README.md [links ](https://github.com/ThreeTen/threeten-extra/blob/56445ea901d68ec56b290b6d86e8f01528efde9c/README.md?plain=1#L16) to https://www.threeten.org/threeten-extra/apidocs/org.threeten.extra/module-summary.html which 404s
+
+    https://github.com/ThreeTen/threeten-extra/blob/56445ea901d68ec56b290b6d86e8f01528efde9c/README.md?plain=1#L16
+
+*  The class doc links on https://www.threeten.org/threeten-extra/ the extra page also 404. E.g.  E.g. https://www.threeten.org/threeten-extra/apidocs/org.threeten.extra/org/threeten/extra/DayOfMonth.html for `DayOfMonth`.
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "Javadoc links are broken", "prop": "fix broken javadoc/README links", "modality": "descriptive", "validity": "NO", "rules": ["1", "6"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=A count=0
+ADJ2BLIND obligations: [{"id": "B092-O1", "span": "Javadoc links are broken", "prop": "The README and class-doc Javadoc links currently 404.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}]
+ADJ2BLIND gates: {}
+
+== B093 | olebedev/when#29 | dims=['class', 'candidate_obligations', 'gate_states', 'valid_obligation_count']
+TITLE: bias ExactMonthDate towards future dates
+BODY: Hi! I picked up `when` in a [quick project to file tasks into notion](https://github.com/crockeo/notion-cli), and it's been great so far! I'm glad I don't have to rewrite all of this natural time parsing myself. Being the end of the year, I've been trying to schedule tasks for next January when I go back to work, and was surprised when they were parsed as January of 2021 instead of 2022.
+
+I was wondering:
+
+* Is it intentional that `ExactMonthDate` parses, e.g. `January 4th` as `2021-01-04` instead of `2022-01-04`?
+* If not, would it be possible to bias `ExactMonthDate` the next occurrence of the date? This is a breaking change to the library, so I understand if it's not acceptable to upstream.
+
+I do have a [working approach](https://github.com/crockeo/notion-cli/blob/9a0ce824e5412920c2a6fec553430982c7b9e54e/parse/date.go#L13-L53) (that isn't particularly well thought out :grin:) which I could turn over to a pull request if y'all are interested.
+
+Thanks!
+ADJ1 class=A count=0
+ADJ1 obligations: [{"id": "O1", "span": "would it be possible to bias `ExactMonthDate` the next occurrence of the date?", "prop": "ExactMonthDate should parse month dates as the next future occurrence", "modality": "question", "validity": "NO", "rules": ["2", "4"]}]
+ADJ1 gates: {}
+ADJ2BLIND class=C count=1
+ADJ2BLIND obligations: [{"id": "B093-O1", "span": "Is it intentional that `ExactMonthDate` parses, e.g. `January 4th` as `2021-01-04` instead of `2022-01-04`?", "prop": "ExactMonthDate currently parses month-date expressions to the current/past year rather than the next occurrence.", "modality": "DESCRIPTIVE", "validity": "NO", "rules": ["rule1: descriptive statement of current behavior does not create a required obligation"]}, {"id": "B093-O2", "span": "bias ExactMonthDate towards future dates", "prop": "ExactMonthDate should be biased toward the next future occurrence of the date.", "modality": "PROPOSED", "validity": "YES", "rules": ["rule4: tentative proposal modality preserved", "rule6: the imperative title asserts a proposed target-state proposition"]}]
+ADJ2BLIND gates: {"B093-O2": {"MISSING_TRIGGER": "DETERMINATE_NO", "MISSING_DOMAIN_BOUNDARY": "DETERMINATE_YES", "MISSING_STATE_SPACE": "NOT_APPLICABLE", "MISSING_API_CONTRACT": "DETERMINATE_YES"}}

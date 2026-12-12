@@ -1,0 +1,465 @@
+{
+  "branch": "codex/alva-close-01-dynamic-change-closure",
+  "config": {
+    "counter_endpoint": "https://api.openai.com/v1/responses/input_tokens",
+    "limits": {
+      "bytes": 131072,
+      "output": 8192,
+      "requests": 24,
+      "timeout": 180,
+      "tokens": 240000,
+      "tools": 80,
+      "wall": 1800
+    },
+    "model": "gpt-5.6-luna",
+    "reasoning": "high",
+    "responses_endpoint": "https://api.openai.com/v1/responses"
+  },
+  "model_execution": "NOT_STARTED",
+  "private_sha256": "fda4b841834e620a341f827c19d8b1be146b7d5d6b6c2ac80229fe1b3cdd5dc8",
+  "research_start": "9053d569b23c36e7be8b51a10c5d9ff91d37effb",
+  "runtime": {
+    "SYSTEM-PROMPT.txt": "0a4155e444678c0fc94fc1d9f3a3ea50dd00298523c4625588eb8b0bb50ef3a2",
+    "build_pools.py": "86e8c94108db75edcbdfd90f4d0c5655c0adb7200cbf9d00ce3ffa4778998e79",
+    "prototype.py": "3417f0bdc0d729a0c5e949ece42a252c98c931926576258eaa7c38fe3241f118",
+    "run_slot.py": "24fc77302ae9791c7291862920fee750deaf36cc3b297502afff9a32a6d86605"
+  },
+  "schedule": [
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-08-BASELINE",
+      "ordinal": 1,
+      "program_change_family": "orders",
+      "stage": 1,
+      "task": "CLOSE-08"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-08-ALVA_CLOSURE",
+      "ordinal": 2,
+      "program_change_family": "orders",
+      "stage": 1,
+      "task": "CLOSE-08"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-09-ALVA_CLOSURE",
+      "ordinal": 3,
+      "program_change_family": "alerts",
+      "stage": 1,
+      "task": "CLOSE-09"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-09-BASELINE",
+      "ordinal": 4,
+      "program_change_family": "alerts",
+      "stage": 1,
+      "task": "CLOSE-09"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-10-BASELINE",
+      "ordinal": 5,
+      "program_change_family": "storage",
+      "stage": 1,
+      "task": "CLOSE-10"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-10-ALVA_CLOSURE",
+      "ordinal": 6,
+      "program_change_family": "storage",
+      "stage": 1,
+      "task": "CLOSE-10"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-11-ALVA_CLOSURE",
+      "ordinal": 7,
+      "program_change_family": "jobs",
+      "stage": 1,
+      "task": "CLOSE-11"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-11-BASELINE",
+      "ordinal": 8,
+      "program_change_family": "jobs",
+      "stage": 1,
+      "task": "CLOSE-11"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-12-BASELINE",
+      "ordinal": 9,
+      "program_change_family": "reports",
+      "stage": 2,
+      "task": "CLOSE-12"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-12-ALVA_CLOSURE",
+      "ordinal": 10,
+      "program_change_family": "reports",
+      "stage": 2,
+      "task": "CLOSE-12"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-13-ALVA_CLOSURE",
+      "ordinal": 11,
+      "program_change_family": "access",
+      "stage": 2,
+      "task": "CLOSE-13"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-13-BASELINE",
+      "ordinal": 12,
+      "program_change_family": "access",
+      "stage": 2,
+      "task": "CLOSE-13"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-14-BASELINE",
+      "ordinal": 13,
+      "program_change_family": "queues",
+      "stage": 2,
+      "task": "CLOSE-14"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-14-ALVA_CLOSURE",
+      "ordinal": 14,
+      "program_change_family": "queues",
+      "stage": 2,
+      "task": "CLOSE-14"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-15-ALVA_CLOSURE",
+      "ordinal": 15,
+      "program_change_family": "exports",
+      "stage": 2,
+      "task": "CLOSE-15"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-15-BASELINE",
+      "ordinal": 16,
+      "program_change_family": "exports",
+      "stage": 2,
+      "task": "CLOSE-15"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-16-BASELINE",
+      "ordinal": 17,
+      "program_change_family": "audit",
+      "stage": 2,
+      "task": "CLOSE-16"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-16-ALVA_CLOSURE",
+      "ordinal": 18,
+      "program_change_family": "audit",
+      "stage": 2,
+      "task": "CLOSE-16"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-17-ALVA_CLOSURE",
+      "ordinal": 19,
+      "program_change_family": "tokens",
+      "stage": 2,
+      "task": "CLOSE-17"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-17-BASELINE",
+      "ordinal": 20,
+      "program_change_family": "tokens",
+      "stage": 2,
+      "task": "CLOSE-17"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-18-BASELINE",
+      "ordinal": 21,
+      "program_change_family": "devices",
+      "stage": 2,
+      "task": "CLOSE-18"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-18-ALVA_CLOSURE",
+      "ordinal": 22,
+      "program_change_family": "devices",
+      "stage": 2,
+      "task": "CLOSE-18"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-19-ALVA_CLOSURE",
+      "ordinal": 23,
+      "program_change_family": "events",
+      "stage": 2,
+      "task": "CLOSE-19"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-19-BASELINE",
+      "ordinal": 24,
+      "program_change_family": "events",
+      "stage": 2,
+      "task": "CLOSE-19"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-20-BASELINE",
+      "ordinal": 25,
+      "program_change_family": "pricing",
+      "stage": 2,
+      "task": "CLOSE-20"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-20-ALVA_CLOSURE",
+      "ordinal": 26,
+      "program_change_family": "pricing",
+      "stage": 2,
+      "task": "CLOSE-20"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-21-ALVA_CLOSURE",
+      "ordinal": 27,
+      "program_change_family": "limits",
+      "stage": 2,
+      "task": "CLOSE-21"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-21-BASELINE",
+      "ordinal": 28,
+      "program_change_family": "limits",
+      "stage": 2,
+      "task": "CLOSE-21"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-22-BASELINE",
+      "ordinal": 29,
+      "program_change_family": "regions",
+      "stage": 2,
+      "task": "CLOSE-22"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-22-ALVA_CLOSURE",
+      "ordinal": 30,
+      "program_change_family": "regions",
+      "stage": 2,
+      "task": "CLOSE-22"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-23-ALVA_CLOSURE",
+      "ordinal": 31,
+      "program_change_family": "plans",
+      "stage": 2,
+      "task": "CLOSE-23"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-23-BASELINE",
+      "ordinal": 32,
+      "program_change_family": "plans",
+      "stage": 2,
+      "task": "CLOSE-23"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-24-BASELINE",
+      "ordinal": 33,
+      "program_change_family": "notices",
+      "stage": 2,
+      "task": "CLOSE-24"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-24-ALVA_CLOSURE",
+      "ordinal": 34,
+      "program_change_family": "notices",
+      "stage": 2,
+      "task": "CLOSE-24"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-25-ALVA_CLOSURE",
+      "ordinal": 35,
+      "program_change_family": "records",
+      "stage": 2,
+      "task": "CLOSE-25"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-25-BASELINE",
+      "ordinal": 36,
+      "program_change_family": "records",
+      "stage": 2,
+      "task": "CLOSE-25"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-26-BASELINE",
+      "ordinal": 37,
+      "program_change_family": "images",
+      "stage": 2,
+      "task": "CLOSE-26"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-26-ALVA_CLOSURE",
+      "ordinal": 38,
+      "program_change_family": "images",
+      "stage": 2,
+      "task": "CLOSE-26"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-27-ALVA_CLOSURE",
+      "ordinal": 39,
+      "program_change_family": "leases",
+      "stage": 2,
+      "task": "CLOSE-27"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-27-BASELINE",
+      "ordinal": 40,
+      "program_change_family": "leases",
+      "stage": 2,
+      "task": "CLOSE-27"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-28-BASELINE",
+      "ordinal": 41,
+      "program_change_family": "nodes",
+      "stage": 2,
+      "task": "CLOSE-28"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "SIGNATURE_EVOLUTION",
+      "id": "CLOSE-28-ALVA_CLOSURE",
+      "ordinal": 42,
+      "program_change_family": "nodes",
+      "stage": 2,
+      "task": "CLOSE-28"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-29-ALVA_CLOSURE",
+      "ordinal": 43,
+      "program_change_family": "rules",
+      "stage": 2,
+      "task": "CLOSE-29"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "TYPE_PROPAGATION",
+      "id": "CLOSE-29-BASELINE",
+      "ordinal": 44,
+      "program_change_family": "rules",
+      "stage": 2,
+      "task": "CLOSE-29"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-30-BASELINE",
+      "ordinal": 45,
+      "program_change_family": "feeds",
+      "stage": 2,
+      "task": "CLOSE-30"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "ENUM_SCHEMA_EVOLUTION",
+      "id": "CLOSE-30-ALVA_CLOSURE",
+      "ordinal": 46,
+      "program_change_family": "feeds",
+      "stage": 2,
+      "task": "CLOSE-30"
+    },
+    {
+      "arm": "ALVA_CLOSURE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-31-ALVA_CLOSURE",
+      "ordinal": 47,
+      "program_change_family": "mail",
+      "stage": 2,
+      "task": "CLOSE-31"
+    },
+    {
+      "arm": "BASELINE",
+      "family": "EXPORT_IMPORT_EVOLUTION",
+      "id": "CLOSE-31-BASELINE",
+      "ordinal": 48,
+      "program_change_family": "mail",
+      "stage": 2,
+      "task": "CLOSE-31"
+    }
+  ],
+  "schema": "alva.close-01.execution-freeze.v1",
+  "stage1_runs": 8,
+  "stage2_runs": 40,
+  "total_runs": 48
+}

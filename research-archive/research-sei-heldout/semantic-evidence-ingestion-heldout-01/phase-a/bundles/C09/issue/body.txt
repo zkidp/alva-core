@@ -1,0 +1,7 @@
+When using the application behind a reverse proxy, it's helpful to have a middleware that takes the X-Real-IP Header and sets the http.Request RemoteAddr.
+
+However, in doing so, sometimes the port number does not get set by the middleware, in my case by the chi middleware.RealIP
+
+When this happens, the hlog.RemoteAddrHandler fails during the net.SplitHostPort() attempt.
+
+Suggestion is to update hlog.RemoteAddrHandler function so that it can handle cases where the RemoteAddr only has the ip `1.2.3.4` instead of the full fledged ip:port (`1.2.3.4:5555`) combination.

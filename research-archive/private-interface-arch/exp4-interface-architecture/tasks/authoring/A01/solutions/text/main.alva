@@ -1,0 +1,22 @@
+(module
+  (name "a01")
+  (version "0.1.0")
+  (export save run1 run2)
+
+  (fn save
+    (params (param x (prim i64)))
+    (returns (prim i64))
+    (pure)
+    (body (ref x)))
+
+  (fn run1
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call save (int 2))))
+
+  (fn run2
+    (params)
+    (returns (prim i64))
+    (pure)
+    (body (call save (int 3)))))

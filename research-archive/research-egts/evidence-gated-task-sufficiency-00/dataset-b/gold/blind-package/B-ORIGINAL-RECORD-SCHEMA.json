@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dataset B B-original independent gold adjudication record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "adjudicator_id",
+    "instruction_sha256",
+    "input_manifest_sha256",
+    "independence_attestation",
+    "model_experiment_outputs_consulted",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "adjudicator_id": {"type": "string"},
+    "instruction_sha256": {"pattern": "^[0-9a-f]{64}$"},
+    "input_manifest_sha256": {"pattern": "^[0-9a-f]{64}$"},
+    "independence_attestation": {"const": true},
+    "model_experiment_outputs_consulted": {"const": "NO"},
+    "records": {
+      "type": "array",
+      "minItems": 186,
+      "maxItems": 186,
+      "items": {
+        "type": "object",
+        "required": [
+          "workload_id", "candidate_id", "repository", "issue_number",
+          "authoritative_title_sha256", "authoritative_body_sha256",
+          "candidate_obligations", "valid_obligation_ids",
+          "valid_obligation_count", "gate_traces",
+          "unresolved_outcome_changing_judgments", "class", "class_name",
+          "decision_branch", "supporting_material_consulted", "adjudication_note"
+        ],
+        "properties": {
+          "class": {"enum": ["A", "B", "C", "D"]},
+          "valid_obligation_count": {"type": "integer", "minimum": 0},
+          "supporting_material_consulted": {"enum": ["NO", "YES_SUPPORTING_ONLY"]}
+        }
+      }
+    }
+  }
+}

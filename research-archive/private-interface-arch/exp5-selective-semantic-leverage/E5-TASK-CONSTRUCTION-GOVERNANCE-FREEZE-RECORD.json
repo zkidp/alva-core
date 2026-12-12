@@ -1,0 +1,68 @@
+{
+  "record": "E5_TASK_CONSTRUCTION_GOVERNANCE_FREEZE_RECORD",
+  "version": 1,
+  "status": "FROZEN",
+  "date": "2026-08-31",
+  "protocol_owner_review": {
+    "source_commit_sha": "e6e0430309a5031cd546b89c4dd2e17c2d6a4a6a",
+    "source_tree_sha": "e5546d152b4285828f58ef78a46a05cd88e834ae",
+    "branch": "codex/e4-interface-architecture-luna",
+    "review_result": "PASS",
+    "p0_47_i6_returncode_identity": "CLOSED",
+    "p0_48_wrong_variant_tree_binding": "CLOSED"
+  },
+  "frozen_design": {
+    "candidate_pool": 216,
+    "formal_target": 168,
+    "applicable_formal_target": 120,
+    "neutral_formal_target": 48,
+    "formal_model_sessions": 1008,
+    "applicable_strata": 18,
+    "neutral_strata": 3,
+    "all_candidates_pre_reveal_selection_status": "UNSELECTED"
+  },
+  "frozen_execution_semantics": {
+    "normative_concordance_gates": "G1-G8 exact set; every gate must PASS",
+    "mechanical_integrity_gates": "I1-I8; every gate must PASS",
+    "i1_statement_binding": "TASK-STATEMENT.json SHA-256 must equal Author A AUTHORING_STAGE_HASH_FREEZE produced_artifact_hashes entry",
+    "i6_identity": "SHA256(returncode + newline + stdout + newline + stderr)",
+    "i6_repeat_count": 3,
+    "i8_wrong_variant_count": 2,
+    "i8_wrong_variant_binding": "each complete wrong-variant directory must exist, match its frozen recursive tree SHA-256 in CANDIDATE-ARTIFACT-MANIFEST.json, and be rejected by the verifier",
+    "formal_selection": "qualified set is derived mechanically from frozen QUALIFICATION-DECISIONS.json; secret-seed hash ranking is within frozen strata only"
+  },
+  "frozen_source_paths": [
+    "exp5-selective-semantic-leverage/E5-TASK-CONSTRUCTION-GOVERNANCE-FREEZE.md",
+    "exp5-selective-semantic-leverage/TASK-SLOT-MANIFEST.json",
+    "exp5-selective-semantic-leverage/CANDIDATE-ID-MANIFEST.json",
+    "exp5-selective-semantic-leverage/DOMAIN-CATALOG.json",
+    "exp5-selective-semantic-leverage/DOMAIN-POOL-MANIFEST.json",
+    "exp5-selective-semantic-leverage/ROLE-ATTESTATION-SCHEMA.json",
+    "exp5-selective-semantic-leverage/TASK-STATEMENT-SCHEMA.json",
+    "exp5-selective-semantic-leverage/GATE-CHECKER-SPEC.md",
+    "exp5-selective-semantic-leverage/FORMAL-SELECTION-COMMIT-REVEAL.md",
+    "exp5-selective-semantic-leverage/QUALIFICATION-RECORD-SCHEMA.json",
+    "exp5-selective-semantic-leverage/QUALIFICATION-DECISIONS-FREEZE-SCHEMA.json",
+    "exp5-selective-semantic-leverage/E5-PRIOR-TASK-FRESHNESS-CORPUS.json",
+    "exp5-selective-semantic-leverage/simulation/build_governance_manifests.py",
+    "exp5-selective-semantic-leverage/simulation/build_prior_task_corpus.py",
+    "exp5-selective-semantic-leverage/simulation/e5_gate_checkers.py",
+    "exp5-selective-semantic-leverage/simulation/e5_seed_selection.py",
+    "exp5-selective-semantic-leverage/simulation/qualify_candidate.py"
+  ],
+  "chronology": {
+    "governance_packet": "FROZEN",
+    "next_required_step": "independent protocol owner generates and privately retains 256-bit seed; only the commitment artifact is committed",
+    "candidate_authoring_condition": "seed commitment and required PRE_AUTHORING_ROLE_ATTESTATION records must be frozen before the first candidate content byte",
+    "qualification_condition": "candidate bytes and Author A/B authoring-stage hash freezes precede qualification; Reviewer C G1-G8 audit is required",
+    "seed_reveal_condition": "candidate-byte freeze and qualification-decision freeze must both precede reveal"
+  },
+  "authorization_boundaries": {
+    "seed_generation": "AUTHORIZED",
+    "seed_commitment": "AUTHORIZED",
+    "candidate_authoring": "CONDITIONALLY_AUTHORIZED_AFTER_SEED_COMMITMENT_AND_PRE_AUTHORING_ATTESTATIONS",
+    "formal_admission": "NOT_AUTHORIZED_BEFORE_QUALIFICATION_FREEZE_AND_SEED_REVEAL",
+    "model_calls": "NOT_AUTHORIZED"
+  },
+  "change_control": "Any change to the frozen governance source paths or execution semantics after this record requires an explicit prospective protocol amendment before affected candidate construction or qualification."
+}
