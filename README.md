@@ -189,7 +189,8 @@ through typed, transactional semantic operations than through text. That
 research line is closed and its central hypothesis was not supported. The
 retrospective ([English](research-archive/retrospective/en.md) ·
 [中文](research-archive/retrospective/zh.md)) and the full evidence archive are
-in [`research-archive/`](research-archive/README.md).
+in [`research-archive/`](research-archive/README.md); raw sessions and large
+result files are on Zenodo ([doi:10.5281/zenodo.25134961](https://doi.org/10.5281/zenodo.25134961)).
 
 ## License
 

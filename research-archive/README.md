@@ -32,7 +32,7 @@ Each top-level directory is an unmodified snapshot (apart from the redactions li
 
 ## Raw data
 
-Raw model sessions, provider responses, session state, files larger than 500 KB and SCALE-01 provider receipts are **not** in Git. They are published as a separate Zenodo record: [DOI TBD]. `EXCLUSIONS.md` summarizes them; `EXCLUSIONS.json.gz` lists every moved file with its SHA-256.
+Raw model sessions, provider responses, session state, files larger than 500 KB and SCALE-01 provider receipts are **not** in Git. They are published as a separate Zenodo record: [doi:10.5281/zenodo.25134961](https://doi.org/10.5281/zenodo.25134961). `EXCLUSIONS.md` summarizes them; `EXCLUSIONS.json.gz` lists every moved file with its SHA-256.
 
 ## Reproducibility limits
 

@@ -1119,9 +1119,14 @@ SCALE-01 也指向同一个方向：语法统一之后，文本编辑加符号�
 | 11 月 22–29 日 | SCALE-01 | 早期审计（本地，未合并）判 STOP；WP5 方法能测出理想路径下界 | 正式记录采用先登记的全量定义噪声对照（PASS）；WP5 判为“测量工具不可用” | 两份材料都保留；见第 8 章 |
 | 11 月 7 日 | MIC-01 | 比较完成 | 3 个位置受配额影响；可执行文件哈希中途改变 | 结论降为“无法定论” |
 
-## 附录 D：数据仓库结构（公开后补充）
+## 附录 D：数据仓库结构
 
-〔待公开仓库建好后补充：目录结构、每章对应的数据路径、复现入口、许可证。〕
+- 总说明与目录结构：[research-archive/README.md](../README.md)
+- 每章对应的数据路径：[INDEX.md](../INDEX.md)
+- 各快照的来源仓库与提交：[MANIFEST.json](../MANIFEST.json)
+- 不在 Git 里的文件（原始会话、大文件等）：[EXCLUSIONS.md](../EXCLUSIONS.md)，原始数据在 Zenodo：[doi:10.5281/zenodo.25134961](https://doi.org/10.5281/zenodo.25134961)
+- 隐私改写记录：[REDACTIONS.md](../REDACTIONS.md)；第三方代码来源：[THIRD-PARTY.md](../THIRD-PARTY.md)
+- 许可证：数据与文字 CC BY 4.0（[LICENSE-DATA](../LICENSE-DATA)），代码与脚本为 Apache-2.0（同仓库根目录 LICENSE）
 
 
 ---
